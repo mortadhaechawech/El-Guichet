@@ -1,0 +1,48 @@
+import Box from '@mui/material/Box';
+import type { SxProps, Theme } from '@mui/material/styles';
+import Link from 'next/link';
+import { route, type Locale } from '@/i18n';
+
+/**
+ * Text logo. "elGuichet" is written exactly so: lowercase `el`, capital `G`.
+ * The dot borrows the reference's accent full stop.
+ *
+ * TODO: swap for the real mark once the owner supplies one — keep the same
+ * height so the header does not shift.
+ */
+export function Logo({ locale, sx }: { locale: Locale; sx?: SxProps<Theme> }) {
+  return (
+    <Box
+      component={Link}
+      href={route(locale, 'home')}
+      aria-label="elGuichet"
+      // Latin wordmark: pinned to LTR so Arabic pages do not reorder it.
+      dir="ltr"
+      sx={[
+        {
+          display: 'inline-flex',
+          alignItems: 'baseline',
+          textDecoration: 'none',
+          color: 'text.primary',
+          fontFamily: 'var(--font-display)',
+          fontWeight: 800,
+          fontSize: { xs: 22, md: 24 },
+          letterSpacing: '-0.5px',
+          lineHeight: 1,
+          '&:hover': { color: 'text.primary' },
+        },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+    >
+      <Box component="span" sx={{ color: 'text.secondary' }}>
+        el
+      </Box>
+      <Box component="span">Guichet</Box>
+      <Box
+        component="span"
+        aria-hidden
+        sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: 'primary.main', ml: '3px', display: 'inline-block' }}
+      />
+    </Box>
+  );
+}

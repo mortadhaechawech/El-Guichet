@@ -1,0 +1,275 @@
+{
+  "brand": {
+    "name": "elGuichet",
+    "tagline": "Ton guichet pour payer tous tes abonnements en dinars",
+    "madeBy": "Made by Mortadha Echawech · KovaBrain"
+  },
+  "nav": {
+    "home": "Accueil",
+    "shop": "Boutique",
+    "howItWorks": "Comment ça marche",
+    "payment": "Moyens de paiement",
+    "guides": "Guides",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "categories": "Catégories",
+    "allProducts": "Tous les produits",
+    "skipToContent": "Aller au contenu principal"
+  },
+  "common": {
+    "from": "À partir de",
+    "order": "Commander",
+    "orderOnWhatsApp": "Commander sur WhatsApp",
+    "askOnWhatsApp": "Poser une question sur WhatsApp",
+    "seeAll": "Voir tout",
+    "seeMore": "Voir plus",
+    "readGuide": "Lire le guide",
+    "discover": "Découvrir",
+    "backToShop": "Retour à la boutique",
+    "inStock": "En stock",
+    "outOfStock": "Rupture",
+    "promo": "Promo",
+    "delivery": "Livraison",
+    "activation": "Activation",
+    "price": "Prix",
+    "plan": "Formule",
+    "loading": "Chargement",
+    "language": "Langue",
+    "theme": "Thème",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre",
+    "systemMode": "Système",
+    "currency": "DT",
+    "months_one": "{{count}} mois",
+    "months_other": "{{count}} mois",
+    "perMonth": "par mois",
+    "save": "Économisez",
+    "priceToConfirm": "Prix à confirmer",
+    "priceToConfirmHint": "Le prix de cette formule n’est pas encore publié. Demandez-le sur WhatsApp.",
+    "optional": "facultatif",
+    "required": "obligatoire",
+    "copy": "Copier",
+    "copied": "Copié",
+    "close": "Fermer",
+    "badges": {
+      "bestseller": "Populaire",
+      "new": "Nouveau",
+      "promo": "Promo"
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Abonnements internationaux, payés en dinars",
+      "titleLine1": "Paie tes abonnements",
+      "titleHighlight": "en dinars",
+      "titleLine2": "sans carte internationale",
+      "subtitle": "elGuichet règle pour toi tes abonnements et cartes cadeaux internationaux. Tu paies en dinars par D17, Flouci, virement ou Wafacash, et tu reçois ton activation ou ton code.",
+      "ctaPrimary": "Voir la boutique",
+      "ctaSecondary": "Comment ça marche",
+      "noPassword": "Nous ne demandons jamais votre mot de passe sur ce site."
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "subtitle": "Trois étapes, aucune carte bancaire internationale.",
+      "step1": {
+        "title": "Choisir",
+        "text": "Choisissez le service et la formule qui vous conviennent dans la boutique."
+      },
+      "step2": {
+        "title": "Payer en dinars",
+        "text": "Réglez en dinars par D17, Flouci, virement bancaire ou Wafacash."
+      },
+      "step3": {
+        "title": "Recevoir",
+        "text": "Recevez l’activation sur votre propre compte, ou votre code de carte cadeau."
+      }
+    },
+    "categories": {
+      "title": "Catégories",
+      "subtitle": "Des outils IA aux cartes cadeaux gaming."
+    },
+    "featured": {
+      "title": "Les plus demandés",
+      "subtitle": "Ce que les clients commandent le plus souvent."
+    },
+    "promo": {
+      "title": "Offres du moment",
+      "subtitle": "Formules en promotion."
+    },
+    "payment": {
+      "title": "Moyens de paiement",
+      "subtitle": "Payez avec ce que vous avez déjà, en dinars tunisiens."
+    },
+    "trust": {
+      "title": "Ce que nous garantissons",
+      "subtitle": "Pas de chiffres inventés : voici simplement nos règles de fonctionnement.",
+      "item1": {
+        "title": "Votre compte reste le vôtre",
+        "text": "Les abonnements sont activés sur votre propre compte personnel. Nous ne vendons jamais de comptes partagés."
+      },
+      "item2": {
+        "title": "Jamais de mot de passe",
+        "text": "Ce site ne contient aucun formulaire de mot de passe, de carte bancaire ou de pièce d’identité."
+      },
+      "item3": {
+        "title": "Prix annoncé en dinars",
+        "text": "Le prix affiché est le prix final en dinars. Pas de frais de change surprise."
+      },
+      "item4": {
+        "title": "Produits officiels uniquement",
+        "text": "Abonnements personnels et cartes cadeaux officielles. Ni IPTV, ni clés de licence revendues."
+      }
+    },
+    "guides": {
+      "title": "Guides pratiques",
+      "subtitle": "Comment payer, activer et utiliser vos services."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "subtitle": "Les réponses aux questions qu’on nous pose le plus."
+    }
+  },
+  "shop": {
+    "title": "Boutique",
+    "subtitle": "Abonnements et cartes cadeaux payables en dinars tunisiens.",
+    "search": "Rechercher un service",
+    "searchPlaceholder": "ChatGPT, Spotify, Steam…",
+    "all": "Tout",
+    "sort": "Trier",
+    "sortBy": {
+      "popular": "Les plus demandés",
+      "priceAsc": "Prix croissant",
+      "priceDesc": "Prix décroissant",
+      "nameAsc": "Nom (A → Z)"
+    },
+    "results_one": "{{count}} produit",
+    "results_other": "{{count}} produits",
+    "noResults": "Aucun produit ne correspond à votre recherche.",
+    "resetFilters": "Réinitialiser les filtres"
+  },
+  "product": {
+    "choosePlan": "Choisissez votre formule",
+    "deliveryTime": "Délai de livraison",
+    "activationMethod": "Méthode d’activation",
+    "activationOwn": "Sur votre propre compte",
+    "activationOwnText": "Nous réglons l’abonnement sur le compte personnel que vous utilisez déjà. Vous gardez le contrôle total du compte.",
+    "activationGift": "Code de carte cadeau",
+    "activationGiftText": "Vous recevez un code officiel à saisir vous-même dans l’application ou sur le site du service.",
+    "whatWeNeed": "Ce que nous vous demanderons",
+    "whatWeNeedOwn": "L’adresse e-mail de votre compte, et la formule souhaitée. C’est tout. Jamais votre mot de passe.",
+    "whatWeNeedGift": "La valeur du code souhaitée et la région du compte. C’est tout.",
+    "neverPassword": "Nous ne demandons jamais votre mot de passe sur ce site.",
+    "yourDetails": "Vos informations",
+    "name": "Prénom ou nom",
+    "email": "E-mail du compte",
+    "emailHelp": "Uniquement pour identifier votre compte. Jamais de mot de passe.",
+    "paymentMethod": "Moyen de paiement souhaité",
+    "orderRef": "Référence de commande",
+    "orderSummary": "Récapitulatif",
+    "relatedProducts": "Dans la même catégorie",
+    "backToCategory": "Retour à la catégorie",
+    "howToOrder": "Comment commander",
+    "howToOrderText": "Le bouton ouvre WhatsApp avec un message pré-rempli. Vous pouvez le relire et le modifier avant de l’envoyer.",
+    "stockOut": "Ce produit est momentanément indisponible. Écrivez-nous pour connaître la date de retour."
+  },
+  "whatsapp": {
+    "floatingLabel": "Commander sur WhatsApp",
+    "barLabel": "Commander sur WhatsApp",
+    "ariaLabel": "Ouvrir une conversation WhatsApp avec elGuichet",
+    "messageIntro": "Bonjour elGuichet, je souhaite commander :",
+    "messageProduct": "Produit",
+    "messagePlan": "Formule",
+    "messagePrice": "Prix",
+    "messagePayment": "Paiement",
+    "messageRef": "Référence",
+    "messageName": "Nom",
+    "messageEmail": "E-mail du compte",
+    "messageOutro": "Merci de me confirmer la marche à suivre."
+  },
+  "howItWorks": {
+    "title": "Comment ça marche",
+    "subtitle": "De la commande à l’activation, étape par étape.",
+    "orderingTitle": "Passer commande",
+    "deliveryTitle": "Livraison et activation",
+    "ownAccountTitle": "Abonnement sur votre propre compte",
+    "giftCardTitle": "Carte cadeau",
+    "timingTitle": "Délais",
+    "rulesTitle": "Ce que nous ne faisons pas"
+  },
+  "payment": {
+    "title": "Moyens de paiement",
+    "subtitle": "Quatre façons de payer en dinars tunisiens.",
+    "howToPay": "Comment payer",
+    "detailsTitle": "Coordonnées",
+    "afterPayment": "Après le paiement",
+    "afterPaymentText": "Envoyez-nous la capture ou le reçu sur WhatsApp avec votre référence de commande. Nous lançons l’activation dès réception.",
+    "noOnlinePayment": "Aucun paiement n’est encaissé sur ce site. Le règlement se fait directement par le moyen que vous choisissez."
+  },
+  "guides": {
+    "title": "Guides",
+    "subtitle": "Des explications courtes et concrètes pour payer et activer vos services.",
+    "readingTime": "{{count}} min de lecture",
+    "published": "Publié le",
+    "updated": "Mis à jour le",
+    "backToGuides": "Tous les guides",
+    "relatedProduct": "Produit lié"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "subtitle": "Si votre question n’est pas ici, écrivez-nous sur WhatsApp.",
+    "stillQuestions": "Une autre question ?"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "WhatsApp est le canal le plus rapide.",
+    "whatsappTitle": "WhatsApp",
+    "hoursTitle": "Horaires",
+    "emailTitle": "E-mail",
+    "noEmail": "Pas d’adresse e-mail pour le moment : écrivez-nous sur WhatsApp.",
+    "formNote": "Ce site n’a pas de formulaire de contact qui enregistre vos données. Le bouton ouvre simplement WhatsApp."
+  },
+  "reviews": {
+    "title": "Avis clients",
+    "subtitle": "Cette section affichera de vrais avis une fois que nous en aurons recueilli.",
+    "empty": "Aucun avis publié pour le moment. Nous préférons n’afficher que des avis réels et vérifiables.",
+    "emptyCta": "Vous avez commandé chez nous ? Envoyez-nous votre avis sur WhatsApp."
+  },
+  "legal": {
+    "terms": {
+      "title": "Conditions générales",
+      "subtitle": "Les règles du service, en clair."
+    },
+    "refund": {
+      "title": "Politique de remboursement",
+      "subtitle": "Quand un remboursement est possible, et quand il ne l’est pas."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "subtitle": "Ce que ce site collecte — et ce qu’il ne collecte pas."
+    },
+    "lastUpdated": "Dernière mise à jour"
+  },
+  "footer": {
+    "about": "elGuichet règle pour vous vos abonnements et cartes cadeaux internationaux, payables en dinars tunisiens.",
+    "shop": "Boutique",
+    "help": "Aide",
+    "legal": "Informations légales",
+    "followUs": "Nous suivre",
+    "rights": "Tous droits réservés.",
+    "noSocial": "Nos réseaux arrivent bientôt."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "subtitle": "Cette page n’existe pas ou a été déplacée.",
+    "cta": "Retour à l’accueil"
+  },
+  "a11y": {
+    "productCard": "Voir le produit {{name}}",
+    "categoryCard": "Voir la catégorie {{name}}",
+    "switchTo": "Passer en {{lang}}",
+    "toggleTheme": "Changer de thème"
+  }
+}

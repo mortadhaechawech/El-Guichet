@@ -1,0 +1,110 @@
+'use client';
+
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Link from 'next/link';
+import { useLocale } from '@/components/providers/LocaleProvider';
+import { route } from '@/i18n';
+import {
+  discountPercent,
+  formatPrice,
+  fromPrice,
+  getCategory,
+  localized,
+  type Product,
+} from '@/lib/catalog';
+import { Iconify } from './Iconify';
+import { ProductArt } from './ProductArt';
+import { DiscountBadge, ProductBadge, StockBadge } from './Badges';
+
+/**
+ * The catalogue card: generated art, category eyebrow, name, from-price in
+ * dinars with the old price struck through, delivery time and a stock pill.
+ *
+ * The whole card is one link, so there is a single tab stop and the hit area is
+ * the full card on touch.
+ */
+export function ProductCard({ product }: { product: Product }) {
+  const { locale, t } = useLocale();
+  const category = getCategory(product.category);
+  const price = fromPrice(product);
+  const bestDiscount = product.plans.reduce<number | null>((best, p) => {
+    const d = discountPercent(p);
+    return d && (!best || d > best) ? d : best;
+  }, null);
+
+  return (
+    <Card
+      component={Link}
+      href={route(locale, 'product', product.slug)}
+      aria-label={t('a11y.productCard', { name: product.name })}
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        textDecoration: 'none',
+        color: 'inherit',
+        transition: (th) => th.transitions.create(['box-shadow', 'transform'], { duration: 250 }),
+        '&:hover': { boxShadow: (th) => th.customShadows.z20, transform: 'translateY(-4px)' },
+        '@media (prefers-reduced-motion: reduce)': { '&:hover': { transform: 'none' } },
+      }}
+    >
+      <Box sx={{ position: 'relative', p: 1.5, pb: 0 }}>
+        <ProductArt icon={product.icon} accentColor={product.accentColor} sx={{ aspectRatio: '16 / 10' }} />
+        <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 20, insetInlineStart: 20 }}>
+          {bestDiscount ? <DiscountBadge percent={bestDiscount} /> : null}
+          {product.badge ? <ProductBadge badge={product.badge} label={t(`common.badges.${product.badge}`)} /> : null}
+        </Stack>
+      </Box>
+
+      <Stack spacing={1.25} sx={{ p: 2.5, flexGrow: 1 }}>
+        {category ? (
+          <Typography variant="overline" sx={{ color: 'primary.main' }}>
+            {localized(category.name, locale)}
+          </Typography>
+        ) : null}
+
+        <Typography variant="h6" component="h3" sx={{ lineHeight: 1.4 }}>
+          {product.name}
+        </Typography>
+
+        <Stack direction="row" spacing={1} alignItems="baseline" sx={{ flexWrap: 'wrap' }}>
+          {price !== null ? (
+            <>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {t('common.from')}
+              </Typography>
+              <Typography variant="h6" component="p" sx={{ fontWeight: 700 }}>
+                {formatPrice(price, locale)} {t('common.currency')}
+              </Typography>
+            </>
+          ) : (
+            <Typography variant="subtitle2" sx={{ color: 'text.secondary' }}>
+              {t('common.priceToConfirm')}
+            </Typography>
+          )}
+        </Stack>
+
+        <Box sx={{ flexGrow: 1 }} />
+
+        <Stack
+          direction="row"
+          spacing={1}
+          alignItems="center"
+          justifyContent="space-between"
+          sx={{ pt: 1.5, borderTop: (th) => `1px dashed ${th.palette.divider}` }}
+        >
+          <Stack direction="row" spacing={0.75} alignItems="center" sx={{ color: 'text.secondary', minWidth: 0 }}>
+            <Iconify icon="clock" size={16} />
+            <Typography variant="caption" noWrap>
+              {localized(product.deliveryTime, locale)}
+            </Typography>
+          </Stack>
+          <StockBadge inStock={product.inStock} labels={{ in: t('common.inStock'), out: t('common.outOfStock') }} />
+        </Stack>
+      </Stack>
+    </Card>
+  );
+}

@@ -1,0 +1,46 @@
+{
+  "name": "elguichet-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "elGuichet — pay international subscriptions and gift cards in Tunisian dinars. Static storefront, orders go to WhatsApp.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx --yes serve@14 out -l 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "og": "node scripts/generate-og.js",
+    "check": "npm run typecheck && npm run lint && npm run build"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@mui/icons-material": "^7.3.11",
+    "@mui/material": "^7.3.11",
+    "@mui/material-nextjs": "^7.3.10",
+    "@next/mdx": "^15.5.31",
+    "@types/mdx": "^2.0.14",
+    "framer-motion": "^15.0.3",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stylis": "^4.4.0",
+    "stylis-plugin-rtl": "^2.1.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/stylis": "^4.2.7",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
+    "typescript": "^6.0.3"
+  }
+}

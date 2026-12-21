@@ -1,0 +1,86 @@
+import productsJson from '@/data/products.json';
+import categoriesJson from '@/data/categories.json';
+import type { Locale } from '@/i18n';
+
+export type Localized = { fr: string; ar: string; en: string };
+
+export type ActivationMethod = 'own-account' | 'gift-card-code';
+export type Badge = 'bestseller' | 'new' | 'promo' | null;
+
+export type Plan = {
+  label: Localized;
+  /** 0 for one-off purchases (a gift card value, a one-time fee). */
+  durationMonths: number;
+  /** 0 means "not published yet" — the UI shows "price on request". */
+  priceTND: number;
+  oldPriceTND?: number;
+};
+
+export type Product = {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  description: Localized;
+  plans: Plan[];
+  deliveryTime: Localized;
+  activationMethod: ActivationMethod;
+  inStock: boolean;
+  badge: Badge;
+  featured: boolean;
+  icon: string;
+  accentColor: string;
+  /** True while prices are still placeholders. */
+  priceTodo?: boolean;
+};
+
+export type Category = {
+  id: string;
+  slug: string;
+  icon: string;
+  accentColor: string;
+  name: Localized;
+  description: Localized;
+};
+
+export const products = productsJson as Product[];
+export const categories = categoriesJson as Category[];
+
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const getCategory = (id: string) => categories.find((c) => c.id === id);
+export const getCategoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
+export const productsInCategory = (id: string) => products.filter((p) => p.category === id);
+
+/** Lowest published price across a product's plans, or null when none is set. */
+export function fromPrice(product: Product): number | null {
+  const priced = product.plans.filter((p) => p.priceTND > 0).map((p) => p.priceTND);
+  return priced.length ? Math.min(...priced) : null;
+}
+
+/** True when any plan carries a struck-through old price. */
+export function hasPromo(product: Product): boolean {
+  return product.plans.some((p) => typeof p.oldPriceTND === 'number' && p.oldPriceTND > p.priceTND && p.priceTND > 0);
+}
+
+export function discountPercent(plan: Plan): number | null {
+  if (!plan.oldPriceTND || plan.priceTND <= 0 || plan.oldPriceTND <= plan.priceTND) return null;
+  return Math.round(((plan.oldPriceTND - plan.priceTND) / plan.oldPriceTND) * 100);
+}
+
+export const featuredProducts = () => products.filter((p) => p.featured);
+export const promoProducts = () => products.filter(hasPromo);
+
+export const localized = (v: Localized, locale: Locale) => v[locale] ?? v.fr;
+
+/**
+ * Prices are whole dinars in the data, so this formats without decimals unless
+ * the value actually has them. Arabic uses Western digits, which is what
+ * Tunisian price lists use in practice.
+ */
+export function formatPrice(value: number, locale: Locale): string {
+  const n = new Intl.NumberFormat(locale === 'ar' ? 'ar-TN-u-nu-latn' : locale === 'en' ? 'en-TN' : 'fr-TN', {
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: 3,
+  }).format(value);
+  return n;
+}

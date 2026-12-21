@@ -1,0 +1,159 @@
+/**
+ * elGuichet — single source of truth for everything the owner must fill in.
+ *
+ * Nothing in this file is secret: it is compiled into a fully static site, so
+ * treat every value here as public. Never put a password, an API key or a card
+ * number in it.
+ *
+ * Search this file for `TODO` to find every value that still needs a real one.
+ */
+
+export const SITE = {
+  name: 'elGuichet',
+  /** Used for canonical URLs, sitemap, hreflang and Open Graph. */
+  url: 'https://elguichet.tn',
+  domain: 'elguichet.tn',
+  /** Shown in the footer. */
+  madeBy: 'Made by Mortadha Echawech · KovaBrain',
+  /** Country/currency the shop prices in. */
+  currency: 'TND',
+  currencyLabel: { fr: 'DT', ar: 'د.ت', en: 'TND' },
+  locale: { fr: 'fr_TN', ar: 'ar_TN', en: 'en_TN' },
+} as const;
+
+/**
+ * WhatsApp is the only ordering channel.
+ *
+ * TODO — replace with the real business number, digits only, international
+ * format with no `+`, no spaces: e.g. Tunisia 216 then the 8 digits.
+ */
+export const WHATSAPP = {
+  /** TODO: real number. `21600000000` is a placeholder and will not receive messages. */
+  number: '21600000000',
+  /** Shown to humans. TODO: keep in step with `number`. */
+  display: '+216 00 000 000',
+  /** Opening hours shown next to the button. TODO: confirm. */
+  hours: {
+    fr: 'Tous les jours, 9h – 22h',
+    ar: 'كل يوم، من 9 صباحًا إلى 10 مساءً',
+    en: 'Every day, 9am – 10pm',
+  },
+} as const;
+
+/**
+ * Payment methods shown on /moyens-de-paiement and offered in the order form.
+ *
+ * `details` is rendered verbatim, so put the account numbers here and nowhere
+ * else. Set `enabled: false` to hide a method everywhere without deleting it.
+ */
+export const PAYMENT_METHODS = [
+  {
+    id: 'd17',
+    enabled: true,
+    icon: 'phone',
+    accent: '#00A651',
+    label: { fr: 'D17 (La Poste)', ar: 'D17 (البريد التونسي)', en: 'D17 (Tunisian Post)' },
+    summary: {
+      fr: 'Paiement mobile instantané depuis l’application D17.',
+      ar: 'دفع فوري عبر تطبيق D17.',
+      en: 'Instant mobile payment from the D17 app.',
+    },
+    /** TODO: real D17 / e-DINAR phone number or wallet identifier. */
+    details: { fr: 'TODO — numéro D17', ar: 'TODO — رقم D17', en: 'TODO — D17 number' },
+  },
+  {
+    id: 'flouci',
+    enabled: true,
+    icon: 'wallet',
+    accent: '#5B4EE8',
+    label: { fr: 'Flouci', ar: 'فلوسي', en: 'Flouci' },
+    summary: {
+      fr: 'Transfert depuis votre portefeuille Flouci.',
+      ar: 'تحويل من محفظة فلوسي.',
+      en: 'Transfer from your Flouci wallet.',
+    },
+    /** TODO: real Flouci number. */
+    details: { fr: 'TODO — numéro Flouci', ar: 'TODO — رقم فلوسي', en: 'TODO — Flouci number' },
+  },
+  {
+    id: 'bank',
+    enabled: true,
+    icon: 'bank',
+    accent: '#1E6FD9',
+    label: { fr: 'Virement / versement bancaire', ar: 'تحويل أو إيداع بنكي', en: 'Bank transfer / deposit' },
+    summary: {
+      fr: 'Virement en ligne ou versement au guichet de la banque.',
+      ar: 'تحويل إلكتروني أو إيداع في شباك البنك.',
+      en: 'Online transfer or a deposit at the bank counter.',
+    },
+    /** TODO: real bank name, account holder and RIB/IBAN. */
+    details: {
+      fr: 'TODO — banque, titulaire du compte et RIB',
+      ar: 'TODO — البنك، صاحب الحساب و RIB',
+      en: 'TODO — bank, account holder and RIB',
+    },
+  },
+  {
+    id: 'wafacash',
+    enabled: true,
+    icon: 'cash',
+    accent: '#D4A017',
+    label: { fr: 'Wafacash', ar: 'وفا كاش', en: 'Wafacash' },
+    summary: {
+      fr: 'Dépôt en espèces dans une agence Wafacash.',
+      ar: 'إيداع نقدي في وكالة وفا كاش.',
+      en: 'Cash deposit at a Wafacash branch.',
+    },
+    /** TODO: real beneficiary name and city for the Wafacash transfer. */
+    details: {
+      fr: 'TODO — nom du bénéficiaire et ville',
+      ar: 'TODO — اسم المستفيد والمدينة',
+      en: 'TODO — beneficiary name and city',
+    },
+  },
+] as const;
+
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+export type PaymentMethodId = PaymentMethod['id'];
+
+/**
+ * Social links. Set a value to `null` to hide that icon.
+ * TODO — replace the placeholders with the real pages, or set them to `null`.
+ */
+export const SOCIAL = {
+  facebook: null as string | null, // TODO e.g. 'https://facebook.com/elguichet.tn'
+  instagram: null as string | null, // TODO e.g. 'https://instagram.com/elguichet.tn'
+  tiktok: null as string | null, // TODO
+  linkedin: null as string | null, // TODO
+} as const;
+
+/** Contact details shown on /contact. */
+export const CONTACT = {
+  /** TODO: real support address, or leave as-is to show WhatsApp only. */
+  email: null as string | null, // TODO e.g. 'contact@elguichet.tn'
+  /** TODO: city shown in the Organization JSON-LD. */
+  city: 'Tunis',
+  country: 'TN',
+} as const;
+
+/**
+ * Privacy-friendly analytics, off by default.
+ *
+ * When `enabled` is true the script host must also be added to `connect-src`
+ * and `script-src` in `public/_headers`, otherwise the CSP will block it.
+ */
+export const ANALYTICS = {
+  enabled: false,
+  /** 'plausible' | 'umami' */
+  provider: 'plausible' as 'plausible' | 'umami',
+  /** TODO when enabling: the self-hosted or cloud script URL. */
+  scriptSrc: '',
+  /** TODO when enabling: the site/website id. */
+  siteId: '',
+} as const;
+
+/** Feature flags for sections that are built but intentionally empty. */
+export const FEATURES = {
+  /** Reviews are built but show an honest empty state until real ones exist. */
+  reviews: true,
+} as const;

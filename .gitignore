@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.netlify/
+lighthouse/
+
+# Licensed third-party design reference (ZoneUI demo mirror).
+# Kept locally for reference only: never committed, never built, never deployed.
+# The design decisions taken from it are recorded in
+# design-reference/DESIGN-SYSTEM.md, which IS committed.
+design-reference/zoneui-httrack/

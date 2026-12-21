@@ -1,0 +1,50 @@
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import { notFound } from 'next/navigation';
+import { AppShell } from '@/app/shell';
+import { SITE } from '@/config';
+import { PREFIXED_LOCALES, getDictionary, isLocale, localizedPath } from '@/i18n';
+import { absolute } from '@/lib/seo';
+
+/** Only `/ar` and `/en` are generated here; French lives at the root. */
+export function generateStaticParams() {
+  return PREFIXED_LOCALES.map((locale) => ({ locale }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return {
+    metadataBase: new URL(SITE.url),
+    title: { default: `${SITE.name} — ${dict.brand.tagline}`, template: `%s · ${SITE.name}` },
+    description: dict.footer.about,
+    applicationName: SITE.name,
+    icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+    manifest: '/site.webmanifest',
+    alternates: { canonical: absolute(localizedPath(locale, '/')) },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#141A21' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default async function IntlLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isLocale(locale) || locale === 'fr') notFound();
+  return <AppShell locale={locale}>{children}</AppShell>;
+}

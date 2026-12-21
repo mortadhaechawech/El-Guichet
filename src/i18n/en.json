@@ -1,0 +1,275 @@
+{
+  "brand": {
+    "name": "elGuichet",
+    "tagline": "Your counter for paying every subscription in dinars",
+    "madeBy": "Made by Mortadha Echawech · KovaBrain"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "howItWorks": "How it works",
+    "payment": "Payment methods",
+    "guides": "Guides",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "categories": "Categories",
+    "allProducts": "All products",
+    "skipToContent": "Skip to main content"
+  },
+  "common": {
+    "from": "From",
+    "order": "Order",
+    "orderOnWhatsApp": "Order on WhatsApp",
+    "askOnWhatsApp": "Ask a question on WhatsApp",
+    "seeAll": "See all",
+    "seeMore": "See more",
+    "readGuide": "Read the guide",
+    "discover": "Discover",
+    "backToShop": "Back to the shop",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "promo": "Sale",
+    "delivery": "Delivery",
+    "activation": "Activation",
+    "price": "Price",
+    "plan": "Plan",
+    "loading": "Loading",
+    "language": "Language",
+    "theme": "Theme",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "systemMode": "System",
+    "currency": "TND",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "perMonth": "per month",
+    "save": "Save",
+    "priceToConfirm": "Price on request",
+    "priceToConfirmHint": "This plan has no published price yet. Ask for it on WhatsApp.",
+    "optional": "optional",
+    "required": "required",
+    "copy": "Copy",
+    "copied": "Copied",
+    "close": "Close",
+    "badges": {
+      "bestseller": "Popular",
+      "new": "New",
+      "promo": "Sale"
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "International subscriptions, paid in dinars",
+      "titleLine1": "Pay your subscriptions",
+      "titleHighlight": "in dinars",
+      "titleLine2": "without an international card",
+      "subtitle": "elGuichet pays for your international subscriptions and gift cards. You pay in Tunisian dinars by D17, Flouci, bank transfer or Wafacash, and you get your activation or your code.",
+      "ctaPrimary": "Browse the shop",
+      "ctaSecondary": "How it works",
+      "noPassword": "We never ask for your password on this site."
+    },
+    "steps": {
+      "title": "How it works",
+      "subtitle": "Three steps, no international bank card.",
+      "step1": {
+        "title": "Choose",
+        "text": "Pick the service and the plan that suit you in the shop."
+      },
+      "step2": {
+        "title": "Pay in dinars",
+        "text": "Pay in dinars with D17, Flouci, a bank transfer or Wafacash."
+      },
+      "step3": {
+        "title": "Receive",
+        "text": "Get the subscription activated on your own account, or receive your gift card code."
+      }
+    },
+    "categories": {
+      "title": "Categories",
+      "subtitle": "From AI tools to gaming gift cards."
+    },
+    "featured": {
+      "title": "Most requested",
+      "subtitle": "What customers order most often."
+    },
+    "promo": {
+      "title": "Current offers",
+      "subtitle": "Plans on sale right now."
+    },
+    "payment": {
+      "title": "Payment methods",
+      "subtitle": "Pay with what you already have, in Tunisian dinars."
+    },
+    "trust": {
+      "title": "What we guarantee",
+      "subtitle": "No invented numbers — just the rules we work by.",
+      "item1": {
+        "title": "Your account stays yours",
+        "text": "Subscriptions are activated on your own personal account. We never sell shared accounts."
+      },
+      "item2": {
+        "title": "Never a password",
+        "text": "This site has no password, card number or ID number field anywhere."
+      },
+      "item3": {
+        "title": "The dinar price is the price",
+        "text": "What you see is the final price in dinars. No surprise exchange fees."
+      },
+      "item4": {
+        "title": "Official products only",
+        "text": "Personal subscriptions and official gift cards. No IPTV, no resold licence keys."
+      }
+    },
+    "guides": {
+      "title": "Practical guides",
+      "subtitle": "How to pay for, activate and use your services."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "subtitle": "The answers we give most often."
+    }
+  },
+  "shop": {
+    "title": "Shop",
+    "subtitle": "Subscriptions and gift cards payable in Tunisian dinars.",
+    "search": "Search a service",
+    "searchPlaceholder": "ChatGPT, Spotify, Steam…",
+    "all": "All",
+    "sort": "Sort",
+    "sortBy": {
+      "popular": "Most requested",
+      "priceAsc": "Price, low to high",
+      "priceDesc": "Price, high to low",
+      "nameAsc": "Name (A → Z)"
+    },
+    "results_one": "{{count}} product",
+    "results_other": "{{count}} products",
+    "noResults": "No product matches your search.",
+    "resetFilters": "Reset filters"
+  },
+  "product": {
+    "choosePlan": "Choose your plan",
+    "deliveryTime": "Delivery time",
+    "activationMethod": "Activation method",
+    "activationOwn": "On your own account",
+    "activationOwnText": "We pay for the subscription on the personal account you already use. You keep full control of the account.",
+    "activationGift": "Gift card code",
+    "activationGiftText": "You receive an official code to redeem yourself in the service's app or website.",
+    "whatWeNeed": "What we will ask you for",
+    "whatWeNeedOwn": "The email address of your account, and the plan you want. That is all. Never your password.",
+    "whatWeNeedGift": "The code value you want and the region of the account. That is all.",
+    "neverPassword": "We never ask for your password on this site.",
+    "yourDetails": "Your details",
+    "name": "First or last name",
+    "email": "Account email",
+    "emailHelp": "Only to identify your account. Never a password.",
+    "paymentMethod": "Preferred payment method",
+    "orderRef": "Order reference",
+    "orderSummary": "Summary",
+    "relatedProducts": "In the same category",
+    "backToCategory": "Back to the category",
+    "howToOrder": "How to order",
+    "howToOrderText": "The button opens WhatsApp with a prefilled message. You can read it over and edit it before sending.",
+    "stockOut": "This product is temporarily unavailable. Message us to hear when it is back."
+  },
+  "whatsapp": {
+    "floatingLabel": "Order on WhatsApp",
+    "barLabel": "Order on WhatsApp",
+    "ariaLabel": "Open a WhatsApp conversation with elGuichet",
+    "messageIntro": "Hello elGuichet, I would like to order:",
+    "messageProduct": "Product",
+    "messagePlan": "Plan",
+    "messagePrice": "Price",
+    "messagePayment": "Payment",
+    "messageRef": "Reference",
+    "messageName": "Name",
+    "messageEmail": "Account email",
+    "messageOutro": "Please confirm the next steps."
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "subtitle": "From order to activation, step by step.",
+    "orderingTitle": "Placing an order",
+    "deliveryTitle": "Delivery and activation",
+    "ownAccountTitle": "Subscription on your own account",
+    "giftCardTitle": "Gift card",
+    "timingTitle": "Timing",
+    "rulesTitle": "What we do not do"
+  },
+  "payment": {
+    "title": "Payment methods",
+    "subtitle": "Four ways to pay in Tunisian dinars.",
+    "howToPay": "How to pay",
+    "detailsTitle": "Details",
+    "afterPayment": "After paying",
+    "afterPaymentText": "Send us the screenshot or receipt on WhatsApp with your order reference. We start the activation as soon as it arrives.",
+    "noOnlinePayment": "No payment is taken on this site. You pay directly through the method you choose."
+  },
+  "guides": {
+    "title": "Guides",
+    "subtitle": "Short, concrete explanations for paying and activating your services.",
+    "readingTime": "{{count}} min read",
+    "published": "Published",
+    "updated": "Updated",
+    "backToGuides": "All guides",
+    "relatedProduct": "Related product"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "subtitle": "If your question is not here, message us on WhatsApp.",
+    "stillQuestions": "Another question?"
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "WhatsApp is the fastest channel.",
+    "whatsappTitle": "WhatsApp",
+    "hoursTitle": "Hours",
+    "emailTitle": "Email",
+    "noEmail": "No email address for now — message us on WhatsApp.",
+    "formNote": "This site has no contact form that stores your data. The button simply opens WhatsApp."
+  },
+  "reviews": {
+    "title": "Customer reviews",
+    "subtitle": "This section will show real reviews once we have collected some.",
+    "empty": "No reviews published yet. We would rather show only real, verifiable reviews.",
+    "emptyCta": "Ordered from us? Send us your review on WhatsApp."
+  },
+  "legal": {
+    "terms": {
+      "title": "Terms of service",
+      "subtitle": "The rules of the service, in plain words."
+    },
+    "refund": {
+      "title": "Refund policy",
+      "subtitle": "When a refund is possible, and when it is not."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "subtitle": "What this site collects — and what it does not."
+    },
+    "lastUpdated": "Last updated"
+  },
+  "footer": {
+    "about": "elGuichet pays for your international subscriptions and gift cards, payable in Tunisian dinars.",
+    "shop": "Shop",
+    "help": "Help",
+    "legal": "Legal",
+    "followUs": "Follow us",
+    "rights": "All rights reserved.",
+    "noSocial": "Our social accounts are coming soon."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "subtitle": "This page does not exist or has moved.",
+    "cta": "Back to the home page"
+  },
+  "a11y": {
+    "productCard": "View the product {{name}}",
+    "categoryCard": "View the category {{name}}",
+    "switchTo": "Switch to {{lang}}",
+    "toggleTheme": "Change theme"
+  }
+}

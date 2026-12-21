@@ -1,0 +1,43 @@
+# elGuichet — static deploy.
+#
+# `next build` with `output: 'export'` writes the whole site to ./out, and that
+# directory is the ONLY thing Netlify publishes. The ZoneUI reference mirror in
+# ./design-reference is never copied into ./out, is excluded from the build
+# below, and is not committed either (see .gitignore).
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Belt and braces: never upload the reference, even if someone restores it
+# locally and commits it by accident.
+[build.processing]
+  skip_processing = false
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+
+# Hashed build assets are immutable.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The mirror must never be served, whatever ends up in the publish directory.
+[[redirects]]
+  from = "/design-reference/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/zoneui-httrack/*"
+  to = "/404.html"
+  status = 404
+  force = true
