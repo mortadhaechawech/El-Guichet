@@ -1,0 +1,5 @@
+# The ZoneUI reference mirror must never reach a deployment.
+design-reference/
+out/
+.next/
+lighthouse/
