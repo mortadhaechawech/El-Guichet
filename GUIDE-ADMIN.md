@@ -115,6 +115,17 @@ Deux événements sont enregistrés :
   `source` dit lequel (en-tête, bouton flottant, barre mobile, pied de page,
   page contact).
 
+### Voir le produit et la formule d'une commande
+
+Le comptage des événements est dans **Events → Overview**, mais le détail
+(produit, formule, prix) est ailleurs et ce n'est pas évident :
+
+1. Menu de gauche : **Events** → **Properties**.
+2. Dans le champ **Event**, cliquez sur *Select an event* et choisissez
+   **`commande-whatsapp`**.
+3. Le tableau liste alors une ligne par clic, avec les colonnes **produit**,
+   **formule**, **prix**, la page d'où venait le clic et l'heure.
+
 **Le chiffre qui compte** : pour une fiche produit, comparez ses pages vues et
 ses `commande-whatsapp`. C'est votre taux de conversion. Un produit très vu
 mais jamais commandé, c'est souvent un problème de prix.
