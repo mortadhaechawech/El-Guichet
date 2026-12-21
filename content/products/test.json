@@ -1,0 +1,35 @@
+{
+  "slug": "test",
+  "name": "Test",
+  "category": "ai",
+  "order": 210,
+  "hidden": true,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "tag",
+  "accentColor": "#FA541C",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 heure",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Produit de test",
+    "ar": "",
+    "en": ""
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "",
+        "en": ""
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    }
+  ]
+}
