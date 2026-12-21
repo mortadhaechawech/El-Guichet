@@ -5,6 +5,7 @@ import { AppShell } from '@/app/shell';
 import { SITE } from '@/config';
 import { PREFIXED_LOCALES, getDictionary, isLocale, localizedPath } from '@/i18n';
 import { absolute } from '@/lib/seo';
+import { intlFontVariables } from '@/theme/fonts-arabic';
 
 /** Only `/ar` and `/en` are generated here; French lives at the root. */
 export function generateStaticParams() {
@@ -46,5 +47,9 @@ export default async function IntlLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale) || locale === 'fr') notFound();
-  return <AppShell locale={locale}>{children}</AppShell>;
+  return (
+    <AppShell locale={locale} fontClassName={intlFontVariables}>
+      {children}
+    </AppShell>
+  );
 }

@@ -170,7 +170,7 @@ export function Header() {
             >
               <ClickAwayListener onClickAway={() => setMegaAnchor(null)}>
                 <Box>
-                  <Typography variant="overline" sx={{ color: 'text.disabled', px: 1 }}>
+                  <Typography variant="overline" sx={{ color: 'text.secondary', px: 1 }}>
                     {t('nav.categories')}
                   </Typography>
                   <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 0.5, mt: 1 }}>
@@ -254,7 +254,7 @@ export function Header() {
           )}
         </Stack>
         <Divider sx={{ mb: 1.5 }} />
-        <Typography variant="overline" sx={{ color: 'text.disabled', px: 1.5 }}>
+        <Typography variant="overline" sx={{ color: 'text.secondary', px: 1.5 }}>
           {t('nav.categories')}
         </Typography>
         <Stack spacing={0.25} sx={{ mb: 2 }}>

@@ -3,11 +3,23 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { Iconify } from '@/components/ui/Iconify';
 
-const MotionBox = motion.create(Box);
+/**
+ * The idle float, as a CSS animation rather than a JS one.
+ *
+ * Six elements bobbing forever is exactly what the compositor is for: this
+ * costs no JavaScript at all, and `prefers-reduced-motion` is honoured by a
+ * media query, so it keeps up if the visitor changes the setting while the
+ * page is open.
+ */
+const float = (delay: number) =>
+  ({
+    '@keyframes eg-float': { '0%, 100%': { translate: '0 0' }, '50%': { translate: '0 -10px' } },
+    animation: `eg-float 5s ease-in-out ${delay}s infinite`,
+    '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+  }) as const;
 
 /**
  * The hero illustration, drawn entirely in the browser.
@@ -20,15 +32,6 @@ const MotionBox = motion.create(Box);
  */
 export function HeroArt() {
   const { t } = useLocale();
-  const reduced = useReducedMotion();
-
-  const float = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          animate: { y: [0, -10, 0] },
-          transition: { duration: 5, repeat: Infinity, ease: 'easeInOut' as const, delay },
-        };
 
   // Kept clear of the central card: the card spans roughly 22–78% across and
   // 30–70% down, so the tiles sit in the corners and on the outer edges.
@@ -62,8 +65,7 @@ export function HeroArt() {
       />
 
       {/* The "order" card at the centre */}
-      <MotionBox
-        {...float(0.3)}
+      <Box
         sx={{
           position: 'absolute',
           insetInlineStart: '50%',
@@ -75,6 +77,7 @@ export function HeroArt() {
           borderRadius: 3,
           bgcolor: 'background.paper',
           boxShadow: (th) => th.customShadows.z24,
+          ...float(0.3),
         }}
       >
         <Stack spacing={1.75}>
@@ -123,13 +126,12 @@ export function HeroArt() {
             </Typography>
           </Stack>
         </Stack>
-      </MotionBox>
+      </Box>
 
       {/* Floating service tiles */}
       {tiles.map((tile) => (
-        <MotionBox
+        <Box
           key={tile.icon}
-          {...float(tile.delay)}
           sx={{
             position: 'absolute',
             top: tile.top,
@@ -144,15 +146,15 @@ export function HeroArt() {
             color: tile.color,
             bgcolor: 'background.paper',
             boxShadow: (th) => th.customShadows.z16,
+            ...float(tile.delay),
           }}
         >
           <Iconify icon={tile.icon} size={30} />
-        </MotionBox>
+        </Box>
       ))}
 
       {/* Small dinar chip */}
-      <MotionBox
-        {...float(1.2)}
+      <Box
         sx={{
           position: 'absolute',
           bottom: '10%',
@@ -163,12 +165,13 @@ export function HeroArt() {
           bgcolor: 'primary.main',
           color: 'primary.contrastText',
           boxShadow: (th) => th.customShadows.primary,
+          ...float(1.2),
         }}
       >
         <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>
           {t('common.currency')}
         </Typography>
-      </MotionBox>
+      </Box>
     </Box>
   );
 }

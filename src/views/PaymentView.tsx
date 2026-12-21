@@ -73,7 +73,7 @@ export function PaymentView() {
 
                 <Divider sx={{ mb: 2 }} />
 
-                <Typography variant="overline" sx={{ color: 'text.disabled' }}>
+                <Typography variant="overline" sx={{ color: 'text.secondary' }}>
                   {t('payment.detailsTitle')}
                 </Typography>
                 <Typography

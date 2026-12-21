@@ -30,9 +30,11 @@ export function FaqView() {
           {items.map((item, i) => (
             <Reveal key={item.q} delay={i * 0.03}>
               {/* Every answer is in the HTML; the accordion only hides it visually. */}
-              <Accordion defaultExpanded={i === 0}>
+              <Accordion defaultExpanded={i === 0} slotProps={{ heading: { component: 'h2' } }}>
                 <AccordionSummary expandIcon={<Iconify icon="chevronDown" size={20} />}>
-                  <Typography variant="subtitle1" component="h2">
+                  {/* The <h2> is the accordion's own heading wrapper, so this
+                      stays a span and the outline reads h1 → h2. */}
+                  <Typography variant="subtitle1" component="span">
                     {item.q}
                   </Typography>
                 </AccordionSummary>

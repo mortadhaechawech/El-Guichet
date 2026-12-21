@@ -15,8 +15,12 @@ export function buildComponents(): Components<Theme> {
       styleOverrides: {
         // Shadow tokens live as CSS variables so the dark scheme simply
         // redefines them; nothing re-renders when the mode flips.
-        ':root': shadowVars('light'),
-        '[data-color-scheme="dark"]': shadowVars('dark'),
+        // `--eg-accent` is the brand colour at a contrast that passes AA for
+        // small text: primary.main is only 3.3:1 on white, so eyebrows and
+        // other 12px accent text use the dark step here and the light step in
+        // the dark scheme.
+        ':root': { ...shadowVars('light'), '--eg-accent': 'var(--mui-palette-primary-dark)' },
+        '[data-color-scheme="dark"]': { ...shadowVars('dark'), '--eg-accent': 'var(--mui-palette-primary-light)' },
         html: { scrollBehavior: 'smooth', WebkitFontSmoothing: 'antialiased' },
         '@media (prefers-reduced-motion: reduce)': {
           html: { scrollBehavior: 'auto' },
@@ -30,6 +34,15 @@ export function buildComponents(): Components<Theme> {
         img: { maxWidth: '100%', verticalAlign: 'middle' },
         // Visible focus ring everywhere, for keyboard users only (WCAG 2.4.7).
         ':focus-visible': { outline: '2px solid var(--mui-palette-primary-main)', outlineOffset: 2 },
+      },
+    },
+
+    MuiTypography: {
+      defaultProps: {
+        // MUI maps both subtitles to <h6>, which puts a card label into the
+        // document outline and breaks heading order. Pages that want a heading
+        // pass `component` explicitly.
+        variantMapping: { subtitle1: 'p', subtitle2: 'p' },
       },
     },
 
@@ -96,7 +109,9 @@ export function buildComponents(): Components<Theme> {
           }
           return {
             backgroundColor: `rgba(var(--mui-palette-${c}-mainChannel) / 0.16)`,
-            color: theme.palette[c].dark,
+            // `darker`, not `dark`: on the 16% tint the dark step only reaches
+            // 3.6:1 for success and warning, and these labels are 12px.
+            color: theme.palette[c].darker,
             ...theme.applyStyles('dark', { color: theme.palette[c].light }),
           };
         },
@@ -113,7 +128,7 @@ export function buildComponents(): Components<Theme> {
         }),
       },
     },
-    MuiInputLabel: { styleOverrides: { root: ({ theme }) => ({ color: theme.palette.text.disabled }) } },
+    MuiInputLabel: { styleOverrides: { root: ({ theme }) => ({ color: theme.palette.text.secondary }) } },
     MuiFormHelperText: { styleOverrides: { root: { marginInline: 0 } } },
 
     MuiTabs: {

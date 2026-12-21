@@ -83,7 +83,7 @@ export function PageHero({
             </MuiBreadcrumbs>
 
             {eyebrow ? (
-              <Typography variant="overline" sx={{ color: 'primary.main' }}>
+              <Typography variant="overline" sx={{ color: 'var(--eg-accent)' }}>
                 {eyebrow}
               </Typography>
             ) : null}

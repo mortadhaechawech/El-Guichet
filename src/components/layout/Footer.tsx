@@ -90,7 +90,7 @@ export function Footer() {
                 ))}
               </Stack>
             ) : (
-              <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 {t('footer.noSocial')}
               </Typography>
             )}

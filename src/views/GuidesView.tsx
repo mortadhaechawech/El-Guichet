@@ -2,6 +2,8 @@
 
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+import { visuallyHidden } from '@mui/utils';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { sortedGuides } from '@/data/guides';
 import { PageHero } from '@/components/ui/PageHero';
@@ -17,6 +19,10 @@ export function GuidesView() {
       <PageHero title={t('guides.title')} subtitle={t('guides.subtitle')} crumbs={[{ label: t('nav.guides') }]} />
 
       <Container sx={{ py: { xs: 5, md: 8 } }}>
+        <Typography variant="h2" component="h2" sx={visuallyHidden}>
+          {t('guides.title')}
+        </Typography>
+
         <RevealGroup
           sx={{
             display: 'grid',

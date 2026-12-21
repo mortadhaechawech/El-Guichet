@@ -43,7 +43,7 @@ export function GuideCard({ guide }: { guide: Guide }) {
         <Typography variant="body2" sx={{ color: 'text.secondary', flexGrow: 1 }}>
           {guide.excerpt[locale]}
         </Typography>
-        <Stack direction="row" spacing={0.75} alignItems="center" sx={{ color: 'primary.main', pt: 0.5 }}>
+        <Stack direction="row" spacing={0.75} alignItems="center" sx={{ color: 'var(--eg-accent)', pt: 0.5 }}>
           <Typography variant="subtitle2">{t('common.readGuide')}</Typography>
           <Iconify icon="arrowRight" size={16} />
         </Stack>

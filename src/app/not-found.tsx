@@ -3,6 +3,7 @@ import { AppShell } from '@/app/shell';
 import { NotFoundView } from '@/views/NotFoundView';
 import { SITE } from '@/config';
 import { getDictionary } from '@/i18n';
+import { latinFontVariables } from '@/theme/fonts';
 
 const dict = getDictionary('fr');
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
   return (
-    <AppShell locale="fr">
+    <AppShell locale="fr" fontClassName={latinFontVariables}>
       <NotFoundView />
     </AppShell>
   );

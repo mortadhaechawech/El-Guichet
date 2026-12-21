@@ -49,7 +49,7 @@ export function Hero() {
           <RevealGroup>
             <Stack spacing={3}>
               <RevealItem>
-                <Typography variant="overline" sx={{ color: 'primary.main' }}>
+                <Typography variant="overline" sx={{ color: 'var(--eg-accent)' }}>
                   {t('home.hero.eyebrow')}
                 </Typography>
               </RevealItem>

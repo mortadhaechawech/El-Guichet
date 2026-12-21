@@ -1,70 +1,141 @@
 'use client';
 
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+// `useInView` and `useReducedMotion` are small IntersectionObserver / media
+// query hooks. Importing only these keeps framer-motion's `motion` component
+// machinery — 148 KiB of the critical path — out of the bundle; the animation
+// itself is a CSS transition, which for a fade and a short translate runs on
+// the compositor.
+import { useInView, useReducedMotion } from 'framer-motion';
 import Box, { type BoxProps } from '@mui/material/Box';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-const MotionBox = motion.create(Box);
+export const STAGGER_MS = 80;
+const DURATION_MS = 500;
+/** How many staggered children get their own delay before the ramp flattens. */
+const STAGGER_SLOTS = 12;
 
-/** The three motion primitives from DESIGN-SYSTEM.md §6. */
-export function useVariants() {
+const HIDDEN = {
+  fadeInUp: { opacity: 0, transform: 'translateY(24px)' },
+  scaleIn: { opacity: 0, transform: 'scale(0.96)' },
+} as const;
+
+export type MotionVariant = keyof typeof HIDDEN;
+
+/**
+ * Shared reveal state.
+ *
+ * `armed` only becomes true after mount, so the hidden styles are never in the
+ * server-rendered HTML: with JavaScript disabled, or before hydration, the
+ * content is plainly visible rather than stuck at `opacity: 0`.
+ */
+function useReveal(amount: number) {
+  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const fadeInUp: Variants = {
-    hidden: { opacity: 0, y: reduced ? 0 : 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+  const inView = useInView(ref, { once: true, amount });
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => setArmed(true), []);
+
+  return {
+    ref,
+    armed: armed && !reduced,
+    shown: inView || Boolean(reduced),
   };
-  const scaleIn: Variants = {
-    hidden: { opacity: 0, scale: reduced ? 1 : 0.96 },
-    show: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: 'easeOut' } },
-  };
-  const container: Variants = {
-    hidden: {},
-    show: { transition: { staggerChildren: reduced ? 0 : 0.08 } },
-  };
-  return { fadeInUp, scaleIn, container };
 }
+
+const transition = `opacity ${DURATION_MS}ms ease-out, transform ${DURATION_MS}ms ease-out`;
+
+const reducedMotionReset = {
+  '@media (prefers-reduced-motion: reduce)': {
+    opacity: 1,
+    transform: 'none',
+    transition: 'none',
+  },
+} as const;
 
 /** Reveals its children once, when they first scroll into view. */
 export function Reveal({
   children,
   variant = 'fadeInUp',
   delay = 0,
+  sx,
   ...other
-}: { children: ReactNode; variant?: 'fadeInUp' | 'scaleIn'; delay?: number } & BoxProps) {
-  const v = useVariants();
+}: { children: ReactNode; variant?: MotionVariant; delay?: number } & BoxProps) {
+  const { ref, armed, shown } = useReveal(0.15);
+
   return (
-    <MotionBox
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={v[variant]}
-      transition={{ delay }}
-      {...(other as object)}
+    <Box
+      ref={ref}
+      sx={[
+        armed && !shown ? { ...HIDDEN[variant], transition, transitionDelay: `${delay * 1000}ms` } : undefined,
+        armed && shown ? { transition, transitionDelay: `${delay * 1000}ms` } : undefined,
+        reducedMotionReset,
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+      {...other}
     >
       {children}
-    </MotionBox>
+    </Box>
   );
 }
 
-/** Staggers its direct `<RevealItem>` children. */
-export function RevealGroup({ children, ...other }: { children: ReactNode } & BoxProps) {
-  const { container } = useVariants();
-  return (
-    <MotionBox initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }} variants={container} {...(other as object)}>
-      {children}
-    </MotionBox>
-  );
-}
-
-export function RevealItem({
+/**
+ * Staggers its direct `<RevealItem>` children.
+ *
+ * The group owns the whole animation: one observer and one set of CSS rules,
+ * whatever the number of cards. A twenty-card grid costs the same as a
+ * one-card grid, which is most of the hydration work on the home page and the
+ * shop.
+ */
+export function RevealGroup({
   children,
   variant = 'fadeInUp',
+  sx,
   ...other
-}: { children: ReactNode; variant?: 'fadeInUp' | 'scaleIn' } & BoxProps) {
-  const v = useVariants();
+}: { children: ReactNode; variant?: MotionVariant } & BoxProps) {
+  const { ref, armed, shown } = useReveal(0.1);
+
+  const delays = Object.fromEntries(
+    Array.from({ length: STAGGER_SLOTS }, (_, i) => [
+      `& > [data-reveal]:nth-of-type(${i + 1})`,
+      { transitionDelay: `${i * STAGGER_MS}ms` },
+    ]),
+  );
+
   return (
-    <MotionBox variants={v[variant]} {...(other as object)}>
+    <Box
+      ref={ref}
+      sx={[
+        armed
+          ? {
+              '& > [data-reveal]': { transition, ...(shown ? null : HIDDEN[variant]), ...delays },
+            }
+          : undefined,
+        { '& > [data-reveal]': reducedMotionReset },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+      {...other}
+    >
       {children}
-    </MotionBox>
+    </Box>
+  );
+}
+
+/**
+ * One staggered child of a `<RevealGroup>`.
+ *
+ * A plain element carrying `data-reveal`; the parent group owns the animation,
+ * so `variant` is declared there and accepted here only so call sites can read
+ * as a pair.
+ */
+export function RevealItem({
+  children,
+  variant: _variant,
+  ...other
+}: { children: ReactNode; variant?: MotionVariant } & BoxProps) {
+  return (
+    <Box data-reveal="" {...other}>
+      {children}
+    </Box>
   );
 }

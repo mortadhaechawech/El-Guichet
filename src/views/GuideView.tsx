@@ -76,7 +76,7 @@ export function GuideView({ guide, children }: { guide: Guide; children: ReactNo
 
           {related ? (
             <Card sx={{ p: 2.5, position: { lg: 'sticky' }, top: { lg: 96 } }}>
-              <Typography variant="overline" sx={{ color: 'text.disabled' }}>
+              <Typography variant="overline" sx={{ color: 'text.secondary' }}>
                 {t('guides.relatedProduct')}
               </Typography>
               <Box sx={{ my: 1.5 }}>

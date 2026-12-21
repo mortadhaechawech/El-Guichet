@@ -87,7 +87,7 @@ export function DesignView() {
   return (
     <Section component="div">
       <Stack spacing={1} sx={{ mb: 8 }}>
-        <Typography variant="overline" sx={{ color: 'primary.main' }}>
+        <Typography variant="overline" sx={{ color: 'var(--eg-accent)' }}>
           elGuichet
         </Typography>
         <Typography variant="h1" component="h1">

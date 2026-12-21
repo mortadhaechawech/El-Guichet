@@ -3,6 +3,7 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { visuallyHidden } from '@mui/utils';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -26,7 +27,15 @@ export function HowItWorksSteps({ showHeading = true }: { showHeading?: boolean 
 
   return (
     <Section neutral>
-      {showHeading ? <SectionHeading title={t('home.steps.title')} subtitle={t('home.steps.subtitle')} /> : null}
+      {showHeading ? (
+        <SectionHeading title={t('home.steps.title')} subtitle={t('home.steps.subtitle')} />
+      ) : (
+        /* The step titles are <h3>; without the visible heading the outline
+           would jump straight from the page <h1> to them. */
+        <Typography variant="h2" component="h2" sx={visuallyHidden}>
+          {t('home.steps.title')}
+        </Typography>
+      )}
 
       <RevealGroup
         sx={{
@@ -63,14 +72,21 @@ export function HowItWorksSteps({ showHeading = true }: { showHeading?: boolean 
                 >
                   <Iconify icon={step.icon} size={28} />
                 </Box>
-                <Typography
-                  variant="h2"
-                  component="span"
+                {/* The big "01" is ordinal decoration: the step's own title
+                    carries the meaning, so it is drawn with CSS `content`
+                    rather than as text a screen reader or a contrast check
+                    would treat as content. */}
+                <Box
                   aria-hidden
-                  sx={{ color: 'text.disabled', opacity: 0.25, lineHeight: 1, fontSize: { xs: 40, md: 48 } }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </Typography>
+                  sx={{
+                    '&::before': { content: `"${String(i + 1).padStart(2, '0')}"` },
+                    typography: 'h2',
+                    color: 'text.disabled',
+                    opacity: 0.25,
+                    lineHeight: 1,
+                    fontSize: { xs: 40, md: 48 },
+                  }}
+                />
               </Stack>
               <Typography variant="h5" component="h3">
                 {t(`home.steps.${step.key}.title`)}

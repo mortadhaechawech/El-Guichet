@@ -12,6 +12,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import IconButton from '@mui/material/IconButton';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
+import { visuallyHidden } from '@mui/utils';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { categories, fromPrice, localized, products, type Product } from '@/lib/catalog';
 import { PageHero } from '@/components/ui/PageHero';
@@ -158,6 +159,10 @@ export function ShopView() {
         </Stack>
 
         {/* Grid */}
+        <Typography variant="h2" component="h2" sx={visuallyHidden}>
+          {t('shop.resultsHeading')}
+        </Typography>
+
         {visible.length ? (
           <Box
             sx={{

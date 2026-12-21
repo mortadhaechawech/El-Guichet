@@ -50,7 +50,6 @@ export function CategoryGrid() {
               <Box
                 component={NextLink}
                 href={`${route(locale, 'shop')}?c=${c.slug}`}
-                aria-label={t('a11y.categoryCard', { name: localized(c.name, locale) })}
                 sx={{
                   display: 'flex',
                   flexDirection: 'column',

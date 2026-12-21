@@ -39,7 +39,6 @@ export function ProductCard({ product }: { product: Product }) {
     <Card
       component={Link}
       href={route(locale, 'product', product.slug)}
-      aria-label={t('a11y.productCard', { name: product.name })}
       sx={{
         display: 'flex',
         flexDirection: 'column',
@@ -61,7 +60,7 @@ export function ProductCard({ product }: { product: Product }) {
 
       <Stack spacing={1.25} sx={{ p: 2.5, flexGrow: 1 }}>
         {category ? (
-          <Typography variant="overline" sx={{ color: 'primary.main' }}>
+          <Typography variant="overline" sx={{ color: 'var(--eg-accent)' }}>
             {localized(category.name, locale)}
           </Typography>
         ) : null}

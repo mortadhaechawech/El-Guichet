@@ -48,7 +48,6 @@ export function WhatsAppCta() {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={t('whatsapp.ariaLabel')}
           startIcon={<Iconify icon="whatsapp" size={20} />}
           sx={{
             bgcolor: WHATSAPP_GREEN,

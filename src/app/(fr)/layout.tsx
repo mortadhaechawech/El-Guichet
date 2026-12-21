@@ -4,6 +4,7 @@ import { AppShell } from '@/app/shell';
 import { SITE } from '@/config';
 import { getDictionary } from '@/i18n';
 import { absolute } from '@/lib/seo';
+import { latinFontVariables } from '@/theme/fonts';
 
 const dict = getDictionary('fr');
 
@@ -28,5 +29,9 @@ export const viewport: Viewport = {
 
 /** Root layout for French, which is served without a locale prefix. */
 export default function FrLayout({ children }: { children: ReactNode }) {
-  return <AppShell locale="fr">{children}</AppShell>;
+  return (
+    <AppShell locale="fr" fontClassName={latinFontVariables}>
+      {children}
+    </AppShell>
+  );
 }

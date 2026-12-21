@@ -36,7 +36,7 @@ export function SectionHeading({
     >
       <Stack spacing={2} sx={{ textAlign: centered ? 'center' : 'start', maxWidth, mx: centered ? 'auto' : 0 }}>
         {eyebrow ? (
-          <Typography variant="overline" sx={{ color: 'primary.main' }}>
+          <Typography variant="overline" sx={{ color: 'var(--eg-accent)' }}>
             {eyebrow}
           </Typography>
         ) : null}

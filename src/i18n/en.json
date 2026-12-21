@@ -148,6 +148,7 @@
     "results_one": "{{count}} product",
     "results_other": "{{count}} products",
     "noResults": "No product matches your search.",
+    "resultsHeading": "Products",
     "resetFilters": "Reset filters"
   },
   "product": {
@@ -267,8 +268,6 @@
     "cta": "Back to the home page"
   },
   "a11y": {
-    "productCard": "View the product {{name}}",
-    "categoryCard": "View the category {{name}}",
     "switchTo": "Switch to {{lang}}",
     "toggleTheme": "Change theme"
   }

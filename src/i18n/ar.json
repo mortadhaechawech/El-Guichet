@@ -148,6 +148,7 @@
     "results_one": "منتج واحد",
     "results_other": "{{count}} منتجات",
     "noResults": "لا يوجد منتج يطابق بحثك.",
+    "resultsHeading": "المنتجات",
     "resetFilters": "إعادة ضبط المرشّحات"
   },
   "product": {
@@ -267,8 +268,6 @@
     "cta": "العودة إلى الرئيسية"
   },
   "a11y": {
-    "productCard": "عرض المنتج {{name}}",
-    "categoryCard": "عرض الفئة {{name}}",
     "switchTo": "التحويل إلى {{lang}}",
     "toggleTheme": "تغيير المظهر"
   }
