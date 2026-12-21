@@ -10,6 +10,9 @@ backend:
   name: github
   repo: mortadhaechawech/El-Guichet
   branch: main
+  # Token only. "Sign In with GitHub" needs an OAuth server, which this setup
+  # deliberately does not have, so offering it would only lead to an error.
+  auth_methods: [token]
   # French commit messages, so /admin/history reads clearly.
   commit_messages:
     create: 'Produit ajouté : {{slug}}'
