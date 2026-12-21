@@ -83,15 +83,26 @@ function Chapter({ icon, title, lead, children }: { icon: string; title: string;
   );
 }
 
+/** Le seul compte GitHub accepté, pour l'afficher dans le guide. Côté serveur
+ * c'est ADMIN_GITHUB_LOGIN qui fait foi : ceci n'est qu'un texte. */
+const ALLOWED_LOGIN = 'mortadhaechawech';
+
 const TROUBLES: [string, string][] = [
   [
     'Le bouton « Enregistrer » est grisé',
     'Vous n’êtes pas connecté, ou un champ est en rouge. Les erreurs sont listées sous le bouton.',
   ],
-  ['« Jeton refusé par GitHub »', 'Le jeton a expiré ou a été révoqué. Créez-en un nouveau et reconnectez-vous.'],
   [
-    '« Ce jeton n’a pas le droit d’écrire »',
-    'Il manque la permission Contents : Read and write, ou le dépôt n’est pas dans la liste du jeton.',
+    '« Ce compte GitHub n’est pas autorisé »',
+    'Vous êtes connecté sur GitHub avec un autre compte. Déconnectez-vous de GitHub, reconnectez-vous avec le bon, puis réessayez.',
+  ],
+  [
+    '« La connexion n’est pas encore configurée »',
+    'Une variable d’environnement manque sur Vercel. L’écran de connexion dit laquelle ; en attendant, /admin/?jeton=1 permet d’entrer avec un jeton.',
+  ],
+  [
+    '« Ce compte n’a pas le droit d’écrire »',
+    'L’application GitHub n’est pas installée sur le dépôt, ou sa permission Contents n’est pas en Read and write.',
   ],
   [
     '« Limite de requêtes GitHub atteinte »',
@@ -120,32 +131,36 @@ export function AdminGuideView() {
         <Chapter
           icon="lock"
           title="Se connecter"
-          lead="La lecture ne demande rien. Seul l'enregistrement a besoin d'un jeton GitHub, et ce jeton ne quitte jamais votre navigateur."
+          lead="La lecture ne demande rien. Pour enregistrer, un seul appui sur « Se connecter avec GitHub » : rien à copier, rien à retenir."
         >
           <Stack spacing={2}>
-            <Step n={1} title="Créer le jeton">
-              Sur GitHub :{' '}
-              <Link href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
-                Settings → Developer settings → Personal access tokens → Fine-grained
-              </Link>
-              .
-            </Step>
-            <Step n={2} title="Limiter sa portée">
-              <strong>Only select repositories</strong> → <code>{REPO}</code>. Puis{' '}
-              <strong>Repository permissions → Contents → Read and write</strong>. Tout le reste reste sur{' '}
-              <em>No access</em>.
-            </Step>
-            <Step n={3} title="Le coller dans l'admin">
-              Générez, copiez, et collez-le dans l&apos;encadré « Se connecter » du{' '}
+            <Step n={1} title="Appuyer sur le bouton">
+              Sur le{' '}
               <Link component={NextLink} href="/admin/">
                 Tableau de bord
               </Link>
-              . Votre nom GitHub s&apos;affiche alors en haut à droite.
+              , appuyez sur <strong>Se connecter avec GitHub</strong>. GitHub vous demande d&apos;autoriser
+              l&apos;application, puis vous ramène ici.
+            </Step>
+            <Step n={2} title="Vérifier votre nom">
+              Votre nom GitHub s&apos;affiche en haut à droite. La connexion dure <strong>8 heures</strong>, puis
+              elle se redemande. <strong>Se déconnecter</strong> la termine tout de suite.
+            </Step>
+            <Step n={3} title="Un seul compte autorisé">
+              Seul le compte <code>{ALLOWED_LOGIN}</code> peut enregistrer. N&apos;importe quel autre compte reçoit
+              « Ce compte GitHub n&apos;est pas autorisé », même s&apos;il appuie sur le bouton.
             </Step>
           </Stack>
           <Alert severity="info" icon={<Iconify icon="info" size={20} />} sx={{ mt: 2.5 }}>
-            Le jeton est enregistré dans ce navigateur uniquement. Sur un appareil partagé, déconnectez-vous en
-            partant : le bouton est dans l&apos;encadré de connexion.
+            Il n&apos;y a pas de mot de passe à retenir : c&apos;est GitHub qui vous reconnaît. Le site ne garde
+            qu&apos;un cookie chiffré, illisible par la page, qui expire tout seul. Sur un appareil partagé,
+            déconnectez-vous en partant.
+          </Alert>
+          <Alert severity="warning" icon={<Iconify icon="shield" size={20} />} sx={{ mt: 1.5 }}>
+            <strong>Secours.</strong> Si le bouton GitHub ne répond pas, l&apos;ancienne connexion par jeton reste
+            accessible sur <code>/admin/?jeton=1</code> : un jeton <em>fine-grained</em> limité à{' '}
+            <code>{REPO}</code> avec <strong>Contents : Read and write</strong>. C&apos;est un filet, pas la méthode
+            normale.
           </Alert>
         </Chapter>
 

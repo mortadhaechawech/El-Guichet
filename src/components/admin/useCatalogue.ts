@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { allProducts, type Product } from '@/lib/catalog';
-import { getToken, listProducts, type StoredProduct } from '@/lib/github';
+import { listProducts, type StoredProduct } from '@/lib/github';
 import { useAdminAuth } from './AdminAuth';
 
 export type CatalogueSource = 'github' | 'bundle';
@@ -24,8 +24,10 @@ export type CatalogueState = {
 /**
  * The product catalogue as the admin sees it.
  *
- * Signed in, it is read from the `main` branch, so a change saved a minute ago
- * is visible before Vercel has finished redeploying.
+ * Signed in — with the GitHub button or with the fallback token — it is read
+ * from the `main` branch, so a change saved a minute ago is visible before
+ * Vercel has finished redeploying. With the button the request carries no
+ * token: it goes through /api/gh, which adds one server-side.
  *
  * Signed out it deliberately does not call GitHub at all. Reading the branch
  * costs one request per product, and GitHub allows an anonymous client 60 an
@@ -71,7 +73,7 @@ export function useCatalogue(): CatalogueState {
 
     if (status === 'checking') return;
 
-    if (!getToken() || status !== 'signed-in') {
+    if (status !== 'signed-in') {
       setItems(snapshot());
       setSource('bundle');
       setNotice({

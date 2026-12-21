@@ -14,7 +14,7 @@ import Divider from '@mui/material/Divider';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { Iconify } from '@/components/ui/Iconify';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
-import { PRODUCTS_PATH, REPO, getToken } from '@/lib/github';
+import { PRODUCTS_PATH, REPO, getToken, ghUrl } from '@/lib/github';
 
 /**
  * Commits read per request. The list is NOT filtered by path server-side.
@@ -36,6 +36,13 @@ const RAW_PAGE = 30;
 
 /** How many commit pages to scan before showing an empty page rather than hunting on. */
 const MAX_SCANS = 3;
+
+/**
+ * Above this many products in one commit, the per-field list is folded away.
+ * A refactor that rewrites every file would otherwise bury the one-product
+ * edits either side of it under hundreds of lines.
+ */
+const FOLD_ABOVE = 3;
 
 /**
  * Commit messages written by this admin. Used only to decide whether a commit
@@ -110,9 +117,9 @@ function fieldChanges(patch: string | undefined): Change[] {
   return order.map((key) => ({ key, from: removed[key], to: added[key] })).filter((c) => c.from !== c.to);
 }
 
-async function api<T>(url: string): Promise<T> {
+async function api<T>(path: string): Promise<T> {
   const token = getToken();
-  const res = await fetch(url, {
+  const res = await fetch(ghUrl(path), {
     // See the note in src/lib/github.ts: without this the commit list comes
     // back from the browser cache and a save made a moment ago is missing.
     cache: 'no-store',
@@ -159,6 +166,84 @@ function ChangeLine({ change }: { change: Change }) {
   );
 }
 
+/** One product's changes inside a commit. */
+function FileBlock({ file }: { file: FileChange }) {
+  return (
+    <Box sx={{ pt: 0.5 }}>
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.75 }}>
+        <Typography variant="subtitle2">{file.product}</Typography>
+        {file.status === 'added' ? <Chip size="small" color="success" label="nouveau" /> : null}
+        {file.status === 'removed' ? <Chip size="small" color="error" label="supprimé" /> : null}
+      </Stack>
+      {file.changes.length ? (
+        <Stack component="ul" spacing={0.5} sx={{ pl: 2, m: 0 }}>
+          {file.changes.map((change, i) => (
+            <ChangeLine key={`${change.key}-${i}`} change={change} />
+          ))}
+        </Stack>
+      ) : file.status === 'modified' ? (
+        <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+          Modification trop grande pour être détaillée ici — voir sur GitHub.
+        </Typography>
+      ) : null}
+    </Box>
+  );
+}
+
+/**
+ * The products a commit touched. A bulk commit — a refactor that rewrites
+ * every file — is summarised and folded, so the one-product edits either side
+ * of it stay reachable without scrolling past hundreds of lines.
+ */
+function FileList({ files }: { files: FileChange[] }) {
+  const [open, setOpen] = useState(false);
+  const foldable = files.length > FOLD_ABOVE;
+
+  if (foldable && !open) {
+    const added = files.filter((f) => f.status === 'added').length;
+    const removed = files.filter((f) => f.status === 'removed').length;
+    const modified = files.length - added - removed;
+    const parts = [
+      modified ? `${modified} modifié${modified > 1 ? 's' : ''}` : null,
+      added ? `${added} ajouté${added > 1 ? 's' : ''}` : null,
+      removed ? `${removed} supprimé${removed > 1 ? 's' : ''}` : null,
+    ].filter(Boolean);
+
+    return (
+      <Stack
+        direction="row"
+        spacing={1.5}
+        alignItems="center"
+        flexWrap="wrap"
+        useFlexGap
+        sx={{ mt: 1.5 }}
+      >
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          <strong>{files.length} produits</strong> — {parts.join(', ')}
+        </Typography>
+        <Button size="small" color="inherit" onClick={() => setOpen(true)}>
+          Voir le détail
+        </Button>
+      </Stack>
+    );
+  }
+
+  return (
+    <>
+      <Stack spacing={1.5} sx={{ mt: 2 }} divider={<Divider flexItem />}>
+        {files.map((file) => (
+          <FileBlock key={file.product} file={file} />
+        ))}
+      </Stack>
+      {foldable ? (
+        <Button size="small" color="inherit" onClick={() => setOpen(false)} sx={{ mt: 1.5 }}>
+          Replier les {files.length} produits
+        </Button>
+      ) : null}
+    </>
+  );
+}
+
 export function HistoryView() {
   const { status } = useAdminAuth();
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -194,7 +279,7 @@ export function HistoryView() {
       // rather than show an empty list with a "load more" button under it.
       for (let i = 0; i < MAX_SCANS && !collected.length; i += 1, scan += 1) {
         const commits = await api<ApiCommit[]>(
-          `https://api.github.com/repos/${REPO}/commits?per_page=${RAW_PAGE}&page=${scan}`,
+          `/repos/${REPO}/commits?per_page=${RAW_PAGE}&page=${scan}`,
         );
         if (mine !== generation.current) return;
 
@@ -208,7 +293,7 @@ export function HistoryView() {
         const details: (ApiDetail | null)[] = withDetails
           ? await Promise.all(
               commits.map((c) =>
-                api<ApiDetail>(`https://api.github.com/repos/${REPO}/commits/${c.sha}`).catch(() => null),
+                api<ApiDetail>(`/repos/${REPO}/commits/${c.sha}`).catch(() => null),
               ),
             )
           : commits.map(() => null);
@@ -341,29 +426,12 @@ export function HistoryView() {
                   : 'Connectez-vous pour voir le détail des champs modifiés.'}
               </Typography>
             ) : entry.files.length ? (
-              <Stack spacing={1.5} sx={{ mt: 2 }} divider={<Divider flexItem />}>
-                {entry.files.map((file) => (
-                  <Box key={file.product} sx={{ pt: 0.5 }}>
-                    <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.75 }}>
-                      <Typography variant="subtitle2">{file.product}</Typography>
-                      {file.status === 'added' ? <Chip size="small" color="success" label="nouveau" /> : null}
-                      {file.status === 'removed' ? <Chip size="small" color="error" label="supprimé" /> : null}
-                    </Stack>
-                    {file.changes.length ? (
-                      <Stack component="ul" spacing={0.5} sx={{ pl: 2, m: 0 }}>
-                        {file.changes.map((change, i) => (
-                          <ChangeLine key={`${change.key}-${i}`} change={change} />
-                        ))}
-                      </Stack>
-                    ) : file.status === 'modified' ? (
-                      <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-                        Modification trop grande pour être détaillée ici — voir sur GitHub.
-                      </Typography>
-                    ) : null}
-                  </Box>
-                ))}
-              </Stack>
-            ) : null}
+              <FileList files={entry.files} />
+            ) : (
+              <Typography variant="caption" sx={{ color: 'text.disabled', display: 'block', mt: 1.5 }}>
+                Aucun fichier produit dans ce commit.
+              </Typography>
+            )}
           </Card>
         ))}
 

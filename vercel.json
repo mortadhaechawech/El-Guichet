@@ -3,7 +3,28 @@
   "framework": "nextjs",
   "headers": [
     {
-      "source": "/:path((?!admin$|admin/).*)",
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/:path((?!admin$|admin/|api/).*)",
       "headers": [
         {
           "key": "X-Frame-Options",

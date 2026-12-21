@@ -1,15 +1,22 @@
 /**
  * The admin's only backend: the GitHub contents API.
  *
- * There is no server anywhere in this project, so the admin talks to GitHub
- * straight from the browser. A fine-grained personal access token with
- * `Contents: Read and write` on this one repository is held in this browser's
- * localStorage and sent to `api.github.com` and nowhere else. It is never
- * written into the bundle, never logged, and never leaves the origin.
+ * There are two ways in, and the first is the one to use.
  *
- * Reads work without a token too, because the repository is public — that is
- * what keeps the history and the product list visible when signed out, at
- * GitHub's anonymous rate limit of 60 requests an hour.
+ * SESSION (normal). You sign in with the "Se connecter avec GitHub" button.
+ * The GitHub token lands in an HttpOnly cookie that JavaScript cannot read,
+ * and every call here goes to /api/gh, which adds the Authorization header
+ * server-side. No token in the bundle, none in localStorage, none reachable
+ * from a script that manages to run on the page.
+ *
+ * TOKEN (fallback). A personal access token pasted into the form and kept in
+ * localStorage, talking to api.github.com directly. This is what the admin
+ * used before the sign-in button existed; it stays as a way in if the OAuth
+ * app is ever misconfigured, and is hidden behind /admin/?jeton=1.
+ *
+ * Reads also work with neither, because the repository is public — that is
+ * what keeps the history visible when signed out, at GitHub's anonymous rate
+ * limit of 60 requests an hour.
  */
 
 import type { Plan, Product } from '@/lib/catalog';
@@ -22,6 +29,10 @@ export const PRODUCTS_PATH = 'content/products';
 export const UPLOADS_PATH = 'public/uploads';
 
 const API = 'https://api.github.com';
+
+/** Same shape as the GitHub API, but the token is added on the server. */
+const PROXY = '/api/gh';
+
 const TOKEN_KEY = 'elguichet.admin.token';
 
 /* ------------------------------------------------------------------ token */
@@ -87,6 +98,28 @@ function explain(status: number, body: unknown): string {
   }
 }
 
+/**
+ * Where a call goes, and what it carries.
+ *
+ * A pasted token wins when there is one, so the fallback keeps working even
+ * once the session exists. Otherwise the call goes through the proxy, which
+ * answers 401 when there is no session — and reads of a public repository
+ * still succeed anonymously from here, so a signed-out visitor sees the same
+ * history as before.
+ */
+export function ghUrl(path: string): string {
+  if (path.startsWith('http')) return path;
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (getToken()) return API + clean;
+
+  // `trailingSlash: true` applies to route handlers as well, so a proxy URL
+  // without the slash is answered with a 308 and every call costs two round
+  // trips — 42 instead of 21 to list the catalogue. The slash goes in here,
+  // before the query, and the handler ignores the empty last segment.
+  const [route, query] = clean.split('?');
+  return `${PROXY}${route.replace(/\/$/, '')}/${query ? `?${query}` : ''}`;
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = getToken();
   const headers: Record<string, string> = {
@@ -100,7 +133,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   // no-store the browser answers a read taken seconds after a write from its
   // own cache, so a product just deleted is still in the list and a commit
   // just pushed is missing from the history.
-  const res = await fetch(path.startsWith('http') ? path : API + path, {
+  const res = await fetch(ghUrl(path), {
     cache: 'no-store',
     ...init,
     headers,
@@ -150,9 +183,20 @@ export async function whoAmI(): Promise<Identity> {
  * cannot halfway through an edit. A fine-grained token that lacks the repo
  * answers 404 rather than 403, which `explain` already translates.
  */
+/**
+ * Whether the signed-in identity may write to the repository.
+ *
+ * A classic token's `/repos/{owner}/{repo}` answer carries a `permissions`
+ * block. A GitHub App user-to-server token is not guaranteed to: what it may
+ * do is decided by the App's repository permissions, which this endpoint does
+ * not report. So a 200 with no `permissions` is treated as writable — the
+ * repository answered at all, which an uninstalled App would not get — and the
+ * real verdict comes from the first save, which reports GitHub's own error.
+ */
 export async function checkWriteAccess(): Promise<boolean> {
-  const repo = await request<{ permissions?: { push?: boolean } }>(`/repos/${REPO}`);
-  return Boolean(repo.permissions?.push);
+  const repo = await request<{ permissions?: { push?: boolean; admin?: boolean } }>(`/repos/${REPO}`);
+  if (!repo.permissions) return true;
+  return Boolean(repo.permissions.push || repo.permissions.admin);
 }
 
 /**

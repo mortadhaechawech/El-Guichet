@@ -18,37 +18,75 @@ Ce guide est aussi disponible dans l'administration elle-même, à
 
 ---
 
-## 1. Se connecter (une seule fois)
+## 1. Se connecter
 
-Il faut un **jeton GitHub**, qui remplace le mot de passe. On le crée une fois
-et on le garde.
+Ouvrez **/admin/** et appuyez sur **« Se connecter avec GitHub »**. GitHub
+vous demande d'autoriser l'application, vous revenez sur le tableau de bord,
+et votre nom s'affiche en haut à droite. Il n'y a rien à copier, rien à
+retenir, rien à coller.
 
-1. Sur GitHub, allez dans **Settings → Developer settings → Personal access
-   tokens → Fine-grained tokens → Generate new token**.
-2. **Token name** : `elGuichet admin`.
-3. **Expiration** : choisissez une date (90 jours, ou plus long si vous
-   préférez ne pas y revenir souvent).
-4. **Repository access** : cochez **Only select repositories**, puis
-   choisissez `mortadhaechawech/El-Guichet`.
-5. **Repository permissions** : une seule ligne à changer —
-   **Contents → Read and write**.
-   (`Metadata → Read-only` s'ajoute automatiquement, c'est normal.)
-6. Cliquez **Generate token**, puis **copiez le jeton**. GitHub ne vous le
-   montrera plus jamais.
-7. Ouvrez **/admin/**, collez le jeton dans le champ **« Jeton d'accès
-   GitHub »**, puis **« Se connecter »**. Votre nom GitHub s'affiche alors en
-   haut à droite.
+La connexion dure **8 heures**, puis elle se redemande. **« Se déconnecter »**
+la termine tout de suite.
 
-Le jeton reste dans le stockage de votre navigateur. Il n'est écrit nulle part
-dans le site. Si vous changez de téléphone, recommencez — ou gardez le jeton
-dans votre gestionnaire de mots de passe.
+Seul le compte GitHub **mortadhaechawech** est accepté. N'importe qui d'autre
+qui appuie sur le bouton reçoit « Ce compte GitHub n'est pas autorisé ».
 
-Sans jeton, l'administration s'ouvre quand même, mais en **lecture seule** :
-vous voyez le catalogue, vous ne pouvez rien enregistrer.
+Sans connexion, l'administration s'ouvre quand même, mais en **lecture
+seule** : vous voyez le catalogue, vous ne pouvez rien enregistrer.
 
-> **Ne donnez jamais ce jeton à personne.** Il permet d'écrire dans le dépôt.
-> Si vous le perdez, supprimez-le sur GitHub (bouton **Revoke**) et créez-en un
-> nouveau.
+### Où est le mot de passe ?
+
+Il n'y en a pas, et c'est voulu. C'est GitHub qui vous reconnaît, avec votre
+compte et votre double authentification. Le site, lui, ne garde qu'un petit
+cookie chiffré que votre navigateur ne peut pas lire et qui expire tout seul.
+Le secret qui le chiffre est dans les variables d'environnement Vercel, jamais
+dans le code ni dans la page.
+
+### Secours : la connexion par jeton
+
+Si le bouton GitHub ne marche pas, l'ancienne méthode reste disponible à
+l'adresse **/admin/?jeton=1**. Un champ apparaît alors pour coller un jeton
+d'accès personnel GitHub (*Settings → Developer settings → Personal access
+tokens → Fine-grained tokens*, portée `Only select repositories` →
+`El-Guichet`, permission `Contents: Read and write`). C'est un filet de
+sécurité, pas la méthode normale.
+
+---
+
+## 1 bis. L'installation (déjà faite, pour mémoire)
+
+Ces trois choses ont été faites une fois et n'ont pas à être refaites. Elles
+sont notées ici au cas où il faudrait recommencer sur un autre compte.
+
+**a. L'application GitHub** — *Settings → Developer settings → GitHub Apps →
+New GitHub App* :
+
+| Champ | Valeur |
+| --- | --- |
+| GitHub App name | `elGuichet Admin` |
+| Homepage URL | `https://elguichet.vercel.app` |
+| Callback URL | `https://elguichet.vercel.app/api/auth/callback/` |
+| Webhook → Active | **décoché** |
+| Repository permissions | **Contents : Read and write** (Metadata passe en Read-only tout seul) |
+| Where can this App be installed | **Only on this account** |
+
+Puis **Generate a new client secret**, et **Install App** sur le seul dépôt
+`El-Guichet`.
+
+**b. Les variables d'environnement Vercel** — *Project elguichet → Settings →
+Environment Variables*, toutes en **Production + Preview + Development** :
+
+| Nom | Valeur |
+| --- | --- |
+| `GITHUB_OAUTH_CLIENT_ID` | le *Client ID* de l'application GitHub |
+| `GITHUB_OAUTH_CLIENT_SECRET` | le *client secret* généré juste avant |
+| `ADMIN_SESSION_SECRET` | une longue chaîne aléatoire (32 caractères minimum) |
+| `ADMIN_GITHUB_LOGIN` | `mortadhaechawech` |
+
+**c. Un redéploiement**, pour que les variables soient prises en compte.
+
+Tant qu'une variable manque, l'administration le dit clairement sur l'écran de
+connexion et propose le secours par jeton.
 
 ---
 
@@ -189,10 +227,13 @@ remis à la main depuis GitHub.
 
 | Symptôme | Cause la plus probable |
 | --- | --- |
-| « Bad credentials » à la connexion | Jeton expiré — recréez-en un (étape 1) |
+| « Ce compte GitHub n'est pas autorisé » | Vous êtes connecté sur GitHub avec un autre compte que `mortadhaechawech` |
+| « La connexion n'est pas encore configurée » | Une variable d'environnement manque sur Vercel (étape 1 bis b) — l'écran dit laquelle |
+| « La connexion a expiré » / on redemande GitHub | Normal au bout de 8 heures, réappuyez sur le bouton |
+| « Bad credentials » avec le secours par jeton | Jeton expiré — recréez-en un, ou revenez au bouton GitHub |
 | Le changement n'apparaît pas après 5 min | Regardez le déploiement sur vercel.com : la reconstruction a peut-être échoué |
 | « Enregistrer » est grisé | Soit un champ obligatoire manque (message rouge sous le champ), soit vous n'êtes pas connecté |
-| « Enregistrer » renvoie une erreur de permission | Permission `Contents` absente du jeton, ou le dépôt n'est pas coché dans « Only select repositories » |
+| « Enregistrer » renvoie une erreur de permission | L'application GitHub n'est pas installée sur `El-Guichet`, ou sa permission `Contents` n'est pas en *Read and write* |
 | « Le produit a changé entre-temps » | Quelqu'un (ou un autre onglet) a enregistré ce produit pendant que vous le modifiiez — rechargez la page et recommencez |
 | L'historique ou la liste affiche une erreur 403 | Limite GitHub atteinte — connectez-vous, la limite passe de 60 à 5000 par heure |
 | Les statistiques sont vides | Le site Umami n'est pas encore créé, ou `websiteId` n'est pas renseigné dans `src/config.ts` |

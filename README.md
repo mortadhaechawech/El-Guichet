@@ -3,12 +3,26 @@
 The storefront for **elguichet.tn** — a Tunisian service that pays for international
 subscriptions and gift cards on your behalf, in Tunisian dinars.
 
-It is a **static site**: no backend, no database, no user accounts and no online
-payment. Every order is placed through WhatsApp.
+No database, no user accounts, no online payment. Every order is placed through
+WhatsApp. Every public page is prerendered to HTML at build time and served from
+the CDN.
 
-- **Stack** — Next.js 15 (App Router, `output: 'export'`), TypeScript, MUI v7, framer-motion, MDX
+- **Stack** — Next.js 15 (App Router), TypeScript, MUI v7, framer-motion, MDX
 - **Languages** — French (default, no URL prefix), Arabic (full RTL), English
-- **Deploy target** — Netlify, serving the exported `out/` directory
+- **Deploy target** — Vercel, live at **https://elguichet.vercel.app**
+
+### Why this is not `output: 'export'` any more
+
+It was, up to and including the first version of the admin. The admin sign-in
+now needs **one secret held off the browser** — the GitHub App client secret —
+so there has to be somewhere to run code. `output: 'export'` does not just make
+Route Handlers unsupported, it **drops them silently**: the build exits 0, no
+function is emitted, and `/api/*` 404s in production. That was verified with a
+throwaway handler before the mode was changed.
+
+Nothing else moved. The build output still marks every page `○` (static) or `●`
+(SSG); only the five `/api/*` routes are `ƒ`. The public site is as static and
+as fast as it was — see the Lighthouse numbers below.
 
 ---
 
@@ -192,30 +206,30 @@ including on product pages.
 
 ---
 
-## Deploying to Netlify
+## Deploying
 
-`netlify.toml` is committed, so there is nothing to configure in the UI.
+The project is on **Vercel**, connected to this repository; a push to `main`
+redeploys. `vercel.json` holds the response headers and is authoritative.
 
-**From the dashboard**
+Four environment variables must be set in **Project → Settings → Environment
+Variables** (Production, Preview and Development), or the admin sign-in falls
+back to the hidden token form:
 
-1. **Add new site → Import an existing project**, and pick this repository.
-2. Netlify reads `netlify.toml`: build command `npm run build`, publish directory
-   `out`, Node 22. Leave them as they are.
-3. **Deploy**.
-4. **Domain management → Add a custom domain** → `elguichet.tn`, then point the
-   domain's DNS at Netlify. Enable HTTPS once the domain verifies.
+| Name | Value |
+| --- | --- |
+| `GITHUB_OAUTH_CLIENT_ID` | Client ID of the *elGuichet Admin* GitHub App |
+| `GITHUB_OAUTH_CLIENT_SECRET` | A client secret generated on that App |
+| `ADMIN_SESSION_SECRET` | Random string, 32 characters or more — the AES key for the session cookie |
+| `ADMIN_GITHUB_LOGIN` | `mortadhaechawech` (comma-separated list for more than one) |
 
-**From the CLI**
+`GITHUB_OAUTH_HOST` and `GITHUB_API_HOST` also exist. They are for pointing the
+flow at a stand-in GitHub in tests. Do not set them in production.
 
-```bash
-npm install -g netlify-cli
-```
+`netlify.toml` and `public/_headers` are still committed but are **no longer the
+deploy path**: a Netlify static publish cannot serve `/api/*`, so the admin
+sign-in would not work there. They are kept as a record of the header set.
 
-```bash
-netlify deploy --build --prod
-```
-
-**After the first deploy**, set the real domain in `src/config.ts`:
+**For a custom domain**, set the real domain in `src/config.ts`:
 
 ```ts
 export const SITE = {
@@ -231,11 +245,11 @@ value there is a wrong value in all of them.
 
 ## Security
 
-`public/_headers` is served by Netlify and sets:
+`vercel.json` sets, on every response:
 
 - a **Content-Security-Policy** with `default-src 'self'`, `object-src 'none'`,
-  `frame-ancestors 'none'` and **no `'unsafe-inline'` or `'unsafe-eval'` for
-  scripts**
+  `frame-ancestors 'none'` and **no `'unsafe-eval'` anywhere** (see the CSP
+  section below for why `script-src` does carry `'unsafe-inline'`)
 - `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - a deny-by-default `Permissions-Policy`
@@ -245,14 +259,13 @@ value there is a wrong value in all of them.
 `style-src` keeps `'unsafe-inline'`: Emotion injects styles inline and there is no
 server to mint a nonce for a static export. Scripts do not get it.
 
-`netlify.toml` also force-404s `/design-reference/*` and `/zoneui-httrack/*`, so
-the licensed design reference can never be served even if a file were committed by
-accident.
+`design-reference/` is gitignored and excluded from the build output tracing, so
+the licensed ZoneUI reference is never deployed.
 
-**Analytics are off.** There are no trackers of any kind. To add a
-privacy-friendly one, set `ANALYTICS.enabled` in `src/config.ts` **and** add its
-host to `script-src` and `connect-src` in `public/_headers`, or the CSP will block
-it.
+**Analytics**: Umami Cloud, cookieless, on the public pages only — see the
+Analytics section. Set `ANALYTICS.enabled: false` in `src/config.ts` to drop the
+script from every page. Adding a different one means adding its host to
+`script-src` **and** `connect-src` in `vercel.json`, or the CSP blocks it.
 
 ### Rules the site is built around
 
@@ -318,9 +331,9 @@ Made by Mortadha Echawech · KovaBrain
 
 **https://elguichet.vercel.app/admin/** — no server, no database, no paid
 service, and no third-party CMS. It is part of this Next.js app: the same
-theme, the same components, the same `ProductCard`, built into the static
-export like every other page. Writes go straight to this repo through the
-GitHub contents API from the browser, and Vercel redeploys on every commit.
+theme, the same components, the same `ProductCard`, prerendered like every
+other page. Writes go to this repo through the GitHub contents API, and Vercel
+redeploys on every commit.
 
 The owner-facing walkthrough, in French, is [GUIDE-ADMIN.md](GUIDE-ADMIN.md),
 and the same guide is rendered inside the app at `/admin/guide/`.
@@ -343,17 +356,21 @@ language switcher, Umami tracker or `Organization` JSON-LD.
 
 | File | Role |
 | --- | --- |
-| `src/lib/github.ts` | The whole backend: token storage, `listProducts`, `saveProduct`, `deleteProduct`, `uploadImage`, `lastCatalogueChange`, and French error messages for 401/403/404/409/422 |
-| `src/components/admin/AdminAuth.tsx` | Sign-in context — `checking` / `anonymous` / `signed-in` / `rejected`, plus `canWrite` |
+| `src/lib/adminSession.ts` | Session sealing (AES-256-GCM), CSRF `state`, cookie options, and `readConfig()` which reports what is missing instead of throwing |
+| `src/app/api/auth/*` | `login`, `callback`, `session`, `logout` |
+| `src/app/api/gh/[...path]/route.ts` | The allow-listed GitHub proxy |
+| `src/lib/github.ts` | The client: `listProducts`, `saveProduct`, `deleteProduct`, `uploadImage`, `lastCatalogueChange`, French error messages for 401/403/404/409/422, and `ghUrl()` which routes through the proxy when there is no pasted token |
+| `src/components/admin/AdminAuth.tsx` | Sign-in context — `checking` / `anonymous` / `signed-in` / `rejected`, plus `canWrite`, `method`, `expiresAt`, `oauthReady` |
 | `src/components/admin/AdminLayout.tsx` | Sidebar (permanent from `md`, drawer below), top bar with the logo and the `ADMIN` chip |
 | `src/components/admin/useCatalogue.ts` | Loads the catalogue from GitHub when signed in, from the bundled snapshot when not |
 | `src/components/admin/productForm.ts` | Draft model, `slugify`, blocking `validate()`, non-blocking `hints()` |
 | `src/components/admin/ProductList.tsx` | Search, category filter, visibility filter |
 | `src/components/admin/ProductEditor.tsx` | The form, the image upload, and the live `<ProductCard>` preview |
 
-`/admin/produits/` is **one route**, not a dynamic `[slug]` one. In a static
-export a freshly created product would have no page until the next deploy, so
-the list and the form are modes of the same page, deep-linked with
+`/admin/produits/` is **one route**, not a dynamic `[slug]` one. Pages are
+prerendered at build time, so a freshly created product would have no page
+until the next deploy; the list and the form are modes of the same page,
+deep-linked with
 `?p=<slug>`, `?nouveau=1` and `?v=<filter>` through `history.replaceState`.
 
 `serialize()` in `src/lib/github.ts` writes a **fixed key order**, so a save
@@ -393,15 +410,56 @@ the admin CSP allows `blob:` in `img-src`.
 
 ### Sign-in
 
-GitHub fine-grained personal access token, pasted into the admin and kept in
-the browser's local storage under `elguichet.admin.token`. Scope:
-**Contents: Read and write** on this repository only. No OAuth app, no auth
-server, no secret in the bundle.
+**One button: *Se connecter avec GitHub*.** The owner never handles a token.
 
-Anyone can *open* `/admin/` — it is a static page, and signed out it shows the
-catalogue from the bundled snapshot, read-only. Nobody can *save* without a
-token that has write access to the repo, which is exactly the GitHub
-permission model. There is nothing secret in the admin pages to protect.
+A **GitHub App** (`elGuichet Admin`) installed on this repository only, with
+`Contents: Read and write`, used in its *user-to-server* OAuth flow. Chosen over
+a classic OAuth App because an OAuth App's smallest useful scope is `repo` —
+read-write on **every** repository the user can reach. The App's token is capped
+by the App's own permissions and by the single repository it is installed on,
+for the same amount of code.
+
+| Route | What it does |
+| --- | --- |
+| `GET /api/auth/login/` | Mints a random `state`, drops it in an HttpOnly cookie scoped to `/api/auth`, redirects to GitHub |
+| `GET /api/auth/callback/` | Compares `state` with `timingSafeEqual`, exchanges the code, reads `/user`, checks the login against `ADMIN_GITHUB_LOGIN`, seals the session |
+| `GET /api/auth/session/` | `{signedIn, configured, login, expiresAt}` — **never the token** |
+| `POST /api/auth/logout/` | Clears both cookies. POST only: a GET would let any page log the owner out with an `<img>` tag |
+| `/api/gh/[...path]` | Server-side GitHub proxy |
+
+The session is an **AES-256-GCM sealed cookie**: `iv(12) | tag(16) | ciphertext`,
+base64url, key = `sha256(ADMIN_SESSION_SECRET)`, HttpOnly + Secure + SameSite=Lax,
+8 hours. It carries the GitHub token, so the browser never sees one: JavaScript
+cannot read the cookie, and nothing lands in `localStorage`. The expiry is inside
+the sealed payload as well as on the cookie, so a replayed cookie is rejected.
+
+**The proxy is an allow-list, not a tunnel.** `/api/gh/<path>` unseals the
+session, adds the `Authorization` header server-side, and forwards only:
+
+```
+user
+repos/mortadhaechawech/El-Guichet
+repos/mortadhaechawech/El-Guichet/contents/*
+repos/mortadhaechawech/El-Guichet/commits
+repos/mortadhaechawech/El-Guichet/commits/<40 hex>
+```
+
+`GET`, `PUT` and `DELETE` only. Anything else is 405; any other path is 403; no
+session is 401. The path is taken from the URL segments and never from the query
+string, so a query cannot smuggle a different repository in. Verified:
+`/api/gh/user/repos/` → 403, `/api/gh/repos/torvalds/linux/` → 403, `POST` → 405,
+no cookie → 401.
+
+**Fallback.** The old personal-access-token sign-in is still there, hidden behind
+`/admin/?jeton=1`. It is shown automatically when the environment variables are
+missing, so a misconfigured deploy is not a lockout. When it is in use the token
+goes to `api.github.com` directly, which is the only reason the admin CSP still
+allows that host.
+
+Anyone can *open* `/admin/` — signed out it shows the catalogue from the bundled
+snapshot, read-only. Saving needs a session whose login is on the allow-list
+**and** an App installation with write access: two independent gates. There is
+nothing secret in the admin pages themselves.
 
 Signed out, the admin deliberately makes **no** per-product GitHub calls:
 GitHub allows 60 unauthenticated requests an hour per IP, and a 21-request
@@ -451,7 +509,7 @@ Starting from the public policy, the admin relaxes exactly four things:
 | Directive | Public pages | `/admin` | Why |
 | --- | --- | --- | --- |
 | `script-src` | `'self' 'unsafe-inline' https://cloud.umami.is` | `'self' 'unsafe-inline'` | **Tighter**: the tracker is not loaded in the admin |
-| `connect-src` | `'self' https://gateway.umami.is` | `'self' https://api.github.com` | Reads and writes the repo |
+| `connect-src` | `'self' https://gateway.umami.is` | `'self' https://api.github.com` | Only for the hidden token fallback — the GitHub button talks to `'self'` |
 | `img-src` | `'self' data:` | `'self' data: blob:` | Previewing an upload before the redeploy |
 | `frame-src` | `'none'` | `https://cloud.umami.is` | The embedded stats dashboard |
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
@@ -16,21 +16,58 @@ import { useAdminAuth } from './AdminAuth';
 
 const TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
 
+/** Reasons the callback can send back, in words the owner can act on. */
+const ERRORS: Record<string, string> = {
+  configuration:
+    "La connexion GitHub n'est pas encore configurée sur ce déploiement. Les variables d'environnement manquent sur Vercel.",
+  'refus-github': 'Vous avez refusé la demande sur GitHub, ou GitHub l’a refusée.',
+  'reponse-incomplete': 'GitHub a renvoyé une réponse incomplète. Réessayez.',
+  'state-invalide':
+    'Contrôle de sécurité échoué : la demande ne correspond pas à celle partie de ce navigateur. Recommencez depuis cette page.',
+  'echange-refuse': 'GitHub a refusé de délivrer la connexion. Vérifiez le secret client dans les variables Vercel.',
+  'identite-illisible': 'GitHub n’a pas voulu dire qui vous êtes. Réessayez.',
+  'github-injoignable': 'GitHub est injoignable pour le moment. Réessayez dans un instant.',
+  'compte-non-autorise':
+    'Ce compte GitHub n’est pas autorisé à administrer elGuichet. Seul le compte de la liste blanche peut entrer.',
+};
+
 /**
- * Sign-in with a GitHub personal access token.
+ * Sign-in for the admin.
  *
- * No OAuth app and no auth server exist, by design: this site is a static
- * export with no backend of any kind. The token is typed here, kept in this
- * browser's localStorage, and sent only to api.github.com.
+ * The button is the whole thing: it goes to /api/auth/login, which sends you
+ * to GitHub and back. The token never comes near this page — it stays in an
+ * HttpOnly cookie that only /api/gh can read.
+ *
+ * The personal-access-token form underneath is the fallback from before the
+ * button existed. It is hidden unless the page is opened with ?jeton=1, so it
+ * is there if the GitHub App is ever misconfigured, without inviting anyone to
+ * handle a token day to day.
  */
 export function SignInCard() {
-  const { status, identity, canWrite, error, signIn, signOut } = useAdminAuth();
+  const { status, identity, canWrite, error, method, expiresAt, oauthReady, missingConfig, signInWithToken, signOut } =
+    useAdminAuth();
   const [value, setValue] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showToken, setShowToken] = useState(false);
+  const [callbackError, setCallbackError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('jeton') === '1') setShowToken(true);
+    const reason = params.get('erreur');
+    if (reason) {
+      const missing = params.get('manque');
+      setCallbackError(
+        (ERRORS[reason] ?? `La connexion a échoué (${reason}).`) + (missing ? ` Manque : ${missing}.` : ''),
+      );
+      // Clears the query so a refresh does not replay the error.
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, []);
 
   const submit = async () => {
     setBusy(true);
-    await signIn(value);
+    await signInWithToken(value);
     setBusy(false);
     setValue('');
   };
@@ -68,6 +105,13 @@ export function SignInCard() {
               </Typography>
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {canWrite ? `Vous pouvez modifier ${REPO}.` : 'Connecté, mais sans droit d’écriture.'}
+              </Typography>
+              <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+                {method === 'session'
+                  ? expiresAt
+                    ? `Connexion GitHub — se termine à ${new Date(expiresAt * 1000).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}.`
+                    : 'Connexion GitHub.'
+                  : 'Connexion par jeton (secours).'}
               </Typography>
             </Box>
           </Stack>
@@ -118,66 +162,99 @@ export function SignInCard() {
           </Box>
         </Stack>
 
+        {callbackError ? <Alert severity="error">{callbackError}</Alert> : null}
         {error ? <Alert severity="error">{error}</Alert> : null}
 
-        <TextField
-          label="Jeton d'accès GitHub"
-          placeholder="github_pat_…"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && value.trim()) void submit();
-          }}
-          type="password"
-          fullWidth
-          autoComplete="off"
-          spellCheck={false}
-          slotProps={{ htmlInput: { 'aria-describedby': 'token-help' } }}
-          helperText="Le jeton reste dans ce navigateur. Il n'est jamais écrit dans le site ni envoyé ailleurs qu'à GitHub."
-          id="token-help"
-        />
-
-        <Box>
-          <Button
-            variant="contained"
-            onClick={submit}
-            disabled={!value.trim() || busy || status === 'checking'}
-            startIcon={<Iconify icon="check" size={18} />}
-          >
-            {busy || status === 'checking' ? 'Vérification…' : 'Se connecter'}
-          </Button>
-        </Box>
-
-        <Divider />
-
-        <Box>
-          <Typography variant="subtitle2" sx={{ mb: 1 }}>
-            Créer un jeton (2 minutes)
-          </Typography>
-          <Stack component="ol" spacing={0.75} sx={{ pl: 2.5, m: 0, color: 'text.secondary' }}>
-            <Typography component="li" variant="body2">
-              Ouvrez{' '}
-              <Link href={TOKEN_URL} target="_blank" rel="noopener noreferrer">
-                github.com → Fine-grained tokens → Generate new token
-              </Link>
-              .
+        {oauthReady ? (
+          <Box>
+            <Button
+              variant="contained"
+              size="large"
+              href="/api/auth/login/"
+              startIcon={<Iconify icon="github" size={20} />}
+              fullWidth
+              sx={{ py: 1.4 }}
+            >
+              Se connecter avec GitHub
+            </Button>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1.25 }}>
+              Un seul appui. Rien à copier, rien à retenir. La connexion dure 8 heures, puis se redemande.
             </Typography>
-            <Typography component="li" variant="body2">
-              <strong>Repository access</strong> : <em>Only select repositories</em> → <code>{REPO}</code>.
-            </Typography>
-            <Typography component="li" variant="body2">
-              <strong>Repository permissions</strong> : <em>Contents</em> → <strong>Read and write</strong>. Laissez tout
-              le reste sur <em>No access</em>.
-            </Typography>
-            <Typography component="li" variant="body2">
-              Choisissez une expiration, générez, puis copiez le jeton et collez-le ci-dessus.
-            </Typography>
-          </Stack>
-          <Alert severity="info" icon={<Iconify icon="info" size={20} />} sx={{ mt: 2 }}>
-            C&apos;est le seul droit nécessaire. Un jeton limité à ce dépôt et à <em>Contents</em> ne peut rien faire
-            d&apos;autre sur votre compte GitHub.
+          </Box>
+        ) : (
+          <Alert severity="warning" icon={<Iconify icon="warning" size={20} />}>
+            La connexion GitHub n&apos;est pas configurée sur ce déploiement.
+            {missingConfig.length ? (
+              <>
+                {' '}
+                Variables manquantes sur Vercel : <strong>{missingConfig.join(', ')}</strong>.
+              </>
+            ) : null}{' '}
+            En attendant, la connexion par jeton reste disponible : ouvrez{' '}
+            <Link href="?jeton=1">cette page avec ?jeton=1</Link>.
           </Alert>
-        </Box>
+        )}
+
+        {showToken ? (
+          <>
+            <Divider>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                Secours : jeton personnel
+              </Typography>
+            </Divider>
+
+            <TextField
+              label="Jeton d'accès GitHub"
+              placeholder="github_pat_…"
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && value.trim()) void submit();
+              }}
+              type="password"
+              fullWidth
+              autoComplete="off"
+              spellCheck={false}
+              slotProps={{ htmlInput: { 'aria-describedby': 'token-help' } }}
+              helperText="Le jeton reste dans ce navigateur. Il n'est jamais écrit dans le site ni envoyé ailleurs qu'à GitHub."
+              id="token-help"
+            />
+
+            <Box>
+              <Button
+                variant="outlined"
+                color="inherit"
+                onClick={submit}
+                disabled={!value.trim() || busy || status === 'checking'}
+                startIcon={<Iconify icon="check" size={18} />}
+              >
+                {busy || status === 'checking' ? 'Vérification…' : 'Se connecter avec ce jeton'}
+              </Button>
+            </Box>
+
+            <Box>
+              <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                Créer un jeton (2 minutes)
+              </Typography>
+              <Stack component="ol" spacing={0.75} sx={{ pl: 2.5, m: 0, color: 'text.secondary' }}>
+                <Typography component="li" variant="body2">
+                  Ouvrez{' '}
+                  <Link href={TOKEN_URL} target="_blank" rel="noopener noreferrer">
+                    github.com → Fine-grained tokens → Generate new token
+                  </Link>
+                  .
+                </Typography>
+                <Typography component="li" variant="body2">
+                  <strong>Repository access</strong> : <em>Only select repositories</em> → <code>{REPO}</code>.
+                </Typography>
+                <Typography component="li" variant="body2">
+                  <strong>Repository permissions</strong> : <em>Contents</em> → <strong>Read and write</strong>.
+                  Laissez tout le reste sur <em>No access</em>.
+                </Typography>
+              </Stack>
+            </Box>
+          </>
+        ) : null}
       </Stack>
     </Card>
   );
