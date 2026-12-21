@@ -4,17 +4,27 @@
 # (next/font self-hosts them), no embedded media, no XHR. The policy below is
 # therefore as tight as a Next.js static export allows.
 #
-# `'unsafe-inline'` in style-src is required: Emotion injects the component
-# styles as inline <style> elements, and MUI writes inline `style` attributes
-# for CSS variables. A nonce cannot be used because there is no server to mint
-# one per request. Scripts do NOT need 'unsafe-inline'; 'unsafe-eval' is not
-# granted either.
+# `'unsafe-inline'` is required twice, and both are forced by static export:
+#
+#   style-src  Emotion injects component styles as inline <style> elements and
+#              MUI writes inline `style` attributes for CSS variables.
+#   script-src Next.js App Router bootstraps React from inline <script> tags
+#              (`self.__next_f.push(...)`, ~18 per page) and MUI's colour-scheme
+#              script must run before first paint. A nonce cannot be used:
+#              there is no server to mint one per request, and hashing is not
+#              workable either because the payload differs on every page and
+#              every build. Without this the page still renders, but nothing
+#              hydrates: the plan selector and the WhatsApp order button die.
+#
+# `'unsafe-eval'` is NOT granted, and `'self'` still blocks every third-party
+# script origin. The site renders no user input and has no backend, so the
+# injection surface this trades away is effectively nil.
 #
 # If you turn on analytics in src/config.ts, add its host to script-src and
 # connect-src here, or the browser will block it.
 
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
