@@ -16,7 +16,33 @@ import { Iconify } from '@/components/ui/Iconify';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
 import { PRODUCTS_PATH, REPO, getToken } from '@/lib/github';
 
-const PAGE_SIZE = 15;
+/**
+ * Commits read per request. The list is NOT filtered by path server-side.
+ *
+ * `GET /commits?path=content/products` looks like the right call and is not:
+ * it applies git's history simplification, the same rule as `git log -- path`.
+ * At a merge whose tree for that path matches a parent, git follows that one
+ * parent and prunes the whole other side — so a product added and deleted on a
+ * branch that was later merged vanishes from the history even though both
+ * commits are on main. That is exactly what happened to "Produit ajouté : test"
+ * and "Produit supprimé : test": their net effect on content/products was zero,
+ * the merge matched the other parent, and git dropped them. `git log
+ * --full-history` still shows them, but the REST API has no such option.
+ *
+ * So the plain commit list is read and filtered here instead, on the files each
+ * commit actually touched — which is the truth, and cannot be simplified away.
+ */
+const RAW_PAGE = 30;
+
+/** How many commit pages to scan before showing an empty page rather than hunting on. */
+const MAX_SCANS = 3;
+
+/**
+ * Commit messages written by this admin. Used only to decide whether a commit
+ * belongs in the history when its diff could not be read — signed out, where
+ * the per-commit requests are skipped, or when one of them failed.
+ */
+const PRODUCT_COMMIT = /^(Produit (ajouté|modifié|supprimé)|Image ajoutée)\s*:/;
 
 /** Field names as the edit form labels them, so the history reads like the form. */
 const LABELS: Record<string, string> = {
@@ -160,49 +186,70 @@ export function HistoryView() {
     setLoading(true);
     setError(null);
     try {
-      const commits = await api<ApiCommit[]>(
-        `https://api.github.com/repos/${REPO}/commits?path=${encodeURIComponent(PRODUCTS_PATH)}&per_page=${PAGE_SIZE}&page=${pageNumber}`,
-      );
-      if (mine !== generation.current) return;
-      if (!commits.length) {
-        setDone(true);
-        return;
-      }
+      const collected: Entry[] = [];
+      let scan = pageNumber;
+      let exhausted = false;
 
-      // Each diff is a separate request; a failed one degrades to "not loaded"
-      // rather than losing the whole page.
-      const details: (ApiDetail | null)[] = withDetails
-        ? await Promise.all(
-            commits.map((c) =>
-              api<ApiDetail>(`https://api.github.com/repos/${REPO}/commits/${c.sha}`).catch(() => null),
-            ),
-          )
-        : commits.map(() => null);
+      // A page of commits can hold no product change at all, so keep scanning
+      // rather than show an empty list with a "load more" button under it.
+      for (let i = 0; i < MAX_SCANS && !collected.length; i += 1, scan += 1) {
+        const commits = await api<ApiCommit[]>(
+          `https://api.github.com/repos/${REPO}/commits?per_page=${RAW_PAGE}&page=${scan}`,
+        );
+        if (mine !== generation.current) return;
 
-      const mapped: Entry[] = commits.map((c, i) => {
-        const detail = details[i];
-        return {
-          sha: c.sha,
-          subject: c.commit.message.split('\n')[0],
-          author: c.author?.login || c.commit.author.name || 'inconnu',
-          date: c.commit.author.date,
-          url: c.html_url,
-          files: detail
-            ? (detail.files ?? [])
-                .filter((f) => f.filename.startsWith(`${PRODUCTS_PATH}/`))
-                .map((f) => ({
+        if (!commits.length) {
+          exhausted = true;
+          break;
+        }
+
+        // Each diff is a separate request; a failed one degrades to "not
+        // loaded" rather than losing the whole page.
+        const details: (ApiDetail | null)[] = withDetails
+          ? await Promise.all(
+              commits.map((c) =>
+                api<ApiDetail>(`https://api.github.com/repos/${REPO}/commits/${c.sha}`).catch(() => null),
+              ),
+            )
+          : commits.map(() => null);
+        if (mine !== generation.current) return;
+
+        commits.forEach((c, index) => {
+          const detail = details[index];
+          const subject = c.commit.message.split('\n')[0];
+          const touched = (detail?.files ?? []).filter((f) => f.filename.startsWith(`${PRODUCTS_PATH}/`));
+
+          // With the diff in hand the files decide; without it, the commit
+          // message is the only signal there is.
+          const keep = detail ? touched.length > 0 : PRODUCT_COMMIT.test(subject);
+          if (!keep) return;
+
+          collected.push({
+            sha: c.sha,
+            subject,
+            author: c.author?.login || c.commit.author.name || 'inconnu',
+            date: c.commit.author.date,
+            url: c.html_url,
+            files: detail
+              ? touched.map((f) => ({
                   product: f.filename.replace(`${PRODUCTS_PATH}/`, '').replace(/\.json$/, ''),
                   status: f.status,
                   changes: fieldChanges(f.patch),
                 }))
-            : null,
-        };
-      });
+              : null,
+          });
+        });
+
+        if (commits.length < RAW_PAGE) {
+          exhausted = true;
+          break;
+        }
+      }
 
       if (mine !== generation.current) return;
-      setEntries((prev) => (pageNumber === 1 ? mapped : [...prev, ...mapped]));
-      setPage(pageNumber + 1);
-      if (commits.length < PAGE_SIZE) setDone(true);
+      setEntries((prev) => (pageNumber === 1 ? collected : [...prev, ...collected]));
+      setPage(scan);
+      if (exhausted) setDone(true);
     } catch (err) {
       if (mine !== generation.current) return;
       setError(err instanceof Error ? err.message : "L'historique n'a pas pu être lu.");
