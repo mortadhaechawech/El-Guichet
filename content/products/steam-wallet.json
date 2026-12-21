@@ -10,7 +10,6 @@
   "icon": "gamepad",
   "accentColor": "#1B2838",
   "image": "",
-  "priceTodo": true,
   "activationMethod": "gift-card-code",
   "deliveryTime": {
     "fr": "Sous 1 heure",

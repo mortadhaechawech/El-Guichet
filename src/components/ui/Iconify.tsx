@@ -41,9 +41,38 @@ const PATHS: Record<string, string> = {
   mail: 'M3 7a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 7v.33l-9 4.95-9-4.95V7Zm0 2.62 8.52 4.69a1 1 0 0 0 .96 0L21 9.62V17a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V9.62Z',
   bolt: 'M13.5 2 5 13.2a.6.6 0 0 0 .48.96h4.3L10 22l8.5-11.2a.6.6 0 0 0-.48-.96h-4.3L13.5 2Z',
   refresh: 'M12 4.5a7.5 7.5 0 0 1 6.9 4.56l1.6-1.6A.75.75 0 0 1 21.75 8v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.53-1.28l1.6-1.6A5.5 5.5 0 1 0 17.3 15a1 1 0 1 1 1.76.95A7.5 7.5 0 1 1 12 4.5Z',
+
+  // --- admin only -------------------------------------------------------
+  // Same 24×24 grid and the same even-odd single-path rule as above, so the
+  // admin and the storefront share one icon language.
+  grid: 'M3.5 3.5h7v7h-7v-7Zm10 0h7v7h-7v-7Zm-10 10h7v7h-7v-7Zm10 0h7v7h-7v-7Z',
+  chart: 'M3 20.5h18v1.5H3v-1.5ZM4.5 12h3v7h-3v-7Zm6-7h3v14h-3V5Zm6 4h3v10h-3V9Z',
+  history:
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm-.9 2.4h1.8v4.9l3.2 1.9-.9 1.6-4.1-2.5V7.4Z',
+  plus: 'M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z',
+  trash:
+    'M9.6 2.5h4.8l.9 1.8H20v2H4v-2h4.7l.9-1.8ZM5.6 8h12.8l-.95 11.9A2.5 2.5 0 0 1 14.96 22H9.04a2.5 2.5 0 0 1-2.49-2.1L5.6 8Zm2.17 2 .77 9.7c.02.2.18.3.38.3h.78V10h-1.93Zm3.43 0v10h1.6V10h-1.6Zm3.1 0v10h.78c.2 0 .36-.1.38-.3l.77-9.7h-1.93Z',
+  pencil:
+    'M20.7 5.63 18.37 3.3a1.05 1.05 0 0 0-1.48 0l-1.77 1.77 3.81 3.81 1.77-1.77a1.05 1.05 0 0 0 0-1.48ZM3 17.19V21h3.81L17.75 10.06 13.94 6.25 3 17.19Zm2 .83 8.94-8.94 1.18 1.18L6.18 19.2H5v-1.18Z',
+  eye: 'M12 5c5.1 0 9.2 4.4 9.2 7s-4.1 7-9.2 7-9.2-4.4-9.2-7S6.9 5 12 5Zm0 2c-3.6 0-7.2 3.3-7.2 5s3.6 5 7.2 5 7.2-3.3 7.2-5S15.6 7 12 7Zm0 1.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4Z',
+  upload: 'M12 2.6l5.3 5.3-1.42 1.42L13 6.84V15h-2V6.84L8.12 9.32 6.7 7.9 12 2.6ZM4 17h16v4.5H4V17Zm2 2v.5h12V19H6Z',
+  image:
+    'M3 5h18v14H3V5Zm2 2v10h14V7H5Zm1.6 8.5 3.1-4.1 2.1 2.6 2.7-3.2 3 4.7H6.6ZM8.1 8.4a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z',
+  signOut:
+    'M10.5 3H19a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-8.5v-2H19V5h-8.5V3ZM7.9 7.3l1.42 1.4L7.33 10.7H15v2H7.33l1.99 2-1.42 1.4L3.5 11.7 7.9 7.3Z',
+  warning: 'M12 2.4 22.3 20.4H1.7L12 2.4Zm0 4.03L5.14 18.4h13.72L12 6.43ZM11 9.5h2v5.1h-2V9.5Zm0 6.1h2v2h-2v-2Z',
+  info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-1 2.9h2v2.2h-2V6.9Zm0 3.7h2v6.5h-2v-6.5Z',
+  arrowLeft:
+    'M10.7 5.3a1 1 0 0 1 0 1.4L6.41 11H20a1 1 0 1 1 0 2H6.41l4.3 4.3a1 1 0 1 1-1.42 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.42 0Z',
+  external:
+    'M14 3h7v7h-2V6.41l-7.3 7.3-1.4-1.42L17.58 5H14V3ZM3 5h7v2H5v12h12v-5h2v7H3V5Z',
+  filter: 'M3 4.5h18v2.9l-6.6 6.4V20L9.6 22v-8.2L3 7.4V4.5Z',
 };
 
 export type IconName = keyof typeof PATHS | string;
+
+/** Every icon name, for the admin's icon picker. */
+export const ICON_NAMES = Object.keys(PATHS);
 
 export function Iconify({ icon, size = 24, sx }: { icon: IconName; size?: number; sx?: SxProps<Theme> }) {
   const d = PATHS[icon] ?? PATHS.tag;

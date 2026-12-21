@@ -1,0 +1,266 @@
+'use client';
+
+import NextLink from 'next/link';
+import Card from '@mui/material/Card';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
+import Divider from '@mui/material/Divider';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import Link from '@mui/material/Link';
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
+import { Iconify } from '@/components/ui/Iconify';
+import { REPO } from '@/lib/github';
+
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <Stack direction="row" spacing={2}>
+      <Box
+        aria-hidden
+        sx={{
+          flexShrink: 0,
+          width: 30,
+          height: 30,
+          borderRadius: '50%',
+          display: 'grid',
+          placeItems: 'center',
+          fontWeight: 700,
+          fontSize: 14,
+          color: 'var(--eg-accent)',
+          bgcolor: (th) => `rgba(${th.palette.primary.mainChannel} / 0.12)`,
+        }}
+      >
+        {n}
+      </Box>
+      <Box sx={{ minWidth: 0 }}>
+        <Typography variant="subtitle2" sx={{ mb: 0.25 }}>
+          {title}
+        </Typography>
+        <Typography variant="body2" component="div" sx={{ color: 'text.secondary' }}>
+          {children}
+        </Typography>
+      </Box>
+    </Stack>
+  );
+}
+
+function Chapter({ icon, title, lead, children }: { icon: string; title: string; lead?: string; children: React.ReactNode }) {
+  return (
+    <Card sx={{ p: { xs: 2.5, sm: 3 } }}>
+      <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: lead ? 0.5 : 2 }}>
+        <Box
+          aria-hidden
+          sx={{
+            width: 38,
+            height: 38,
+            borderRadius: 1.5,
+            display: 'grid',
+            placeItems: 'center',
+            color: 'var(--eg-accent)',
+            bgcolor: (th) => `rgba(${th.palette.primary.mainChannel} / 0.12)`,
+          }}
+        >
+          <Iconify icon={icon} size={20} />
+        </Box>
+        <Typography variant="h6" component="h2">
+          {title}
+        </Typography>
+      </Stack>
+      {lead ? (
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
+          {lead}
+        </Typography>
+      ) : null}
+      {children}
+    </Card>
+  );
+}
+
+const TROUBLES: [string, string][] = [
+  [
+    'Le bouton « Enregistrer » est grisé',
+    'Vous n’êtes pas connecté, ou un champ est en rouge. Les erreurs sont listées sous le bouton.',
+  ],
+  ['« Jeton refusé par GitHub »', 'Le jeton a expiré ou a été révoqué. Créez-en un nouveau et reconnectez-vous.'],
+  [
+    '« Ce jeton n’a pas le droit d’écrire »',
+    'Il manque la permission Contents : Read and write, ou le dépôt n’est pas dans la liste du jeton.',
+  ],
+  [
+    '« Limite de requêtes GitHub atteinte »',
+    'Vous lisez sans être connecté (60 requêtes par heure). Connectez-vous : la limite passe à 5 000.',
+  ],
+  [
+    'Le site n’a pas changé',
+    'Comptez une à deux minutes après l’enregistrement, le temps que Vercel remette le site en ligne. Vérifiez dans Historique que votre modification est bien là.',
+  ],
+  [
+    '« Conflit : le fichier a changé »',
+    'Le produit a été modifié ailleurs entre-temps. Revenez à la liste, rechargez, et refaites la modification.',
+  ],
+];
+
+export function AdminGuideView() {
+  return (
+    <>
+      <AdminPageHeader
+        eyebrow="Mode d'emploi"
+        title="Guide"
+        description="Tout ce qu'il faut savoir pour gérer la boutique depuis votre téléphone ou votre ordinateur."
+      />
+
+      <Stack spacing={2.5}>
+        <Chapter
+          icon="lock"
+          title="Se connecter"
+          lead="La lecture ne demande rien. Seul l'enregistrement a besoin d'un jeton GitHub, et ce jeton ne quitte jamais votre navigateur."
+        >
+          <Stack spacing={2}>
+            <Step n={1} title="Créer le jeton">
+              Sur GitHub :{' '}
+              <Link href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
+                Settings → Developer settings → Personal access tokens → Fine-grained
+              </Link>
+              .
+            </Step>
+            <Step n={2} title="Limiter sa portée">
+              <strong>Only select repositories</strong> → <code>{REPO}</code>. Puis{' '}
+              <strong>Repository permissions → Contents → Read and write</strong>. Tout le reste reste sur{' '}
+              <em>No access</em>.
+            </Step>
+            <Step n={3} title="Le coller dans l'admin">
+              Générez, copiez, et collez-le dans l&apos;encadré « Se connecter » de la page{' '}
+              <Link component={NextLink} href="/admin/produits/">
+                Produits
+              </Link>
+              .
+            </Step>
+          </Stack>
+          <Alert severity="info" icon={<Iconify icon="info" size={20} />} sx={{ mt: 2.5 }}>
+            Le jeton est enregistré dans ce navigateur uniquement. Sur un appareil partagé, déconnectez-vous en
+            partant : le bouton est dans l&apos;encadré de connexion.
+          </Alert>
+        </Chapter>
+
+        <Chapter icon="plus" title="Ajouter un produit">
+          <Stack spacing={2}>
+            <Step n={1} title="Ouvrir le formulaire">
+              <Link component={NextLink} href="/admin/produits/">
+                Produits
+              </Link>{' '}
+              → <strong>Ajouter un produit</strong>.
+            </Step>
+            <Step n={2} title="Remplir l'essentiel">
+              Nom, catégorie, description française, délai de livraison, et au moins une formule avec son prix.
+              L&apos;identifiant d&apos;URL se remplit tout seul à partir du nom.
+            </Step>
+            <Step n={3} title="Regarder l'aperçu">
+              La carte affichée à droite (en dessous sur téléphone) est exactement celle qui apparaîtra dans la
+              boutique.
+            </Step>
+            <Step n={4} title="Enregistrer">
+              Le produit est créé sur GitHub et le site se remet en ligne seul. Comptez une à deux minutes.
+            </Step>
+          </Stack>
+          <Alert severity="warning" icon={<Iconify icon="warning" size={20} />} sx={{ mt: 2.5 }}>
+            Rappel des règles de la boutique : uniquement des abonnements personnels activés sur le compte du client, et
+            des cartes cadeaux officielles. Jamais de comptes partagés, d&apos;IPTV ni de clés de licence. N&apos;utilisez
+            que des images dont vous avez le droit.
+          </Alert>
+        </Chapter>
+
+        <Chapter icon="cash" title="Changer un prix">
+          <Stack spacing={2}>
+            <Step n={1} title="Trouver le produit">
+              Dans <strong>Produits</strong>, tapez son nom dans la recherche, puis <strong>Modifier</strong>.
+            </Step>
+            <Step n={2} title="Modifier la formule">
+              Section <strong>Formules et prix</strong>. Changez le prix. Pour afficher une promotion, mettez
+              l&apos;ancien prix dans « Ancien prix » : il sera barré et le pourcentage calculé tout seul.
+            </Step>
+            <Step n={3} title="Enregistrer">
+              Un prix à <code>0</code> ne veut pas dire « gratuit » : la fiche affiche « Prix à confirmer » et reste
+              commandable par WhatsApp.
+            </Step>
+          </Stack>
+        </Chapter>
+
+        <Chapter
+          icon="eye"
+          title="Masquer plutôt que supprimer"
+          lead="Masquer retire le produit du site mais garde la fiche ici, prête à revenir. Supprimer efface le fichier."
+        >
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Pour une rupture temporaire, utilisez plutôt l&apos;interrupteur <strong>En stock</strong> : la fiche reste
+            en ligne avec une mention claire, et le client peut toujours vous écrire. Même supprimé, un produit reste
+            dans l&apos;historique GitHub et peut être retrouvé.
+          </Typography>
+        </Chapter>
+
+        <Chapter icon="chart" title="Lire les statistiques">
+          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
+            <Link component={NextLink} href="/admin/stats/">
+              Statistiques
+            </Link>{' '}
+            affiche le tableau de bord Umami directement. L&apos;onglet qui compte est <strong>Events</strong> : chaque
+            clic sur « Commander sur WhatsApp » y est enregistré avec le produit, la formule et le prix.
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Comparez les pages vues d&apos;une fiche et ses <code>commande-whatsapp</code> : c&apos;est votre taux de
+            conversion. La mesure est sans cookie, donc le site n&apos;a pas besoin de bandeau de consentement.
+          </Typography>
+        </Chapter>
+
+        <Chapter icon="history" title="Voir qui a changé quoi">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            <Link component={NextLink} href="/admin/historique/">
+              Historique
+            </Link>{' '}
+            liste chaque modification : l&apos;auteur, la date, le produit concerné et les champs qui ont bougé, avec
+            l&apos;ancienne et la nouvelle valeur. C&apos;est lu directement dans les commits du dépôt, donc rien ne peut
+            être effacé discrètement.
+          </Typography>
+        </Chapter>
+
+        <Chapter icon="warning" title="En cas de problème">
+          <TableContainer>
+            <Table size="small">
+              <TableHead>
+                <TableRow>
+                  <TableCell>Message</TableCell>
+                  <TableCell>Ce qu&apos;il faut faire</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {TROUBLES.map(([message, fix]) => (
+                  <TableRow key={message}>
+                    <TableCell sx={{ fontWeight: 600, minWidth: 180 }}>{message}</TableCell>
+                    <TableCell sx={{ color: 'text.secondary' }}>{fix}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <Divider sx={{ my: 2.5 }} />
+          <Button
+            component="a"
+            href={`https://github.com/${REPO}/tree/main/content/products`}
+            target="_blank"
+            rel="noopener noreferrer"
+            color="inherit"
+            startIcon={<Iconify icon="external" size={18} />}
+          >
+            Voir les fichiers produits sur GitHub
+          </Button>
+        </Chapter>
+      </Stack>
+    </>
+  );
+}

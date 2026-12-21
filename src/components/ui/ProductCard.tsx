@@ -51,7 +51,13 @@ export function ProductCard({ product }: { product: Product }) {
       }}
     >
       <Box sx={{ position: 'relative', p: 1.5, pb: 0 }}>
-        <ProductArt icon={product.icon} accentColor={product.accentColor} sx={{ aspectRatio: '16 / 10' }} />
+        <ProductArt
+          icon={product.icon}
+          accentColor={product.accentColor}
+          image={product.image || undefined}
+          alt={product.name}
+          sx={{ aspectRatio: '16 / 10' }}
+        />
         <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 20, insetInlineStart: 20 }}>
           {bestDiscount ? <DiscountBadge percent={bestDiscount} /> : null}
           {product.badge ? <ProductBadge badge={product.badge} label={t(`common.badges.${product.badge}`)} /> : null}

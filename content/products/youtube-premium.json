@@ -10,7 +10,6 @@
   "icon": "play",
   "accentColor": "#FF0000",
   "image": "",
-  "priceTodo": true,
   "activationMethod": "own-account",
   "deliveryTime": {
     "fr": "1 à 6 heures",

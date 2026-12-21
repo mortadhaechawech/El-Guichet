@@ -1,0 +1,270 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import NextLink from 'next/link';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
+import Skeleton from '@mui/material/Skeleton';
+import Divider from '@mui/material/Divider';
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
+import { SignInCard } from '@/components/admin/SignInCard';
+import { useCatalogue } from '@/components/admin/useCatalogue';
+import { Iconify } from '@/components/ui/Iconify';
+import { fromPrice } from '@/lib/catalog';
+import { lastCatalogueChange } from '@/lib/github';
+
+function KpiCard({
+  label,
+  value,
+  hint,
+  icon,
+  tone = 'primary',
+  href,
+  loading,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+  icon: string;
+  tone?: 'primary' | 'warning' | 'success' | 'info';
+  href?: string;
+  loading?: boolean;
+}) {
+  return (
+    <Card
+      sx={{
+        p: 2.5,
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1.5,
+        ...(href
+          ? {
+              textDecoration: 'none',
+              color: 'inherit',
+              transition: (th) => th.transitions.create(['box-shadow', 'transform'], { duration: 200 }),
+              '&:hover': { boxShadow: (th) => th.customShadows.z20, transform: 'translateY(-3px)' },
+              '@media (prefers-reduced-motion: reduce)': { '&:hover': { transform: 'none' } },
+            }
+          : {}),
+      }}
+      {...(href ? { component: NextLink, href } : {})}
+    >
+      <Stack direction="row" alignItems="center" justifyContent="space-between">
+        <Typography variant="overline" sx={{ color: 'text.secondary' }}>
+          {label}
+        </Typography>
+        <Box
+          aria-hidden
+          sx={{
+            width: 38,
+            height: 38,
+            borderRadius: 1.5,
+            display: 'grid',
+            placeItems: 'center',
+            color: `${tone}.main`,
+            bgcolor: (th) => `rgba(${th.palette[tone].mainChannel} / 0.14)`,
+          }}
+        >
+          <Iconify icon={icon} size={20} />
+        </Box>
+      </Stack>
+      {loading ? (
+        <Skeleton variant="text" width={90} height={44} />
+      ) : (
+        <Typography variant="h3" sx={{ fontSize: 32, lineHeight: 1.2 }}>
+          {value}
+        </Typography>
+      )}
+      {hint ? (
+        <Typography variant="caption" sx={{ color: 'text.secondary', mt: 'auto' }}>
+          {hint}
+        </Typography>
+      ) : null}
+    </Card>
+  );
+}
+
+export function DashboardView() {
+  const { items, loading, source, notice, reload } = useCatalogue();
+  const [lastChange, setLastChange] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    lastCatalogueChange()
+      .then((date) => {
+        if (!cancelled) setLastChange(date);
+      })
+      .catch(() => {
+        /* the dashboard simply shows a dash */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const total = items.length;
+  const hidden = items.filter((i) => i.product.hidden).length;
+  const noPrice = items.filter((i) => fromPrice(i.product) === null).length;
+  const outOfStock = items.filter((i) => !i.product.inStock).length;
+
+  const lastChangeLabel = lastChange
+    ? new Date(lastChange).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '—';
+  const lastChangeHint = lastChange
+    ? new Date(lastChange).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+    : 'Aucune modification lue';
+
+  return (
+    <>
+      <AdminPageHeader
+        eyebrow="Administration"
+        title="Tableau de bord"
+        description="L'état du catalogue en un coup d'œil. Chaque enregistrement crée un commit sur GitHub et déclenche une nouvelle mise en ligne."
+        action={
+          <Button
+            component={NextLink}
+            href="/admin/produits/"
+            variant="contained"
+            startIcon={<Iconify icon="plus" size={18} />}
+            fullWidth
+          >
+            Gérer les produits
+          </Button>
+        }
+      />
+
+      {notice ? (
+        <Alert
+          severity={notice.severity}
+          sx={{ mb: 3 }}
+          action={
+            <Button color="inherit" size="small" onClick={reload} startIcon={<Iconify icon="refresh" size={16} />}>
+              Réessayer
+            </Button>
+          }
+        >
+          {notice.message}
+        </Alert>
+      ) : null}
+
+      <Box
+        sx={{
+          display: 'grid',
+          gap: 2,
+          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
+          mb: 3,
+        }}
+      >
+        <KpiCard
+          label="Produits"
+          value={String(total)}
+          hint={source === 'github' ? 'Lus en direct depuis GitHub' : 'Dernière version publiée'}
+          icon="tag"
+          loading={loading}
+          href="/admin/produits/"
+        />
+        <KpiCard
+          label="Masqués"
+          value={String(hidden)}
+          hint={hidden ? 'Absents du site tant qu’ils sont masqués' : 'Tous les produits sont visibles'}
+          icon="eye"
+          tone="info"
+          loading={loading}
+          href="/admin/produits/?v=hidden"
+        />
+        <KpiCard
+          label="Sans prix"
+          value={String(noPrice)}
+          hint={noPrice ? 'Affichent « Prix à confirmer »' : 'Tous les produits ont un prix'}
+          icon="warning"
+          tone="warning"
+          loading={loading}
+          href="/admin/produits/?v=noprice"
+        />
+        <KpiCard
+          label="Dernière modification"
+          value={lastChangeLabel}
+          hint={lastChangeHint}
+          icon="history"
+          tone="success"
+          href="/admin/historique/"
+        />
+      </Box>
+
+      <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+        <SignInCard />
+
+        <Stack spacing={2}>
+          <Card sx={{ p: { xs: 2.5, sm: 3 } }}>
+            <Typography variant="h6" component="h2" sx={{ mb: 0.5 }}>
+              Raccourcis
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
+              Les trois choses que vous ferez le plus souvent.
+            </Typography>
+            <Stack spacing={1}>
+              <Button
+                component={NextLink}
+                href="/admin/produits/?nouveau=1"
+                color="inherit"
+                startIcon={<Iconify icon="plus" size={18} />}
+                endIcon={<Iconify icon="arrowRight" size={16} />}
+                sx={{ justifyContent: 'flex-start', height: 48, px: 2, '& .MuiButton-endIcon': { ml: 'auto' } }}
+              >
+                Ajouter un produit
+              </Button>
+              <Button
+                component={NextLink}
+                href="/admin/stats/"
+                color="inherit"
+                startIcon={<Iconify icon="chart" size={18} />}
+                endIcon={<Iconify icon="arrowRight" size={16} />}
+                sx={{ justifyContent: 'flex-start', height: 48, px: 2, '& .MuiButton-endIcon': { ml: 'auto' } }}
+              >
+                Voir les statistiques
+              </Button>
+              <Button
+                component={NextLink}
+                href="/admin/historique/"
+                color="inherit"
+                startIcon={<Iconify icon="history" size={18} />}
+                endIcon={<Iconify icon="arrowRight" size={16} />}
+                sx={{ justifyContent: 'flex-start', height: 48, px: 2, '& .MuiButton-endIcon': { ml: 'auto' } }}
+              >
+                Qui a changé quoi
+              </Button>
+            </Stack>
+          </Card>
+
+          <Card sx={{ p: { xs: 2.5, sm: 3 } }}>
+            <Typography variant="h6" component="h2" sx={{ mb: 0.5 }}>
+              État du catalogue
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
+              Ce que les visiteurs voient en ce moment.
+            </Typography>
+            <Stack divider={<Divider flexItem />} spacing={1.25}>
+              {[
+                { label: 'Visibles sur le site', value: total - hidden },
+                { label: 'En rupture de stock', value: outOfStock },
+                { label: 'Sans prix publié', value: noPrice },
+              ].map((row) => (
+                <Stack key={row.label} direction="row" justifyContent="space-between" alignItems="center" sx={{ pt: 0.5 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {row.label}
+                  </Typography>
+                  <Typography variant="subtitle2">{loading ? '…' : row.value}</Typography>
+                </Stack>
+              ))}
+            </Stack>
+          </Card>
+        </Stack>
+      </Box>
+    </>
+  );
+}

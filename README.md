@@ -313,26 +313,58 @@ Made by Mortadha Echawech · KovaBrain
 
 ---
 
+
 ## The admin area
 
 **https://elguichet.vercel.app/admin/** — no server, no database, no paid
-service. [Sveltia CMS](https://sveltiacms.app) writes straight to this repo
-from the browser; Vercel redeploys on every commit.
+service, and no third-party CMS. It is part of this Next.js app: the same
+theme, the same components, the same `ProductCard`, built into the static
+export like every other page. Writes go straight to this repo through the
+GitHub contents API from the browser, and Vercel redeploys on every commit.
 
-The owner-facing walkthrough, in French, is [GUIDE-ADMIN.md](GUIDE-ADMIN.md).
+The owner-facing walkthrough, in French, is [GUIDE-ADMIN.md](GUIDE-ADMIN.md),
+and the same guide is rendered inside the app at `/admin/guide/`.
 This section is the technical side.
 
 | Path | What it is |
 | --- | --- |
-| `/admin/` | Landing page and sign-in instructions |
-| `/admin/produits/` | Sveltia CMS over `content/products/*.json` |
+| `/admin/` | Dashboard: KPI cards (products, hidden, without a price, last change), sign-in, shortcuts |
+| `/admin/produits/` | Product list and the create/edit form, with a live storefront preview |
 | `/admin/stats/` | Umami dashboard, embedded from the read-only share link hardcoded in the page |
 | `/admin/historique/` | Commits that touched `content/products`, diffed field by field |
+| `/admin/guide/` | The French guide, in the app |
+
+### How it is wired
+
+`src/app/(admin)/admin/` is a **third root layout**, next to `(fr)` and
+`(intl)/[locale]`. It renders its own `<html lang="fr">`, so the admin gets the
+theme and the light/dark toggle but **not** the public header, footer,
+language switcher, Umami tracker or `Organization` JSON-LD.
+
+| File | Role |
+| --- | --- |
+| `src/lib/github.ts` | The whole backend: token storage, `listProducts`, `saveProduct`, `deleteProduct`, `uploadImage`, `lastCatalogueChange`, and French error messages for 401/403/404/409/422 |
+| `src/components/admin/AdminAuth.tsx` | Sign-in context — `checking` / `anonymous` / `signed-in` / `rejected`, plus `canWrite` |
+| `src/components/admin/AdminLayout.tsx` | Sidebar (permanent from `md`, drawer below), top bar with the logo and the `ADMIN` chip |
+| `src/components/admin/useCatalogue.ts` | Loads the catalogue from GitHub when signed in, from the bundled snapshot when not |
+| `src/components/admin/productForm.ts` | Draft model, `slugify`, blocking `validate()`, non-blocking `hints()` |
+| `src/components/admin/ProductList.tsx` | Search, category filter, visibility filter |
+| `src/components/admin/ProductEditor.tsx` | The form, the image upload, and the live `<ProductCard>` preview |
+
+`/admin/produits/` is **one route**, not a dynamic `[slug]` one. In a static
+export a freshly created product would have no page until the next deploy, so
+the list and the form are modes of the same page, deep-linked with
+`?p=<slug>`, `?nouveau=1` and `?v=<filter>` through `history.replaceState`.
+
+`serialize()` in `src/lib/github.ts` writes a **fixed key order**, so a save
+produces a diff with only the lines you actually changed — which is what keeps
+`/admin/historique/` readable. Verified: loading all 20 products and saving
+them back with no edit is byte-identical, 20 out of 20.
 
 ### The catalogue is generated
 
 `content/products/<slug>.json` is the source of truth — one file per product,
-so each CMS save is one commit with one product's name in it.
+so each save is one commit with one product's name in it.
 
 `src/data/products.json` is **generated** from that folder by
 `scripts/build-catalog.mjs` and is gitignored. It exists because the catalogue
@@ -343,15 +375,39 @@ there before anything reads it. Run it by hand with `npm run catalog`.
 The script also validates: a missing required field, an empty `plans` array or
 a duplicate slug fails the build rather than shipping a broken page.
 
+`priceTodo` is **derived** by that script from the plans, so it is not stored
+in the source files. It used to be, which made every admin save produce a
+spurious deletion line in the diff.
+
+### Images
+
+`/admin/produits/` uploads to `public/uploads/<slug>-<timestamp>.<ext>`,
+PNG / JPEG / WebP only, 2 MB max. SVG is refused on purpose: an SVG can carry
+script. `ProductArt` renders `product.image` when it is set, on the same
+tinted wash it uses for the icon, and falls back to the icon when it is empty —
+so an upload shows on the storefront card and the product page.
+
+The upload lands in the repo, so it is only visible on the live site after the
+redeploy. Until then the editor shows it from a local `blob:` URL, which is why
+the admin CSP allows `blob:` in `img-src`.
+
 ### Sign-in
 
-GitHub fine-grained personal access token, pasted into the CMS and kept in the
-browser's local storage. Scope: **Contents: Read and write** on this repository
-only. No OAuth app, no auth server, no secret in the bundle.
+GitHub fine-grained personal access token, pasted into the admin and kept in
+the browser's local storage under `elguichet.admin.token`. Scope:
+**Contents: Read and write** on this repository only. No OAuth app, no auth
+server, no secret in the bundle.
 
-Anyone can *open* `/admin/` — it is a static page. Nobody can *save* without a
-token that has write access to the repo, which is exactly the GitHub permission
-model. There is nothing secret in the admin pages to protect.
+Anyone can *open* `/admin/` — it is a static page, and signed out it shows the
+catalogue from the bundled snapshot, read-only. Nobody can *save* without a
+token that has write access to the repo, which is exactly the GitHub
+permission model. There is nothing secret in the admin pages to protect.
+
+Signed out, the admin deliberately makes **no** per-product GitHub calls:
+GitHub allows 60 unauthenticated requests an hour per IP, and a 21-request
+catalogue load would spend that in three refreshes. `/admin/historique/`
+likewise fetches the commit list but not the per-commit diffs until you sign
+in.
 
 ### Analytics
 
@@ -379,26 +435,46 @@ costs 4 of the 100,000.
 
 ### Content-Security-Policy
 
-`/admin` has its own policy; the public pages are unchanged except for the
-analytics host. Set in `vercel.json` (authoritative) and mirrored in
-`public/_headers` for Netlify. The two policies never overlap — a negative
-lookahead in the Vercel `source` keeps exactly one CSP on every response,
-because a browser intersects two CSP headers and the strict one would break
-the CMS.
+`/admin` has its own policy; the public pages carry the stricter one. Set in
+`vercel.json` (authoritative) and mirrored in `public/_headers` for Netlify.
+The two never overlap — a negative lookahead in the public `source`
+(`/:path((?!admin$|admin/).*)`) keeps exactly one CSP on every response,
+because a browser intersects two CSP headers and the stricter one wins.
 
-| Directive | Public pages | `/admin` only |
-| --- | --- | --- |
-| `script-src` | `+ https://cloud.umami.is` (tracker file) | `+ https://unpkg.com` (the CMS bundle), and **no** `'unsafe-inline'` |
-| `connect-src` | `+ https://gateway.umami.is` | `+ api.github.com`, `*.githubusercontent.com`, `unpkg.com`, `cdn.jsdelivr.net`, `www.githubstatus.com`, `blob:`, `data:` |
-| `img-src` | unchanged | `+ blob:`, `https://*.githubusercontent.com` |
-| `font-src` | unchanged | `+ https://cdn.jsdelivr.net` (the CMS's own fonts) |
-| `frame-src` | `'none'` | `blob:`, `https://cloud.umami.is` (the stats dashboard) |
-| `media-src`, `worker-src`, `manifest-src` | unchanged | `+ blob:` |
+Three blocks are needed, not two: `/admin` and `/admin/(.*)` are separate
+sources because a path-to-regexp `source` of `/admin/:path*` does **not** match
+a trailing slash, and this site serves every URL with one — which once left the
+live `/admin/` with no CSP and no `X-Robots-Tag` at all.
 
-`'unsafe-eval'` is granted nowhere. The admin pages carry no inline script at
-all — every one is a file served from this origin — so `/admin` is in fact
-*stricter* than the public pages on `script-src`.
+Starting from the public policy, the admin relaxes exactly four things:
 
-`/admin/*` is also sent `X-Robots-Tag: noindex, nofollow, noarchive`, carries a
-`noindex` meta tag, is `Disallow`ed in `robots.txt`, and is absent from
-`sitemap.xml` (it is static output, not a Next route, so it was never in it).
+| Directive | Public pages | `/admin` | Why |
+| --- | --- | --- | --- |
+| `script-src` | `'self' 'unsafe-inline' https://cloud.umami.is` | `'self' 'unsafe-inline'` | **Tighter**: the tracker is not loaded in the admin |
+| `connect-src` | `'self' https://gateway.umami.is` | `'self' https://api.github.com` | Reads and writes the repo |
+| `img-src` | `'self' data:` | `'self' data: blob:` | Previewing an upload before the redeploy |
+| `frame-src` | `'none'` | `https://cloud.umami.is` | The embedded stats dashboard |
+
+Everything else is byte-identical: `default-src 'self'`, `base-uri 'self'`,
+`object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`,
+`style-src 'self' 'unsafe-inline'`, `font-src 'self'`, `manifest-src 'self'`,
+`media-src 'none'`, `worker-src 'self'`, `upgrade-insecure-requests`.
+`'unsafe-eval'` is granted nowhere.
+
+`'unsafe-inline'` in `script-src` is not optional: Next.js streams its
+hydration payload through inline `<script>` tags, around eighteen per page.
+Without it the whole site — public pages included — renders and then does
+nothing.
+
+The previous Sveltia-based admin needed `unpkg.com` (the CMS bundle),
+`cdn.jsdelivr.net` (its fonts), `raw.githubusercontent.com`,
+`*.githubusercontent.com`, `www.githubstatus.com`, `blob:` and `data:` in
+`connect-src`, and `blob:` in `frame-src`, `manifest-src`, `media-src` and
+`worker-src`. **All of that is gone** — the admin is first-party code now, so
+the only third-party origins left are `api.github.com` and the stats iframe.
+
+`/admin` and `/admin/*` are also sent `X-Robots-Tag: noindex, nofollow,
+noarchive`, carry a `noindex, nofollow, nocache` meta tag from the route
+group's `metadata.robots`, are `Disallow`ed in `robots.txt`, and are absent
+from `sitemap.xml` (it enumerates explicit public paths, so they were never
+in it).

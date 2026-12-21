@@ -10,11 +10,20 @@ import { route, type Locale } from '@/i18n';
  * TODO: swap for the real mark once the owner supplies one — keep the same
  * height so the header does not shift.
  */
-export function Logo({ locale, sx }: { locale: Locale; sx?: SxProps<Theme> }) {
+export function Logo({
+  locale,
+  href,
+  sx,
+}: {
+  locale: Locale;
+  /** Where the wordmark points. Defaults to the home page; the admin sends it to /admin. */
+  href?: string;
+  sx?: SxProps<Theme>;
+}) {
   return (
     <Box
       component={Link}
-      href={route(locale, 'home')}
+      href={href ?? route(locale, 'home')}
       aria-label="elGuichet"
       // Latin wordmark: pinned to LTR so Arabic pages do not reorder it.
       dir="ltr"

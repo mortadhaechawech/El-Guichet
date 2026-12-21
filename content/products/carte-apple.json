@@ -10,7 +10,6 @@
   "icon": "gift",
   "accentColor": "#1C252E",
   "image": "",
-  "priceTodo": true,
   "activationMethod": "gift-card-code",
   "deliveryTime": {
     "fr": "Sous 1 heure",

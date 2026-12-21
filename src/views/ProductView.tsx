@@ -94,6 +94,8 @@ export function ProductView({ product }: { product: Product }) {
               <ProductArt
                 icon={product.icon}
                 accentColor={product.accentColor}
+                image={product.image || undefined}
+                alt={product.name}
                 size="lg"
                 sx={{ aspectRatio: '16 / 7', borderRadius: 3 }}
               />

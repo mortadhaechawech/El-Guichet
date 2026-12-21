@@ -50,24 +50,24 @@
   Cache-Control: public, max-age=86400
 
 # ---------------------------------------------------------------------------
-# /admin — Sveltia CMS. Everything added here is required by the CMS and is
-# scoped to this path only; the public pages keep the policy above.
+# /admin — the back office, built with the same Next.js app as the storefront.
+# It loads nothing from a third-party host, so this policy is the public one
+# minus the analytics hosts, plus exactly three things:
 #
-#   script-src   https://unpkg.com         the CMS bundle
-#   font-src     https://cdn.jsdelivr.net  the CMS's own fonts (Fontsource)
-#   connect-src  api.github.com, *.githubusercontent.com   reading and committing
-#                www.githubstatus.com      the CMS's GitHub-outage check
-#   img-src      blob: data:               image previews before upload
-#   frame-src    https://cloud.umami.is    the embedded statistics dashboard
+#   connect-src  https://api.github.com   reading and committing product files
+#   img-src      blob:                    an uploaded picture, shown before the
+#                                         site has redeployed with it
+#   frame-src    https://cloud.umami.is   the embedded statistics dashboard
 #
-# `unsafe-eval` is NOT granted here, and neither is `unsafe-inline` for scripts:
-# every admin script is a file served from this origin.
+# `unsafe-inline` for scripts is the same concession the public pages make, for
+# the same reason: Next.js streams its payload through inline <script> tags.
+# `unsafe-eval` is NOT granted anywhere.
 /admin
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://*.githubusercontent.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' blob: data: https://unpkg.com https://cdn.jsdelivr.net https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com https://www.githubstatus.com; manifest-src 'self' blob:; media-src blob:; worker-src 'self' blob:; frame-src blob: https://cloud.umami.is; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src https://cloud.umami.is; upgrade-insecure-requests
   X-Robots-Tag: noindex, nofollow, noarchive
 
 /admin/*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://*.githubusercontent.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' blob: data: https://unpkg.com https://cdn.jsdelivr.net https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com https://www.githubstatus.com; manifest-src 'self' blob:; media-src blob:; worker-src 'self' blob:; frame-src blob: https://cloud.umami.is; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src https://cloud.umami.is; upgrade-insecure-requests
   X-Robots-Tag: noindex, nofollow, noarchive
 
 /uploads/*

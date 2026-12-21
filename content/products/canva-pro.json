@@ -10,7 +10,6 @@
   "icon": "palette",
   "accentColor": "#00C4CC",
   "image": "",
-  "priceTodo": true,
   "activationMethod": "own-account",
   "deliveryTime": {
     "fr": "1 à 6 heures",

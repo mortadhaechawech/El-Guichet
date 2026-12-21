@@ -1,0 +1,334 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import Card from '@mui/material/Card';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
+import Chip from '@mui/material/Chip';
+import Link from '@mui/material/Link';
+import Skeleton from '@mui/material/Skeleton';
+import Divider from '@mui/material/Divider';
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
+import { Iconify } from '@/components/ui/Iconify';
+import { useAdminAuth } from '@/components/admin/AdminAuth';
+import { PRODUCTS_PATH, REPO, getToken } from '@/lib/github';
+
+const PAGE_SIZE = 15;
+
+/** Field names as the edit form labels them, so the history reads like the form. */
+const LABELS: Record<string, string> = {
+  name: 'nom',
+  slug: 'identifiant d’URL',
+  category: 'catégorie',
+  order: 'ordre d’affichage',
+  hidden: 'masqué',
+  inStock: 'en stock',
+  featured: 'mis en avant',
+  badge: 'badge',
+  icon: 'icône',
+  accentColor: 'couleur d’accent',
+  image: 'image',
+  activationMethod: 'méthode d’activation',
+  durationMonths: 'durée (mois)',
+  priceTND: 'prix (DT)',
+  oldPriceTND: 'ancien prix (DT)',
+  fr: 'texte français',
+  ar: 'texte arabe',
+  en: 'texte anglais',
+};
+
+type Change = { key: string; from?: string; to?: string };
+type FileChange = { product: string; status: string; changes: Change[] };
+type Entry = {
+  sha: string;
+  subject: string;
+  author: string;
+  date: string;
+  url: string;
+  files: FileChange[] | null;
+};
+
+type ApiCommit = {
+  sha: string;
+  html_url: string;
+  commit: { message: string; author: { name: string; date: string } };
+  author: { login: string } | null;
+};
+type ApiDetail = { files?: { filename: string; status: string; patch?: string }[] };
+
+/**
+ * Pull `"key": value` pairs out of the removed and added lines of a unified
+ * diff over pretty-printed JSON, then pair them by key. A key on one side only
+ * reads as an addition or a removal.
+ */
+function fieldChanges(patch: string | undefined): Change[] {
+  if (!patch) return [];
+  const removed: Record<string, string> = {};
+  const added: Record<string, string> = {};
+  const order: string[] = [];
+
+  for (const line of patch.split('\n')) {
+    if (line.startsWith('+++') || line.startsWith('---')) continue;
+    const sign = line[0];
+    if (sign !== '+' && sign !== '-') continue;
+    const m = line.slice(1).match(/^\s*"([^"]+)"\s*:\s*(.+?),?\s*$/);
+    if (!m) continue;
+    const [, key, value] = m;
+    if (!order.includes(key)) order.push(key);
+    (sign === '+' ? added : removed)[key] = value;
+  }
+
+  return order.map((key) => ({ key, from: removed[key], to: added[key] })).filter((c) => c.from !== c.to);
+}
+
+async function api<T>(url: string): Promise<T> {
+  const token = getToken();
+  const res = await fetch(url, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+  if (!res.ok) throw new Error(`GitHub a répondu ${res.status}`);
+  return (await res.json()) as T;
+}
+
+function ChangeLine({ change }: { change: Change }) {
+  const label = LABELS[change.key] ?? change.key;
+  const chip = (
+    <Box component="code" sx={{ fontSize: 12.5, px: 0.75, py: 0.25, borderRadius: 0.75, bgcolor: 'action.hover' }}>
+      {label}
+    </Box>
+  );
+  const from = (
+    <Box component="span" sx={{ color: 'text.disabled', textDecoration: 'line-through' }}>
+      {change.from}
+    </Box>
+  );
+  const to = (
+    <Box component="span" sx={{ color: 'success.dark', fontWeight: 600 }}>
+      {change.to}
+    </Box>
+  );
+
+  return (
+    <Typography component="li" variant="body2" sx={{ color: 'text.secondary', wordBreak: 'break-word' }}>
+      {chip}{' '}
+      {change.from === undefined ? (
+        <>ajouté : {to}</>
+      ) : change.to === undefined ? (
+        <>retiré (était {from})</>
+      ) : (
+        <>
+          : {from} → {to}
+        </>
+      )}
+    </Typography>
+  );
+}
+
+export function HistoryView() {
+  const { status } = useAdminAuth();
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  // Expanding diffs costs one request per commit. Signed out, GitHub allows 60
+  // an hour in total, so the list of commits is fetched and the diffs are not:
+  // better a readable list than a page of rate-limit errors.
+  const withDetails = status === 'signed-in';
+
+  const load = useCallback(async (pageNumber: number) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const commits = await api<ApiCommit[]>(
+        `https://api.github.com/repos/${REPO}/commits?path=${encodeURIComponent(PRODUCTS_PATH)}&per_page=${PAGE_SIZE}&page=${pageNumber}`,
+      );
+      if (!commits.length) {
+        setDone(true);
+        return;
+      }
+
+      // Each diff is a separate request; a failed one degrades to "not loaded"
+      // rather than losing the whole page.
+      const details: (ApiDetail | null)[] = withDetails
+        ? await Promise.all(
+            commits.map((c) =>
+              api<ApiDetail>(`https://api.github.com/repos/${REPO}/commits/${c.sha}`).catch(() => null),
+            ),
+          )
+        : commits.map(() => null);
+
+      const mapped: Entry[] = commits.map((c, i) => {
+        const detail = details[i];
+        return {
+          sha: c.sha,
+          subject: c.commit.message.split('\n')[0],
+          author: c.author?.login || c.commit.author.name || 'inconnu',
+          date: c.commit.author.date,
+          url: c.html_url,
+          files: detail
+            ? (detail.files ?? [])
+                .filter((f) => f.filename.startsWith(`${PRODUCTS_PATH}/`))
+                .map((f) => ({
+                  product: f.filename.replace(`${PRODUCTS_PATH}/`, '').replace(/\.json$/, ''),
+                  status: f.status,
+                  changes: fieldChanges(f.patch),
+                }))
+            : null,
+        };
+      });
+
+      setEntries((prev) => [...prev, ...mapped]);
+      setPage(pageNumber + 1);
+      if (commits.length < PAGE_SIZE) setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "L'historique n'a pas pu être lu.");
+    } finally {
+      setLoading(false);
+    }
+  }, [withDetails]);
+
+  // Signing in unlocks the diffs, so the list is rebuilt from scratch.
+  useEffect(() => {
+    setEntries([]);
+    setPage(1);
+    setDone(false);
+    void load(1);
+  }, [load]);
+
+  return (
+    <>
+      <AdminPageHeader
+        eyebrow="Journal"
+        title="Historique"
+        description="Qui a modifié quel produit, quand, et quels champs ont bougé. Lu directement dans les commits du dépôt — rien n'est stocké ailleurs."
+      />
+
+      {status !== 'signed-in' ? (
+        <Alert severity="info" sx={{ mb: 3 }} icon={<Iconify icon="info" size={20} />}>
+          Lecture anonyme : seule la liste des modifications est chargée. Connectez-vous dans <strong>Produits</strong>{' '}
+          pour voir le détail de chaque champ modifié — GitHub passe alors de 60 à 5 000 requêtes par heure.
+        </Alert>
+      ) : null}
+
+      {error ? (
+        <Alert
+          severity="error"
+          sx={{ mb: 3 }}
+          action={
+            <Button color="inherit" size="small" onClick={() => void load(page)}>
+              Réessayer
+            </Button>
+          }
+        >
+          {error}
+        </Alert>
+      ) : null}
+
+      <Stack spacing={2}>
+        {entries.map((entry) => (
+          <Card key={entry.sha} sx={{ p: { xs: 2, sm: 2.5 } }}>
+            <Stack
+              direction={{ xs: 'column', sm: 'row' }}
+              spacing={1}
+              alignItems={{ sm: 'flex-start' }}
+              justifyContent="space-between"
+            >
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant="subtitle1" sx={{ wordBreak: 'break-word' }}>
+                  {entry.subject}
+                </Typography>
+                <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5, flexWrap: 'wrap', gap: 0.5 }}>
+                  <Chip size="small" label={entry.author} />
+                  <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                    {new Date(entry.date).toLocaleString('fr-FR', {
+                      day: '2-digit',
+                      month: 'short',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </Typography>
+                  <Link
+                    href={entry.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="caption"
+                    sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
+                  >
+                    voir sur GitHub <Iconify icon="external" size={12} />
+                  </Link>
+                </Stack>
+              </Box>
+            </Stack>
+
+            {entry.files === null ? (
+              <Typography variant="caption" sx={{ color: 'text.disabled', display: 'block', mt: 1.5 }}>
+                {withDetails
+                  ? 'Détail non chargé (limite de requêtes GitHub atteinte).'
+                  : 'Connectez-vous pour voir le détail des champs modifiés.'}
+              </Typography>
+            ) : entry.files.length ? (
+              <Stack spacing={1.5} sx={{ mt: 2 }} divider={<Divider flexItem />}>
+                {entry.files.map((file) => (
+                  <Box key={file.product} sx={{ pt: 0.5 }}>
+                    <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.75 }}>
+                      <Typography variant="subtitle2">{file.product}</Typography>
+                      {file.status === 'added' ? <Chip size="small" color="success" label="nouveau" /> : null}
+                      {file.status === 'removed' ? <Chip size="small" color="error" label="supprimé" /> : null}
+                    </Stack>
+                    {file.changes.length ? (
+                      <Stack component="ul" spacing={0.5} sx={{ pl: 2, m: 0 }}>
+                        {file.changes.map((change, i) => (
+                          <ChangeLine key={`${change.key}-${i}`} change={change} />
+                        ))}
+                      </Stack>
+                    ) : file.status === 'modified' ? (
+                      <Typography variant="caption" sx={{ color: 'text.disabled' }}>
+                        Modification trop grande pour être détaillée ici — voir sur GitHub.
+                      </Typography>
+                    ) : null}
+                  </Box>
+                ))}
+              </Stack>
+            ) : null}
+          </Card>
+        ))}
+
+        {loading ? (
+          <Stack spacing={2}>
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} variant="rounded" height={132} />
+            ))}
+          </Stack>
+        ) : null}
+
+        {!loading && entries.length === 0 && !error ? (
+          <Card sx={{ p: 5, textAlign: 'center' }}>
+            <Box aria-hidden sx={{ color: 'text.disabled', mb: 1.5 }}>
+              <Iconify icon="history" size={36} />
+            </Box>
+            <Typography variant="h6" component="p">
+              Aucune modification de produit pour l&apos;instant
+            </Typography>
+          </Card>
+        ) : null}
+
+        {!done && !loading && entries.length > 0 ? (
+          <Box sx={{ textAlign: 'center', pt: 1 }}>
+            <Button onClick={() => void load(page)} color="inherit" variant="outlined">
+              Charger plus
+            </Button>
+          </Box>
+        ) : null}
+      </Stack>
+    </>
+  );
+}
