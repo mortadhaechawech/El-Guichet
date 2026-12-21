@@ -14,7 +14,7 @@ import Divider from '@mui/material/Divider';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { Iconify } from '@/components/ui/Iconify';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
-import { PRODUCTS_PATH, REPO, getToken, ghUrl } from '@/lib/github';
+import { PRODUCTS_PATH, REPO, ghUrl } from '@/lib/github';
 
 /**
  * Commits read per request. The list is NOT filtered by path server-side.
@@ -118,15 +118,11 @@ function fieldChanges(patch: string | undefined): Change[] {
 }
 
 async function api<T>(path: string): Promise<T> {
-  const token = getToken();
   const res = await fetch(ghUrl(path), {
     // See the note in src/lib/github.ts: without this the commit list comes
     // back from the browser cache and a save made a moment ago is missing.
     cache: 'no-store',
-    headers: {
-      Accept: 'application/vnd.github+json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+    headers: { Accept: 'application/vnd.github+json' },
   });
   if (!res.ok) throw new Error(`GitHub a répondu ${res.status}`);
   return (await res.json()) as T;
@@ -252,16 +248,11 @@ export function HistoryView() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
-  // Expanding diffs costs one request per commit. Signed out, GitHub allows 60
-  // an hour in total, so the list of commits is fetched and the diffs are not:
-  // better a readable list than a page of rate-limit errors.
-  const withDetails = status === 'signed-in';
-
-  // `status` starts at 'checking' while the token is verified. Loading then
-  // would fetch the list without diffs, and the second load that follows
-  // sign-in would race it: whichever resolved last won, which is how a signed
-  // in page ended up showing "détail non chargé" on every line.
-  const ready = status !== 'checking';
+  // Every GitHub call goes through /api/gh, which answers 401 without a
+  // session, so signed out there is nothing to fetch and nothing to show but
+  // an invitation to sign in. Loading anyway would paint an error on a page
+  // that is working exactly as intended.
+  const ready = status === 'signed-in';
 
   // Discards the result of a load that a newer one has already replaced.
   const generation = useRef(0);
@@ -290,13 +281,9 @@ export function HistoryView() {
 
         // Each diff is a separate request; a failed one degrades to "not
         // loaded" rather than losing the whole page.
-        const details: (ApiDetail | null)[] = withDetails
-          ? await Promise.all(
-              commits.map((c) =>
-                api<ApiDetail>(`/repos/${REPO}/commits/${c.sha}`).catch(() => null),
-              ),
-            )
-          : commits.map(() => null);
+        const details: (ApiDetail | null)[] = await Promise.all(
+          commits.map((c) => api<ApiDetail>(`/repos/${REPO}/commits/${c.sha}`).catch(() => null)),
+        );
         if (mine !== generation.current) return;
 
         commits.forEach((c, index) => {
@@ -341,9 +328,9 @@ export function HistoryView() {
     } finally {
       if (mine === generation.current) setLoading(false);
     }
-  }, [withDetails]);
+  }, []);
 
-  // Signing in unlocks the diffs, so the list is rebuilt from scratch.
+  // Signing in is what makes the history readable, so the list is built then.
   useEffect(() => {
     if (!ready) return;
     generation.current += 1;
@@ -363,8 +350,8 @@ export function HistoryView() {
 
       {status !== 'signed-in' ? (
         <Alert severity="info" sx={{ mb: 3 }} icon={<Iconify icon="info" size={20} />}>
-          Lecture anonyme : seule la liste des modifications est chargée. Connectez-vous dans <strong>Produits</strong>{' '}
-          pour voir le détail de chaque champ modifié — GitHub passe alors de 60 à 5 000 requêtes par heure.
+          L&apos;historique est lu dans le dépôt avec votre connexion. Appuyez sur{' '}
+          <strong>Se connecter avec GitHub</strong> sur le <strong>Tableau de bord</strong> pour l&apos;afficher.
         </Alert>
       ) : null}
 
@@ -421,9 +408,7 @@ export function HistoryView() {
 
             {entry.files === null ? (
               <Typography variant="caption" sx={{ color: 'text.disabled', display: 'block', mt: 1.5 }}>
-                {withDetails
-                  ? 'Détail non chargé : GitHub a refusé cette requête.'
-                  : 'Connectez-vous pour voir le détail des champs modifiés.'}
+                Détail non chargé : GitHub a refusé cette requête.
               </Typography>
             ) : entry.files.length ? (
               <FileList files={entry.files} />

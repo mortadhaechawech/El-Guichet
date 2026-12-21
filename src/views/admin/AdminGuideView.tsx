@@ -98,7 +98,7 @@ const TROUBLES: [string, string][] = [
   ],
   [
     '« La connexion n’est pas encore configurée »',
-    'Une variable d’environnement manque sur Vercel. L’écran de connexion dit laquelle ; en attendant, /admin/?jeton=1 permet d’entrer avec un jeton.',
+    'Une variable d’environnement manque sur Vercel. L’écran de connexion dit laquelle : ajoutez-la dans Settings → Environment Variables, puis redéployez.',
   ],
   [
     '« Ce compte n’a pas le droit d’écrire »',
@@ -157,10 +157,10 @@ export function AdminGuideView() {
             déconnectez-vous en partant.
           </Alert>
           <Alert severity="warning" icon={<Iconify icon="shield" size={20} />} sx={{ mt: 1.5 }}>
-            <strong>Secours.</strong> Si le bouton GitHub ne répond pas, l&apos;ancienne connexion par jeton reste
-            accessible sur <code>/admin/?jeton=1</code> : un jeton <em>fine-grained</em> limité à{' '}
-            <code>{REPO}</code> avec <strong>Contents : Read and write</strong>. C&apos;est un filet, pas la méthode
-            normale.
+            <strong>Il n&apos;y a plus de jeton à manipuler.</strong> L&apos;ancienne connexion par jeton personnel a
+            été retirée, et avec elle le droit pour l&apos;administration de parler à un autre serveur que{' '}
+            <code>{REPO}</code> via ce site. Si le bouton ne répond plus, la cause est du côté des variables Vercel ou
+            de l&apos;application GitHub — voir « En cas de problème » plus bas.
           </Alert>
         </Chapter>
 

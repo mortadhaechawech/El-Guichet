@@ -1,20 +1,9 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import {
-  TOKEN_PATTERN,
-  checkWriteAccess,
-  clearToken,
-  getToken,
-  setToken as persistToken,
-  whoAmI,
-  type Identity,
-} from '@/lib/github';
+import { checkWriteAccess, type Identity } from '@/lib/github';
 
 type Status = 'checking' | 'anonymous' | 'signed-in' | 'rejected';
-
-/** How the current session was obtained. */
-export type AuthMethod = 'session' | 'token' | null;
 
 type Ctx = {
   status: Status;
@@ -22,14 +11,12 @@ type Ctx = {
   /** True only when GitHub has confirmed this session may push to the repository. */
   canWrite: boolean;
   error: string | null;
-  method: AuthMethod;
-  /** Unix seconds the session runs out, for the OAuth session only. */
+  /** Unix seconds the session runs out. */
   expiresAt: number | null;
   /** False when the deployment has no GitHub App configured yet. */
   oauthReady: boolean;
   /** Which environment variables are missing, when it is not configured. */
   missingConfig: string[];
-  signInWithToken: (token: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -46,17 +33,12 @@ type SessionReply = {
 /**
  * Sign-in state for the admin.
  *
- * Two ways in, checked in this order:
+ * One way in: the OAuth session cookie, read through /api/auth/session. The
+ * cookie is HttpOnly, so nothing here ever sees the GitHub token; GitHub
+ * calls go through /api/gh, which adds it server-side.
  *
- *  1. A pasted token in localStorage — the old way, kept as a fallback and
- *     reachable at /admin/?jeton=1. It wins when present, so the fallback
- *     still works after the button exists.
- *  2. The OAuth session cookie, read through /api/auth/session. The cookie is
- *     HttpOnly, so nothing here ever sees the GitHub token; GitHub calls go
- *     through /api/gh, which adds it server-side.
- *
- * The whole admin stays readable with neither, because the repository is
- * public. This never blocks the interface; it only says whether writes are
+ * This never blocks the interface. Signed out the admin still opens, showing
+ * the catalogue snapshot built into the page; it only says whether writes are
  * possible, and every editing control reads `canWrite`.
  */
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
@@ -64,7 +46,6 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   const [identity, setIdentity] = useState<Identity | null>(null);
   const [canWrite, setCanWrite] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [method, setMethod] = useState<AuthMethod>(null);
   const [expiresAt, setExpiresAt] = useState<number | null>(null);
   const [oauthReady, setOauthReady] = useState(true);
   const [missingConfig, setMissingConfig] = useState<string[]>([]);
@@ -73,33 +54,10 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     setStatus(next);
     setIdentity(null);
     setCanWrite(false);
-    setMethod(null);
     setExpiresAt(null);
   }, []);
 
   const verify = useCallback(async () => {
-    // 1. The pasted-token fallback takes precedence when one is stored.
-    if (getToken()) {
-      try {
-        const [me, write] = await Promise.all([whoAmI(), checkWriteAccess()]);
-        setIdentity(me);
-        setCanWrite(write);
-        setMethod('token');
-        setExpiresAt(null);
-        setStatus('signed-in');
-        setError(
-          write
-            ? null
-            : "Ce jeton n'a pas le droit d'écrire dans le dépôt. Recréez-le avec « Contents : Read and write ».",
-        );
-      } catch (err) {
-        clear('rejected');
-        setError(err instanceof Error ? err.message : 'Jeton refusé.');
-      }
-      return;
-    }
-
-    // 2. Otherwise, the OAuth session cookie.
     let reply: SessionReply;
     try {
       const res = await fetch('/api/auth/session/', { cache: 'no-store' });
@@ -123,7 +81,6 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       const write = await checkWriteAccess();
       setIdentity({ login: reply.login ?? 'inconnu', name: reply.login ?? null });
       setCanWrite(write);
-      setMethod('session');
       setExpiresAt(reply.expiresAt ?? null);
       setStatus('signed-in');
       setError(
@@ -137,34 +94,12 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
     }
   }, [clear]);
 
-  // Runs once on mount. `getToken` touches localStorage, so it cannot run
-  // while the page is being prerendered — only here, in the browser.
+  // Runs once on mount: `fetch` cannot run while the page is prerendered.
   useEffect(() => {
     void verify();
   }, [verify]);
 
-  const signInWithToken = useCallback(
-    async (token: string) => {
-      const trimmed = token.trim();
-      if (!TOKEN_PATTERN.test(trimmed)) {
-        setError(
-          "Ce n'est pas un jeton GitHub. Un jeton commence par « github_pat_ » (jeton fin) ou « ghp_ » (jeton classique).",
-        );
-        setStatus('rejected');
-        return;
-      }
-      setStatus('checking');
-      setError(null);
-      persistToken(trimmed);
-      await verify();
-    },
-    [verify],
-  );
-
   const signOut = useCallback(async () => {
-    clearToken();
-    // Ends the cookie session too, so one "Se déconnecter" does what it says
-    // whichever way the owner came in.
     try {
       await fetch('/api/auth/logout/', { method: 'POST', cache: 'no-store' });
     } catch {
@@ -180,14 +115,12 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       identity,
       canWrite,
       error,
-      method,
       expiresAt,
       oauthReady,
       missingConfig,
-      signInWithToken,
       signOut,
     }),
-    [status, identity, canWrite, error, method, expiresAt, oauthReady, missingConfig, signInWithToken, signOut],
+    [status, identity, canWrite, error, expiresAt, oauthReady, missingConfig, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

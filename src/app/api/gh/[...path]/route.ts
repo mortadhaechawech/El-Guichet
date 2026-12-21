@@ -17,7 +17,6 @@ export const dynamic = 'force-dynamic';
 function allowed(path: string): boolean {
   const repo = REPO.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return [
-    /^user$/,
     new RegExp(`^repos/${repo}$`),
     new RegExp(`^repos/${repo}/contents/[^?]*$`),
     new RegExp(`^repos/${repo}/commits$`),

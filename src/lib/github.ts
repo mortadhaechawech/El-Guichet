@@ -1,22 +1,18 @@
 /**
- * The admin's only backend: the GitHub contents API.
+ * The admin's only backend: the GitHub contents API, reached through /api/gh.
  *
- * There are two ways in, and the first is the one to use.
+ * There is one way in. You sign in with the "Se connecter avec GitHub"
+ * button; the GitHub token lands in an HttpOnly cookie that JavaScript cannot
+ * read, and every call here goes to the proxy, which adds the Authorization
+ * header server-side. No token in the bundle, none in localStorage, none
+ * reachable from a script that manages to run on the page. The admin's CSP
+ * allows `connect-src 'self'` and nothing else, so this file could not reach
+ * api.github.com even if it tried.
  *
- * SESSION (normal). You sign in with the "Se connecter avec GitHub" button.
- * The GitHub token lands in an HttpOnly cookie that JavaScript cannot read,
- * and every call here goes to /api/gh, which adds the Authorization header
- * server-side. No token in the bundle, none in localStorage, none reachable
- * from a script that manages to run on the page.
- *
- * TOKEN (fallback). A personal access token pasted into the form and kept in
- * localStorage, talking to api.github.com directly. This is what the admin
- * used before the sign-in button existed; it stays as a way in if the OAuth
- * app is ever misconfigured, and is hidden behind /admin/?jeton=1.
- *
- * Reads also work with neither, because the repository is public — that is
- * what keeps the history visible when signed out, at GitHub's anonymous rate
- * limit of 60 requests an hour.
+ * Signed out there is no way to call GitHub at all — the proxy answers 401 —
+ * so nothing here must be called before `status === 'signed-in'`. The
+ * catalogue falls back to the snapshot built into the page, and the history
+ * says to sign in rather than showing an error.
  */
 
 import type { Plan, Product } from '@/lib/catalog';
@@ -28,42 +24,8 @@ export const BRANCH = 'main';
 export const PRODUCTS_PATH = 'content/products';
 export const UPLOADS_PATH = 'public/uploads';
 
-const API = 'https://api.github.com';
-
 /** Same shape as the GitHub API, but the token is added on the server. */
 const PROXY = '/api/gh';
-
-const TOKEN_KEY = 'elguichet.admin.token';
-
-/* ------------------------------------------------------------------ token */
-
-export function getToken(): string | null {
-  if (typeof window === 'undefined') return null;
-  try {
-    return window.localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
-}
-
-export function setToken(token: string): void {
-  try {
-    window.localStorage.setItem(TOKEN_KEY, token.trim());
-  } catch {
-    /* storage blocked: the session simply stays signed out */
-  }
-}
-
-export function clearToken(): void {
-  try {
-    window.localStorage.removeItem(TOKEN_KEY);
-  } catch {
-    /* nothing to do */
-  }
-}
-
-/** Shapes GitHub itself issues. Used to reject an obvious paste mistake early. */
-export const TOKEN_PATTERN = /^(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})$/;
 
 /* -------------------------------------------------------------- transport */
 
@@ -82,13 +44,13 @@ function explain(status: number, body: unknown): string {
     body && typeof body === 'object' && 'message' in body ? String((body as { message: unknown }).message) : '';
   switch (status) {
     case 401:
-      return "Jeton refusé par GitHub. Il a peut-être expiré ou été révoqué : reconnectez-vous avec un nouveau jeton.";
+      return 'Votre connexion a expiré. Reconnectez-vous avec le bouton « Se connecter avec GitHub ».';
     case 403:
       return apiMessage.toLowerCase().includes('rate limit')
-        ? "Limite de requêtes GitHub atteinte. Connectez-vous avec votre jeton pour passer de 60 à 5 000 requêtes par heure."
-        : "GitHub refuse l'accès. Vérifiez que le jeton couvre bien ce dépôt avec la permission « Contents : Read and write ».";
+        ? 'Limite de requêtes GitHub atteinte. Attendez quelques minutes avant de réessayer.'
+        : "GitHub refuse l'accès. Vérifiez que l'application elGuichet Admin est bien installée sur ce dépôt avec la permission « Contents : Read and write ».";
     case 404:
-      return "Introuvable sur GitHub. Si vous êtes connecté, c'est généralement que le jeton ne donne pas accès à ce dépôt.";
+      return "Introuvable sur GitHub. C'est généralement que l'application n'est pas installée sur ce dépôt.";
     case 409:
       return "Conflit : le fichier a changé sur GitHub entre-temps. Rechargez la page avant d'enregistrer de nouveau.";
     case 422:
@@ -99,18 +61,11 @@ function explain(status: number, body: unknown): string {
 }
 
 /**
- * Where a call goes, and what it carries.
- *
- * A pasted token wins when there is one, so the fallback keeps working even
- * once the session exists. Otherwise the call goes through the proxy, which
- * answers 401 when there is no session — and reads of a public repository
- * still succeed anonymously from here, so a signed-out visitor sees the same
- * history as before.
+ * Where a call goes. Always the proxy, which answers 401 without a session.
  */
 export function ghUrl(path: string): string {
   if (path.startsWith('http')) return path;
   const clean = path.startsWith('/') ? path : `/${path}`;
-  if (getToken()) return API + clean;
 
   // `trailingSlash: true` applies to route handlers as well, so a proxy URL
   // without the slash is answered with a 308 and every call costs two round
@@ -121,13 +76,11 @@ export function ghUrl(path: string): string {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = getToken();
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
     ...(init.headers as Record<string, string> | undefined),
   };
-  if (token) headers.Authorization = `Bearer ${token}`;
 
   // GitHub serves its API with `Cache-Control: private, max-age=60`. Without
   // no-store the browser answers a read taken seconds after a write from its
@@ -172,11 +125,6 @@ type CommitInfo = { commit: { author: { date: string } } };
 export type StoredProduct = { product: Product; sha: string };
 
 /* ------------------------------------------------------------------- read */
-
-export async function whoAmI(): Promise<Identity> {
-  const user = await request<{ login: string; name: string | null }>('/user');
-  return { login: user.login, name: user.name };
-}
 
 /**
  * Confirms the token can actually write here before the owner discovers it

@@ -344,7 +344,7 @@ This section is the technical side.
 | `/admin/` | Dashboard: KPI cards (products, hidden, without a price, last change), sign-in, shortcuts |
 | `/admin/produits/` | Product list and the create/edit form, with a live storefront preview |
 | `/admin/stats/` | Umami dashboard, embedded from the read-only share link hardcoded in the page |
-| `/admin/historique/` | Commits that touched `content/products`, diffed field by field |
+| `/admin/historique/` | Commits that touched `content/products`, diffed field by field. Needs a session |
 | `/admin/guide/` | The French guide, in the app |
 
 ### How it is wired
@@ -359,7 +359,7 @@ language switcher, Umami tracker or `Organization` JSON-LD.
 | `src/lib/adminSession.ts` | Session sealing (AES-256-GCM), CSRF `state`, cookie options, and `readConfig()` which reports what is missing instead of throwing |
 | `src/app/api/auth/*` | `login`, `callback`, `session`, `logout` |
 | `src/app/api/gh/[...path]/route.ts` | The allow-listed GitHub proxy |
-| `src/lib/github.ts` | The client: `listProducts`, `saveProduct`, `deleteProduct`, `uploadImage`, `lastCatalogueChange`, French error messages for 401/403/404/409/422, and `ghUrl()` which routes through the proxy when there is no pasted token |
+| `src/lib/github.ts` | The client: `listProducts`, `saveProduct`, `deleteProduct`, `uploadImage`, `lastCatalogueChange`, French error messages for 401/403/404/409/422, and `ghUrl()` which routes every call through the proxy |
 | `src/components/admin/AdminAuth.tsx` | Sign-in context — `checking` / `anonymous` / `signed-in` / `rejected`, plus `canWrite`, `method`, `expiresAt`, `oauthReady` |
 | `src/components/admin/AdminLayout.tsx` | Sidebar (permanent from `md`, drawer below), top bar with the logo and the `ADMIN` chip |
 | `src/components/admin/useCatalogue.ts` | Loads the catalogue from GitHub when signed in, from the bundled snapshot when not |
@@ -437,12 +437,14 @@ the sealed payload as well as on the cookie, so a replayed cookie is rejected.
 session, adds the `Authorization` header server-side, and forwards only:
 
 ```
-user
 repos/mortadhaechawech/El-Guichet
 repos/mortadhaechawech/El-Guichet/contents/*
 repos/mortadhaechawech/El-Guichet/commits
 repos/mortadhaechawech/El-Guichet/commits/<40 hex>
 ```
+
+`user` was on that list while the token fallback existed; the callback reads
+`/user` server-side, so nothing in the browser needs it.
 
 `GET`, `PUT` and `DELETE` only. Anything else is 405; any other path is 403; no
 session is 401. The path is taken from the URL segments and never from the query
@@ -450,11 +452,17 @@ string, so a query cannot smuggle a different repository in. Verified:
 `/api/gh/user/repos/` → 403, `/api/gh/repos/torvalds/linux/` → 403, `POST` → 405,
 no cookie → 401.
 
-**Fallback.** The old personal-access-token sign-in is still there, hidden behind
-`/admin/?jeton=1`. It is shown automatically when the environment variables are
-missing, so a misconfigured deploy is not a lockout. When it is in use the token
-goes to `api.github.com` directly, which is the only reason the admin CSP still
-allows that host.
+**There is no token path any more.** The personal-access-token sign-in was
+removed once the button was confirmed in production, and with it the admin's
+right to talk to anything but its own origin: `connect-src 'self'`. Nothing in
+the admin bundle can reach `api.github.com`, whatever it is asked to do.
+
+The trade is that **signed out, the admin can make no GitHub call at all** — the
+proxy answers 401 — so no code path may call `src/lib/github.ts` before
+`status === 'signed-in'`. Two places depend on this: `useCatalogue` serves the
+snapshot compiled into the page, and `/admin/historique/` says to sign in rather
+than painting an error. Getting this wrong is not a silent degradation; it is a
+401 on screen.
 
 Anyone can *open* `/admin/` — signed out it shows the catalogue from the bundled
 snapshot, read-only. Saving needs a session whose login is on the allow-list
@@ -504,12 +512,13 @@ sources because a path-to-regexp `source` of `/admin/:path*` does **not** match
 a trailing slash, and this site serves every URL with one — which once left the
 live `/admin/` with no CSP and no `X-Robots-Tag` at all.
 
-Starting from the public policy, the admin relaxes exactly four things:
+Starting from the public policy, the admin **tightens** two directives and
+relaxes two:
 
 | Directive | Public pages | `/admin` | Why |
 | --- | --- | --- | --- |
 | `script-src` | `'self' 'unsafe-inline' https://cloud.umami.is` | `'self' 'unsafe-inline'` | **Tighter**: the tracker is not loaded in the admin |
-| `connect-src` | `'self' https://gateway.umami.is` | `'self' https://api.github.com` | Only for the hidden token fallback — the GitHub button talks to `'self'` |
+| `connect-src` | `'self' https://gateway.umami.is` | `'self'` | **Tighter**: the admin talks to its own origin and nothing else |
 | `img-src` | `'self' data:` | `'self' data: blob:` | Previewing an upload before the redeploy |
 | `frame-src` | `'none'` | `https://cloud.umami.is` | The embedded stats dashboard |
 

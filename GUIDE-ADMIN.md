@@ -32,7 +32,9 @@ Seul le compte GitHub **mortadhaechawech** est accepté. N'importe qui d'autre
 qui appuie sur le bouton reçoit « Ce compte GitHub n'est pas autorisé ».
 
 Sans connexion, l'administration s'ouvre quand même, mais en **lecture
-seule** : vous voyez le catalogue, vous ne pouvez rien enregistrer.
+seule** : vous voyez le catalogue tel qu'il était à la dernière mise en ligne,
+vous ne pouvez rien enregistrer, et l'**Historique** reste vide jusqu'à ce que
+vous vous connectiez — il est lu dans le dépôt avec votre connexion.
 
 ### Où est le mot de passe ?
 
@@ -42,14 +44,16 @@ cookie chiffré que votre navigateur ne peut pas lire et qui expire tout seul.
 Le secret qui le chiffre est dans les variables d'environnement Vercel, jamais
 dans le code ni dans la page.
 
-### Secours : la connexion par jeton
+### Il n'y a plus de jeton
 
-Si le bouton GitHub ne marche pas, l'ancienne méthode reste disponible à
-l'adresse **/admin/?jeton=1**. Un champ apparaît alors pour coller un jeton
-d'accès personnel GitHub (*Settings → Developer settings → Personal access
-tokens → Fine-grained tokens*, portée `Only select repositories` →
-`El-Guichet`, permission `Contents: Read and write`). C'est un filet de
-sécurité, pas la méthode normale.
+L'ancienne connexion par jeton personnel a été retirée une fois le bouton
+confirmé en production. Il n'y a donc plus rien à créer, à copier, à coller ni
+à faire expirer, et plus aucun jeton ne traîne dans la mémoire du navigateur.
+
+En échange, l'administration n'a plus le droit de parler à un autre serveur
+qu'elle-même : tout passe par elGuichet, qui ajoute votre connexion derrière.
+Si le bouton ne répond plus un jour, la cause est forcément du côté des
+variables Vercel ou de l'application GitHub — voir « En cas de problème ».
 
 ---
 
@@ -212,11 +216,17 @@ consentement.
 
 ## 5. Voir qui a changé quoi
 
-**/admin/historique/**
+**/admin/historique/** — il faut être connecté : la page est lue dans le dépôt
+avec votre connexion.
 
 Chaque enregistrement est listé avec l'auteur, la date, et le détail champ par
 champ : `prix (DT) : 0 → 149`, `en stock : true → false`. Le lien « voir sur
 GitHub » ouvre la modification complète.
+
+Un enregistrement qui touche plus de trois produits — une reprise générale du
+catalogue, par exemple — est résumé en une ligne avec un bouton
+**« Voir le détail »**, pour que les modifications d'un seul produit restent
+visibles sans faire défiler des centaines de lignes.
 
 Rien ne se perd : même un produit supprimé reste dans l'historique et peut être
 remis à la main depuis GitHub.
@@ -228,9 +238,9 @@ remis à la main depuis GitHub.
 | Symptôme | Cause la plus probable |
 | --- | --- |
 | « Ce compte GitHub n'est pas autorisé » | Vous êtes connecté sur GitHub avec un autre compte que `mortadhaechawech` |
-| « La connexion n'est pas encore configurée » | Une variable d'environnement manque sur Vercel (étape 1 bis b) — l'écran dit laquelle |
+| « La connexion n'est pas encore configurée » | Une variable d'environnement manque sur Vercel (étape 1 bis b) — l'écran dit laquelle. Ajoutez-la, puis **redéployez** |
 | « La connexion a expiré » / on redemande GitHub | Normal au bout de 8 heures, réappuyez sur le bouton |
-| « Bad credentials » avec le secours par jeton | Jeton expiré — recréez-en un, ou revenez au bouton GitHub |
+| L'Historique dit « Appuyez sur Se connecter » | Normal : il est lu avec votre connexion, il n'y a rien à voir sans elle |
 | Le changement n'apparaît pas après 5 min | Regardez le déploiement sur vercel.com : la reconstruction a peut-être échoué |
 | « Enregistrer » est grisé | Soit un champ obligatoire manque (message rouge sous le champ), soit vous n'êtes pas connecté |
 | « Enregistrer » renvoie une erreur de permission | L'application GitHub n'est pas installée sur `El-Guichet`, ou sa permission `Contents` n'est pas en *Read and write* |

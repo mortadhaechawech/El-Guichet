@@ -13,6 +13,7 @@ import Divider from '@mui/material/Divider';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { SignInCard } from '@/components/admin/SignInCard';
 import { useCatalogue } from '@/components/admin/useCatalogue';
+import { useAdminAuth } from '@/components/admin/AdminAuth';
 import { Iconify } from '@/components/ui/Iconify';
 import { fromPrice } from '@/lib/catalog';
 import { lastCatalogueChange } from '@/lib/github';
@@ -93,10 +94,18 @@ function KpiCard({
 }
 
 export function DashboardView() {
+  const { status } = useAdminAuth();
   const { items, loading, source, notice, reload } = useCatalogue();
   const [lastChange, setLastChange] = useState<string | null>(null);
 
+  // Signed out there is no way to read the repository — /api/gh answers 401 —
+  // so asking is a wasted request and a console error on a page that is
+  // behaving correctly. The card shows a dash until you sign in.
   useEffect(() => {
+    if (status !== 'signed-in') {
+      setLastChange(null);
+      return;
+    }
     let cancelled = false;
     lastCatalogueChange()
       .then((date) => {
@@ -108,7 +117,7 @@ export function DashboardView() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [status]);
 
   const total = items.length;
   const hidden = items.filter((i) => i.product.hidden).length;
