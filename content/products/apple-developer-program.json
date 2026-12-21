@@ -1,0 +1,36 @@
+{
+  "slug": "apple-developer-program",
+  "name": "Apple Developer Program",
+  "category": "dev",
+  "order": 140,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "code",
+  "accentColor": "#1C252E",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "L’adhésion annuelle à l’Apple Developer Program sur votre propre identifiant Apple, pour publier sur l’App Store.",
+    "ar": "الاشتراك السنوي في Apple Developer Program على معرّف Apple الخاص بك، للنشر على App Store.",
+    "en": "The annual Apple Developer Program membership on your own Apple ID, so you can publish on the App Store."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Adhésion annuelle",
+        "ar": "اشتراك سنوي",
+        "en": "Annual membership"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

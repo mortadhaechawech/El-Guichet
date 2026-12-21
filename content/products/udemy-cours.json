@@ -1,0 +1,45 @@
+{
+  "slug": "udemy-cours",
+  "name": "Achat de cours Udemy",
+  "category": "learning",
+  "order": 110,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "book",
+  "accentColor": "#A435F0",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Vous choisissez le cours Udemy, nous l’achetons sur votre compte. Le cours vous reste acquis à vie, comme pour tout achat Udemy.",
+    "ar": "تختار دورة Udemy ونشتريها على حسابك. تبقى الدورة ملكك مدى الحياة، مثل أي شراء من Udemy.",
+    "en": "You pick the Udemy course, we buy it on your account. The course stays yours for life, as with any Udemy purchase."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 cours",
+        "ar": "دورة واحدة",
+        "en": "1 course"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "Pack 3 cours",
+        "ar": "باقة 3 دورات",
+        "en": "Pack of 3 courses"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

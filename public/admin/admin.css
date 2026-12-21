@@ -1,0 +1,60 @@
+/* elGuichet admin — deliberately tiny and dependency-free. No fonts are
+   fetched, no framework is loaded: this area is for one person on a phone. */
+:root {
+  --bg: #f4f6f8; --card: #fff; --ink: #1c252e; --muted: #637381;
+  --line: #e4e7ea; --accent: #b3200e; --accent-soft: #fff1ec; --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141a21; --card: #1c252e; --ink: #f4f6f8; --muted: #919eab;
+    --line: #2b3640; --accent: #ff7a50; --accent-soft: #2a1a14;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; }
+header.bar {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 16px 20px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+header.bar .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
+header.bar .brand span { color: var(--accent); }
+header.bar nav { display: flex; gap: 8px; margin-inline-start: auto; flex-wrap: wrap; }
+header.bar nav a, .btn {
+  display: inline-block; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  font-size: 14px; font-weight: 600; background: transparent; cursor: pointer;
+}
+header.bar nav a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+header.bar nav a:hover, .btn:hover { border-color: var(--accent); }
+h1 { font-size: 28px; letter-spacing: -0.02em; margin: 24px 0 8px; }
+h2 { font-size: 20px; margin: 32px 0 8px; }
+p.lead { color: var(--muted); margin-top: 0; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 24px; }
+.card {
+  display: block; padding: 20px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); text-decoration: none; color: inherit;
+}
+.card:hover { border-color: var(--accent); }
+.card h3 { margin: 0 0 4px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.note {
+  background: var(--card); border: 1px solid var(--line); border-inline-start: 4px solid var(--accent);
+  border-radius: 12px; padding: 14px 16px; margin: 20px 0; font-size: 14px;
+}
+.note strong { display: block; margin-bottom: 4px; }
+code { background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
+iframe.stats { width: 100%; height: 80vh; min-height: 560px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+ul.commits { list-style: none; padding: 0; margin: 16px 0 0; }
+ul.commits li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+ul.commits .meta { color: var(--muted); font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+ul.commits .subject { font-weight: 600; margin-bottom: 4px; }
+ul.commits .changes { margin: 8px 0 0; padding-inline-start: 18px; font-size: 14px; }
+ul.commits .changes li { background: none; border: 0; border-radius: 0; padding: 0; margin: 0 0 2px; }
+.old { color: var(--muted); text-decoration: line-through; }
+.new { color: var(--accent); font-weight: 600; }
+.status { color: var(--muted); font-size: 14px; }

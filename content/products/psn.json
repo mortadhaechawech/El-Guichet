@@ -1,0 +1,54 @@
+{
+  "slug": "psn",
+  "name": "PlayStation Network",
+  "category": "gaming",
+  "order": 170,
+  "hidden": false,
+  "inStock": true,
+  "featured": true,
+  "badge": null,
+  "icon": "gamepad",
+  "accentColor": "#0070D1",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "Sous 1 heure",
+    "ar": "في أقل من ساعة",
+    "en": "Within 1 hour"
+  },
+  "description": {
+    "fr": "Un code PlayStation Network officiel pour créditer votre portefeuille PSN. La région du compte doit correspondre à celle du code.",
+    "ar": "رمز PlayStation Network رسمي لشحن محفظتك في PSN. يجب أن تتطابق منطقة الحساب مع منطقة الرمز.",
+    "en": "An official PlayStation Network code to top up your PSN wallet. The account region must match the code's region."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "10 USD",
+        "ar": "10 دولار",
+        "en": "10 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "20 USD",
+        "ar": "20 دولار",
+        "en": "20 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "50 USD",
+        "ar": "50 دولار",
+        "en": "50 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import { Iconify } from '@/components/ui/Iconify';
 import { Reveal } from '@/components/ui/Motion';
 import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
 import { whatsappUrl } from '@/lib/order';
+import { trackContactClick } from '@/lib/analytics';
 
 const WHATSAPP_GREEN = '#25D366';
 
@@ -72,6 +73,7 @@ export function ContactView() {
                 size="large"
                 variant="contained"
                 href={whatsappUrl()}
+                onClick={() => trackContactClick('contact')}
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<Iconify icon="whatsapp" size={20} />}

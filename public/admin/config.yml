@@ -1,0 +1,207 @@
+# elGuichet — Sveltia CMS configuration.
+#
+# Sign-in uses a GitHub personal access token held in your own browser. There is
+# no OAuth server and no backend of any kind: the CMS reads and writes the repo
+# straight from your phone or laptop through the GitHub API.
+#
+# Saving commits to `main`, which makes Vercel rebuild and redeploy the site.
+
+backend:
+  name: github
+  repo: mortadhaechawech/El-Guichet
+  branch: main
+  # French commit messages, so /admin/history reads clearly.
+  commit_messages:
+    create: 'Produit ajouté : {{slug}}'
+    update: 'Produit modifié : {{slug}}'
+    delete: 'Produit supprimé : {{slug}}'
+    uploadMedia: 'Image ajoutée : {{path}}'
+    deleteMedia: 'Image supprimée : {{path}}'
+
+# Uploaded images live in public/uploads and are served from /uploads.
+media_folder: public/uploads
+public_folder: /uploads
+
+# Editing writes straight to main. No draft/review workflow, because there is
+# no second editor to review anything.
+publish_mode: simple
+
+collections:
+  - name: products
+    label: Produits
+    label_singular: Produit
+    description: >-
+      Un fichier par produit. Le site est reconstruit automatiquement après
+      chaque enregistrement : comptez une à deux minutes avant de voir le
+      changement en ligne.
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{name}} — {{category}}'
+    sortable_fields: [order, name, category]
+    fields:
+      - name: name
+        label: Nom du produit
+        widget: string
+        hint: Le nom affiché partout sur le site. Texte simple, sans logo de marque.
+
+      - name: slug
+        label: Identifiant d'URL (slug)
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Minuscules, chiffres et tirets uniquement.']
+        hint: >-
+          Donne l'adresse de la page : « chatgpt-plus » devient
+          /boutique/chatgpt-plus/. À ne plus changer une fois le produit en
+          ligne, sinon l'ancienne adresse ne fonctionne plus.
+
+      - name: category
+        label: Catégorie
+        widget: select
+        options:
+          - { label: 'Outils IA', value: ai }
+          - { label: 'Design & productivité', value: design }
+          - { label: 'Musique & vidéo', value: media }
+          - { label: 'Formation', value: learning }
+          - { label: 'Services développeurs & cloud', value: dev }
+          - { label: 'Cartes cadeaux & gaming', value: gaming }
+
+      - name: order
+        label: Ordre d'affichage
+        widget: number
+        value_type: int
+        default: 999
+        min: 0
+        hint: Le plus petit nombre apparaît en premier dans la boutique.
+
+      - name: hidden
+        label: Masquer ce produit
+        widget: boolean
+        default: false
+        required: false
+        hint: >-
+          Masqué : le produit disparaît complètement du site (boutique, page
+          produit, plan du site) mais reste ici pour le remettre plus tard.
+
+      - name: inStock
+        label: En stock
+        widget: boolean
+        default: true
+        required: false
+        hint: Décoché, le produit reste visible mais affiche « Rupture ».
+
+      - name: featured
+        label: Mettre en avant sur l'accueil
+        widget: boolean
+        default: false
+        required: false
+
+      - name: badge
+        label: Badge
+        widget: select
+        required: false
+        options:
+          - { label: 'Aucun', value: '' }
+          - { label: 'Populaire', value: bestseller }
+          - { label: 'Nouveau', value: new }
+          - { label: 'Promo', value: promo }
+
+      - name: icon
+        label: Icône
+        widget: select
+        default: sparkles
+        options:
+          - { label: 'Étincelles (IA)', value: sparkles }
+          - { label: 'Palette (design)', value: palette }
+          - { label: 'Lecture (vidéo)', value: play }
+          - { label: 'Musique', value: music }
+          - { label: 'Livre (formation)', value: book }
+          - { label: 'Code (développeurs)', value: code }
+          - { label: 'Cloud', value: cloud }
+          - { label: 'Manette (gaming)', value: gamepad }
+          - { label: 'Cadeau (carte cadeau)', value: gift }
+          - { label: 'Mallette (pro)', value: briefcase }
+
+      - name: accentColor
+        label: Couleur d'accent
+        widget: color
+        default: '#FA541C'
+        allow_input: true
+        enable_alpha: false
+        hint: Teinte du dégradé derrière l'icône sur la fiche produit.
+
+      - name: image
+        label: Image (facultatif)
+        widget: image
+        required: false
+        multiple: false
+        hint: >-
+          Laissez vide pour garder l'illustration générée automatiquement.
+          N'utilisez que des images dont vous avez le droit : les logos de
+          marque appartiennent à leurs propriétaires.
+
+      - name: activationMethod
+        label: Méthode d'activation
+        widget: select
+        default: own-account
+        options:
+          - { label: 'Sur le compte du client', value: own-account }
+          - { label: 'Code de carte cadeau', value: gift-card-code }
+
+      - name: deliveryTime
+        label: Délai de livraison
+        widget: object
+        collapsed: false
+        fields:
+          - { name: fr, label: 'Français', widget: string, default: '1 à 6 heures' }
+          - { name: ar, label: 'العربية', widget: string }
+          - { name: en, label: 'English', widget: string }
+
+      - name: description
+        label: Description
+        widget: object
+        collapsed: false
+        fields:
+          - { name: fr, label: 'Français', widget: text }
+          - { name: ar, label: 'العربية', widget: text }
+          - { name: en, label: 'English', widget: text }
+
+      - name: plans
+        label: Formules et prix
+        label_singular: Formule
+        widget: list
+        collapsed: false
+        summary: '{{fields.label.fr}} — {{fields.priceTND}} DT'
+        fields:
+          - name: label
+            label: Intitulé
+            widget: object
+            collapsed: false
+            fields:
+              - { name: fr, label: 'Français', widget: string }
+              - { name: ar, label: 'العربية', widget: string }
+              - { name: en, label: 'English', widget: string }
+          - name: durationMonths
+            label: Durée (mois)
+            widget: number
+            value_type: int
+            default: 1
+            min: 0
+            hint: 0 pour un achat unique (carte cadeau, frais ponctuels).
+          - name: priceTND
+            label: Prix en dinars (DT)
+            widget: number
+            value_type: int
+            default: 0
+            min: 0
+            hint: 0 signifie « prix à confirmer » — le site n'affiche alors aucun prix.
+          - name: oldPriceTND
+            label: Ancien prix (DT, facultatif)
+            widget: number
+            value_type: int
+            required: false
+            min: 0
+            hint: Renseignez-le pour afficher un prix barré et le pourcentage de remise.

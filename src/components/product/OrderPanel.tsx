@@ -16,6 +16,7 @@ import { discountPercent, formatPrice, localized, type Product } from '@/lib/cat
 import { buildOrderMessage, makeOrderRef, whatsappUrl } from '@/lib/order';
 import { Iconify } from '@/components/ui/Iconify';
 import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
+import { trackOrderClick } from '@/lib/analytics';
 
 const ENABLED_METHODS = PAYMENT_METHODS.filter((m) => m.enabled);
 const WHATSAPP_GREEN = '#25D366';
@@ -208,6 +209,14 @@ export function OrderPanel({ product }: { product: Product }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
+          // Fire-and-forget: the link opens whether or not the event lands.
+          onClick={() =>
+            trackOrderClick({
+              product: product.name,
+              plan: localized(plan.label, 'fr'),
+              priceTND: plan.priceTND,
+            })
+          }
           startIcon={<Iconify icon="whatsapp" size={20} />}
           sx={{
             bgcolor: WHATSAPP_GREEN,

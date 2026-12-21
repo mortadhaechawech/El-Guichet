@@ -1,0 +1,36 @@
+{
+  "slug": "compte-developpeur-google-play",
+  "name": "Frais développeur Google Play",
+  "category": "dev",
+  "order": 130,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "code",
+  "accentColor": "#01875F",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Les frais d’inscription uniques au compte développeur Google Play, réglés sur votre propre compte pour que vous puissiez publier vos applications.",
+    "ar": "معلوم التسجيل لمرّة واحدة في حساب مطوّري Google Play، يُخلَّص على حسابك الشخصي حتى تتمكّن من نشر تطبيقاتك.",
+    "en": "The one-off Google Play developer account registration fee, paid on your own account so you can publish your apps."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Frais d’inscription (unique)",
+        "ar": "معلوم التسجيل (مرّة واحدة)",
+        "en": "Registration fee (one-off)"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

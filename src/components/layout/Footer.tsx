@@ -15,6 +15,7 @@ import { SITE, SOCIAL, WHATSAPP } from '@/config';
 import { Logo } from '@/components/ui/Logo';
 import { Iconify } from '@/components/ui/Iconify';
 import { whatsappUrl } from '@/lib/order';
+import { trackContactClick } from '@/lib/analytics';
 
 export function Footer() {
   const { locale, t } = useLocale();
@@ -65,6 +66,7 @@ export function Footer() {
               <Iconify icon="whatsapp" size={18} />
               <Link
                 href={whatsappUrl()}
+                onClick={() => trackContactClick('footer')}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="subtitle2"

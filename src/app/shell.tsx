@@ -5,6 +5,7 @@ import { ThemeRegistry } from '@/components/providers/ThemeRegistry';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { LOCALE_META, type Locale } from '@/i18n';
 import { OrganizationJsonLd } from '@/components/seo/JsonLd';
+import { Umami } from '@/components/analytics/Umami';
 
 /**
  * The single `<html>` shell, shared by the French tree (served at the root) and
@@ -37,6 +38,7 @@ export function AppShell({
           </ThemeRegistry>
         </LocaleProvider>
         <OrganizationJsonLd locale={locale} />
+        <Umami />
       </body>
     </html>
   );

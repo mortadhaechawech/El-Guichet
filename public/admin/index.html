@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Administration · elGuichet</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">el<span>Guichet</span> · admin</div>
+  <nav>
+    <a href="/admin/" aria-current="page">Accueil</a>
+    <a href="/admin/produits/">Produits</a>
+    <a href="/admin/stats/">Statistiques</a>
+    <a href="/admin/historique/">Historique</a>
+    <a href="/">Voir le site</a>
+  </nav>
+</header>
+<main class="wrap">
+  <h1>Administration</h1>
+  <p class="lead">Tout se passe depuis votre navigateur. Il n'y a ni serveur, ni base de données, ni mot de passe à retenir : vous vous connectez avec un jeton GitHub.</p>
+
+  <div class="cards">
+    <a class="card" href="/admin/produits/">
+      <h3>Produits</h3>
+      <p>Ajouter, modifier, masquer un produit. Prix, formules, descriptions, images.</p>
+    </a>
+    <a class="card" href="/admin/stats/">
+      <h3>Statistiques</h3>
+      <p>Visiteurs, pages vues, pays, appareils, et les clics sur « Commander sur WhatsApp ».</p>
+    </a>
+    <a class="card" href="/admin/historique/">
+      <h3>Historique</h3>
+      <p>Qui a changé quoi, quand. Chaque enregistrement est un commit Git.</p>
+    </a>
+  </div>
+
+  <div class="note">
+    <strong>Après chaque enregistrement</strong>
+    La modification part sur GitHub, Vercel reconstruit le site et la met en ligne.
+    Comptez une à deux minutes. Rechargez la page publique pour voir le résultat.
+  </div>
+
+  <h2>Se connecter</h2>
+  <p>Ouvrez <a href="/admin/produits/">Produits</a> et choisissez <strong>« Sign In with Token »</strong>. Il vous faut un jeton GitHub à usage unique, créé une fois pour toutes :</p>
+  <ol>
+    <li>Sur GitHub : <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.</li>
+    <li><strong>Repository access</strong> : « Only select repositories », puis <code>mortadhaechawech/El-Guichet</code>.</li>
+    <li><strong>Repository permissions</strong> : <code>Contents</code> en <strong>Read and write</strong>. C'est la seule permission nécessaire (<code>Metadata</code> en lecture s'ajoute toute seule).</li>
+    <li>Choisissez une date d'expiration, générez, copiez le jeton et collez-le dans la fenêtre du CMS.</li>
+  </ol>
+  <p class="status">Le jeton reste dans le stockage local de votre navigateur. Il n'est jamais envoyé ailleurs qu'à GitHub, et il n'est écrit nulle part dans le site.</p>
+</main>
+</body>
+</html>

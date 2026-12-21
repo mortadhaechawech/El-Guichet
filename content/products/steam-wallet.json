@@ -1,0 +1,63 @@
+{
+  "slug": "steam-wallet",
+  "name": "Steam Wallet",
+  "category": "gaming",
+  "order": 160,
+  "hidden": false,
+  "inStock": true,
+  "featured": true,
+  "badge": "bestseller",
+  "icon": "gamepad",
+  "accentColor": "#1B2838",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "Sous 1 heure",
+    "ar": "في أقل من ساعة",
+    "en": "Within 1 hour"
+  },
+  "description": {
+    "fr": "Un code officiel Steam Wallet à créditer vous-même sur votre compte Steam. Précisez la région du compte à la commande : un code d’une autre région ne se crédite pas.",
+    "ar": "رمز Steam Wallet رسمي تشحنه بنفسك على حسابك في Steam. حدّد منطقة الحساب عند الطلب: رمز من منطقة أخرى لا يُشحن.",
+    "en": "An official Steam Wallet code you top up yourself on your Steam account. State the account region when ordering: a code from another region will not redeem."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "5 USD",
+        "ar": "5 دولار",
+        "en": "5 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "10 USD",
+        "ar": "10 دولار",
+        "en": "10 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "20 USD",
+        "ar": "20 دولار",
+        "en": "20 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "50 USD",
+        "ar": "50 دولار",
+        "en": "50 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

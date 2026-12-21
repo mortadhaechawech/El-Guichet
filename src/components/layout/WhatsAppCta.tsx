@@ -8,6 +8,7 @@ import Stack from '@mui/material/Stack';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { Iconify } from '@/components/ui/Iconify';
 import { whatsappUrl } from '@/lib/order';
+import { trackContactClick } from '@/lib/analytics';
 import { WHATSAPP } from '@/config';
 
 const WHATSAPP_GREEN = '#25D366';
@@ -46,6 +47,7 @@ export function WhatsAppCta() {
           size="large"
           variant="contained"
           href={href}
+          onClick={() => trackContactClick('mobile-bar')}
           target="_blank"
           rel="noopener noreferrer"
           startIcon={<Iconify icon="whatsapp" size={20} />}
@@ -94,6 +96,7 @@ export function WhatsAppCta() {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackContactClick('floating')}
           aria-label={t('whatsapp.ariaLabel')}
           sx={{
             bgcolor: WHATSAPP_GREEN,

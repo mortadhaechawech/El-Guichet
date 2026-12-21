@@ -25,6 +25,7 @@ import { Iconify } from '@/components/ui/Iconify';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ModeToggle } from './ModeToggle';
 import { whatsappUrl } from '@/lib/order';
+import { trackContactClick } from '@/lib/analytics';
 
 const HEADER = { xs: 64, md: 72 };
 
@@ -134,6 +135,7 @@ export function Header() {
                 variant="contained"
                 color="inherit"
                 href={whatsappUrl()}
+                onClick={() => trackContactClick('header')}
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<Iconify icon="whatsapp" size={18} />}

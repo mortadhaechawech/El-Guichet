@@ -13,3 +13,6 @@ lighthouse/
 # The design decisions taken from it are recorded in
 # design-reference/DESIGN-SYSTEM.md, which IS committed.
 design-reference/zoneui-httrack/
+
+# Generated from content/products/*.json by scripts/build-catalog.mjs
+src/data/products.json

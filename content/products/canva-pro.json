@@ -1,0 +1,45 @@
+{
+  "slug": "canva-pro",
+  "name": "Canva Pro (personnel)",
+  "category": "design",
+  "order": 50,
+  "hidden": false,
+  "inStock": true,
+  "featured": true,
+  "badge": null,
+  "icon": "palette",
+  "accentColor": "#00C4CC",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Canva Pro sur votre compte personnel : la bibliothèque premium, le retrait d’arrière-plan et le redimensionnement automatique. Compte individuel uniquement, pas de licence partagée.",
+    "ar": "Canva Pro على حسابك الشخصي: المكتبة المميّزة وإزالة الخلفية وتغيير المقاسات تلقائيًا. حساب فردي فقط، دون ترخيص مشترك.",
+    "en": "Canva Pro on your personal account: the premium library, background removal and automatic resizing. Individual account only, no shared licence."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

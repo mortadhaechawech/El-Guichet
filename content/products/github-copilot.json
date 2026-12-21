@@ -1,0 +1,45 @@
+{
+  "slug": "github-copilot",
+  "name": "GitHub Copilot",
+  "category": "dev",
+  "order": 120,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "code",
+  "accentColor": "#1C252E",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "GitHub Copilot sur votre compte GitHub personnel : complétion de code dans votre éditeur et Copilot Chat.",
+    "ar": "GitHub Copilot على حسابك الشخصي في GitHub: إكمال الشيفرة في محرّرك وCopilot Chat.",
+    "en": "GitHub Copilot on your personal GitHub account: code completion in your editor and Copilot Chat."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

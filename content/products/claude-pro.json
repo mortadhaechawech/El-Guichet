@@ -1,0 +1,45 @@
+{
+  "slug": "claude-pro",
+  "name": "Claude Pro",
+  "category": "ai",
+  "order": 20,
+  "hidden": false,
+  "inStock": true,
+  "featured": true,
+  "badge": null,
+  "icon": "sparkles",
+  "accentColor": "#D97757",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "L’abonnement Pro d’Anthropic sur votre compte Claude : davantage d’usage, les modèles les plus récents et les projets. Activation sur le compte que vous utilisez déjà.",
+    "ar": "اشتراك Pro من Anthropic على حسابك في Claude: استعمال أوسع وأحدث النماذج والمشاريع. التفعيل على الحساب الذي تستعمله أصلًا.",
+    "en": "Anthropic's Pro subscription on your Claude account: more usage, the latest models and projects. Activated on the account you already use."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

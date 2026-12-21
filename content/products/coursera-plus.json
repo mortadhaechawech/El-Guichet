@@ -1,0 +1,45 @@
+{
+  "slug": "coursera-plus",
+  "name": "Coursera Plus",
+  "category": "learning",
+  "order": 100,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "book",
+  "accentColor": "#0056D2",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Coursera Plus sur votre compte : accès à des milliers de cours et aux certificats associés, payé en dinars.",
+    "ar": "Coursera Plus على حسابك: نفاذ إلى آلاف الدورات والشهادات المرافقة، مدفوعًا بالدينار.",
+    "en": "Coursera Plus on your account: access to thousands of courses and their certificates, paid in dinars."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

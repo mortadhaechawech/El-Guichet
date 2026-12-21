@@ -1,0 +1,54 @@
+{
+  "slug": "xbox",
+  "name": "Xbox",
+  "category": "gaming",
+  "order": 180,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "gamepad",
+  "accentColor": "#107C10",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "Sous 1 heure",
+    "ar": "في أقل من ساعة",
+    "en": "Within 1 hour"
+  },
+  "description": {
+    "fr": "Un code cadeau Xbox officiel pour votre compte Microsoft : jeux, extensions ou abonnement, selon ce que vous choisissez vous-même.",
+    "ar": "رمز هدية Xbox رسمي لحسابك في Microsoft: ألعاب أو إضافات أو اشتراك، حسب ما تختاره بنفسك.",
+    "en": "An official Xbox gift code for your Microsoft account: games, add-ons or a subscription, whichever you pick yourself."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "10 USD",
+        "ar": "10 دولار",
+        "en": "10 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "25 USD",
+        "ar": "25 دولار",
+        "en": "25 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "50 USD",
+        "ar": "50 دولار",
+        "en": "50 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

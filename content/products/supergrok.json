@@ -1,0 +1,45 @@
+{
+  "slug": "supergrok",
+  "name": "SuperGrok",
+  "category": "ai",
+  "order": 40,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "sparkles",
+  "accentColor": "#1C252E",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "L’abonnement SuperGrok de xAI sur votre propre compte : limites étendues et accès aux modèles les plus récents.",
+    "ar": "اشتراك SuperGrok من xAI على حسابك الشخصي: حدود أوسع ووصول إلى أحدث النماذج.",
+    "en": "xAI's SuperGrok subscription on your own account: higher limits and access to the newest models."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

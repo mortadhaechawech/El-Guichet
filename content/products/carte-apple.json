@@ -1,0 +1,54 @@
+{
+  "slug": "carte-apple",
+  "name": "Carte cadeau Apple",
+  "category": "gaming",
+  "order": 200,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "gift",
+  "accentColor": "#1C252E",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "Sous 1 heure",
+    "ar": "في أقل من ساعة",
+    "en": "Within 1 hour"
+  },
+  "description": {
+    "fr": "Un code Apple officiel à créditer sur votre identifiant Apple : App Store, iCloud, Apple Music et achats intégrés.",
+    "ar": "رمز Apple رسمي تشحنه على معرّف Apple: App Store وiCloud وApple Music والشراءات داخل التطبيقات.",
+    "en": "An official Apple code to credit to your Apple ID: App Store, iCloud, Apple Music and in-app purchases."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "10 USD",
+        "ar": "10 دولار",
+        "en": "10 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "25 USD",
+        "ar": "25 دولار",
+        "en": "25 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "50 USD",
+        "ar": "50 دولار",
+        "en": "50 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "youtube-premium",
+  "name": "YouTube Premium",
+  "category": "media",
+  "order": 80,
+  "hidden": false,
+  "inStock": true,
+  "featured": true,
+  "badge": null,
+  "icon": "play",
+  "accentColor": "#FF0000",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "YouTube Premium sur votre compte Google : vidéos sans publicité, lecture en arrière-plan, téléchargements et YouTube Music inclus.",
+    "ar": "YouTube Premium على حسابك في Google: فيديوهات دون إشهار وتشغيل في الخلفية وتنزيلات وYouTube Music مرفق.",
+    "en": "YouTube Premium on your Google account: ad-free video, background playback, downloads and YouTube Music included."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "3 mois",
+        "ar": "3 أشهر",
+        "en": "3 months"
+      },
+      "durationMonths": 3,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

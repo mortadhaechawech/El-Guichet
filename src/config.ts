@@ -143,14 +143,38 @@ export const CONTACT = {
  * When `enabled` is true the script host must also be added to `connect-src`
  * and `script-src` in `public/_headers`, otherwise the CSP will block it.
  */
+/**
+ * Analytics — Umami Cloud, cookieless.
+ *
+ * Umami sets no cookies and stores no personal data, so the site needs no
+ * cookie banner. The free Hobby plan covers 100,000 events a month, which is
+ * pageviews plus custom events plus each stored event property.
+ *
+ * Neither value below is secret: `websiteId` is a public identifier that has
+ * to be in the page for the tracker to work at all, and it grants no read
+ * access to the statistics. The dashboard link is NOT kept here — it lives in
+ * your browser only, because /admin is reachable by anyone who knows the URL.
+ *
+ * TODO — create a free site at https://cloud.umami.is, then paste its website
+ * ID below and set `enabled` to true. Until then no script is loaded at all.
+ */
 export const ANALYTICS = {
   enabled: false,
-  /** 'plausible' | 'umami' */
-  provider: 'plausible' as 'plausible' | 'umami',
-  /** TODO when enabling: the self-hosted or cloud script URL. */
-  scriptSrc: '',
-  /** TODO when enabling: the site/website id. */
-  siteId: '',
+  /** The Umami tracker. Also the only host the public CSP allows scripts from. */
+  scriptSrc: 'https://cloud.umami.is/script.js',
+  /** TODO: the Website ID shown in Umami under Settings → Websites. */
+  websiteId: '',
+} as const;
+
+/**
+ * Custom event names. Kept here so the admin, the code and the Umami dashboard
+ * cannot drift apart. Umami caps event names at 50 characters.
+ */
+export const EVENTS = {
+  /** A click on a product's "Commander sur WhatsApp" button. Carries product + plan. */
+  order: 'commande-whatsapp',
+  /** A click on a WhatsApp button that is not tied to a product. Carries a source. */
+  contact: 'contact-whatsapp',
 } as const;
 
 /** Feature flags for sections that are built but intentionally empty. */

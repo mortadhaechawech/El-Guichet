@@ -1,0 +1,36 @@
+{
+  "slug": "paiement-cloud-hebergement-domaine",
+  "name": "Paiement AWS / hébergement / domaine",
+  "category": "dev",
+  "order": 150,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "cloud",
+  "accentColor": "#FF9900",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Nous réglons votre facture AWS, votre hébergement ou votre nom de domaine sur votre propre compte. Envoyez-nous le montant exact de la facture : le prix en dinars est calculé dessus.",
+    "ar": "نخلّص فاتورة AWS أو الاستضافة أو اسم النطاق على حسابك الشخصي. أرسل لنا المبلغ الدقيق للفاتورة: يُحتسب السعر بالدينار على أساسه.",
+    "en": "We settle your AWS bill, your hosting or your domain name on your own account. Send us the exact invoice amount: the dinar price is worked out from it."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Facture sur devis",
+        "ar": "فاتورة حسب التقدير",
+        "en": "Invoice, quoted"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

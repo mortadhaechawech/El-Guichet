@@ -20,11 +20,15 @@
 # script origin. The site renders no user input and has no backend, so the
 # injection surface this trades away is effectively nil.
 #
-# If you turn on analytics in src/config.ts, add its host to script-src and
-# connect-src here, or the browser will block it.
+# Analytics: cloud.umami.is is allowed in script-src and connect-src above.
+# If you ever switch provider, change the host in both places and in vercel.json.
+#
+# /admin gets its own, looser policy at the bottom of this file: the CMS loads
+# its bundle from UNPKG and talks to the GitHub API. Netlify applies the most
+# specific matching block, so the /admin/* rules below win there.
 
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloud.umami.is; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -38,3 +42,27 @@
 
 /og/*
   Cache-Control: public, max-age=86400
+
+# ---------------------------------------------------------------------------
+# /admin — Sveltia CMS. Everything added here is required by the CMS and is
+# scoped to this path only; the public pages keep the policy above.
+#
+#   script-src   https://unpkg.com         the CMS bundle
+#   font-src     https://cdn.jsdelivr.net  the CMS's own fonts (Fontsource)
+#   connect-src  api.github.com, *.githubusercontent.com   reading and committing
+#                www.githubstatus.com      the CMS's GitHub-outage check
+#   img-src      blob: data:               image previews before upload
+#   frame-src    https://cloud.umami.is    the embedded statistics dashboard
+#
+# `unsafe-eval` is NOT granted here, and neither is `unsafe-inline` for scripts:
+# every admin script is a file served from this origin.
+/admin
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://*.githubusercontent.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' blob: data: https://unpkg.com https://cdn.jsdelivr.net https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com https://www.githubstatus.com; manifest-src 'self' blob:; media-src blob:; worker-src 'self' blob:; frame-src blob: https://cloud.umami.is; upgrade-insecure-requests
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/admin/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://*.githubusercontent.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' blob: data: https://unpkg.com https://cdn.jsdelivr.net https://api.github.com https://raw.githubusercontent.com https://*.githubusercontent.com https://www.githubstatus.com; manifest-src 'self' blob:; media-src blob:; worker-src 'self' blob:; frame-src blob: https://cloud.umami.is; upgrade-insecure-requests
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/uploads/*
+  Cache-Control: public, max-age=86400, must-revalidate

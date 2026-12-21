@@ -28,9 +28,15 @@ export type Product = {
   inStock: boolean;
   badge: Badge;
   featured: boolean;
+  /** Hidden products stay in the repo and in the CMS, but never reach the site. */
+  hidden: boolean;
   icon: string;
   accentColor: string;
-  /** True while prices are still placeholders. */
+  /** Position in the shop. Lower comes first. Set in the CMS. */
+  order: number;
+  /** Optional uploaded image, served from /uploads. Falls back to the generated art. */
+  image?: string;
+  /** True while no plan of this product carries a price. Derived at build time. */
   priceTodo?: boolean;
 };
 
@@ -43,7 +49,19 @@ export type Category = {
   description: Localized;
 };
 
-export const products = productsJson as Product[];
+/**
+ * The catalogue the site renders.
+ *
+ * src/data/products.json is generated from content/products/*.json by
+ * scripts/build-catalog.mjs, which runs before every build, dev server, type
+ * check and lint. Edit the files in content/products (or use /admin), never
+ * the generated file.
+ *
+ * Hidden products are dropped here, which is what keeps them out of the shop,
+ * the sitemap and generateStaticParams in one place.
+ */
+export const allProducts = productsJson as Product[];
+export const products = allProducts.filter((p) => !p.hidden);
 export const categories = categoriesJson as Category[];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

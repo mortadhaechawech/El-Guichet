@@ -1,0 +1,45 @@
+{
+  "slug": "google-ai-pro",
+  "name": "Google AI Pro",
+  "category": "ai",
+  "order": 30,
+  "hidden": false,
+  "inStock": true,
+  "featured": true,
+  "badge": null,
+  "icon": "sparkles",
+  "accentColor": "#4285F4",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "L’offre Google AI Pro sur votre compte Google : Gemini avancé, intégration dans Gmail et Docs, et l’espace de stockage associé.",
+    "ar": "عرض Google AI Pro على حسابك في Google: Gemini المتقدّم والتكامل مع Gmail وDocs ومساحة التخزين المرافقة.",
+    "en": "The Google AI Pro plan on your Google account: advanced Gemini, integration in Gmail and Docs, and the storage that comes with it."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "spotify-premium",
+  "name": "Spotify Premium Individual",
+  "category": "media",
+  "order": 70,
+  "hidden": false,
+  "inStock": true,
+  "featured": true,
+  "badge": "bestseller",
+  "icon": "music",
+  "accentColor": "#1DB954",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Spotify Premium Individual sur votre compte : écoute sans publicité, hors ligne et en qualité supérieure. Compte individuel, jamais un plan Famille partagé entre inconnus.",
+    "ar": "Spotify Premium Individual على حسابك: استماع دون إشهار، دون اتصال وبجودة أعلى. حساب فردي، وليس خطة عائلية مشتركة بين غرباء.",
+    "en": "Spotify Premium Individual on your account: ad-free, offline and higher-quality listening. An individual account, never a Family plan shared between strangers."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "3 mois",
+        "ar": "3 أشهر",
+        "en": "3 months"
+      },
+      "durationMonths": 3,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

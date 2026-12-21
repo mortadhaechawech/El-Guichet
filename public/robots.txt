@@ -1,12 +1,16 @@
 # elGuichet — https://elguichet.tn
 #
 # The site is fully static and has nothing private to hide from crawlers.
-# /design is a working design-system reference, not a page for visitors, and
-# the licensed ZoneUI reference is never deployed at all.
+# /design is a working design-system reference, not a page for visitors, the
+# licensed ZoneUI reference is never deployed at all, and /admin is the owner's
+# editing area — also sent with X-Robots-Tag: noindex, since robots.txt only
+# asks politely and does not keep a page out of an index on its own.
 
 User-agent: *
 Allow: /
 Disallow: /design/
 Disallow: /design-reference/
+Disallow: /admin/
+Disallow: /uploads/
 
 Sitemap: https://elguichet.tn/sitemap.xml

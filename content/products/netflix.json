@@ -1,0 +1,45 @@
+{
+  "slug": "netflix",
+  "name": "Netflix (votre compte)",
+  "category": "media",
+  "order": 90,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "play",
+  "accentColor": "#E50914",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Nous réglons votre facture Netflix sur votre propre compte, avec le forfait que vous avez choisi. Nous ne vendons ni profil ni accès partagé : le compte reste entièrement le vôtre.",
+    "ar": "نخلّص فاتورة Netflix على حسابك الشخصي بالصيغة التي اخترتها. لا نبيع ملفّات شخصية ولا نفاذًا مشتركًا: الحساب يبقى ملكك بالكامل.",
+    "en": "We settle your Netflix bill on your own account, on the plan you chose. We sell no profiles and no shared access: the account stays entirely yours."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "3 mois",
+        "ar": "3 أشهر",
+        "en": "3 months"
+      },
+      "durationMonths": 3,
+      "priceTND": 0
+    }
+  ]
+}

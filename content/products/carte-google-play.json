@@ -1,0 +1,54 @@
+{
+  "slug": "carte-google-play",
+  "name": "Carte cadeau Google Play",
+  "category": "gaming",
+  "order": 190,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "gift",
+  "accentColor": "#01875F",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "Sous 1 heure",
+    "ar": "في أقل من ساعة",
+    "en": "Within 1 hour"
+  },
+  "description": {
+    "fr": "Un code Google Play officiel à créditer sur votre compte : applications, jeux, livres et abonnements du Play Store.",
+    "ar": "رمز Google Play رسمي تشحنه على حسابك: تطبيقات وألعاب وكتب واشتراكات من Play Store.",
+    "en": "An official Google Play code to credit to your account: apps, games, books and Play Store subscriptions."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "10 USD",
+        "ar": "10 دولار",
+        "en": "10 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "25 USD",
+        "ar": "25 دولار",
+        "en": "25 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "50 USD",
+        "ar": "50 دولار",
+        "en": "50 USD"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

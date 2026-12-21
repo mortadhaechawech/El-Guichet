@@ -47,6 +47,7 @@ All of it lives in **`src/config.ts`**. Search that file for `TODO`.
 
 | What | Where | Note |
 | --- | --- | --- |
+| Umami website ID | `ANALYTICS.websiteId` + `enabled: true` | Create a free site at cloud.umami.is — see below |
 | ~~WhatsApp number~~ | `WHATSAPP.number` | **Done** — set to the real business number |
 | ~~WhatsApp number as displayed~~ | `WHATSAPP.display` | **Done** — keep in step with the one above |
 | Opening hours | `WHATSAPP.hours` | One line per language |
@@ -56,7 +57,7 @@ All of it lives in **`src/config.ts`**. Search that file for `TODO`.
 | Wafacash beneficiary and city | `PAYMENT_METHODS[wafacash].details` | |
 | Social links | `SOCIAL` | Leave a value as `null` to hide that icon |
 | Support email | `CONTACT.email` | `null` shows "WhatsApp only" instead |
-| Prices | `src/data/products.json` | Every product ships at `0` — see below |
+| Prices | **/admin** or `content/products/*.json` | Every product ships at `0` — see below |
 | Logo | `src/components/ui/Logo.tsx` | Currently a text wordmark |
 
 > **Nothing in `src/config.ts` is secret.** It is compiled into a public static
@@ -309,3 +310,87 @@ public/            icons, OG cards, _headers, robots.txt, manifest
 ---
 
 Made by Mortadha Echawech · KovaBrain
+
+---
+
+## The admin area
+
+**https://elguichet.vercel.app/admin/** — no server, no database, no paid
+service. [Sveltia CMS](https://sveltiacms.app) writes straight to this repo
+from the browser; Vercel redeploys on every commit.
+
+The owner-facing walkthrough, in French, is [GUIDE-ADMIN.md](GUIDE-ADMIN.md).
+This section is the technical side.
+
+| Path | What it is |
+| --- | --- |
+| `/admin/` | Landing page and sign-in instructions |
+| `/admin/produits/` | Sveltia CMS over `content/products/*.json` |
+| `/admin/stats/` | Umami dashboard, embedded from a share link held in the browser |
+| `/admin/historique/` | Commits that touched `content/products`, diffed field by field |
+
+### The catalogue is generated
+
+`content/products/<slug>.json` is the source of truth — one file per product,
+so each CMS save is one commit with one product's name in it.
+
+`src/data/products.json` is **generated** from that folder by
+`scripts/build-catalog.mjs` and is gitignored. It exists because the catalogue
+is read from client components, where `fs` is not available. The script runs
+from `prebuild`, `predev`, `pretypecheck` and `prelint`, so the file is always
+there before anything reads it. Run it by hand with `npm run catalog`.
+
+The script also validates: a missing required field, an empty `plans` array or
+a duplicate slug fails the build rather than shipping a broken page.
+
+### Sign-in
+
+GitHub fine-grained personal access token, pasted into the CMS and kept in the
+browser's local storage. Scope: **Contents: Read and write** on this repository
+only. No OAuth app, no auth server, no secret in the bundle.
+
+Anyone can *open* `/admin/` — it is a static page. Nobody can *save* without a
+token that has write access to the repo, which is exactly the GitHub permission
+model. There is nothing secret in the admin pages to protect.
+
+### Analytics
+
+Umami Cloud, free Hobby plan: 100,000 events a month, cookieless, so no cookie
+banner. Set `ANALYTICS.websiteId` and `enabled: true` in `src/config.ts` after
+creating the site at cloud.umami.is. Until then **no script is loaded at all**.
+
+Two custom events, defined in `EVENTS` in `src/config.ts`:
+
+- `commande-whatsapp` — a product's order button. Properties: `produit`,
+  `formule`, `prix`. The plan label is always sent in French so one plan is one
+  row in the dashboard, whichever language the visitor used.
+- `contact-whatsapp` — any other WhatsApp button. Property: `source`.
+
+Each stored property counts as one event against the Umami quota, so a click
+costs 4 of the 100,000.
+
+### Content-Security-Policy
+
+`/admin` has its own policy; the public pages are unchanged except for the
+analytics host. Set in `vercel.json` (authoritative) and mirrored in
+`public/_headers` for Netlify. The two policies never overlap — a negative
+lookahead in the Vercel `source` keeps exactly one CSP on every response,
+because a browser intersects two CSP headers and the strict one would break
+the CMS.
+
+| Directive | Public pages | `/admin` only |
+| --- | --- | --- |
+| `script-src` | `+ https://cloud.umami.is` | `+ https://unpkg.com` (the CMS bundle), and **no** `'unsafe-inline'` |
+| `connect-src` | `+ https://cloud.umami.is` | `+ api.github.com`, `*.githubusercontent.com`, `unpkg.com`, `cdn.jsdelivr.net`, `www.githubstatus.com`, `blob:`, `data:` |
+| `img-src` | unchanged | `+ blob:`, `https://*.githubusercontent.com` |
+| `font-src` | unchanged | `+ https://cdn.jsdelivr.net` (the CMS's own fonts) |
+| `frame-src` | `'none'` | `blob:`, `https://cloud.umami.is` (the stats dashboard) |
+| `media-src`, `worker-src`, `manifest-src` | unchanged | `+ blob:` |
+
+`'unsafe-eval'` is granted nowhere. The admin pages carry no inline script at
+all — every one is a file served from this origin — so `/admin` is in fact
+*stricter* than the public pages on `script-src`.
+
+`/admin/*` is also sent `X-Robots-Tag: noindex, nofollow, noarchive`, carries a
+`noindex` meta tag, is `Disallow`ed in `robots.txt`, and is absent from
+`sitemap.xml` (it is static output, not a Next route, so it was never in it).

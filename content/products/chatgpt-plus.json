@@ -1,0 +1,54 @@
+{
+  "slug": "chatgpt-plus",
+  "name": "ChatGPT Plus",
+  "category": "ai",
+  "order": 10,
+  "hidden": false,
+  "inStock": true,
+  "featured": true,
+  "badge": "bestseller",
+  "icon": "sparkles",
+  "accentColor": "#10A37F",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "L’abonnement Plus d’OpenAI activé sur votre propre compte ChatGPT : modèles avancés, réponses plus rapides et accès prioritaire aux nouveautés. Vous nous donnez l’e-mail de votre compte, jamais votre mot de passe.",
+    "ar": "اشتراك Plus من OpenAI مفعّل على حسابك الشخصي في ChatGPT: نماذج متقدّمة وإجابات أسرع وأولوية في الميزات الجديدة. تعطينا بريد حسابك فقط، ولا كلمة سرّك أبدًا.",
+    "en": "OpenAI's Plus subscription activated on your own ChatGPT account: advanced models, faster answers and priority access to new features. You give us your account email, never your password."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "3 mois",
+        "ar": "3 أشهر",
+        "en": "3 months"
+      },
+      "durationMonths": 3,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

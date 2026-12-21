@@ -1,0 +1,45 @@
+{
+  "slug": "linkedin-premium",
+  "name": "LinkedIn Premium",
+  "category": "design",
+  "order": 60,
+  "hidden": false,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "briefcase",
+  "accentColor": "#0A66C2",
+  "image": "",
+  "priceTodo": true,
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "LinkedIn Premium Career ou Business sur votre profil : qui a vu votre profil, InMail et les cours LinkedIn Learning.",
+    "ar": "LinkedIn Premium Career أو Business على ملفّك: من زار ملفّك وInMail ودورات LinkedIn Learning.",
+    "en": "LinkedIn Premium Career or Business on your profile: who viewed your profile, InMail and LinkedIn Learning courses."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}
