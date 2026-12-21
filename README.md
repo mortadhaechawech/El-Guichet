@@ -47,7 +47,7 @@ All of it lives in **`src/config.ts`**. Search that file for `TODO`.
 
 | What | Where | Note |
 | --- | --- | --- |
-| Umami website ID | `ANALYTICS.websiteId` + `enabled: true` | Create a free site at cloud.umami.is — see below |
+| Umami website ID | `ANALYTICS.websiteId` + `enabled: true` | Already set; swap it if you move to another Umami site |
 | ~~WhatsApp number~~ | `WHATSAPP.number` | **Done** — set to the real business number |
 | ~~WhatsApp number as displayed~~ | `WHATSAPP.display` | **Done** — keep in step with the one above |
 | Opening hours | `WHATSAPP.hours` | One line per language |
@@ -326,7 +326,7 @@ This section is the technical side.
 | --- | --- |
 | `/admin/` | Landing page and sign-in instructions |
 | `/admin/produits/` | Sveltia CMS over `content/products/*.json` |
-| `/admin/stats/` | Umami dashboard, embedded from a share link held in the browser |
+| `/admin/stats/` | Umami dashboard, embedded from the read-only share link hardcoded in the page |
 | `/admin/historique/` | Commits that touched `content/products`, diffed field by field |
 
 ### The catalogue is generated
@@ -355,9 +355,17 @@ model. There is nothing secret in the admin pages to protect.
 
 ### Analytics
 
-Umami Cloud, free Hobby plan: 100,000 events a month, cookieless, so no cookie
-banner. Set `ANALYTICS.websiteId` and `enabled: true` in `src/config.ts` after
-creating the site at cloud.umami.is. Until then **no script is loaded at all**.
+Umami Cloud, free Hobby plan, EU data region: 100,000 events a month,
+cookieless, so no cookie banner. Set `enabled: false` in `src/config.ts` to drop
+the script from every page — nothing is emitted at all when it is off.
+
+**Two hosts, and they are not interchangeable.** The tracker *file* is served
+from `cloud.umami.is`, but the tracker *posts its data* to
+`https://gateway.umami.is/api/send` — that default is baked into the script and
+does not follow where the file came from. A CSP that allows only
+`cloud.umami.is` in `connect-src` loads the script and silently drops every
+beacon. The gateway is global and routes to the EU region from the website ID,
+so an EU-region site needs no `data-host-url` override.
 
 Two custom events, defined in `EVENTS` in `src/config.ts`:
 
@@ -380,8 +388,8 @@ the CMS.
 
 | Directive | Public pages | `/admin` only |
 | --- | --- | --- |
-| `script-src` | `+ https://cloud.umami.is` | `+ https://unpkg.com` (the CMS bundle), and **no** `'unsafe-inline'` |
-| `connect-src` | `+ https://cloud.umami.is` | `+ api.github.com`, `*.githubusercontent.com`, `unpkg.com`, `cdn.jsdelivr.net`, `www.githubstatus.com`, `blob:`, `data:` |
+| `script-src` | `+ https://cloud.umami.is` (tracker file) | `+ https://unpkg.com` (the CMS bundle), and **no** `'unsafe-inline'` |
+| `connect-src` | `+ https://gateway.umami.is` | `+ api.github.com`, `*.githubusercontent.com`, `unpkg.com`, `cdn.jsdelivr.net`, `www.githubstatus.com`, `blob:`, `data:` |
 | `img-src` | unchanged | `+ blob:`, `https://*.githubusercontent.com` |
 | `font-src` | unchanged | `+ https://cdn.jsdelivr.net` (the CMS's own fonts) |
 | `frame-src` | `'none'` | `blob:`, `https://cloud.umami.is` (the stats dashboard) |

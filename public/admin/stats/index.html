@@ -22,29 +22,15 @@
   <h1>Statistiques</h1>
   <p class="lead">Visiteurs, pages vues, pays, appareils, sources de trafic, et les clics sur « Commander sur WhatsApp » avec le produit et la formule.</p>
 
-  <div id="setup" hidden>
-    <div class="note">
-      <strong>Collez votre lien de partage Umami</strong>
-      Dans Umami : <em>Settings → Websites → elGuichet → Edit → Share URL</em>. Activez le partage et copiez le lien obtenu (il ressemble à <code>https://cloud.umami.is/share/XXXXXXXX/elguichet</code>).
-    </div>
-    <p>
-      <input id="url" type="url" inputmode="url" placeholder="https://cloud.umami.is/share/…" style="width:100%;max-width:520px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px">
-    </p>
-    <p><button class="btn" id="save">Enregistrer le lien</button></p>
-    <p class="status">Ce lien n'est enregistré que dans <strong>ce navigateur</strong>. Il n'est écrit ni dans le site, ni sur GitHub : n'importe qui peut ouvrir /admin/, donc rien de confidentiel ne doit s'y trouver.</p>
+  <p>
+    <a class="btn" id="open" href="https://cloud.umami.is/share/w3GoNNDBTlo2yDdV" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet</a>
+  </p>
+  <div class="note" id="blocked" hidden>
+    <strong>Le tableau de bord ne s'affiche pas ici&nbsp;?</strong>
+    Umami envoie un en-tête <code>X-Frame-Options: SAMEORIGIN</code> en plus de son <code>frame-ancestors *</code>. Les navigateurs récents ignorent le premier, mais si le cadre reste vide, utilisez le bouton « Ouvrir dans un nouvel onglet » ci-dessus&nbsp;: les chiffres sont exactement les mêmes.
   </div>
-
-  <div id="viewer" hidden>
-    <p>
-      <a class="btn" id="open" href="#" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet</a>
-      <button class="btn" id="change">Changer de lien</button>
-    </p>
-    <div class="note" id="blocked" hidden>
-      <strong>Le tableau de bord ne s'affiche pas ici&nbsp;?</strong>
-      Umami refuse parfois d'être affiché dans un cadre. Utilisez le bouton « Ouvrir dans un nouvel onglet » ci-dessus : les chiffres sont les mêmes.
-    </div>
-    <iframe class="stats" id="frame" title="Tableau de bord Umami" referrerpolicy="no-referrer"></iframe>
-  </div>
+  <iframe class="stats" id="frame" title="Tableau de bord Umami" referrerpolicy="no-referrer"
+          src="https://cloud.umami.is/share/w3GoNNDBTlo2yDdV"></iframe>
 
   <h2>Lire les chiffres</h2>
   <ul>

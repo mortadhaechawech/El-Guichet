@@ -22,7 +22,9 @@ declare global {
   }
 }
 
-export const analyticsEnabled = ANALYTICS.enabled && ANALYTICS.websiteId !== '';
+// Truthiness rather than `!== ''`: `ANALYTICS` is `as const`, so a configured
+// ID narrows to a literal type and an equality check against '' is a type error.
+export const analyticsEnabled: boolean = ANALYTICS.enabled && Boolean(ANALYTICS.websiteId);
 
 function send(event: string, data?: Record<string, string | number | boolean>) {
   if (typeof window === 'undefined') return;

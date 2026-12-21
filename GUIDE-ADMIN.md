@@ -86,9 +86,15 @@ n'affiche alors aucun prix et la fiche reste commandable par WhatsApp.
 
 **/admin/stats/**
 
-La première fois, collez votre lien de partage Umami (dans Umami :
-*Settings → Websites → elGuichet → Edit → Share URL*). Le lien est enregistré
-dans votre navigateur uniquement.
+Le tableau de bord s'affiche directement : le lien de partage Umami est déjà
+dans la page, il n'y a rien à coller. S'il ne s'affiche pas dans le cadre,
+utilisez « Ouvrir dans un nouvel onglet » juste au-dessus.
+
+> Ce lien est en lecture seule et ne donne accès ni à GitHub ni au site, mais il
+> est dans le code source : quiconque trouve `/admin/stats/` peut lire les
+> chiffres de trafic. Pour le révoquer, désactivez le partage dans Umami
+> (*Settings → Websites → elGuichet → Edit → Share URL*) — Umami en génère alors
+> un nouveau, qu'il faudra remettre dans la page.
 
 Ce qu'il faut regarder :
 

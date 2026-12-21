@@ -155,15 +155,21 @@ export const CONTACT = {
  * access to the statistics. The dashboard link is NOT kept here — it lives in
  * your browser only, because /admin is reachable by anyone who knows the URL.
  *
- * TODO — create a free site at https://cloud.umami.is, then paste its website
- * ID below and set `enabled` to true. Until then no script is loaded at all.
+ * Two different hosts are involved, and the CSP has to allow both:
+ *   - the tracker FILE is served from cloud.umami.is  -> script-src
+ *   - the tracker POSTs its data to gateway.umami.is  -> connect-src
+ * The gateway is global; it routes to the right data region (ours is the EU)
+ * from the website ID, so an EU site needs no `data-host-url` override.
+ * Set `enabled` to false to remove the script from every page.
  */
 export const ANALYTICS = {
-  enabled: false,
-  /** The Umami tracker. Also the only host the public CSP allows scripts from. */
+  enabled: true,
+  /** The Umami tracker file. Allowed in the public CSP's script-src. */
   scriptSrc: 'https://cloud.umami.is/script.js',
-  /** TODO: the Website ID shown in Umami under Settings → Websites. */
-  websiteId: '',
+  /** Where the tracker sends data. Allowed in the public CSP's connect-src. */
+  collectHost: 'https://gateway.umami.is',
+  /** The Website ID from Umami, Settings → Websites. Public, not a secret. */
+  websiteId: '73075de0-bf6e-42cf-aae0-1b2ac08bbf86',
 } as const;
 
 /**

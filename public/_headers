@@ -20,15 +20,21 @@
 # script origin. The site renders no user input and has no backend, so the
 # injection surface this trades away is effectively nil.
 #
-# Analytics: cloud.umami.is is allowed in script-src and connect-src above.
-# If you ever switch provider, change the host in both places and in vercel.json.
+# Analytics (Umami Cloud) uses TWO hosts and they are not interchangeable:
+#   script-src  https://cloud.umami.is    serves the tracker file script.js
+#   connect-src https://gateway.umami.is  receives the data (POST /api/send)
+# The tracker defaults to the gateway regardless of where the file was served
+# from, so allowing only cloud.umami.is in connect-src silently drops every
+# beacon. The gateway is global and routes to the EU data region by website ID.
+# If you switch provider, change both hosts here, in vercel.json and in
+# src/config.ts (ANALYTICS.scriptSrc / ANALYTICS.collectHost).
 #
 # /admin gets its own, looser policy at the bottom of this file: the CMS loads
 # its bundle from UNPKG and talks to the GitHub API. Netlify applies the most
 # specific matching block, so the /admin/* rules below win there.
 
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloud.umami.is; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gateway.umami.is; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
