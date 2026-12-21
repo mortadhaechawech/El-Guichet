@@ -15,13 +15,18 @@ const STEPS = [
   { key: 'step3', icon: 'check' },
 ] as const;
 
-/** Choisir → Payer en dinars → Recevoir. */
-export function HowItWorksSteps() {
+/**
+ * Choisir → Payer en dinars → Recevoir.
+ *
+ * `showHeading` is turned off on /comment-ca-marche, where the page's own H1
+ * already says the same thing.
+ */
+export function HowItWorksSteps({ showHeading = true }: { showHeading?: boolean } = {}) {
   const { t } = useLocale();
 
   return (
     <Section neutral>
-      <SectionHeading title={t('home.steps.title')} subtitle={t('home.steps.subtitle')} />
+      {showHeading ? <SectionHeading title={t('home.steps.title')} subtitle={t('home.steps.subtitle')} /> : null}
 
       <RevealGroup
         sx={{

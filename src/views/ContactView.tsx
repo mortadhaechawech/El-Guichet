@@ -1,0 +1,160 @@
+'use client';
+
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+import Card from '@mui/material/Card';
+import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
+import { useLocale } from '@/components/providers/LocaleProvider';
+import { CONTACT, SOCIAL, WHATSAPP } from '@/config';
+import { PageHero } from '@/components/ui/PageHero';
+import { Iconify } from '@/components/ui/Iconify';
+import { Reveal } from '@/components/ui/Motion';
+import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
+import { whatsappUrl } from '@/lib/order';
+
+const WHATSAPP_GREEN = '#25D366';
+
+const SOCIAL_ICONS: Record<string, string> = {
+  facebook: 'globe',
+  instagram: 'globe',
+  tiktok: 'music',
+  linkedin: 'briefcase',
+};
+
+export function ContactView() {
+  const { locale, t } = useLocale();
+  const socials = Object.entries(SOCIAL).filter((entry): entry is [string, string] => Boolean(entry[1]));
+
+  return (
+    <>
+      <PageHero title={t('contact.title')} subtitle={t('contact.subtitle')} crumbs={[{ label: t('nav.contact') }]} />
+
+      <Container sx={{ py: { xs: 5, md: 8 } }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gap: 2.5,
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+            maxWidth: 900,
+            mx: 'auto',
+          }}
+        >
+          <Reveal sx={{ gridColumn: { md: 'span 2' } }}>
+            <Card sx={{ p: { xs: 2.5, md: 4 } }}>
+              <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                <Box
+                  aria-hidden
+                  sx={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: 2,
+                    display: 'grid',
+                    placeItems: 'center',
+                    color: '#0B2B16',
+                    bgcolor: WHATSAPP_GREEN,
+                  }}
+                >
+                  <Iconify icon="whatsapp" size={26} />
+                </Box>
+                <Box>
+                  <Typography variant="h6" component="h2">
+                    {t('contact.whatsappTitle')}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }} dir="ltr">
+                    {WHATSAPP.display}
+                  </Typography>
+                </Box>
+              </Stack>
+              <Button
+                size="large"
+                variant="contained"
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                startIcon={<Iconify icon="whatsapp" size={20} />}
+                sx={{
+                  bgcolor: WHATSAPP_GREEN,
+                  color: '#0B2B16',
+                  boxShadow: 'none',
+                  '&:hover': { bgcolor: '#1FBE5B', boxShadow: 'none' },
+                }}
+              >
+                {t('common.askOnWhatsApp')}
+              </Button>
+            </Card>
+          </Reveal>
+
+          <Reveal>
+            <Card sx={{ p: { xs: 2.5, md: 3.5 }, height: '100%' }}>
+              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
+                <Iconify icon="clock" size={20} sx={{ color: 'primary.main' }} />
+                <Typography variant="subtitle1" component="h2">
+                  {t('contact.hoursTitle')}
+                </Typography>
+              </Stack>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                {WHATSAPP.hours[locale]}
+              </Typography>
+            </Card>
+          </Reveal>
+
+          <Reveal>
+            <Card sx={{ p: { xs: 2.5, md: 3.5 }, height: '100%' }}>
+              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
+                <Iconify icon="mail" size={20} sx={{ color: 'primary.main' }} />
+                <Typography variant="subtitle1" component="h2">
+                  {t('contact.emailTitle')}
+                </Typography>
+              </Stack>
+              {CONTACT.email ? (
+                <Link href={`mailto:${CONTACT.email}`} variant="body2">
+                  {CONTACT.email}
+                </Link>
+              ) : (
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                  {t('contact.noEmail')}
+                </Typography>
+              )}
+            </Card>
+          </Reveal>
+
+          {socials.length ? (
+            <Reveal sx={{ gridColumn: { md: 'span 2' } }}>
+              <Card sx={{ p: { xs: 2.5, md: 3.5 } }}>
+                <Typography variant="subtitle1" component="h2" sx={{ mb: 1.5 }}>
+                  {t('footer.followUs')}
+                </Typography>
+                <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
+                  {socials.map(([key, url]) => (
+                    <Button
+                      key={key}
+                      variant="outlined"
+                      color="inherit"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      startIcon={<Iconify icon={SOCIAL_ICONS[key] ?? 'globe'} size={18} />}
+                      sx={{ textTransform: 'capitalize' }}
+                    >
+                      {key}
+                    </Button>
+                  ))}
+                </Stack>
+              </Card>
+            </Reveal>
+          ) : null}
+
+          <Box sx={{ gridColumn: { md: 'span 2' } }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
+              {t('contact.formNote')}
+            </Typography>
+            <NoPasswordNote />
+          </Box>
+        </Box>
+      </Container>
+    </>
+  );
+}

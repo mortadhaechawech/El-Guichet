@@ -1,0 +1,31 @@
+import type { Metadata } from 'next';
+import { AppShell } from '@/app/shell';
+import { NotFoundView } from '@/views/NotFoundView';
+import { SITE } from '@/config';
+import { getDictionary } from '@/i18n';
+
+const dict = getDictionary('fr');
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: `${dict.notFound.title} · ${SITE.name}`,
+  description: dict.notFound.subtitle,
+  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  robots: { index: false, follow: false },
+};
+
+/**
+ * The global 404, exported as `out/404.html`.
+ *
+ * Both route groups are root layouts, so this page renders its own `<html>`
+ * through `AppShell`. It is served for any unknown path, including under
+ * `/ar` and `/en`, so it uses the default language and links back to the
+ * French root.
+ */
+export default function NotFound() {
+  return (
+    <AppShell locale="fr">
+      <NotFoundView />
+    </AppShell>
+  );
+}

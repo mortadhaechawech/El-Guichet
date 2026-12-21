@@ -141,7 +141,8 @@ export function DesignView() {
               alignItems={{ sm: 'baseline' }}
               justifyContent="space-between"
             >
-              <Typography variant={variant} sx={{ flex: 1, minWidth: 0 }}>
+              {/* `component="p"` so the specimen does not add headings to the page outline. */}
+              <Typography variant={variant} component="p" sx={{ flex: 1, minWidth: 0 }}>
                 {label}
               </Typography>
               <Typography variant="caption" sx={{ color: 'text.disabled', fontFamily: 'monospace', flexShrink: 0 }}>
