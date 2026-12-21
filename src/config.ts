@@ -24,14 +24,15 @@ export const SITE = {
 /**
  * WhatsApp is the only ordering channel.
  *
- * TODO — replace with the real business number, digits only, international
- * format with no `+`, no spaces: e.g. Tunisia 216 then the 8 digits.
+ * `number` is digits only, international format with no `+` and no spaces,
+ * because that is what wa.me links require: country code then the 8 digits.
+ * `display` is the same number formatted for humans — keep the two in step.
  */
 export const WHATSAPP = {
-  /** TODO: real number. `21600000000` is a placeholder and will not receive messages. */
-  number: '21600000000',
-  /** Shown to humans. TODO: keep in step with `number`. */
-  display: '+216 00 000 000',
+  /** The business number. Every order link and every phone number on the site comes from here. */
+  number: '21622205781',
+  /** Shown to humans. */
+  display: '+216 22 205 781',
   /** Opening hours shown next to the button. TODO: confirm. */
   hours: {
     fr: 'Tous les jours, 9h – 22h',

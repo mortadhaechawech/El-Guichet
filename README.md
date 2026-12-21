@@ -47,8 +47,8 @@ All of it lives in **`src/config.ts`**. Search that file for `TODO`.
 
 | What | Where | Note |
 | --- | --- | --- |
-| WhatsApp number | `WHATSAPP.number` | Digits only, country code first, no `+` and no spaces: `216XXXXXXXX` |
-| WhatsApp number as displayed | `WHATSAPP.display` | Keep in step with the one above |
+| ~~WhatsApp number~~ | `WHATSAPP.number` | **Done** — set to the real business number |
+| ~~WhatsApp number as displayed~~ | `WHATSAPP.display` | **Done** — keep in step with the one above |
 | Opening hours | `WHATSAPP.hours` | One line per language |
 | D17 number | `PAYMENT_METHODS[d17].details` | |
 | Flouci number | `PAYMENT_METHODS[flouci].details` | |
