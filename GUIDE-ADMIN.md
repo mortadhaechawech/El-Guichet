@@ -68,8 +68,10 @@ vous voyez le catalogue, vous ne pouvez rien enregistrer.
      couleur. Vous la voyez tout de suite dans l'aperçu, et en ligne après la
      reconstruction du site.
    - **Textes** — trois onglets : **FR**, **AR**, **EN**. Chacun a une
-     description et un délai de livraison. Les trois sont obligatoires, sinon
-     la page arabe ou anglaise aura un trou.
+     description et un délai de livraison. **Seul le français est
+     obligatoire** : si l'arabe ou l'anglais est vide, les pages /ar et /en
+     affichent le texte français, et l'encadré bleu « À vérifier » vous le
+     rappelle. Remplissez-les dès que possible.
    - **Formules et prix** — bouton **« Ajouter une formule »** pour chaque
      durée. Mettez `0` dans le prix tant qu'il n'est pas décidé : le site
      affichera « Prix à confirmer » au lieu d'un faux prix.
