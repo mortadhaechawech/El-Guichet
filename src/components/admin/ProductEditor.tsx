@@ -694,10 +694,11 @@ export function ProductEditor({
           bottom: 0,
           zIndex: (th) => th.zIndex.appBar,
           px: 2,
-          py: 1.5,
-          bgcolor: 'rgba(var(--mui-palette-background-paperChannel) / 0.92)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
+          pt: 1.5,
+          pb: 'calc(12px + env(safe-area-inset-bottom))',
+          bgcolor: 'rgba(var(--mui-palette-background-paperChannel) / 0.97)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
           borderTop: (th) => `1px solid ${th.palette.divider}`,
         }}
       >

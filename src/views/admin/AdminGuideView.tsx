@@ -136,11 +136,11 @@ export function AdminGuideView() {
               <em>No access</em>.
             </Step>
             <Step n={3} title="Le coller dans l'admin">
-              Générez, copiez, et collez-le dans l&apos;encadré « Se connecter » de la page{' '}
-              <Link component={NextLink} href="/admin/produits/">
-                Produits
+              Générez, copiez, et collez-le dans l&apos;encadré « Se connecter » du{' '}
+              <Link component={NextLink} href="/admin/">
+                Tableau de bord
               </Link>
-              .
+              . Votre nom GitHub s&apos;affiche alors en haut à droite.
             </Step>
           </Stack>
           <Alert severity="info" icon={<Iconify icon="info" size={20} />} sx={{ mt: 2.5 }}>
