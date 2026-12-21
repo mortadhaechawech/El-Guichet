@@ -34,7 +34,7 @@
         var hit = raw.match(pattern);
         if (hit) return hit[1];
       }
-    } catch (e) {
+    } catch {
       /* storage blocked — carry on unauthenticated */
     }
     return null;

@@ -23,7 +23,7 @@
   }
 
   function valid(url) {
-    try { var u = new URL(url); return u.protocol === 'https:'; } catch (e) { return false; }
+    try { var u = new URL(url); return u.protocol === 'https:'; } catch { return false; }
   }
 
   document.getElementById('save').addEventListener('click', function () {
