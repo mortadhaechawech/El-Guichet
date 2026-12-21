@@ -96,7 +96,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(path.startsWith('http') ? path : API + path, { ...init, headers });
+  // GitHub serves its API with `Cache-Control: private, max-age=60`. Without
+  // no-store the browser answers a read taken seconds after a write from its
+  // own cache, so a product just deleted is still in the list and a commit
+  // just pushed is missing from the history.
+  const res = await fetch(path.startsWith('http') ? path : API + path, {
+    cache: 'no-store',
+    ...init,
+    headers,
+  });
   const text = await res.text();
   const body: unknown = text ? JSON.parse(text) : null;
   if (!res.ok) throw new GitHubError(res.status, explain(res.status, body));

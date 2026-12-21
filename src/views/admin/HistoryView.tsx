@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -87,6 +87,9 @@ function fieldChanges(patch: string | undefined): Change[] {
 async function api<T>(url: string): Promise<T> {
   const token = getToken();
   const res = await fetch(url, {
+    // See the note in src/lib/github.ts: without this the commit list comes
+    // back from the browser cache and a save made a moment ago is missing.
+    cache: 'no-store',
     headers: {
       Accept: 'application/vnd.github+json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -143,13 +146,24 @@ export function HistoryView() {
   // better a readable list than a page of rate-limit errors.
   const withDetails = status === 'signed-in';
 
+  // `status` starts at 'checking' while the token is verified. Loading then
+  // would fetch the list without diffs, and the second load that follows
+  // sign-in would race it: whichever resolved last won, which is how a signed
+  // in page ended up showing "détail non chargé" on every line.
+  const ready = status !== 'checking';
+
+  // Discards the result of a load that a newer one has already replaced.
+  const generation = useRef(0);
+
   const load = useCallback(async (pageNumber: number) => {
+    const mine = generation.current;
     setLoading(true);
     setError(null);
     try {
       const commits = await api<ApiCommit[]>(
         `https://api.github.com/repos/${REPO}/commits?path=${encodeURIComponent(PRODUCTS_PATH)}&per_page=${PAGE_SIZE}&page=${pageNumber}`,
       );
+      if (mine !== generation.current) return;
       if (!commits.length) {
         setDone(true);
         return;
@@ -185,23 +199,27 @@ export function HistoryView() {
         };
       });
 
-      setEntries((prev) => [...prev, ...mapped]);
+      if (mine !== generation.current) return;
+      setEntries((prev) => (pageNumber === 1 ? mapped : [...prev, ...mapped]));
       setPage(pageNumber + 1);
       if (commits.length < PAGE_SIZE) setDone(true);
     } catch (err) {
+      if (mine !== generation.current) return;
       setError(err instanceof Error ? err.message : "L'historique n'a pas pu être lu.");
     } finally {
-      setLoading(false);
+      if (mine === generation.current) setLoading(false);
     }
   }, [withDetails]);
 
   // Signing in unlocks the diffs, so the list is rebuilt from scratch.
   useEffect(() => {
+    if (!ready) return;
+    generation.current += 1;
     setEntries([]);
     setPage(1);
     setDone(false);
     void load(1);
-  }, [load]);
+  }, [load, ready]);
 
   return (
     <>
@@ -272,7 +290,7 @@ export function HistoryView() {
             {entry.files === null ? (
               <Typography variant="caption" sx={{ color: 'text.disabled', display: 'block', mt: 1.5 }}>
                 {withDetails
-                  ? 'Détail non chargé (limite de requêtes GitHub atteinte).'
+                  ? 'Détail non chargé : GitHub a refusé cette requête.'
                   : 'Connectez-vous pour voir le détail des champs modifiés.'}
               </Typography>
             ) : entry.files.length ? (

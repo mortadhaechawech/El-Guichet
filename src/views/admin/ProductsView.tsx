@@ -35,7 +35,7 @@ type Mode =
  */
 export function ProductsView() {
   const { canWrite, status } = useAdminAuth();
-  const { items, loading, source, notice, reload } = useCatalogue();
+  const { items, loading, source, notice, reload, removeLocal } = useCatalogue();
 
   const [mode, setMode] = useState<Mode>({ kind: 'list' });
   const [visibility, setVisibility] = useState<VisibilityFilter>('all');
@@ -158,6 +158,7 @@ export function ProductsView() {
     try {
       await deleteProduct(confirmDelete.product.slug, confirmDelete.sha);
       setToast(`« ${confirmDelete.product.name} » supprimé.`);
+      removeLocal(confirmDelete.product.slug);
       setConfirmDelete(null);
       backToList();
       reload();

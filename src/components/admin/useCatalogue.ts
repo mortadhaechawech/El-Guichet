@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { allProducts, type Product } from '@/lib/catalog';
 import { getToken, listProducts, type StoredProduct } from '@/lib/github';
 import { useAdminAuth } from './AdminAuth';
@@ -17,6 +17,8 @@ export type CatalogueState = {
   /** Why the snapshot is being shown, when it is. */
   notice: Notice | null;
   reload: () => void;
+  /** Drops a product from the list at once, before the re-read comes back. */
+  removeLocal: (slug: string) => void;
 };
 
 /**
@@ -47,6 +49,17 @@ export function useCatalogue(): CatalogueState {
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
 
+  // Slugs this session has deleted. GitHub confirms a delete commit before it
+  // is guaranteed to be gone from a directory listing, so a reload fired right
+  // after can hand back the file we just removed and put the row back. These
+  // stay filtered out until a listing comes back that no longer has them.
+  const deleted = useRef<Set<string>>(new Set());
+
+  const removeLocal = useCallback((slug: string) => {
+    deleted.current.add(slug);
+    setItems((prev) => prev.filter((item) => item.product.slug !== slug));
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -73,7 +86,13 @@ export function useCatalogue(): CatalogueState {
     listProducts()
       .then((live) => {
         if (cancelled) return;
-        setItems(live);
+        const stillThere = new Set(live.map((item) => item.product.slug));
+        // Once the branch agrees a slug is gone, stop filtering it: the name is
+        // free again, and a product re-created under it must show up.
+        for (const slug of deleted.current) {
+          if (!stillThere.has(slug)) deleted.current.delete(slug);
+        }
+        setItems(deleted.current.size ? live.filter((item) => !deleted.current.has(item.product.slug)) : live);
         setSource('github');
         setNotice(null);
       })
@@ -95,5 +114,5 @@ export function useCatalogue(): CatalogueState {
     };
   }, [nonce, status]);
 
-  return { items, loading, source, notice, reload };
+  return { items, loading, source, notice, reload, removeLocal };
 }
