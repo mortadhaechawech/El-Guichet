@@ -15,7 +15,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Skeleton from '@mui/material/Skeleton';
 import { Iconify } from '@/components/ui/Iconify';
 import { ProductArt } from '@/components/ui/ProductArt';
-import { categories, formatPrice, fromPrice, getCategory, localized } from '@/lib/catalog';
+import { brandFor, categories, formatPrice, fromPrice, getCategory, localized } from '@/lib/catalog';
 import type { StoredProduct } from '@/lib/github';
 
 export type VisibilityFilter = 'all' | 'visible' | 'hidden' | 'noprice';
@@ -62,6 +62,7 @@ function Row({
           icon={product.icon}
           accentColor={product.accentColor}
           image={product.image || undefined}
+          brand={brandFor(product)}
           alt=""
           size="sm"
           sx={{ width: 56, height: 56, flexShrink: 0, borderRadius: 1.5 }}

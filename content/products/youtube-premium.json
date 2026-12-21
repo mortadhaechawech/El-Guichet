@@ -8,6 +8,7 @@
   "featured": true,
   "badge": null,
   "icon": "play",
+  "brandLogo": true,
   "accentColor": "#FF0000",
   "image": "",
   "activationMethod": "own-account",

@@ -8,14 +8,15 @@
     "predev": "npm run catalog",
     "build": "next build",
     "prebuild": "npm run catalog",
-    "preview": "npx --yes serve@14 out -l 3000",
+    "preview": "next start",
     "lint": "eslint .",
     "prelint": "npm run catalog",
     "typecheck": "tsc --noEmit",
     "pretypecheck": "npm run catalog",
-    "catalog": "node scripts/build-catalog.mjs",
+    "catalog": "node scripts/build-brands.mjs && node scripts/build-catalog.mjs",
     "og": "node scripts/generate-og.js",
-    "check": "npm run typecheck && npm run lint && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "brands": "node scripts/build-brands.mjs"
   },
   "engines": {
     "node": ">=20.9.0"
@@ -46,6 +47,7 @@
     "@types/stylis": "^4.2.7",
     "eslint": "^9.39.5",
     "eslint-config-next": "^15.5.31",
+    "simple-icons": "^16.41.0",
     "typescript": "^6.0.3"
   }
 }

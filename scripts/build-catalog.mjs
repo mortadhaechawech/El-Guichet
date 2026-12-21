@@ -24,6 +24,27 @@ const outFile = join(root, 'src', 'data', 'products.json');
 
 const REQUIRED = ['slug', 'name', 'category', 'description', 'plans', 'deliveryTime', 'activationMethod'];
 
+// Written by scripts/build-brands.mjs. Absent on a fresh clone until that has
+// run, which is why `npm run brands` comes first in the npm scripts.
+const brands = JSON.parse(readFileSync(join(root, 'src', 'data', 'brands.json'), 'utf8'));
+
+/**
+ * Fails the build when a product asks for a logo nobody vendored.
+ *
+ * Failing loudly matters: a brand is only vendored once its owner's rules have
+ * been checked (see BRAND-LOGOS.md), so a product quietly asking for one that
+ * does not exist is a question about permission, not a typo to paper over.
+ */
+function assertBrand(slug, where) {
+  if (!brands[slug]) {
+    throw new Error(
+      `${where}: "brandLogo": true, but no logo is vendored for "${slug}". ` +
+        'Add it to MAP in scripts/build-brands.mjs only if the brand allows it.',
+    );
+  }
+  return true;
+}
+
 const files = readdirSync(srcDir).filter((f) => f.endsWith('.json')).sort();
 const seen = new Set();
 const products = [];
@@ -72,6 +93,10 @@ for (const file of files) {
     accentColor: raw.accentColor || '#FA541C',
     order: Number(raw.order ?? 999),
     ...(raw.image ? { image: raw.image } : {}),
+    // Checked here, resolved at render time by brandFor() in src/lib/catalog.ts,
+    // so the admin — which reads these files straight from GitHub — resolves it
+    // the same way the site does.
+    ...(raw.brandLogo ? { brandLogo: assertBrand(raw.slug, where) } : {}),
     // A product is "price not published yet" whenever no plan carries a price,
     // so the flag follows the data instead of having to be maintained by hand.
     priceTodo: raw.plans.every((p) => !Number(p.priceTND)),

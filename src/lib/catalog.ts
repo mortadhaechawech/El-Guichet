@@ -1,10 +1,24 @@
 import productsJson from '@/data/products.json';
+import brandsJson from '@/data/brands.json';
 import categoriesJson from '@/data/categories.json';
 import type { Locale } from '@/i18n';
 
 export type Localized = { fr: string; ar: string; en: string };
 
 export type ActivationMethod = 'own-account' | 'gift-card-code';
+
+/** One row of src/data/brands.json, as scripts/build-brands.mjs writes it. */
+type BrandEntry = { file: string; title: string; hex: string; source: string };
+
+/** A vendored brand logo, served from /brands. */
+export type BrandLogo = {
+  /** Path under public/, e.g. /brands/spotify.svg. Never a third-party URL. */
+  src: string;
+  /** The brand's own name, used as the image's accessible name. */
+  title: string;
+  /** The brand's official colour, already baked into the SVG. */
+  hex: string;
+};
 export type Badge = 'bestseller' | 'new' | 'promo' | null;
 
 export type Plan = {
@@ -34,8 +48,14 @@ export type Product = {
   accentColor: string;
   /** Position in the shop. Lower comes first. Set in the CMS. */
   order: number;
-  /** Optional uploaded image, served from /uploads. Falls back to the generated art. */
+  /** Optional uploaded image, served from /uploads. Takes precedence over everything. */
   image?: string;
+  /**
+   * Show this service's own logo instead of the generated illustration.
+   * Only true for brands whose owner permits a third party to show it, and
+   * only when scripts/build-brands.mjs has vendored one. See BRAND-LOGOS.md.
+   */
+  brandLogo?: boolean;
   /** True while no plan of this product carries a price. Derived at build time. */
   priceTodo?: boolean;
 };
@@ -101,4 +121,17 @@ export function formatPrice(value: number, locale: Locale): string {
     maximumFractionDigits: 3,
   }).format(value);
   return n;
+}
+
+/**
+ * The logo to draw for a product, or undefined to keep its illustration.
+ *
+ * Resolved here rather than baked into the catalogue so that /admin — which
+ * reads content/products/*.json straight from GitHub, without this build step
+ * — shows exactly what the shop shows.
+ */
+export function brandFor(product: Pick<Product, 'slug' | 'brandLogo'>): BrandLogo | undefined {
+  if (!product.brandLogo) return undefined;
+  const entry: BrandEntry | undefined = (brandsJson as Record<string, BrandEntry>)[product.slug];
+  return entry ? { src: entry.file, title: entry.title, hex: entry.hex } : undefined;
 }

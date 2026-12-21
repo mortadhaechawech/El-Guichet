@@ -8,6 +8,7 @@
   "featured": true,
   "badge": null,
   "icon": "sparkles",
+  "brandLogo": true,
   "accentColor": "#4285F4",
   "image": "",
   "activationMethod": "own-account",

@@ -8,6 +8,7 @@
   "featured": false,
   "badge": null,
   "icon": "gift",
+  "brandLogo": true,
   "accentColor": "#01875F",
   "image": "",
   "activationMethod": "gift-card-code",

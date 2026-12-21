@@ -41,6 +41,10 @@ const FAQ: Record<Locale, FaqItem[]> = {
       q: 'Les prix affichés sont-ils les prix finaux ?',
       a: "Oui. Le prix affiché est en dinars tunisiens et correspond au total à payer, sans frais de change ajoutés ensuite. Pour les factures variables (cloud, hébergement, nom de domaine), le prix est calculé sur le montant exact de votre facture et vous est confirmé avant paiement.",
     },
+    {
+      q: 'Êtes-vous affiliés à ChatGPT, Netflix, Spotify ou aux autres marques ?',
+      a: "Non. elGuichet est un service tunisien indépendant. Les marques et logos cités appartiennent à leurs propriétaires respectifs, et nous ne sommes affiliés à aucun d’eux, ni sponsorisés, ni mandatés par eux. Nous les nommons et affichons leur logo uniquement pour vous dire ce que vous achetez : nous payons pour vous un abonnement personnel sur votre propre compte, ou nous vous fournissons une carte cadeau officielle.",
+    },
   ],
   ar: [
     {
@@ -75,6 +79,10 @@ const FAQ: Record<Locale, FaqItem[]> = {
       q: 'هل الأسعار المعروضة نهائية؟',
       a: 'نعم. السعر المعروض بالدينار التونسي وهو المبلغ الجملي المطلوب، دون مصاريف صرف تُضاف لاحقًا. أمّا الفواتير المتغيّرة (سحابة، استضافة، اسم نطاق) فيُحتسب سعرها على المبلغ الدقيق لفاتورتك ويُؤكَّد لك قبل الدفع.',
     },
+    {
+      q: 'هل أنتم تابعون لـ ChatGPT أو Netflix أو Spotify أو غيرها من العلامات؟',
+      a: 'لا. elGuichet خدمة تونسية مستقلّة. العلامات التجارية والشعارات المذكورة ملك لأصحابها، ولسنا تابعين لأيٍّ منها ولا مدعومين ولا مفوَّضين منها. نذكر أسماءها ونعرض شعاراتها فقط لنوضّح لك ما تشتريه: ندفع عنك اشتراكًا شخصيًا على حسابك الخاص، أو نوفّر لك بطاقة هدية رسمية.',
+    },
   ],
   en: [
     {
@@ -108,6 +116,10 @@ const FAQ: Record<Locale, FaqItem[]> = {
     {
       q: 'Are the prices shown the final prices?',
       a: 'Yes. The price shown is in Tunisian dinars and is the total to pay, with no exchange fees added later. For variable invoices (cloud, hosting, domain name) the price is worked out from the exact amount of your invoice and confirmed before you pay.',
+    },
+    {
+      q: 'Are you affiliated with ChatGPT, Netflix, Spotify or the other brands?',
+      a: 'No. elGuichet is an independent Tunisian service. The brands and logos mentioned belong to their respective owners, and we are not affiliated with, sponsored by or authorised by any of them. We name them and show their logo only to tell you what you are buying: we pay for a personal subscription on your own account, or we supply an official gift card.',
     },
   ],
 };

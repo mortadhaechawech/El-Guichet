@@ -12,6 +12,7 @@ import Divider from '@mui/material/Divider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
 import {
+  brandFor,
   getCategory,
   localized,
   productsInCategory,
@@ -95,6 +96,7 @@ export function ProductView({ product }: { product: Product }) {
                 icon={product.icon}
                 accentColor={product.accentColor}
                 image={product.image || undefined}
+                brand={brandFor(product)}
                 alt={product.name}
                 size="lg"
                 sx={{ aspectRatio: '16 / 7', borderRadius: 3 }}

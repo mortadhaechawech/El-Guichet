@@ -1,0 +1,74 @@
+{
+  "carte-google-play": {
+    "file": "/brands/googleplay.svg",
+    "title": "Google Play",
+    "hex": "#414141",
+    "source": "simple-icons"
+  },
+  "claude-pro": {
+    "file": "/brands/claude.svg",
+    "title": "Claude",
+    "hex": "#D97757",
+    "source": "simple-icons"
+  },
+  "compte-developpeur-google-play": {
+    "file": "/brands/googleplay.svg",
+    "title": "Google Play",
+    "hex": "#414141",
+    "source": "simple-icons"
+  },
+  "coursera-plus": {
+    "file": "/brands/coursera.svg",
+    "title": "Coursera",
+    "hex": "#0056D2",
+    "source": "simple-icons"
+  },
+  "github-copilot": {
+    "file": "/brands/githubcopilot.svg",
+    "title": "GitHub Copilot",
+    "hex": "#000000",
+    "source": "simple-icons"
+  },
+  "google-ai-pro": {
+    "file": "/brands/googlegemini.svg",
+    "title": "Google Gemini",
+    "hex": "#8E75B2",
+    "source": "simple-icons"
+  },
+  "netflix": {
+    "file": "/brands/netflix.svg",
+    "title": "Netflix",
+    "hex": "#E50914",
+    "source": "simple-icons"
+  },
+  "psn": {
+    "file": "/brands/playstation.svg",
+    "title": "PlayStation",
+    "hex": "#0070D1",
+    "source": "simple-icons"
+  },
+  "spotify-premium": {
+    "file": "/brands/spotify.svg",
+    "title": "Spotify",
+    "hex": "#1ED760",
+    "source": "simple-icons"
+  },
+  "steam-wallet": {
+    "file": "/brands/steam.svg",
+    "title": "Steam",
+    "hex": "#000000",
+    "source": "simple-icons"
+  },
+  "udemy-cours": {
+    "file": "/brands/udemy.svg",
+    "title": "Udemy",
+    "hex": "#A435F0",
+    "source": "simple-icons"
+  },
+  "youtube-premium": {
+    "file": "/brands/youtube.svg",
+    "title": "YouTube",
+    "hex": "#FF0000",
+    "source": "simple-icons"
+  }
+}

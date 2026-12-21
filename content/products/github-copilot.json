@@ -8,6 +8,7 @@
   "featured": false,
   "badge": null,
   "icon": "code",
+  "brandLogo": true,
   "accentColor": "#1C252E",
   "image": "",
   "activationMethod": "own-account",

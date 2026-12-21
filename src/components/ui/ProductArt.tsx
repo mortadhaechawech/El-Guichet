@@ -1,17 +1,30 @@
 import Box, { type BoxProps } from '@mui/material/Box';
+import type { BrandLogo } from '@/lib/catalog';
 import { Iconify } from './Iconify';
 
 /**
- * The "photo" slot of a product card, generated rather than sourced.
+ * The "photo" slot of a product card.
  *
- * Each product carries an `accentColor`, from which this builds a soft radial
- * wash and a tinted icon tile. No brand logo and no stock photography is used:
- * product names stay plain text with a neutral icon.
+ * Three ways to fill it, in order:
+ *
+ *  1. `image` — a picture uploaded in /admin. Always wins, so the owner can
+ *     override anything from the phone without touching the code.
+ *  2. `brand` — the service's own logo, vendored from simple-icons into
+ *     /brands and served from this origin. Only the brands whose owners allow
+ *     it get one; see BRAND-LOGOS.md.
+ *  3. `icon` — the generated illustration, which is what every product had
+ *     before and what the eight unlicensed ones still have.
+ *
+ * A logo sits on a plain white tile at its official colour, never recoloured,
+ * never stretched, with clear space around it. The tile is white in both
+ * colour schemes on purpose: these marks are specified for light backgrounds,
+ * and a dark tile would swallow the black ones (Steam, GitHub Copilot).
  */
 export function ProductArt({
   icon,
   accentColor,
   image,
+  brand,
   alt,
   size = 'md',
   sx,
@@ -25,10 +38,14 @@ export function ProductArt({
    * without still read as the same shape.
    */
   image?: string;
+  /** The service's logo, when its owner permits showing it. */
+  brand?: BrandLogo;
   alt?: string;
   size?: 'sm' | 'md' | 'lg';
 } & BoxProps) {
   const iconSize = size === 'lg' ? 56 : size === 'sm' ? 24 : 36;
+  const tile = iconSize * 1.9;
+
   return (
     <Box
       aria-hidden
@@ -82,14 +99,39 @@ export function ProductArt({
             zIndex: 1,
             display: 'grid',
             placeItems: 'center',
-            width: iconSize * 1.9,
-            height: iconSize * 1.9,
+            width: tile,
+            height: tile,
             borderRadius: size === 'sm' ? 1.5 : 2.5,
-            bgcolor: 'background.paper',
+            bgcolor: brand ? '#FFFFFF' : 'background.paper',
+            // Keeps a white tile from dissolving into a pale wash in light mode.
+            border: brand ? '1px solid rgba(145, 158, 171, 0.18)' : 'none',
             boxShadow: (t) => t.customShadows.z8,
           }}
         >
-          <Iconify icon={icon} size={iconSize} />
+          {brand ? (
+            <Box
+              component="img"
+              src={brand.src}
+              // Decorative: the product name always sits beside the art, so
+              // naming the logo would make a screen reader say it twice. The
+              // whole tile is aria-hidden for the same reason.
+              alt=""
+              width={tile}
+              height={tile}
+              loading="lazy"
+              decoding="async"
+              sx={{
+                // Clear space: the glyph never fills more than 56% of the
+                // tile, which keeps a margin wider than the marks' own
+                // published minimums on every side.
+                width: '56%',
+                height: '56%',
+                objectFit: 'contain',
+              }}
+            />
+          ) : (
+            <Iconify icon={icon} size={iconSize} />
+          )}
         </Box>
       )}
     </Box>

@@ -8,6 +8,7 @@
   "featured": true,
   "badge": "bestseller",
   "icon": "music",
+  "brandLogo": true,
   "accentColor": "#1DB954",
   "image": "",
   "activationMethod": "own-account",

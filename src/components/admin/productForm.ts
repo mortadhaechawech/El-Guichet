@@ -26,6 +26,8 @@ export type ProductDraft = {
   featured: boolean;
   badge: Badge;
   icon: string;
+  /** Show the service's own logo rather than the generated illustration. */
+  brandLogo: boolean;
   accentColor: string;
   image: string;
   activationMethod: Product['activationMethod'];
@@ -55,6 +57,7 @@ export function emptyDraft(nextOrder: number): ProductDraft {
     featured: false,
     badge: null,
     icon: 'tag',
+    brandLogo: false,
     accentColor: '#FA541C',
     image: '',
     activationMethod: 'own-account',
@@ -75,6 +78,7 @@ export function toDraft(product: Product): ProductDraft {
     featured: Boolean(product.featured),
     badge: product.badge ?? null,
     icon: product.icon,
+    brandLogo: product.brandLogo === true,
     accentColor: product.accentColor,
     image: product.image ?? '',
     activationMethod: product.activationMethod,
@@ -122,6 +126,7 @@ export function toProduct(draft: ProductDraft): Product {
     featured: draft.featured,
     badge: draft.badge,
     icon: draft.icon,
+    brandLogo: draft.brandLogo,
     accentColor: draft.accentColor,
     image: draft.image.trim(),
     activationMethod: draft.activationMethod,

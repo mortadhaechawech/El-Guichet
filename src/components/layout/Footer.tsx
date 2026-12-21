@@ -121,6 +121,17 @@ export function Footer() {
 
         <Divider sx={{ my: 4 }} />
 
+        {/* Nominative use: the catalogue names services and shows the logos of
+            the ones whose owners allow it, so the site has to say plainly that
+            it speaks for none of them. */}
+        <Typography
+          variant="caption"
+          component="p"
+          sx={{ color: 'text.secondary', mb: 2.5, maxWidth: 760, lineHeight: 1.6 }}
+        >
+          {t('footer.trademarks')}
+        </Typography>
+
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={1.5}

@@ -216,6 +216,10 @@ function serialize(product: Product): string {
     featured: product.featured,
     badge: product.badge,
     icon: product.icon,
+    // Must be written even when false: leaving it out of this list is how a
+    // save silently deletes a field that is not on the form, which is exactly
+    // what happened to `priceTodo` once already.
+    brandLogo: product.brandLogo === true,
     accentColor: product.accentColor,
     image: product.image ?? '',
     activationMethod: product.activationMethod,
