@@ -25,6 +25,7 @@ function KpiCard({
   tone = 'primary',
   href,
   loading,
+  span,
 }: {
   label: string;
   value: string;
@@ -33,12 +34,14 @@ function KpiCard({
   tone?: 'primary' | 'warning' | 'success' | 'info';
   href?: string;
   loading?: boolean;
+  span?: boolean;
 }) {
   return (
     <Card
       sx={{
-        p: 2.5,
+        p: { xs: 2, sm: 2.5 },
         height: '100%',
+        gridColumn: span ? { xs: '1 / -1', lg: 'auto' } : undefined,
         display: 'flex',
         flexDirection: 'column',
         gap: 1.5,
@@ -76,7 +79,7 @@ function KpiCard({
       {loading ? (
         <Skeleton variant="text" width={90} height={44} />
       ) : (
-        <Typography variant="h3" sx={{ fontSize: 32, lineHeight: 1.2 }}>
+        <Typography variant="h3" sx={{ fontSize: { xs: 28, sm: 32 }, lineHeight: 1.2 }}>
           {value}
         </Typography>
       )}
@@ -156,7 +159,7 @@ export function DashboardView() {
         sx={{
           display: 'grid',
           gap: 2,
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
+          gridTemplateColumns: { xs: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
           mb: 3,
         }}
       >
@@ -193,10 +196,18 @@ export function DashboardView() {
           icon="history"
           tone="success"
           href="/admin/historique/"
+          span
         />
       </Box>
 
-      <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
+      <Box
+        sx={{
+          display: 'grid',
+          gap: 2,
+          gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+          alignItems: 'start',
+        }}
+      >
         <SignInCard />
 
         <Stack spacing={2}>
