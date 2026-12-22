@@ -8,7 +8,7 @@
   "category": "ai",
   "order": 10,
   "hidden": false,
-  "inStock": true,
+  "stock": "in",
   "featured": true,
   "badge": "bestseller",
   "icon": "sparkles",

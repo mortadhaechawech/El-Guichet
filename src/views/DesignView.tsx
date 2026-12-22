@@ -192,8 +192,13 @@ export function DesignView() {
 
       <Block title="Badges et puces" note="Variante douce : fond à 16 % de la couleur, étiquette dans la nuance foncée.">
         <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap alignItems="center">
-          <StockBadge inStock labels={{ in: 'En stock', out: 'Rupture' }} />
-          <StockBadge inStock={false} labels={{ in: 'En stock', out: 'Rupture' }} />
+          {(['in', 'out', 'on-request'] as const).map((stock) => (
+            <StockBadge
+              key={stock}
+              stock={stock}
+              labels={{ in: 'En stock', out: 'Rupture', onRequest: 'Sur demande' }}
+            />
+          ))}
           <DiscountBadge percent={34} />
           <ProductBadge badge="bestseller" label="Populaire" />
           <ProductBadge badge="new" label="Nouveau" />
@@ -243,7 +248,7 @@ export function DesignView() {
         <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' } }}>
           <ProductCard product={sample} />
           <ProductCard product={promoSample} />
-          <ProductCard product={{ ...products[16], inStock: false }} />
+          <ProductCard product={{ ...products[16], stock: 'out' as const }} />
           <ProductCard product={products[4]} />
         </Box>
       </Block>

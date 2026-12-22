@@ -220,7 +220,7 @@ function serialize(product: Product): string {
     category: product.category,
     order: product.order,
     hidden: product.hidden,
-    inStock: product.inStock,
+    stock: product.stock,
     featured: product.featured,
     badge: product.badge,
     icon: product.icon,

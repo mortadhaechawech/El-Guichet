@@ -1,16 +1,26 @@
 import Chip from '@mui/material/Chip';
-import type { Badge } from '@/lib/catalog';
+import type { Badge, StockStatus } from '@/lib/catalog';
 
-/** Stock pill: green when available, neutral-red when not. */
-export function StockBadge({ inStock, labels }: { inStock: boolean; labels: { in: string; out: string } }) {
-  return (
-    <Chip
-      size="small"
-      color={inStock ? 'success' : 'error'}
-      label={inStock ? labels.in : labels.out}
-      sx={{ fontWeight: 700 }}
-    />
-  );
+/**
+ * Stock pill: green available, red out, amber on request.
+ *
+ * Amber rather than green for "on request": it is not a product the customer
+ * can have in the next ten minutes, and saying so on the card is what stops
+ * the disappointment landing later, in the WhatsApp thread.
+ */
+export function StockBadge({
+  stock,
+  labels,
+}: {
+  stock: StockStatus;
+  labels: { in: string; out: string; onRequest: string };
+}) {
+  const style = {
+    in: { color: 'success' as const, label: labels.in },
+    out: { color: 'error' as const, label: labels.out },
+    'on-request': { color: 'warning' as const, label: labels.onRequest },
+  }[stock];
+  return <Chip size="small" color={style.color} label={style.label} sx={{ fontWeight: 700 }} />;
 }
 
 /** `-30%` discount tag. */

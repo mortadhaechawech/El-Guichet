@@ -62,7 +62,8 @@
       "bestseller": "Populaire",
       "new": "Nouveau",
       "promo": "Promo"
-    }
+    },
+    "onRequest": "Sur demande"
   },
   "home": {
     "hero": {
@@ -185,7 +186,9 @@
     "howToOrderText": "Le bouton ouvre WhatsApp avec un message pré-rempli. Vous pouvez le relire et le modifier avant de l’envoyer.",
     "stockOut": "Ce produit est momentanément indisponible. Écrivez-nous pour connaître la date de retour.",
     "artAlt": "abonnement payé en dinars en Tunisie",
-    "guidesTitle": "À lire avant de commander"
+    "guidesTitle": "À lire avant de commander",
+    "notifyMe": "Me prévenir sur WhatsApp",
+    "outOfStockNote": "Ce produit est momentanément en rupture. Écrivez-moi et je vous préviens dès qu'il revient."
   },
   "whatsapp": {
     "messageGreeting": "👋 Bonjour elGuichet,",
@@ -201,7 +204,8 @@
     "messageName": "Nom",
     "messageEmail": "E-mail du compte",
     "messageOutro": "Merci de me confirmer la disponibilité et les étapes de paiement. 🙏",
-    "messageQuestion": "👋 Bonjour elGuichet,\n\nJ'ai une question :\n"
+    "messageQuestion": "👋 Bonjour elGuichet,\n\nJ'ai une question :\n",
+    "messageNotify": "👋 Bonjour elGuichet,\n\nLe produit suivant est en rupture. Pouvez-vous me prévenir dès qu'il revient ?\n\n🛒 Produit : "
   },
   "howItWorks": {
     "title": "Comment ça marche",

@@ -8,7 +8,7 @@
   "category": "learning",
   "order": 100,
   "hidden": false,
-  "inStock": true,
+  "stock": "in",
   "featured": false,
   "badge": null,
   "icon": "book",

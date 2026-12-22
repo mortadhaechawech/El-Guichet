@@ -8,7 +8,7 @@
   "category": "gaming",
   "order": 200,
   "hidden": false,
-  "inStock": true,
+  "stock": "in",
   "featured": false,
   "badge": null,
   "icon": "gift",

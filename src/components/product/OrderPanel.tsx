@@ -13,7 +13,7 @@ import Alert from '@mui/material/Alert';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { enabledMethods, type PaymentMethodId } from '@/lib/payments';
 import { discountPercent, formatPrice, localized, type Product } from '@/lib/catalog';
-import { buildOrderMessage, makeOrderRef, whatsappUrl } from '@/lib/order';
+import { buildOrderMessage, makeOrderRef, notifyUrl, whatsappUrl } from '@/lib/order';
 import { Iconify } from '@/components/ui/Iconify';
 import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
 import { trackOrderClick } from '@/lib/analytics';
@@ -55,6 +55,18 @@ export function OrderPanel({ product }: { product: Product }) {
    * first instant must still arrive with the product, the plan and the price,
    * not in an empty composer. The reference joins it a moment later.
    */
+  const outOfStock = product.stock === 'out';
+
+  /*
+   * Out of stock, the button cannot take an order, so it asks to be told when
+   * the product is back — and still arrives naming the product, so I know what
+   * the message is about without asking.
+   */
+  const notifyHref = useMemo(
+    () => notifyUrl(dict, locale, localized(product.name, locale)),
+    [product.name, locale, dict],
+  );
+
   const href = useMemo(
     () =>
       whatsappUrl(
@@ -222,26 +234,31 @@ export function OrderPanel({ product }: { product: Product }) {
           fullWidth
           size="large"
           variant="contained"
-          href={href}
+          href={outOfStock ? notifyHref : href}
           target="_blank"
           rel="noopener noreferrer"
           // Fire-and-forget: the link opens whether or not the event lands.
-          onClick={() =>
+          onClick={() => {
+            if (outOfStock) return;
             trackOrderClick({
               product: localized(product.name, 'fr'),
               plan: localized(plan.label, 'fr'),
               priceTND: plan.priceTND,
-            })
-          }
-          startIcon={<Iconify icon="whatsapp" size={20} />}
-          sx={{
-            bgcolor: WHATSAPP_GREEN,
-            color: '#0B2B16',
-            boxShadow: 'none',
-            '&:hover': { bgcolor: '#1FBE5B', boxShadow: 'none' },
+            });
           }}
+          startIcon={<Iconify icon={outOfStock ? 'bell' : 'whatsapp'} size={20} />}
+          sx={
+            outOfStock
+              ? undefined
+              : {
+                  bgcolor: WHATSAPP_GREEN,
+                  color: '#0B2B16',
+                  boxShadow: 'none',
+                  '&:hover': { bgcolor: '#1FBE5B', boxShadow: 'none' },
+                }
+          }
         >
-          {t('common.orderOnWhatsApp')}
+          {t(outOfStock ? 'product.notifyMe' : 'common.orderOnWhatsApp')}
         </Button>
 
         <Stack direction="row" justifyContent="space-between" alignItems="center">

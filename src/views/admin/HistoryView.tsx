@@ -78,7 +78,7 @@ const LABELS: Record<string, string> = {
   category: 'catégorie',
   order: 'ordre d’affichage',
   hidden: 'masqué',
-  inStock: 'en stock',
+  stock: 'disponibilité',
   featured: 'mis en avant',
   badge: 'badge',
   icon: 'icône',

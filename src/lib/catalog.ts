@@ -3,6 +3,22 @@ import brandsJson from '@/data/brands.json';
 import categoriesJson from '@/data/categories.json';
 import type { Locale } from '@/i18n';
 
+/**
+ * Availability, as three states rather than a yes/no.
+ *
+ * Every product used to say "En stock", because the only other value a boolean
+ * offered was "Rupture", and nothing in between. "on-request" covers what this
+ * shop actually does for a slow supply — the order is taken, the delay is
+ * agreed on WhatsApp — without either promising immediate delivery or turning
+ * the customer away.
+ */
+export type StockStatus = 'in' | 'out' | 'on-request';
+
+/** Whether the one-click order button makes sense for this product. */
+export function isOrderable(stock: StockStatus): boolean {
+  return stock !== 'out';
+}
+
 export type Localized = { fr: string; ar: string; en: string };
 
 export type ActivationMethod = 'own-account' | 'gift-card-code';
@@ -49,7 +65,7 @@ export type Product = {
   plans: Plan[];
   deliveryTime: Localized;
   activationMethod: ActivationMethod;
-  inStock: boolean;
+  stock: StockStatus;
   badge: Badge;
   featured: boolean;
   /** Hidden products stay in the repo and in the CMS, but never reach the site. */

@@ -655,10 +655,24 @@ export function ProductEditor({
             </Stack>
             <Divider />
             <Stack spacing={0.5}>
-              <FormControlLabel
-                control={<Switch checked={draft.inStock} onChange={(e) => set('inStock', e.target.checked)} />}
-                label="En stock"
-              />
+              <TextField
+                select
+                label="Disponibilité"
+                value={draft.stock}
+                onChange={(e) => set('stock', e.target.value as ProductDraft['stock'])}
+                helperText={
+                  draft.stock === 'out'
+                    ? 'Badge rouge, et le bouton de commande devient « Me prévenir ».'
+                    : draft.stock === 'on-request'
+                      ? 'Badge orange. La commande reste possible, le délai se convient sur WhatsApp.'
+                      : 'Badge vert, commande immédiate.'
+                }
+                sx={{ maxWidth: 360 }}
+              >
+                <MenuItem value="in">Disponible</MenuItem>
+                <MenuItem value="out">Rupture de stock</MenuItem>
+                <MenuItem value="on-request">Sur demande</MenuItem>
+              </TextField>
               <FormControlLabel
                 control={<Switch checked={draft.featured} onChange={(e) => set('featured', e.target.checked)} />}
                 label="Mis en avant sur la page d'accueil"

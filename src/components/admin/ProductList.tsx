@@ -33,7 +33,8 @@ function StatusChips({ item }: { item: StoredProduct }) {
   return (
     <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
       {product.hidden ? <Chip size="small" color="default" label="Masqué" /> : null}
-      {!product.inStock ? <Chip size="small" color="error" label="Rupture" /> : null}
+      {product.stock === 'out' ? <Chip size="small" color="error" label="Rupture" /> : null}
+      {product.stock === 'on-request' ? <Chip size="small" color="warning" label="Sur demande" /> : null}
       {price === null ? <Chip size="small" color="warning" label="Sans prix" /> : null}
       {product.featured ? <Chip size="small" color="info" label="Mis en avant" /> : null}
     </Stack>

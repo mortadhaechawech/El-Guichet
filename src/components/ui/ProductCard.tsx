@@ -109,7 +109,10 @@ export function ProductCard({ product }: { product: Product }) {
               {localized(product.deliveryTime, locale)}
             </Typography>
           </Stack>
-          <StockBadge inStock={product.inStock} labels={{ in: t('common.inStock'), out: t('common.outOfStock') }} />
+          <StockBadge
+            stock={product.stock}
+            labels={{ in: t('common.inStock'), out: t('common.outOfStock'), onRequest: t('common.onRequest') }}
+          />
         </Stack>
       </Stack>
     </Card>

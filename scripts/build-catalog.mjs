@@ -18,6 +18,9 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/** Availability. An unknown or missing value is read as available. */
+const STOCK = ['in', 'out', 'on-request'];
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'content', 'products');
 const outFile = join(root, 'src', 'data', 'products.json');
@@ -93,7 +96,7 @@ for (const file of files) {
     }),
     deliveryTime: raw.deliveryTime,
     activationMethod: raw.activationMethod,
-    inStock: raw.inStock !== false,
+    stock: STOCK.includes(raw.stock) ? raw.stock : 'in',
     badge: raw.badge || null,
     featured: raw.featured === true,
     hidden: raw.hidden === true,

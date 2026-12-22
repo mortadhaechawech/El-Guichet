@@ -1,3 +1,4 @@
+import type { StockStatus } from '@/lib/catalog';
 import { CONTACT, SITE, SOCIAL, WHATSAPP } from '@/config';
 import { absolute } from '@/lib/seo';
 import { getDictionary, localizedPath, type Locale } from '@/i18n';
@@ -53,7 +54,7 @@ export function ProductJsonLd({
   url,
   image,
   price,
-  inStock,
+  stock,
   category,
 }: {
   name: string;
@@ -62,7 +63,7 @@ export function ProductJsonLd({
   /** Site-relative path to the product's card, e.g. /og/produit-netflix.png. */
   image: string;
   price: number | null;
-  inStock: boolean;
+  stock: StockStatus;
   category: string;
 }) {
   return (
@@ -83,7 +84,14 @@ export function ProductJsonLd({
                 '@type': 'Offer',
                 price: String(price),
                 priceCurrency: SITE.currency,
-                availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                // LimitedAvailability for "on request": the product is real
+                // and orderable, but not off the shelf. PreOrder would claim a
+                // release date that does not exist.
+                availability: {
+                  in: 'https://schema.org/InStock',
+                  out: 'https://schema.org/OutOfStock',
+                  'on-request': 'https://schema.org/LimitedAvailability',
+                }[stock] as string,
                 url,
                 // Refer to the Organization node instead of repeating a bare
                 // name: a seller with no url is an incomplete entity, and

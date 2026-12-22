@@ -62,7 +62,8 @@
       "bestseller": "الأكثر طلبًا",
       "new": "جديد",
       "promo": "تخفيض"
-    }
+    },
+    "onRequest": "حسب الطلب"
   },
   "home": {
     "hero": {
@@ -185,7 +186,9 @@
     "howToOrderText": "يفتح الزرّ واتساب برسالة جاهزة. يمكنك مراجعتها وتعديلها قبل إرسالها.",
     "stockOut": "هذا المنتج غير متوفّر مؤقتًا. راسلنا لمعرفة موعد عودته.",
     "artAlt": "اشتراك يتخلّص بالدينار في تونس",
-    "guidesTitle": "اقرا قبل ما تطلب"
+    "guidesTitle": "اقرا قبل ما تطلب",
+    "notifyMe": "أعلمني عبر واتساب",
+    "outOfStockNote": "هذا المنتج غير متوفّر حاليًا. راسلني ونعلمك بمجرّد ما يرجع."
   },
   "whatsapp": {
     "messageGreeting": "👋 مرحبًا elGuichet،",
@@ -201,7 +204,8 @@
     "messageName": "الاسم",
     "messageEmail": "بريد الحساب",
     "messageOutro": "أرجو تأكيد التوفّر وخطوات الدفع. 🙏",
-    "messageQuestion": "👋 مرحبًا elGuichet،\n\nعندي سؤال:\n"
+    "messageQuestion": "👋 مرحبًا elGuichet،\n\nعندي سؤال:\n",
+    "messageNotify": "👋 مرحبًا elGuichet،\n\nهذا المنتج غير متوفّر. تنجّم تعلمني بمجرّد ما يرجع؟\n\n🛒 المنتج: "
   },
   "howItWorks": {
     "title": "كيف يعمل",

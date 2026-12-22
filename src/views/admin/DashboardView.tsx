@@ -126,7 +126,7 @@ export function DashboardView() {
   // fast and this is one short file, already in the bundle.
   const activePayments = ALL_PAYMENT_METHODS.filter((m) => m.enabled).length;
   const activePaymentNames = methodListText('fr');
-  const outOfStock = items.filter((i) => !i.product.inStock).length;
+  const outOfStock = items.filter((i) => i.product.stock === 'out').length;
 
   const lastChangeLabel = lastChange
     ? new Date(lastChange).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })

@@ -8,7 +8,7 @@
   "category": "gaming",
   "order": 160,
   "hidden": false,
-  "inStock": true,
+  "stock": "in",
   "featured": true,
   "badge": "bestseller",
   "icon": "gamepad",

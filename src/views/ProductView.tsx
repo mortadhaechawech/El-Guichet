@@ -83,7 +83,10 @@ export function ProductView({ product }: { product: Product }) {
         crumbs={[{ label: t('nav.shop'), href: route(locale, 'shop') }, { label: localized(product.name, locale) }]}
       >
         <Stack direction="row" spacing={1} sx={{ pt: 1 }}>
-          <StockBadge inStock={product.inStock} labels={{ in: t('common.inStock'), out: t('common.outOfStock') }} />
+          <StockBadge
+            stock={product.stock}
+            labels={{ in: t('common.inStock'), out: t('common.outOfStock'), onRequest: t('common.onRequest') }}
+          />
           {product.badge ? <ProductBadge badge={product.badge} label={t(`common.badges.${product.badge}`)} /> : null}
         </Stack>
       </PageHero>
@@ -113,7 +116,7 @@ export function ProductView({ product }: { product: Product }) {
               />
             </Reveal>
 
-            {!product.inStock ? (
+            {product.stock === 'out' ? (
               <Alert severity="warning" variant="outlined" sx={{ borderRadius: 2 }}>
                 {t('product.stockOut')}
               </Alert>

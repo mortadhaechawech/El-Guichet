@@ -1,4 +1,4 @@
-import { categories, type Badge, type Localized, type Product } from '@/lib/catalog';
+import { categories, type Badge, type Localized, type Product, type StockStatus } from '@/lib/catalog';
 
 /**
  * The editor's own shape of a product.
@@ -22,7 +22,7 @@ export type ProductDraft = {
   category: string;
   order: string;
   hidden: boolean;
-  inStock: boolean;
+  stock: StockStatus;
   featured: boolean;
   badge: Badge;
   icon: string;
@@ -53,7 +53,7 @@ export function emptyDraft(nextOrder: number): ProductDraft {
     category: categories[0]?.id ?? 'ai',
     order: String(nextOrder),
     hidden: false,
-    inStock: true,
+    stock: 'in',
     featured: false,
     badge: null,
     icon: 'tag',
@@ -74,7 +74,7 @@ export function toDraft(product: Product): ProductDraft {
     category: product.category,
     order: String(product.order ?? 0),
     hidden: Boolean(product.hidden),
-    inStock: Boolean(product.inStock),
+    stock: product.stock ?? 'in',
     featured: Boolean(product.featured),
     badge: product.badge ?? null,
     icon: product.icon,
@@ -126,7 +126,7 @@ export function toProduct(draft: ProductDraft): Product {
     category: draft.category,
     order: Math.round(num(draft.order)),
     hidden: draft.hidden,
-    inStock: draft.inStock,
+    stock: draft.stock,
     featured: draft.featured,
     badge: draft.badge,
     icon: draft.icon,

@@ -62,7 +62,8 @@
       "bestseller": "Popular",
       "new": "New",
       "promo": "Sale"
-    }
+    },
+    "onRequest": "On request"
   },
   "home": {
     "hero": {
@@ -185,7 +186,9 @@
     "howToOrderText": "The button opens WhatsApp with a prefilled message. You can read it over and edit it before sending.",
     "stockOut": "This product is temporarily unavailable. Message us to hear when it is back.",
     "artAlt": "subscription paid in dinars in Tunisia",
-    "guidesTitle": "Worth reading before you order"
+    "guidesTitle": "Worth reading before you order",
+    "notifyMe": "Let me know on WhatsApp",
+    "outOfStockNote": "This product is out of stock for the moment. Write to me and I will let you know as soon as it is back."
   },
   "whatsapp": {
     "messageGreeting": "👋 Hello elGuichet,",
@@ -201,7 +204,8 @@
     "messageName": "Name",
     "messageEmail": "Account email",
     "messageOutro": "Please confirm availability and the payment steps. 🙏",
-    "messageQuestion": "👋 Hello elGuichet,\n\nI have a question:\n"
+    "messageQuestion": "👋 Hello elGuichet,\n\nI have a question:\n",
+    "messageNotify": "👋 Hello elGuichet,\n\nThe following product is out of stock. Could you let me know as soon as it is back?\n\n🛒 Product: "
   },
   "howItWorks": {
     "title": "How it works",

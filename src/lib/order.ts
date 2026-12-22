@@ -139,3 +139,13 @@ export function orderUrl(draft: OrderDraft, locale: Locale, dict: Dictionary): s
 export function questionUrl(dict: Dictionary, locale: Locale): string {
   return whatsappUrl(withMethods(translate(dict, 'whatsapp.messageQuestion'), locale));
 }
+
+/**
+ * The out-of-stock link: asks to be told when the product is back.
+ *
+ * It names the product, so the message is self-explanatory on arrival. There
+ * is no plan, price or reference, because nothing is being ordered yet.
+ */
+export function notifyUrl(dict: Dictionary, locale: Locale, productName: string): string {
+  return whatsappUrl(withMethods(translate(dict, 'whatsapp.messageNotify'), locale) + productName);
+}

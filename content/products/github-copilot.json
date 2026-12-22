@@ -8,7 +8,7 @@
   "category": "dev",
   "order": 120,
   "hidden": false,
-  "inStock": true,
+  "stock": "in",
   "featured": false,
   "badge": null,
   "icon": "code",

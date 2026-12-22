@@ -8,7 +8,7 @@
   "category": "media",
   "order": 80,
   "hidden": false,
-  "inStock": true,
+  "stock": "in",
   "featured": true,
   "badge": null,
   "icon": "play",
