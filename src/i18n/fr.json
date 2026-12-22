@@ -289,5 +289,11 @@
     "emptyCta": "Voir la boutique",
     "countOne": "1 produit en promotion",
     "countOther": "{n} produits en promotion"
+  },
+  "search": {
+    "label": "Rechercher un produit",
+    "placeholder": "Rechercher…",
+    "submit": "Lancer la recherche",
+    "open": "Ouvrir la recherche"
   }
 }

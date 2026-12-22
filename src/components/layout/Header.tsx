@@ -24,6 +24,7 @@ import { Logo } from '@/components/ui/Logo';
 import { Iconify } from '@/components/ui/Iconify';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ModeToggle } from './ModeToggle';
+import { HeaderSearch } from './HeaderSearch';
 import { whatsappUrl } from '@/lib/order';
 import { trackContactClick } from '@/lib/analytics';
 
@@ -130,6 +131,7 @@ export function Header() {
             </Stack>
 
             <Stack direction="row" spacing={0.5} alignItems="center">
+              <HeaderSearch />
               <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
                 <LanguageSwitcher />
               </Box>

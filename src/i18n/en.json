@@ -289,5 +289,11 @@
     "emptyCta": "Browse the shop",
     "countOne": "1 product on offer",
     "countOther": "{n} products on offer"
+  },
+  "search": {
+    "label": "Search for a product",
+    "placeholder": "Search…",
+    "submit": "Run the search",
+    "open": "Open the search"
   }
 }
