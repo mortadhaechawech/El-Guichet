@@ -61,80 +61,15 @@ export const WHATSAPP = {
 } as const;
 
 /**
- * Payment methods shown on /moyens-de-paiement and offered in the order form.
+ * Payment methods now live in content/payment-methods.json, edited from
+ * /admin/paiements, and are read through src/lib/payments.ts.
  *
- * `details` is rendered verbatim, so put the account numbers here and nowhere
- * else. Set `enabled: false` to hide a method everywhere without deleting it.
+ * They were here until the owner needed to switch one on or off without a code
+ * change. Nothing else moved: the WhatsApp number and the account details are
+ * still configuration, not content.
  */
-export const PAYMENT_METHODS = [
-  {
-    id: 'd17',
-    enabled: true,
-    icon: 'phone',
-    accent: '#00A651',
-    label: { fr: 'D17 (La Poste)', ar: 'D17 (البريد التونسي)', en: 'D17 (Tunisian Post)' },
-    summary: {
-      fr: 'Paiement mobile instantané depuis l’application D17.',
-      ar: 'دفع فوري عبر تطبيق D17.',
-      en: 'Instant mobile payment from the D17 app.',
-    },
-    /** TODO: real D17 / e-DINAR phone number or wallet identifier. */
-    details: { fr: 'TODO — numéro D17', ar: 'TODO — رقم D17', en: 'TODO — D17 number' },
-  },
-  {
-    id: 'flouci',
-    enabled: false,
-    icon: 'wallet',
-    accent: '#5B4EE8',
-    label: { fr: 'Flouci', ar: 'فلوسي', en: 'Flouci' },
-    summary: {
-      fr: 'Transfert depuis votre portefeuille Flouci.',
-      ar: 'تحويل من محفظة فلوسي.',
-      en: 'Transfer from your Flouci wallet.',
-    },
-    /** TODO: real Flouci number. */
-    details: { fr: 'TODO — numéro Flouci', ar: 'TODO — رقم فلوسي', en: 'TODO — Flouci number' },
-  },
-  {
-    id: 'bank',
-    enabled: false,
-    icon: 'bank',
-    accent: '#1E6FD9',
-    label: { fr: 'Virement / versement bancaire', ar: 'تحويل أو إيداع بنكي', en: 'Bank transfer / deposit' },
-    summary: {
-      fr: 'Virement en ligne ou versement au guichet de la banque.',
-      ar: 'تحويل إلكتروني أو إيداع في شباك البنك.',
-      en: 'Online transfer or a deposit at the bank counter.',
-    },
-    /** TODO: real bank name, account holder and RIB/IBAN. */
-    details: {
-      fr: 'TODO — banque, titulaire du compte et RIB',
-      ar: 'TODO — البنك، صاحب الحساب و RIB',
-      en: 'TODO — bank, account holder and RIB',
-    },
-  },
-  {
-    id: 'wafacash',
-    enabled: false,
-    icon: 'cash',
-    accent: '#D4A017',
-    label: { fr: 'Wafacash', ar: 'وفا كاش', en: 'Wafacash' },
-    summary: {
-      fr: 'Dépôt en espèces dans une agence Wafacash.',
-      ar: 'إيداع نقدي في وكالة وفا كاش.',
-      en: 'Cash deposit at a Wafacash branch.',
-    },
-    /** TODO: real beneficiary name and city for the Wafacash transfer. */
-    details: {
-      fr: 'TODO — nom du bénéficiaire et ville',
-      ar: 'TODO — اسم المستفيد والمدينة',
-      en: 'TODO — beneficiary name and city',
-    },
-  },
-] as const;
+export type { PaymentMethod, PaymentMethodId } from '@/lib/payments';
 
-export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
-export type PaymentMethodId = PaymentMethod['id'];
 
 /**
  * Social links. Set a value to `null` to hide that icon.

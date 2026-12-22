@@ -8,13 +8,13 @@ import Card from '@mui/material/Card';
 import Alert from '@mui/material/Alert';
 import Divider from '@mui/material/Divider';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { PAYMENT_METHODS } from '@/config';
+import { enabledMethods } from '@/lib/payments';
 import { PageHero } from '@/components/ui/PageHero';
 import { Iconify } from '@/components/ui/Iconify';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
-const ENABLED = PAYMENT_METHODS.filter((m) => m.enabled);
+const ENABLED = enabledMethods();
 
 /**
  * Every account number shown here comes from `src/config.ts` and nowhere else,
@@ -40,7 +40,12 @@ export function PaymentView() {
           sx={{
             display: 'grid',
             gap: 2.5,
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+            // One method must not sit in a two-column grid with an empty
+            // column beside it — a real possibility now that methods are
+            // switched on and off from the admin.
+            gridTemplateColumns: { xs: '1fr', md: ENABLED.length === 1 ? '1fr' : 'repeat(2, 1fr)' },
+            maxWidth: ENABLED.length === 1 ? 560 : 'none',
+            mx: ENABLED.length === 1 ? 'auto' : 0,
           }}
         >
           {ENABLED.map((m) => (

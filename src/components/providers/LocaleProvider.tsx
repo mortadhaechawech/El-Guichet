@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { getDictionary, translate, type Dictionary, type Locale } from '@/i18n';
+import { withMethods } from '@/lib/payments';
 
 type Ctx = {
   locale: Locale;
@@ -32,7 +33,10 @@ export function LocaleProvider({ locale, children }: { locale: Locale; children:
         if (vars) {
           for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{{${k}}}`, String(v));
         }
-        return s;
+        // `{paiements}` becomes the list of methods that are actually switched
+        // on, so copy never names one the owner has hidden. Done here rather
+        // than per string, because every piece of copy goes through `t`.
+        return withMethods(s, locale);
       },
     };
   }, [locale]);

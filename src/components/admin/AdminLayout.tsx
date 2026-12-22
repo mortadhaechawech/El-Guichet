@@ -25,6 +25,7 @@ const HEADER = { xs: 64, md: 72 };
 export const ADMIN_NAV = [
   { href: '/admin/', label: 'Tableau de bord', icon: 'grid' },
   { href: '/admin/produits/', label: 'Produits', icon: 'tag' },
+  { href: '/admin/paiements/', label: 'Paiements', icon: 'wallet' },
   { href: '/admin/stats/', label: 'Statistiques', icon: 'chart' },
   { href: '/admin/historique/', label: 'Historique', icon: 'history' },
   { href: '/admin/guide/', label: 'Guide', icon: 'book' },

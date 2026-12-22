@@ -1,6 +1,7 @@
 'use client';
 
 import Box from '@mui/material/Box';
+import { methodListText } from '@/lib/payments';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
@@ -231,7 +232,7 @@ export function DesignView() {
                 <Typography variant="subtitle1">Comment se passe le paiement ?</Typography>
               </AccordionSummary>
               <AccordionDetails>
-                <Typography variant="body2">D17, Flouci, virement bancaire ou Wafacash, en dinars.</Typography>
+                <Typography variant="body2">{methodListText('fr')}, en dinars.</Typography>
               </AccordionDetails>
             </Accordion>
           </Box>

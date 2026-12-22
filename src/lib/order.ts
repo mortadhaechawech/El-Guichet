@@ -1,4 +1,5 @@
-import { PAYMENT_METHODS, WHATSAPP, type PaymentMethodId } from '@/config';
+import { WHATSAPP } from '@/config';
+import { findEnabledMethod, withMethods, type PaymentMethodId } from '@/lib/payments';
 import type { Dictionary, Locale } from '@/i18n';
 import { translate } from '@/i18n';
 import { formatPrice, localized, type Plan, type Product } from './catalog';
@@ -40,7 +41,7 @@ export type OrderDraft = {
  * the site to type one.
  */
 export function buildOrderMessage(draft: OrderDraft, locale: Locale, dict: Dictionary): string {
-  const t = (k: string) => translate(dict, k);
+  const t = (k: string) => withMethods(translate(dict, k), locale);
   const currency = t('common.currency');
   const lines: string[] = [t('whatsapp.messageIntro'), ''];
 
@@ -52,7 +53,7 @@ export function buildOrderMessage(draft: OrderDraft, locale: Locale, dict: Dicti
     }`,
   );
 
-  const method = PAYMENT_METHODS.find((m) => m.id === draft.paymentMethod);
+  const method = findEnabledMethod(draft.paymentMethod);
   if (method) lines.push(`• ${t('whatsapp.messagePayment')}: ${method.label[locale]}`);
   if (draft.name?.trim()) lines.push(`• ${t('whatsapp.messageName')}: ${draft.name.trim()}`);
   if (draft.email?.trim()) lines.push(`• ${t('whatsapp.messageEmail')}: ${draft.email.trim()}`);

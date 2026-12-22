@@ -219,6 +219,34 @@ export function AdminGuideView() {
           </Typography>
         </Chapter>
 
+        <Chapter
+          icon="wallet"
+          title="Changer les moyens de paiement"
+          lead="Dans Paiements, chaque méthode a un interrupteur. Masquée, elle disparaît de tout le site."
+        >
+          <Stack spacing={2}>
+            <Step n={1} title="Activer ou masquer">
+              L&apos;interrupteur suffit. En masquant Flouci, par exemple, son nom disparaît de la page des moyens de
+              paiement, de l&apos;accueil, du formulaire de commande, du message WhatsApp, des guides et même des
+              titres Google. Rien n&apos;est supprimé : réactivez-la et tout revient.
+            </Step>
+            <Step n={2} title="Remplir les coordonnées">
+              Le crayon ouvre les textes. <strong>Coordonnées</strong> est le champ qui porte votre numéro D17, votre
+              RIB ou le nom du bénéficiaire Wafacash. Il s&apos;affiche tel quel au client, donc n&apos;y mettez rien
+              que vous ne voulez pas rendre public.
+            </Step>
+            <Step n={3} title="Choisir l'ordre">
+              Les flèches montent et descendent une méthode. La première de la liste est celle que le client voit en
+              premier, et celle qui est pré-sélectionnée dans le formulaire.
+            </Step>
+            <Step n={4} title="Enregistrer">
+              Le site se met à jour en une minute ou deux. Une méthode au moins doit rester active : le bouton de la
+              dernière est bloqué exprès, parce qu&apos;une boutique sans aucun moyen de paiement prend des commandes
+              que personne ne peut régler.
+            </Step>
+          </Stack>
+        </Chapter>
+
         <Chapter icon="chart" title="Lire les statistiques">
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
             <Link component={NextLink} href="/admin/stats/">

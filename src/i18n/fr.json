@@ -66,7 +66,7 @@
       "titleLine1": "Paie tes abonnements",
       "titleHighlight": "en dinars",
       "titleLine2": "sans carte internationale",
-      "subtitle": "elGuichet règle pour toi tes abonnements et cartes cadeaux internationaux. Tu paies en dinars par D17, Flouci, virement ou Wafacash, et tu reçois ton activation ou ton code.",
+      "subtitle": "elGuichet règle pour toi tes abonnements et cartes cadeaux internationaux. Tu paies en dinars par {paiements}, et tu reçois ton activation ou ton code.",
       "ctaPrimary": "Voir la boutique",
       "ctaSecondary": "Comment ça marche",
       "noPassword": "Nous ne demandons jamais votre mot de passe sur ce site."
@@ -80,7 +80,7 @@
       },
       "step2": {
         "title": "Payer en dinars",
-        "text": "Réglez en dinars par D17, Flouci, virement bancaire ou Wafacash."
+        "text": "Réglez en dinars par {paiements}."
       },
       "step3": {
         "title": "Recevoir",
@@ -204,7 +204,7 @@
   },
   "payment": {
     "title": "Moyens de paiement",
-    "subtitle": "Quatre façons de payer en dinars tunisiens.",
+    "subtitle": "Payer en dinars tunisiens par {paiements}.",
     "howToPay": "Comment payer",
     "detailsTitle": "Coordonnées",
     "afterPayment": "Après le paiement",

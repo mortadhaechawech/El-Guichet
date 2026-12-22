@@ -59,17 +59,17 @@ export const PAGE_META: Record<PageId, MetaByLocale> = {
     fr: {
       title: 'Payer ses abonnements en dinars depuis la Tunisie',
       description:
-        'ChatGPT, Netflix, Spotify, Canva, cartes cadeaux : réglez en dinars par D17, Flouci, virement ou Wafacash. Sur votre propre compte, sans carte internationale.',
+        'ChatGPT, Netflix, Spotify, Canva, cartes cadeaux : réglez en dinars par {paiements}. Sur votre propre compte, sans carte internationale.',
     },
     ar: {
       title: 'خلّص اشتراكاتك بالدينار من تونس',
       description:
-        'ChatGPT وNetflix وSpotify وCanva وبطاقات الهدايا: خلّص بالدينار عبر D17 أو Flouci أو تحويل بنكي أو Wafacash، على حسابك الشخصي ودون بطاقة دولية.',
+        'ChatGPT وNetflix وSpotify وCanva وبطاقات الهدايا: خلّص بالدينار عبر {paiements}، على حسابك الشخصي ودون بطاقة دولية.',
     },
     en: {
       title: 'Pay for your subscriptions in dinars from Tunisia',
       description:
-        'ChatGPT, Netflix, Spotify, Canva, gift cards: pay in dinars with D17, Flouci, bank transfer or Wafacash. On your own account, no international card.',
+        'ChatGPT, Netflix, Spotify, Canva, gift cards: pay in dinars with {paiements}. On your own account, no international card.',
     },
   },
   shop: {
@@ -108,19 +108,19 @@ export const PAGE_META: Record<PageId, MetaByLocale> = {
   },
   payment: {
     fr: {
-      title: 'Payer par D17, Flouci, virement ou Wafacash',
+      title: 'Payer par {paiements}',
       description:
-        'Quatre façons de régler en dinars tunisiens, sans carte bancaire internationale. Les coordonnées exactes et le détail de chaque méthode.',
+        'Régler en dinars tunisiens par {paiements}, sans carte bancaire internationale. Les coordonnées exactes et le détail de chaque méthode.',
     },
     ar: {
-      title: 'الخلاص بـ D17 أو Flouci أو تحويل بنكي أو Wafacash',
+      title: 'الخلاص بـ {paiements}',
       description:
-        'أربع طرق للخلاص بالدينار التونسي، دون بطاقة بنكية دولية. المعطيات الكاملة وتفاصيل كل طريقة.',
+        'الخلاص بالدينار التونسي عبر {paiements}، دون بطاقة بنكية دولية. المعطيات الكاملة وتفاصيل كل طريقة.',
     },
     en: {
-      title: 'Pay by D17, Flouci, bank transfer or Wafacash',
+      title: 'Pay by {paiements}',
       description:
-        'Four ways to pay in Tunisian dinars, without an international bank card. The exact details and how each method works.',
+        'Paying in Tunisian dinars with {paiements}, without an international bank card. The exact details and how each method works.',
     },
   },
   guides: {
@@ -235,17 +235,17 @@ export const CATEGORY_META: Record<string, MetaByLocale> = {
     fr: {
       title: 'Abonnements IA en Tunisie, payés en dinars',
       description:
-        'ChatGPT Plus, Claude Pro, Google AI Pro et SuperGrok réglés en dinars par D17 ou Flouci, activés sur votre propre compte.',
+        'ChatGPT Plus, Claude Pro, Google AI Pro et SuperGrok réglés en dinars par {paiements}, activés sur votre propre compte.',
     },
     ar: {
       title: 'اشتراكات الذكاء الاصطناعي في تونس بالدينار',
       description:
-        'ChatGPT Plus وClaude Pro وGoogle AI Pro وSuperGrok تتخلّص بالدينار عبر D17 أو Flouci، وتتفعّل على حسابك الشخصي.',
+        'ChatGPT Plus وClaude Pro وGoogle AI Pro وSuperGrok تتخلّص بالدينار عبر {paiements}، وتتفعّل على حسابك الشخصي.',
     },
     en: {
       title: 'AI subscriptions in Tunisia, paid in dinars',
       description:
-        'ChatGPT Plus, Claude Pro, Google AI Pro and SuperGrok paid in dinars with D17 or Flouci, activated on your own account.',
+        'ChatGPT Plus, Claude Pro, Google AI Pro and SuperGrok paid in dinars with {paiements}, activated on your own account.',
     },
   },
   design: {
@@ -268,17 +268,17 @@ export const CATEGORY_META: Record<string, MetaByLocale> = {
     fr: {
       title: 'Netflix, Spotify et YouTube Premium en Tunisie',
       description:
-        'Vos abonnements streaming réglés en dinars par D17, Flouci ou virement — sur votre propre compte, jamais un compte partagé.',
+        'Vos abonnements streaming réglés en dinars par {paiements} — sur votre propre compte, jamais un compte partagé.',
     },
     ar: {
       title: 'Netflix وSpotify وYouTube Premium في تونس',
       description:
-        'اشتراكات البثّ تتخلّص بالدينار عبر D17 أو Flouci أو تحويل بنكي — على حسابك الشخصي، موش حساب مشترك.',
+        'اشتراكات البثّ تتخلّص بالدينار عبر {paiements} — على حسابك الشخصي، موش حساب مشترك.',
     },
     en: {
       title: 'Netflix, Spotify and YouTube Premium in Tunisia',
       description:
-        'Your streaming subscriptions paid in dinars with D17, Flouci or bank transfer — on your own account, never a shared one.',
+        'Your streaming subscriptions paid in dinars with {paiements} — on your own account, never a shared one.',
     },
   },
   learning: {
@@ -343,130 +343,130 @@ export const PRODUCT_META: Record<string, MetaByLocale> = {
     fr: {
       title: 'Payer ChatGPT Plus en Tunisie, en dinars',
       description:
-        'Réglez ChatGPT Plus en dinars par D17, Flouci, virement ou Wafacash. Activation sur votre propre compte OpenAI, sans carte internationale.',
+        'Réglez ChatGPT Plus en dinars par {paiements}. Activation sur votre propre compte OpenAI, sans carte internationale.',
     },
     ar: {
       title: 'خلّص ChatGPT Plus من تونس بالدينار',
       description:
-        'خلّص اشتراك ChatGPT Plus بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي أو Wafacash. التفعيل على حسابك الشخصي في OpenAI، دون بطاقة دولية.',
+        'خلّص اشتراك ChatGPT Plus بالدينار التونسي عبر {paiements}. التفعيل على حسابك الشخصي في OpenAI، دون بطاقة دولية.',
     },
     en: {
       title: 'Pay for ChatGPT Plus in Tunisia, in dinars',
       description:
-        'Pay for ChatGPT Plus in Tunisian dinars with D17, Flouci, bank transfer or Wafacash. Activated on your own OpenAI account, no international card.',
+        'Pay for ChatGPT Plus in Tunisian dinars with {paiements}. Activated on your own OpenAI account, no international card.',
     },
   },
   'claude-pro': {
     fr: {
       title: 'Payer Claude Pro en Tunisie, en dinars',
       description:
-        'L’abonnement Claude Pro d’Anthropic réglé en dinars tunisiens par D17, Flouci ou virement, activé sur le compte que vous utilisez déjà.',
+        'L’abonnement Claude Pro d’Anthropic réglé en dinars tunisiens par {paiements}, activé sur le compte que vous utilisez déjà.',
     },
     ar: {
       title: 'خلّص Claude Pro من تونس بالدينار',
       description:
-        'اشتراك Claude Pro من Anthropic يتخلّص بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي، ويتفعّل على الحساب اللي تستعملو.',
+        'اشتراك Claude Pro من Anthropic يتخلّص بالدينار التونسي عبر {paiements}، ويتفعّل على الحساب اللي تستعملو.',
     },
     en: {
       title: 'Pay for Claude Pro in Tunisia, in dinars',
       description:
-        'Anthropic’s Claude Pro subscription paid in Tunisian dinars with D17, Flouci or bank transfer, activated on the account you already use.',
+        'Anthropic’s Claude Pro subscription paid in Tunisian dinars with {paiements}, activated on the account you already use.',
     },
   },
   'google-ai-pro': {
     fr: {
       title: 'Google AI Pro (Gemini) en Tunisie, en dinars',
       description:
-        'Gemini Advanced et le stockage Google One réglés en dinars par D17 ou Flouci, activés sur votre propre compte Google.',
+        'Gemini Advanced et le stockage Google One réglés en dinars par {paiements}, activés sur votre propre compte Google.',
     },
     ar: {
       title: 'Google AI Pro (Gemini) في تونس بالدينار',
-      description: 'Gemini Advanced وتخزين Google One يتخلّصو بالدينار عبر D17 أو Flouci، ويتفعّلو على حسابك في Google.',
+      description: 'Gemini Advanced وتخزين Google One يتخلّصو بالدينار عبر {paiements}، ويتفعّلو على حسابك في Google.',
     },
     en: {
       title: 'Google AI Pro (Gemini) in Tunisia, in dinars',
       description:
-        'Gemini Advanced and Google One storage paid in dinars with D17 or Flouci, activated on your own Google account.',
+        'Gemini Advanced and Google One storage paid in dinars with {paiements}, activated on your own Google account.',
     },
   },
   supergrok: {
     fr: {
       title: 'Payer SuperGrok (xAI) en Tunisie, en dinars',
       description:
-        'L’abonnement SuperGrok réglé en dinars tunisiens par D17, Flouci ou virement, activé sur votre propre compte xAI.',
+        'L’abonnement SuperGrok réglé en dinars tunisiens par {paiements}, activé sur votre propre compte xAI.',
     },
     ar: {
       title: 'خلّص SuperGrok من تونس بالدينار',
-      description: 'اشتراك SuperGrok يتخلّص بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي، ويتفعّل على حسابك في xAI.',
+      description: 'اشتراك SuperGrok يتخلّص بالدينار التونسي عبر {paiements}، ويتفعّل على حسابك في xAI.',
     },
     en: {
       title: 'Pay for SuperGrok (xAI) in Tunisia, in dinars',
       description:
-        'The SuperGrok subscription paid in Tunisian dinars with D17, Flouci or bank transfer, activated on your own xAI account.',
+        'The SuperGrok subscription paid in Tunisian dinars with {paiements}, activated on your own xAI account.',
     },
   },
   'canva-pro': {
     fr: {
       title: 'Payer Canva Pro en Tunisie, en dinars',
       description:
-        'Canva Pro réglé en dinars tunisiens par D17, Flouci ou Wafacash, activé sur votre propre compte. Sans carte bancaire internationale.',
+        'Canva Pro réglé en dinars tunisiens par {paiements}, activé sur votre propre compte. Sans carte bancaire internationale.',
     },
     ar: {
       title: 'خلّص Canva Pro من تونس بالدينار',
-      description: 'Canva Pro يتخلّص بالدينار التونسي عبر D17 أو Flouci أو Wafacash، ويتفعّل على حسابك الشخصي. دون بطاقة بنكية دولية.',
+      description: 'Canva Pro يتخلّص بالدينار التونسي عبر {paiements}، ويتفعّل على حسابك الشخصي. دون بطاقة بنكية دولية.',
     },
     en: {
       title: 'Pay for Canva Pro in Tunisia, in dinars',
       description:
-        'Canva Pro paid in Tunisian dinars with D17, Flouci or Wafacash, activated on your own account. No international bank card.',
+        'Canva Pro paid in Tunisian dinars with {paiements}, activated on your own account. No international bank card.',
     },
   },
   'linkedin-premium': {
     fr: {
       title: 'LinkedIn Premium en Tunisie, payé en dinars',
       description:
-        'Votre abonnement LinkedIn Premium réglé en dinars par D17, Flouci ou virement, sur votre propre profil LinkedIn.',
+        'Votre abonnement LinkedIn Premium réglé en dinars par {paiements}, sur votre propre profil LinkedIn.',
     },
     ar: {
       title: 'LinkedIn Premium في تونس بالدينار',
-      description: 'اشتراك LinkedIn Premium يتخلّص بالدينار عبر D17 أو Flouci أو تحويل بنكي، على حسابك الشخصي في LinkedIn.',
+      description: 'اشتراك LinkedIn Premium يتخلّص بالدينار عبر {paiements}، على حسابك الشخصي في LinkedIn.',
     },
     en: {
       title: 'LinkedIn Premium in Tunisia, paid in dinars',
       description:
-        'Your LinkedIn Premium subscription paid in dinars with D17, Flouci or bank transfer, on your own LinkedIn profile.',
+        'Your LinkedIn Premium subscription paid in dinars with {paiements}, on your own LinkedIn profile.',
     },
   },
   'spotify-premium': {
     fr: {
       title: 'Spotify Premium en Tunisie, payé en dinars',
       description:
-        'Spotify Premium Individual réglé en dinars par D17, Flouci ou virement, sur votre propre compte. Jamais un compte partagé.',
+        'Spotify Premium Individual réglé en dinars par {paiements}, sur votre propre compte. Jamais un compte partagé.',
     },
     ar: {
       title: 'Spotify Premium في تونس بالدينار',
-      description: 'Spotify Premium Individual يتخلّص بالدينار عبر D17 أو Flouci أو تحويل بنكي، على حسابك الشخصي. موش حساب مشترك.',
+      description: 'Spotify Premium Individual يتخلّص بالدينار عبر {paiements}، على حسابك الشخصي. موش حساب مشترك.',
     },
     en: {
       title: 'Spotify Premium in Tunisia, paid in dinars',
       description:
-        'Spotify Premium Individual paid in dinars with D17, Flouci or bank transfer, on your own account. Never a shared account.',
+        'Spotify Premium Individual paid in dinars with {paiements}, on your own account. Never a shared account.',
     },
   },
   'youtube-premium': {
     fr: {
       title: 'YouTube Premium en Tunisie, payé en dinars',
       description:
-        'YouTube Premium et YouTube Music réglés en dinars tunisiens par D17 ou Flouci, activés sur votre propre compte Google.',
+        'YouTube Premium et YouTube Music réglés en dinars tunisiens par {paiements}, activés sur votre propre compte Google.',
     },
     ar: {
       title: 'YouTube Premium في تونس بالدينار',
-      description: 'YouTube Premium وYouTube Music يتخلّصو بالدينار التونسي عبر D17 أو Flouci، ويتفعّلو على حسابك في Google.',
+      description: 'YouTube Premium وYouTube Music يتخلّصو بالدينار التونسي عبر {paiements}، ويتفعّلو على حسابك في Google.',
     },
     en: {
       title: 'YouTube Premium in Tunisia, paid in dinars',
       description:
-        'YouTube Premium and YouTube Music paid in Tunisian dinars with D17 or Flouci, activated on your own Google account.',
+        'YouTube Premium and YouTube Music paid in Tunisian dinars with {paiements}, activated on your own Google account.',
     },
   },
   netflix: {
@@ -490,33 +490,33 @@ export const PRODUCT_META: Record<string, MetaByLocale> = {
     fr: {
       title: 'Coursera Plus en Tunisie, payé en dinars',
       description:
-        'L’abonnement Coursera Plus réglé en dinars tunisiens par D17, Flouci ou virement, sur votre propre compte Coursera.',
+        'L’abonnement Coursera Plus réglé en dinars tunisiens par {paiements}, sur votre propre compte Coursera.',
     },
     ar: {
       title: 'Coursera Plus في تونس بالدينار',
-      description: 'اشتراك Coursera Plus يتخلّص بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي، على حسابك في Coursera.',
+      description: 'اشتراك Coursera Plus يتخلّص بالدينار التونسي عبر {paiements}، على حسابك في Coursera.',
     },
     en: {
       title: 'Coursera Plus in Tunisia, paid in dinars',
       description:
-        'The Coursera Plus subscription paid in Tunisian dinars with D17, Flouci or bank transfer, on your own Coursera account.',
+        'The Coursera Plus subscription paid in Tunisian dinars with {paiements}, on your own Coursera account.',
     },
   },
   'udemy-cours': {
     fr: {
       title: 'Acheter un cours Udemy en Tunisie, en dinars',
       description:
-        'Envoyez-nous le lien du cours : nous l’achetons sur votre propre compte Udemy et vous réglez en dinars par D17, Flouci ou virement.',
+        'Envoyez-nous le lien du cours : nous l’achetons sur votre propre compte Udemy et vous réglez en dinars par {paiements}.',
     },
     ar: {
       title: 'اشري دورة Udemy من تونس بالدينار',
       description:
-        'ابعثلنا رابط الدورة: نشريوها على حسابك الشخصي في Udemy وانت تخلّص بالدينار عبر D17 أو Flouci أو تحويل بنكي.',
+        'ابعثلنا رابط الدورة: نشريوها على حسابك الشخصي في Udemy وانت تخلّص بالدينار عبر {paiements}.',
     },
     en: {
       title: 'Buy a Udemy course in Tunisia, in dinars',
       description:
-        'Send us the course link: we buy it on your own Udemy account and you pay in dinars with D17, Flouci or bank transfer.',
+        'Send us the course link: we buy it on your own Udemy account and you pay in dinars with {paiements}.',
     },
   },
   'github-copilot': {
@@ -589,17 +589,17 @@ export const PRODUCT_META: Record<string, MetaByLocale> = {
     fr: {
       title: 'Recharge Steam Wallet en Tunisie, en dinars',
       description:
-        'Code officiel Steam Wallet livré contre un paiement en dinars par D17, Flouci ou Wafacash, à créditer sur votre propre compte Steam.',
+        'Code officiel Steam Wallet livré contre un paiement en dinars par {paiements}, à créditer sur votre propre compte Steam.',
     },
     ar: {
       title: 'شحن Steam Wallet في تونس بالدينار',
       description:
-        'كود Steam Wallet رسمي يتسلّم مقابل خلاص بالدينار عبر D17 أو Flouci أو Wafacash، تشحنو على حسابك في Steam.',
+        'كود Steam Wallet رسمي يتسلّم مقابل خلاص بالدينار عبر {paiements}، تشحنو على حسابك في Steam.',
     },
     en: {
       title: 'Steam Wallet top-up in Tunisia, in dinars',
       description:
-        'An official Steam Wallet code delivered against a dinar payment with D17, Flouci or Wafacash, to credit to your own Steam account.',
+        'An official Steam Wallet code delivered against a dinar payment with {paiements}, to credit to your own Steam account.',
     },
   },
   psn: {
@@ -622,16 +622,16 @@ export const PRODUCT_META: Record<string, MetaByLocale> = {
     fr: {
       title: 'Carte Xbox en Tunisie, payée en dinars',
       description:
-        'Code Xbox officiel livré contre un paiement en dinars par D17, Flouci ou virement, à créditer sur votre propre compte Xbox.',
+        'Code Xbox officiel livré contre un paiement en dinars par {paiements}, à créditer sur votre propre compte Xbox.',
     },
     ar: {
       title: 'بطاقة Xbox في تونس بالدينار',
-      description: 'كود Xbox رسمي يتسلّم مقابل خلاص بالدينار عبر D17 أو Flouci أو تحويل بنكي، تشحنو على حسابك في Xbox.',
+      description: 'كود Xbox رسمي يتسلّم مقابل خلاص بالدينار عبر {paiements}، تشحنو على حسابك في Xbox.',
     },
     en: {
       title: 'Xbox card in Tunisia, paid in dinars',
       description:
-        'An official Xbox code delivered against a dinar payment with D17, Flouci or bank transfer, to credit to your own Xbox account.',
+        'An official Xbox code delivered against a dinar payment with {paiements}, to credit to your own Xbox account.',
     },
   },
   'carte-google-play': {

@@ -28,14 +28,17 @@ const card = (tagline, dir, fontStack, chips) => `<!doctype html><html dir="${di
 const SANS = `'DM Sans','Barlow','Noto Sans','DejaVu Sans',sans-serif`;
 const AR = `'Noto Sans Arabic','Noto Naskh Arabic','DejaVu Sans',sans-serif`;
 
-const LATIN_CHIPS = ['D17', 'Flouci', 'Virement', 'Wafacash'];
-const AR_CHIPS = ['D17', 'فلوسي', 'تحويل بنكي', 'وفا كاش'];
+// The chips name the ways to pay, so they are read from the payment content
+// file rather than typed here. A method switched off in /admin/paiements must
+// not survive on the card that shows up when the site is shared.
+const PAYMENTS = require('../src/data/payment-methods.json').filter((m) => m.enabled);
+const chipsFor = (locale) => PAYMENTS.map((m) => m.short[locale]);
 
 const cards = [
-  ['default', 'Paie tes abonnements <span class="hi">en dinars</span><br>sans carte internationale', 'ltr', SANS, LATIN_CHIPS],
-  ['fr', 'Paie tes abonnements <span class="hi">en dinars</span><br>sans carte internationale', 'ltr', SANS, LATIN_CHIPS],
-  ['en', 'Pay your subscriptions <span class="hi">in dinars</span><br>without an international card', 'ltr', SANS, ['D17', 'Flouci', 'Bank transfer', 'Wafacash']],
-  ['ar', 'ادفع اشتراكاتك <span class="hi">بالدينار</span><br>دون بطاقة بنكية دولية', 'rtl', AR, AR_CHIPS],
+  ['default', 'Paie tes abonnements <span class="hi">en dinars</span><br>sans carte internationale', 'ltr', SANS, chipsFor('fr')],
+  ['fr', 'Paie tes abonnements <span class="hi">en dinars</span><br>sans carte internationale', 'ltr', SANS, chipsFor('fr')],
+  ['en', 'Pay your subscriptions <span class="hi">in dinars</span><br>without an international card', 'ltr', SANS, chipsFor('en')],
+  ['ar', 'ادفع اشتراكاتك <span class="hi">بالدينار</span><br>دون بطاقة بنكية دولية', 'rtl', AR, chipsFor('ar')],
 ];
 
 (async () => {
@@ -108,7 +111,7 @@ const cards = [
   </div>
 </div>
 <h1>${esc(title)}</h1>
-<div class="row">${LATIN_CHIPS.map((c) => `<div class="chip">${c}</div>`).join('')}</div>
+<div class="row">${chipsFor('fr').map((c) => `<div class="chip">${c}</div>`).join('')}</div>
 </body></html>`;
 
   // A neutral mark for the products that keep their illustration. Deliberately

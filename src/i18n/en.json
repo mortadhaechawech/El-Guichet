@@ -66,7 +66,7 @@
       "titleLine1": "Pay your subscriptions",
       "titleHighlight": "in dinars",
       "titleLine2": "without an international card",
-      "subtitle": "elGuichet pays for your international subscriptions and gift cards. You pay in Tunisian dinars by D17, Flouci, bank transfer or Wafacash, and you get your activation or your code.",
+      "subtitle": "elGuichet pays for your international subscriptions and gift cards. You pay in Tunisian dinars by {paiements}, and you get your activation or your code.",
       "ctaPrimary": "Browse the shop",
       "ctaSecondary": "How it works",
       "noPassword": "We never ask for your password on this site."
@@ -80,7 +80,7 @@
       },
       "step2": {
         "title": "Pay in dinars",
-        "text": "Pay in dinars with D17, Flouci, a bank transfer or Wafacash."
+        "text": "Pay in dinars with {paiements}."
       },
       "step3": {
         "title": "Receive",
@@ -204,7 +204,7 @@
   },
   "payment": {
     "title": "Payment methods",
-    "subtitle": "Four ways to pay in Tunisian dinars.",
+    "subtitle": "Paying in Tunisian dinars with {paiements}.",
     "howToPay": "How to pay",
     "detailsTitle": "Details",
     "afterPayment": "After paying",

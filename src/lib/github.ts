@@ -16,6 +16,7 @@
  */
 
 import type { Plan, Product } from '@/lib/catalog';
+import type { PaymentMethod } from '@/lib/payments';
 
 export const REPO_OWNER = 'mortadhaechawech';
 export const REPO_NAME = 'El-Guichet';
@@ -23,6 +24,7 @@ export const REPO = `${REPO_OWNER}/${REPO_NAME}`;
 export const BRANCH = 'main';
 export const PRODUCTS_PATH = 'content/products';
 export const UPLOADS_PATH = 'public/uploads';
+export const PAYMENTS_PATH = 'content/payment-methods.json';
 
 /** Same shape as the GitHub API, but the token is added on the server. */
 const PROXY = '/api/gh';
@@ -256,6 +258,64 @@ export async function deleteProduct(slug: string, sha: string): Promise<void> {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message: `Produit supprimé : ${slug}`, sha, branch: BRANCH }),
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* Payment methods                                                      */
+/* ------------------------------------------------------------------ */
+
+export type StoredPayments = { methods: PaymentMethod[]; comment?: string; sha: string };
+
+/** Reads content/payment-methods.json live, so the admin never shows a stale copy. */
+export async function loadPayments(): Promise<StoredPayments> {
+  const file = await request<ContentsFile>(`/repos/${REPO}/contents/${PAYMENTS_PATH}?ref=${BRANCH}`);
+  const parsed = JSON.parse(fromBase64(file.content)) as {
+    methods: PaymentMethod[];
+    $comment?: string;
+  };
+  return { methods: parsed.methods, comment: parsed.$comment, sha: file.sha };
+}
+
+/**
+ * Writes the whole file back, with the keys in a fixed order.
+ *
+ * Written out field by field rather than spread, for the same reason the
+ * product serialiser is: a spread would carry across anything the form happens
+ * to hold, and would silently drop a field the form does not know about. An
+ * explicit list fails loudly in the type checker instead.
+ */
+function serializePayments(methods: PaymentMethod[], comment?: string): string {
+  const ordered = {
+    ...(comment ? { $comment: comment } : {}),
+    methods: [...methods]
+      .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+      .map((m) => ({
+        id: m.id,
+        enabled: m.enabled,
+        order: m.order,
+        icon: m.icon,
+        accent: m.accent,
+        label: { fr: m.label.fr, ar: m.label.ar, en: m.label.en },
+        short: { fr: m.short.fr, ar: m.short.ar, en: m.short.en },
+        summary: { fr: m.summary.fr, ar: m.summary.ar, en: m.summary.en },
+        details: { fr: m.details.fr, ar: m.details.ar, en: m.details.en },
+      })),
+  };
+  return `${JSON.stringify(ordered, null, 2)}\n`;
+}
+
+/**
+ * Saves the payment methods under a message that says what actually changed,
+ * so Historique reads like a log rather than a list of identical lines.
+ */
+export async function savePayments(
+  methods: PaymentMethod[],
+  sha: string,
+  message: string,
+  comment?: string,
+): Promise<string> {
+  const res = await putFile(PAYMENTS_PATH, toBase64(serializePayments(methods, comment)), message, sha);
+  return res.content.sha;
 }
 
 /** Images allowed in the uploader. SVG is excluded on purpose: it can carry scripts. */

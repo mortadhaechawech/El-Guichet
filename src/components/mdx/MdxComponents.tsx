@@ -4,12 +4,17 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Divider from '@mui/material/Divider';
 import Alert from '@mui/material/Alert';
+import { Paiements, SiPaiement } from './PaymentAware';
 
 /**
  * Guide bodies are MDX; these map plain markdown to the theme's typography so
  * an article reads like the rest of the site without any per-article styling.
  */
 export const mdxComponents: MDXComponents = {
+  // Available in any guide: <Paiements /> prints the active methods,
+  // <SiPaiement id="flouci">…</SiPaiement> hides a block when one is off.
+  Paiements,
+  SiPaiement,
   h1: (p) => <Typography variant="h3" component="h1" sx={{ mt: 6, mb: 2 }} {...p} />,
   h2: (p) => <Typography variant="h4" component="h2" sx={{ mt: 6, mb: 2 }} {...p} />,
   h3: (p) => <Typography variant="h5" component="h3" sx={{ mt: 4, mb: 1.5 }} {...p} />,

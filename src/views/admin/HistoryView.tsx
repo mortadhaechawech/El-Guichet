@@ -14,7 +14,7 @@ import Divider from '@mui/material/Divider';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { Iconify } from '@/components/ui/Iconify';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
-import { PRODUCTS_PATH, REPO, ghUrl } from '@/lib/github';
+import { PAYMENTS_PATH, PRODUCTS_PATH, REPO, ghUrl } from '@/lib/github';
 
 /**
  * Commits read per request. The list is NOT filtered by path server-side.
@@ -49,7 +49,24 @@ const FOLD_ABOVE = 3;
  * belongs in the history when its diff could not be read — signed out, where
  * the per-commit requests are skipped, or when one of them failed.
  */
-const PRODUCT_COMMIT = /^(Produit (ajouté|modifié|supprimé)|Image ajoutée)\s*:/;
+const PRODUCT_COMMIT = /^(Produit (ajouté|modifié|supprimé)|Image ajoutée|Paiement)\s*:/;
+
+/**
+ * The paths whose changes belong in the history.
+ *
+ * Payment methods are edited from the admin too, so a commit that only touches
+ * payment-methods.json has to show up here — otherwise switching a method on
+ * would be the one admin action that leaves no trace.
+ */
+const WATCHED_PATHS = [PRODUCTS_PATH, PAYMENTS_PATH];
+const isWatched = (filename: string) =>
+  WATCHED_PATHS.some((base) => filename === base || filename.startsWith(`${base}/`));
+
+/** Turns a watched path into the short name shown in the list. */
+const fileLabel = (filename: string) =>
+  filename === PAYMENTS_PATH
+    ? 'moyens de paiement'
+    : filename.replace(`${PRODUCTS_PATH}/`, '').replace(/\.json$/, '');
 
 /** Field names as the edit form labels them, so the history reads like the form. */
 const LABELS: Record<string, string> = {
@@ -71,6 +88,12 @@ const LABELS: Record<string, string> = {
   fr: 'texte français',
   ar: 'texte arabe',
   en: 'texte anglais',
+  enabled: 'visible sur le site',
+  short: 'nom court',
+  summary: 'résumé',
+  details: 'coordonnées',
+  label: 'titre',
+  accent: 'couleur',
 };
 
 type Change = { key: string; from?: string; to?: string };
@@ -289,7 +312,7 @@ export function HistoryView() {
         commits.forEach((c, index) => {
           const detail = details[index];
           const subject = c.commit.message.split('\n')[0];
-          const touched = (detail?.files ?? []).filter((f) => f.filename.startsWith(`${PRODUCTS_PATH}/`));
+          const touched = (detail?.files ?? []).filter((f) => isWatched(f.filename));
 
           // With the diff in hand the files decide; without it, the commit
           // message is the only signal there is.
@@ -304,7 +327,7 @@ export function HistoryView() {
             url: c.html_url,
             files: detail
               ? touched.map((f) => ({
-                  product: f.filename.replace(`${PRODUCTS_PATH}/`, '').replace(/\.json$/, ''),
+                  product: fileLabel(f.filename),
                   status: f.status,
                   changes: fieldChanges(f.patch),
                 }))

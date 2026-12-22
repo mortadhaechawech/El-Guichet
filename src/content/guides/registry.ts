@@ -16,9 +16,9 @@ import SpotifyEn from './payer-spotify-premium-en-tunisie.en.mdx';
 import CardFr from './carte-technologique-tunisie.fr.mdx';
 import CardAr from './carte-technologique-tunisie.ar.mdx';
 import CardEn from './carte-technologique-tunisie.en.mdx';
-import PayFr from './payer-en-dinars-d17-flouci.fr.mdx';
-import PayAr from './payer-en-dinars-d17-flouci.ar.mdx';
-import PayEn from './payer-en-dinars-d17-flouci.en.mdx';
+import PayFr from './payer-en-dinars-en-tunisie.fr.mdx';
+import PayAr from './payer-en-dinars-en-tunisie.ar.mdx';
+import PayEn from './payer-en-dinars-en-tunisie.en.mdx';
 
 /**
  * Guide bodies, keyed by slug then locale.
@@ -35,7 +35,7 @@ export const GUIDE_BODIES: Record<string, Record<Locale, ComponentType>> = {
   'payer-netflix-en-tunisie': { fr: NetflixFr, ar: NetflixAr, en: NetflixEn },
   'payer-spotify-premium-en-tunisie': { fr: SpotifyFr, ar: SpotifyAr, en: SpotifyEn },
   'carte-technologique-tunisie': { fr: CardFr, ar: CardAr, en: CardEn },
-  'payer-en-dinars-d17-flouci': { fr: PayFr, ar: PayAr, en: PayEn },
+  'payer-en-dinars-en-tunisie': { fr: PayFr, ar: PayAr, en: PayEn },
 };
 
 export function getGuideBody(slug: string, locale: Locale): ComponentType | undefined {

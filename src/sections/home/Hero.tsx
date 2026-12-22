@@ -10,7 +10,7 @@ import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
 import { Iconify } from '@/components/ui/Iconify';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Motion';
-import { PAYMENT_METHODS } from '@/config';
+import { enabledMethods } from '@/lib/payments';
 import { HeroArt } from './HeroArt';
 
 /**
@@ -20,7 +20,7 @@ import { HeroArt } from './HeroArt';
  */
 export function Hero() {
   const { locale, t } = useLocale();
-  const methods = PAYMENT_METHODS.filter((m) => m.enabled);
+  const methods = enabledMethods();
 
   return (
     <Box

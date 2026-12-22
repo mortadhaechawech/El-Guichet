@@ -11,14 +11,14 @@ import MenuItem from '@mui/material/MenuItem';
 import Divider from '@mui/material/Divider';
 import Alert from '@mui/material/Alert';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { PAYMENT_METHODS, type PaymentMethodId } from '@/config';
+import { enabledMethods, type PaymentMethodId } from '@/lib/payments';
 import { discountPercent, formatPrice, localized, type Product } from '@/lib/catalog';
 import { buildOrderMessage, makeOrderRef, whatsappUrl } from '@/lib/order';
 import { Iconify } from '@/components/ui/Iconify';
 import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
 import { trackOrderClick } from '@/lib/analytics';
 
-const ENABLED_METHODS = PAYMENT_METHODS.filter((m) => m.enabled);
+const ENABLED_METHODS = enabledMethods();
 const WHATSAPP_GREEN = '#25D366';
 
 /**

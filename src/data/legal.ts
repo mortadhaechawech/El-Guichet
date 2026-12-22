@@ -1,3 +1,4 @@
+import { withMethods } from '@/lib/payments';
 import type { Locale } from '@/i18n';
 
 export type LegalSection = { heading: string; paragraphs?: string[]; bullets?: string[] };
@@ -45,7 +46,7 @@ const FR: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'Prix et paiement',
       paragraphs: [
-        'Les prix sont indiqués en dinars tunisiens, toutes charges comprises de notre côté. Le règlement se fait par D17, Flouci, virement ou versement bancaire, ou Wafacash, directement auprès du prestataire concerné. Aucun paiement n’est encaissé sur ce site, qui ne contient ni passerelle de paiement, ni champ de carte bancaire.',
+        'Les prix sont indiqués en dinars tunisiens, toutes charges comprises de notre côté. Le règlement se fait par {paiements}, directement auprès du prestataire concerné. Aucun paiement n’est encaissé sur ce site, qui ne contient ni passerelle de paiement, ni champ de carte bancaire.',
         'Pour les factures variables — cloud, hébergement, nom de domaine — le prix est calculé sur le montant exact de votre facture et vous est confirmé avant tout paiement.',
       ],
     },
@@ -191,7 +192,7 @@ const AR: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'الأسعار والدفع',
       paragraphs: [
-        'الأسعار بالدينار التونسي، شاملة لكل ما يخصّنا. يتمّ الخلاص عبر D17 أو فلوسي أو تحويل أو إيداع بنكي أو وفا كاش، مباشرةً لدى المزوّد المعني. لا يُحصَّل أي دفع على هذا الموقع، الذي لا يحتوي بوّابة دفع ولا خانة بطاقة بنكية.',
+        'الأسعار بالدينار التونسي، شاملة لكل ما يخصّنا. يتمّ الخلاص عبر {paiements}، مباشرةً لدى المزوّد المعني. لا يُحصَّل أي دفع على هذا الموقع، الذي لا يحتوي بوّابة دفع ولا خانة بطاقة بنكية.',
         'أمّا الفواتير المتغيّرة — سحابة، استضافة، اسم نطاق — فيُحتسب سعرها على المبلغ الدقيق لفاتورتك ويُؤكَّد لك قبل أي دفع.',
       ],
     },
@@ -337,7 +338,7 @@ const EN: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'Prices and payment',
       paragraphs: [
-        'Prices are in Tunisian dinars, with everything on our side included. Payment is made by D17, Flouci, bank transfer or deposit, or Wafacash, directly with the provider concerned. No payment is taken on this site, which has no payment gateway and no card field.',
+        'Prices are in Tunisian dinars, with everything on our side included. Payment is made by {paiements}, directly with the provider concerned. No payment is taken on this site, which has no payment gateway and no card field.',
         'For variable invoices — cloud, hosting, domain name — the price is worked out from the exact amount of your invoice and confirmed to you before any payment.',
       ],
     },
@@ -448,5 +449,10 @@ const EN: Record<LegalDocId, LegalSection[]> = {
 const DOCS: Record<Locale, Record<LegalDocId, LegalSection[]>> = { fr: FR, ar: AR, en: EN };
 
 export function getLegal(locale: Locale, id: LegalDocId): LegalDoc {
-  return { updated: LEGAL_UPDATED, sections: (DOCS[locale] ?? DOCS.fr)[id] };
+  const sections = (DOCS[locale] ?? DOCS.fr)[id].map((section) => ({
+    ...section,
+    paragraphs: section.paragraphs?.map((paragraph) => withMethods(paragraph, locale)),
+    bullets: section.bullets?.map((bullet) => withMethods(bullet, locale)),
+  }));
+  return { updated: LEGAL_UPDATED, sections };
 }

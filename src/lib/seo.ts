@@ -1,3 +1,4 @@
+import { withMethods } from '@/lib/payments';
 import type { Metadata } from 'next';
 import { SITE, VERIFICATION } from '@/config';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizedPath, type Locale } from '@/i18n';
@@ -87,12 +88,25 @@ export function verificationMeta(): Metadata['verification'] {
  * ------------------------------------------------------------------ */
 
 /** Meta for a page with a fixed route. */
-export const pageMeta = (locale: Locale, id: PageId): MetaCopy => PAGE_META[id][locale];
+export const pageMeta = (locale: Locale, id: PageId): MetaCopy =>
+  applyMethods(PAGE_META[id][locale], locale);
 
 /** Meta for a category page, which always has hand-written copy. */
+/**
+ * Copy is written with a `{paiements}` placeholder instead of the method names,
+ * so a title never advertises a way to pay that is switched off.
+ */
+function applyMethods(copy: MetaCopy, locale: Locale): MetaCopy {
+  return {
+    ...copy,
+    title: withMethods(copy.title, locale),
+    description: withMethods(copy.description, locale),
+  };
+}
+
 export function categoryMeta(locale: Locale, category: Category): MetaCopy {
   const written = CATEGORY_META[category.id]?.[locale];
-  if (written) return written;
+  if (written) return applyMethods(written, locale);
   // A category added without copy still gets something specific rather than
   // the site-wide default.
   const name = localized(category.name, locale);
@@ -101,7 +115,7 @@ export function categoryMeta(locale: Locale, category: Category): MetaCopy {
     ar: { title: `${name} في تونس بالدينار`, description: localized(category.description, locale) },
     en: { title: `${name} in Tunisia, paid in dinars`, description: localized(category.description, locale) },
   };
-  return fallback[locale];
+  return applyMethods(fallback[locale], locale);
 }
 
 /**
@@ -114,7 +128,7 @@ export function categoryMeta(locale: Locale, category: Category): MetaCopy {
  */
 export function productMeta(locale: Locale, product: Product): MetaCopy {
   const written = PRODUCT_META[product.slug]?.[locale];
-  if (written) return written;
+  if (written) return applyMethods(written, locale);
   const name = product.name;
   const gift = product.activationMethod === 'gift-card-code';
   const fallback: Record<Locale, MetaCopy> = {
@@ -137,5 +151,5 @@ export function productMeta(locale: Locale, product: Product): MetaCopy {
         : `${name} paid in Tunisian dinars with D17, Flouci, bank transfer or Wafacash, activated on your own account.`,
     },
   };
-  return fallback[locale];
+  return applyMethods(fallback[locale], locale);
 }

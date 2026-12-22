@@ -1,4 +1,5 @@
 import createMDX from '@next/mdx';
+import remarkPayments from './scripts/remark-payments.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -21,8 +22,27 @@ const nextConfig = {
   outputFileTracingExcludes: {
     '*': ['./design-reference/**'],
   },
+  async redirects() {
+    // The payment guide used to be /guides/payer-en-dinars-d17-flouci, which
+    // named two methods in the URL itself. Renaming it was the only way to keep
+    // a hidden method out of a public address — and a 301 is the only way to
+    // keep the link Google has already indexed.
+    const from = 'payer-en-dinars-d17-flouci';
+    const to = 'payer-en-dinars-en-tunisie';
+    return ['/guides', '/ar/guides', '/en/guides'].map((prefix) => ({
+      source: `${prefix}/${from}`,
+      destination: `${prefix}/${to}/`,
+      permanent: true,
+    }));
+  },
   eslint: { ignoreDuringBuilds: false },
   productionBrowserSourceMaps: false,
 };
 
-export default createMDX({})(nextConfig);
+export default createMDX({
+  options: {
+    // Strips the guide sections of payment methods that are switched off,
+    // before they can reach the bundle. See scripts/remark-payments.mjs.
+    remarkPlugins: [remarkPayments],
+  },
+})(nextConfig);

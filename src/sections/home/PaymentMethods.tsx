@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
-import { PAYMENT_METHODS } from '@/config';
+import { enabledMethods } from '@/lib/payments';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { RevealGroup, RevealItem } from '@/components/ui/Motion';
@@ -15,7 +15,7 @@ import { Iconify } from '@/components/ui/Iconify';
 
 export function PaymentMethodsSection() {
   const { locale, t } = useLocale();
-  const methods = PAYMENT_METHODS.filter((m) => m.enabled);
+  const methods = enabledMethods();
 
   return (
     <Section neutral>

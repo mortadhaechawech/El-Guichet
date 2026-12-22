@@ -1,0 +1,113 @@
+{
+  "$comment": "Moyens de paiement. Modifiable depuis /admin/paiements — ne pas éditer à la main sauf nécessité. 'label' titre la carte, 'short' sert dans les phrases ('payer par D17, Flouci ou Wafacash'), 'details' est affiché tel quel : les numéros de compte vont ici et nulle part ailleurs. Au moins une méthode doit rester active.",
+  "methods": [
+    {
+      "id": "d17",
+      "enabled": true,
+      "order": 1,
+      "icon": "phone",
+      "accent": "#00A651",
+      "label": {
+        "fr": "D17 (La Poste)",
+        "ar": "D17 (البريد التونسي)",
+        "en": "D17 (Tunisian Post)"
+      },
+      "short": {
+        "fr": "D17",
+        "ar": "D17",
+        "en": "D17"
+      },
+      "summary": {
+        "fr": "Paiement mobile instantané depuis l’application D17.",
+        "ar": "دفع فوري عبر تطبيق D17.",
+        "en": "Instant mobile payment from the D17 app."
+      },
+      "details": {
+        "fr": "TODO — numéro D17",
+        "ar": "TODO — رقم D17",
+        "en": "TODO — D17 number"
+      }
+    },
+    {
+      "id": "flouci",
+      "enabled": false,
+      "order": 2,
+      "icon": "wallet",
+      "accent": "#5B4EE8",
+      "label": {
+        "fr": "Flouci",
+        "ar": "Flouci",
+        "en": "Flouci"
+      },
+      "short": {
+        "fr": "Flouci",
+        "ar": "Flouci",
+        "en": "Flouci"
+      },
+      "summary": {
+        "fr": "Transfert depuis votre portefeuille Flouci.",
+        "ar": "تحويل من محفظة فلوسي.",
+        "en": "Transfer from your Flouci wallet."
+      },
+      "details": {
+        "fr": "TODO — numéro Flouci",
+        "ar": "TODO — رقم فلوسي",
+        "en": "TODO — Flouci number"
+      }
+    },
+    {
+      "id": "bank",
+      "enabled": false,
+      "order": 3,
+      "icon": "bank",
+      "accent": "#1E6FD9",
+      "label": {
+        "fr": "Virement / versement bancaire",
+        "ar": "تحويل أو إيداع بنكي",
+        "en": "Bank transfer / deposit"
+      },
+      "short": {
+        "fr": "virement bancaire",
+        "ar": "تحويل بنكي",
+        "en": "bank transfer"
+      },
+      "summary": {
+        "fr": "Virement en ligne ou versement au guichet de la banque.",
+        "ar": "تحويل إلكتروني أو إيداع في شباك البنك.",
+        "en": "Online transfer or a deposit at the bank counter."
+      },
+      "details": {
+        "fr": "TODO — banque, titulaire du compte et RIB",
+        "ar": "TODO — البنك، صاحب الحساب و RIB",
+        "en": "TODO — bank, account holder and RIB"
+      }
+    },
+    {
+      "id": "wafacash",
+      "enabled": false,
+      "order": 4,
+      "icon": "cash",
+      "accent": "#D4A017",
+      "label": {
+        "fr": "Wafacash",
+        "ar": "Wafacash",
+        "en": "Wafacash"
+      },
+      "short": {
+        "fr": "Wafacash",
+        "ar": "Wafacash",
+        "en": "Wafacash"
+      },
+      "summary": {
+        "fr": "Dépôt en espèces dans une agence Wafacash.",
+        "ar": "إيداع نقدي في وكالة وفا كاش.",
+        "en": "Cash deposit at a Wafacash branch."
+      },
+      "details": {
+        "fr": "TODO — nom du bénéficiaire et ville",
+        "ar": "TODO — اسم المستفيد والمدينة",
+        "en": "TODO — beneficiary name and city"
+      }
+    }
+  ]
+}

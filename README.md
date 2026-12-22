@@ -65,17 +65,43 @@ All of it lives in **`src/config.ts`**. Search that file for `TODO`.
 | ~~WhatsApp number~~ | `WHATSAPP.number` | **Done** — set to the real business number |
 | ~~WhatsApp number as displayed~~ | `WHATSAPP.display` | **Done** — keep in step with the one above |
 | Opening hours | `WHATSAPP.hours` | One line per language |
-| D17 number | `PAYMENT_METHODS[d17].details` | |
-| Flouci number | `PAYMENT_METHODS[flouci].details` | |
-| Bank, account holder, RIB | `PAYMENT_METHODS[bank].details` | |
-| Wafacash beneficiary and city | `PAYMENT_METHODS[wafacash].details` | |
+| Payment details (D17, Flouci, bank, Wafacash) | **/admin/paiements** | Moved out of config — see below |
 | Social links | `SOCIAL` | Leave a value as `null` to hide that icon |
 | Support email | `CONTACT.email` | `null` shows "WhatsApp only" instead |
-| Prices | **/admin** or `content/products/*.json` | Every product ships at `0` — see below |
+| Prices | **/admin** or `content/products/*.json` | Set for 19 of 20 products |
 | Logo | `src/components/ui/Logo.tsx` | Currently a text wordmark |
 
 > **Nothing in `src/config.ts` is secret.** It is compiled into a public static
 > site, so never put a password, an API key or a card number in it.
+
+### Changing the payment methods
+
+They are **not** in `src/config.ts` any more. They live in
+`content/payment-methods.json` and are edited from **/admin/paiements**: a
+switch per method, the display order, and the FR/AR/EN texts including the
+account details.
+
+Hiding a method removes it from the whole site in one move — the payment page,
+the home page, the order form, the WhatsApp message, the guides, the page
+titles and descriptions, the structured data and the social sharing image.
+Nothing special is needed for any of those: every one of them is built from the
+active list. Three mechanisms do it:
+
+| Where | How |
+| --- | --- |
+| Interface text, titles, descriptions, FAQ, legal | A `{paiements}` placeholder, filled in by `withMethods()` in `src/lib/payments.ts` |
+| Guide articles | `<Paiements />` for the list, `<SiPaiement id="…">` for a whole section |
+| Social sharing images | `scripts/generate-og.js` reads the active list |
+
+`<SiPaiement>` blocks are removed at **compile time** by
+`scripts/remark-payments.mjs`, not hidden at render. That matters: the guide
+body renders inside a client component, so a block that merely returns `null`
+would still have its text serialised into the page source, where a reader and a
+crawler could both find the name of a method you had just hidden.
+
+The four methods are never deleted, only hidden, and the build refuses to
+publish a file with none of them active — a storefront that takes orders with
+no way to pay is worse than a failed build.
 
 ### Changing the WhatsApp number
 

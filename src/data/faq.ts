@@ -1,3 +1,4 @@
+import { withMethods } from '@/lib/payments';
 import type { Locale } from '@/i18n';
 
 export type FaqItem = { q: string; a: string };
@@ -15,7 +16,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'Comment se passe le paiement ?',
-      a: "Vous choisissez votre produit, vous ouvrez WhatsApp avec le bouton de commande, et nous vous confirmons le montant en dinars. Vous payez ensuite par D17, Flouci, virement bancaire ou Wafacash, puis vous nous envoyez le reçu. Aucun paiement n’est encaissé sur le site lui-même.",
+      a: "Vous choisissez votre produit, vous ouvrez WhatsApp avec le bouton de commande, et nous vous confirmons le montant en dinars. Vous payez ensuite par {paiements}, puis vous nous envoyez le reçu. Aucun paiement n’est encaissé sur le site lui-même.",
     },
     {
       q: 'Combien de temps faut-il pour recevoir ma commande ?',
@@ -53,7 +54,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'كيف يتمّ الدفع؟',
-      a: 'تختار منتجك، تفتح واتساب عبر زرّ الطلب، ونؤكّد لك المبلغ بالدينار. ثم تدفع عبر D17 أو فلوسي أو تحويل بنكي أو وفا كاش، وترسل لنا الوصل. لا يُحصَّل أي دفع عبر الموقع نفسه.',
+      a: 'تختار منتجك، تفتح واتساب عبر زرّ الطلب، ونؤكّد لك المبلغ بالدينار. ثم تدفع عبر {paiements}، وترسل لنا الوصل. لا يُحصَّل أي دفع عبر الموقع نفسه.',
     },
     {
       q: 'كم من الوقت يلزم لاستلام طلبي؟',
@@ -91,7 +92,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'How does payment work?',
-      a: 'You pick your product, open WhatsApp with the order button, and we confirm the amount in dinars. You then pay by D17, Flouci, bank transfer or Wafacash and send us the receipt. No payment is taken on the site itself.',
+      a: 'You pick your product, open WhatsApp with the order button, and we confirm the amount in dinars. You then pay by {paiements} and send us the receipt. No payment is taken on the site itself.',
     },
     {
       q: 'How long does an order take?',
@@ -124,4 +125,9 @@ const FAQ: Record<Locale, FaqItem[]> = {
   ],
 };
 
-export const getFaq = (locale: Locale): FaqItem[] => FAQ[locale] ?? FAQ.fr;
+export const getFaq = (locale: Locale): FaqItem[] =>
+  (FAQ[locale] ?? FAQ.fr).map((item) => ({
+    ...item,
+    q: withMethods(item.q, locale),
+    a: withMethods(item.a, locale),
+  }));

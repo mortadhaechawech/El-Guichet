@@ -85,7 +85,10 @@ export function ProductJsonLd({
                 priceCurrency: SITE.currency,
                 availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
                 url,
-                seller: { '@type': 'Organization', name: SITE.name },
+                // Refer to the Organization node instead of repeating a bare
+                // name: a seller with no url is an incomplete entity, and
+                // Google reads the @id back to the one emitted site-wide.
+                seller: { '@id': `${absolute('/')}#organization` },
               },
             }
           : {}),

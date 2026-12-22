@@ -112,20 +112,20 @@ export const GUIDES: Guide[] = [
     },
   },
   {
-    slug: 'payer-en-dinars-d17-flouci',
+    slug: 'payer-en-dinars-en-tunisie',
     published: '2026-12-21',
     readingMinutes: 4,
     icon: 'wallet',
     accentColor: '#5B4EE8',
     title: {
-      fr: 'D17, Flouci, virement, Wafacash : payer en dinars',
-      ar: 'D17 وFlouci والتحويل وWafacash: الخلاص بالدينار',
-      en: 'D17, Flouci, transfer, Wafacash: paying in dinars',
+      fr: 'Payer en dinars en Tunisie : les moyens acceptés',
+      ar: 'الخلاص بالدينار في تونس: الوسائل المقبولة',
+      en: 'Paying in dinars in Tunisia: the methods we accept',
     },
     excerpt: {
-      fr: 'Les quatre moyens de paiement acceptés, comment se déroule une commande, et les quatre choses que nous ne vous demanderons jamais.',
-      ar: 'أربع وسائل خلاص مقبولة، كيفاش يمشي الطلب، وأربع حاجات عمرنا ما نطلبوهم منك.',
-      en: 'The four payment methods we accept, how an order goes, and the four things we will never ask you for.',
+      fr: 'Les moyens de paiement acceptés, comment se déroule une commande, et les quatre choses que nous ne vous demanderons jamais.',
+      ar: 'وسائل الخلاص المقبولة، كيفاش يمشي الطلب، وأربع حاجات عمرنا ما نطلبوهم منك.',
+      en: 'The payment methods we accept, how an order goes, and the four things we will never ask you for.',
     },
   },
 ];

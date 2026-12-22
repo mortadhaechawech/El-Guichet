@@ -14,6 +14,7 @@ import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { SignInCard } from '@/components/admin/SignInCard';
 import { useCatalogue } from '@/components/admin/useCatalogue';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
+import { ALL_PAYMENT_METHODS, methodListText } from '@/lib/payments';
 import { Iconify } from '@/components/ui/Iconify';
 import { fromPrice } from '@/lib/catalog';
 import { lastCatalogueChange } from '@/lib/github';
@@ -122,6 +123,10 @@ export function DashboardView() {
   const total = items.length;
   const hidden = items.filter((i) => i.product.hidden).length;
   const noPrice = items.filter((i) => fromPrice(i.product) === null).length;
+  // Read from the build-time copy, not from GitHub: the dashboard should load
+  // fast and this is one short file, already in the bundle.
+  const activePayments = ALL_PAYMENT_METHODS.filter((m) => m.enabled).length;
+  const activePaymentNames = methodListText('fr');
   const outOfStock = items.filter((i) => !i.product.inStock).length;
 
   const lastChangeLabel = lastChange
@@ -197,6 +202,18 @@ export function DashboardView() {
           tone="warning"
           loading={loading}
           href="/admin/produits/?v=noprice"
+        />
+        <KpiCard
+          label="Moyens de paiement"
+          value={`${activePayments} sur ${ALL_PAYMENT_METHODS.length}`}
+          hint={
+            activePayments === 1
+              ? `Seul ${activePaymentNames} est proposé`
+              : `Proposés : ${activePaymentNames}`
+          }
+          icon="wallet"
+          tone={activePayments === 1 ? 'warning' : 'info'}
+          href="/admin/paiements/"
         />
         <KpiCard
           label="Dernière modification"
