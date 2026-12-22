@@ -31,7 +31,12 @@ const WHATSAPP_GREEN = '#25D366';
 export function OrderPanel({ product }: { product: Product }) {
   const { locale, dict, t } = useLocale();
   const [planIndex, setPlanIndex] = useState(0);
-  const [method, setMethod] = useState<PaymentMethodId | ''>('');
+  // With a single active method there is nothing to choose: leaving the field
+  // empty only means the customer has to open a one-item dropdown, and if they
+  // skip it the WhatsApp message loses the one payment method that exists.
+  const [method, setMethod] = useState<PaymentMethodId | ''>(
+    ENABLED_METHODS.length === 1 ? ENABLED_METHODS[0].id : '',
+  );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [reference, setReference] = useState('');
@@ -167,7 +172,11 @@ export function OrderPanel({ product }: { product: Product }) {
               fullWidth
               value={method}
               onChange={(e) => setMethod(e.target.value as PaymentMethodId)}
-              label={`${t('product.paymentMethod')} (${t('common.optional')})`}
+              label={
+                ENABLED_METHODS.length === 1
+                  ? t('product.paymentMethod')
+                  : `${t('product.paymentMethod')} (${t('common.optional')})`
+              }
             >
               {ENABLED_METHODS.map((m) => (
                 <MenuItem key={m.id} value={m.id}>
