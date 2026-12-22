@@ -1,0 +1,66 @@
+{
+  "slug": "free-fire-diamants",
+  "name": {
+    "fr": "Free Fire (diamants)",
+    "ar": "Free Fire (ألماس)",
+    "en": "Free Fire (diamonds)"
+  },
+  "category": "gaming",
+  "order": 165,
+  "hidden": true,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "gamepad",
+  "accentColor": "#F57C00",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Des diamants crédités directement sur votre compte Free Fire : vous nous donnez votre identifiant de joueur, nous effectuons la recharge, et les diamants apparaissent dans le jeu. Aucun mot de passe n’est demandé et le compte reste le vôtre.",
+    "ar": "ألماس يُشحن مباشرة على حسابك في Free Fire: تعطينا معرّف اللاعب، ونقوم بالشحن، فيظهر الألماس في اللعبة. لا نطلب أي كلمة سرّ ويبقى الحساب حسابك.",
+    "en": "Diamonds credited straight to your Free Fire account: you give us your player ID, we top it up, and the diamonds appear in the game. No password is asked for and the account stays yours."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "100 diamants",
+        "ar": "100 ألماسة",
+        "en": "100 diamonds"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "310 diamants",
+        "ar": "310 ألماسة",
+        "en": "310 diamonds"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "520 diamants",
+        "ar": "520 ألماسة",
+        "en": "520 diamonds"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "1 060 diamants",
+        "ar": "1060 ألماسة",
+        "en": "1,060 diamonds"
+      },
+      "durationMonths": 0,
+      "priceTND": 0
+    }
+  ]
+}

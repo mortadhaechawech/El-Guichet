@@ -1,0 +1,48 @@
+{
+  "slug": "microsoft-365",
+  "name": {
+    "fr": "Microsoft 365",
+    "ar": "Microsoft 365",
+    "en": "Microsoft 365"
+  },
+  "category": "design",
+  "order": 55,
+  "hidden": true,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "briefcase",
+  "accentColor": "#D83B01",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Word, Excel, PowerPoint et Outlook installés sur vos appareils, avec 1 To de stockage OneDrive, activés sur votre propre compte Microsoft. La formule Personnel couvre une personne, la formule Famille jusqu’à six, chacune avec son espace de stockage.",
+    "ar": "Word وExcel وPowerPoint وOutlook مثبّتة على أجهزتك، مع 1 تيرابايت تخزين على OneDrive، مفعّلة على حسابك الشخصي في Microsoft. صيغة Personnel لشخص واحد، وصيغة Famille إلى ستّة أشخاص، لكلّ واحد مساحة تخزينه.",
+    "en": "Word, Excel, PowerPoint and Outlook installed on your devices, with 1 TB of OneDrive storage, activated on your own Microsoft account. The Personal plan covers one person, the Family plan up to six, each with their own storage."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Personnel · 12 mois",
+        "ar": "Personnel · 12 شهرًا",
+        "en": "Personal · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "Famille · 12 mois",
+        "ar": "Famille · 12 شهرًا",
+        "en": "Family · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

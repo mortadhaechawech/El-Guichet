@@ -356,6 +356,57 @@ export const PRODUCT_META: Record<string, MetaByLocale> = {
         'Pay for ChatGPT Plus in Tunisian dinars with {paiements}. Activated on your own OpenAI account, no international card.',
     },
   },
+  'chatgpt-go': {
+    fr: {
+      title: 'Payer ChatGPT Go en Tunisie, en dinars',
+      description:
+        'Réglez ChatGPT Go en dinars par {paiements}. La formule payante la moins chère d’OpenAI, activée sur votre propre compte, sans carte internationale.',
+    },
+    ar: {
+      title: 'خلّص ChatGPT Go من تونس بالدينار',
+      description:
+        'خلّص اشتراك ChatGPT Go بالدينار التونسي عبر {paiements}. أرخص صيغة مدفوعة من OpenAI، مفعّلة على حسابك الشخصي، دون بطاقة دولية.',
+    },
+    en: {
+      title: 'Pay for ChatGPT Go in Tunisia, in dinars',
+      description:
+        'Pay for ChatGPT Go in Tunisian dinars with {paiements}. OpenAI’s cheapest paid plan, activated on your own account, no international card.',
+    },
+  },
+  'microsoft-365': {
+    fr: {
+      title: 'Payer Microsoft 365 en Tunisie, en dinars',
+      description:
+        'Abonnement Microsoft 365 Personnel ou Famille réglé en dinars par {paiements}. Word, Excel, PowerPoint et 1 To OneDrive sur votre propre compte, sans carte internationale.',
+    },
+    ar: {
+      title: 'خلّص Microsoft 365 من تونس بالدينار',
+      description:
+        'اشتراك Microsoft 365 صيغة Personnel أو Famille بالدينار التونسي عبر {paiements}. Word وExcel وPowerPoint و1 تيرابايت OneDrive على حسابك الشخصي، دون بطاقة دولية.',
+    },
+    en: {
+      title: 'Pay for Microsoft 365 in Tunisia, in dinars',
+      description:
+        'Microsoft 365 Personal or Family paid in Tunisian dinars with {paiements}. Word, Excel, PowerPoint and 1 TB of OneDrive on your own account, no international card.',
+    },
+  },
+  'free-fire-diamants': {
+    fr: {
+      title: 'Recharger des diamants Free Fire en Tunisie, en dinars',
+      description:
+        'Diamants Free Fire crédités sur votre compte, réglés en dinars par {paiements}. Vous donnez votre identifiant de joueur, jamais votre mot de passe.',
+    },
+    ar: {
+      title: 'شحن ألماس Free Fire من تونس بالدينار',
+      description:
+        'ألماس Free Fire يُشحن على حسابك، بالدينار التونسي عبر {paiements}. تعطينا معرّف اللاعب فقط، ولا كلمة سرّك أبدًا.',
+    },
+    en: {
+      title: 'Top up Free Fire diamonds in Tunisia, in dinars',
+      description:
+        'Free Fire diamonds credited to your account, paid in Tunisian dinars with {paiements}. You give your player ID, never your password.',
+    },
+  },
   'claude-pro': {
     fr: {
       title: 'Payer Claude Pro en Tunisie, en dinars',

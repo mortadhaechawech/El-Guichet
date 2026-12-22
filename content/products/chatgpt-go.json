@@ -1,0 +1,48 @@
+{
+  "slug": "chatgpt-go",
+  "name": {
+    "fr": "ChatGPT Go",
+    "ar": "ChatGPT Go",
+    "en": "ChatGPT Go"
+  },
+  "category": "ai",
+  "order": 15,
+  "hidden": true,
+  "inStock": true,
+  "featured": false,
+  "badge": null,
+  "icon": "sparkles",
+  "accentColor": "#10A37F",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "La formule Go d’OpenAI, activée sur votre propre compte ChatGPT : l’entrée de gamme payante, moins chère que Plus, avec davantage de messages et d’accès aux modèles que la version gratuite. Vous nous donnez l’e-mail de votre compte, jamais votre mot de passe.",
+    "ar": "صيغة Go من OpenAI، مفعّلة على حسابك الشخصي في ChatGPT: أرخص صيغة مدفوعة، دون Plus، مع رسائل ونفاذ إلى النماذج أكثر من النسخة المجانية. تعطينا بريد حسابك فقط، ولا كلمة سرّك أبدًا.",
+    "en": "OpenAI's Go plan, activated on your own ChatGPT account: the cheapest paid tier, below Plus, with more messages and model access than the free version. You give us your account email, never your password."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

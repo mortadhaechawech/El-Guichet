@@ -44,7 +44,7 @@ or disappear under us.
   minimums.
 - Never recoloured, outlined, rotated or combined with other elements.
 
-## Shown (12 products, 11 logos)
+## Shown (12 of 23 products, 11 logos)
 
 | Product | Brand | Colour |
 | --- | --- | --- |
@@ -75,9 +75,9 @@ silently repaint it. Note that Netflix gates its own asset downloads behind an
 account request, so the glyph here is simple-icons' CC0 one. If you want to be
 stricter than this, request a brand account and swap the file, or drop the logo.
 
-## Not shown (8 products) — and why
+## Not shown (11 products) — and why
 
-These keep the generated illustration. Six of them are **not in simple-icons at
+These keep the generated illustration. Nine of them are **not in simple-icons at
 all**, which is on its own enough under the rule we are working to.
 
 | Product | Reason |
@@ -88,6 +88,9 @@ all**, which is on its own enough under the rule we are working to.
 | `xbox` | **Microsoft forbids it**, and it is not in simple-icons. "our logos, app and product icons, illustrations, photographs, videos, and designs can never be used without an express license." |
 | `paiement-cloud-hebergement-domaine` | **AWS requires plain text**, and it is not in simple-icons. "Any such use should be in plain text only (no logos)." The product is a generic cloud/hosting/domain payment anyway, not one brand. |
 | `canva-pro` | Not in simple-icons. Canva's media kit and trademark pages both answered 403, so its rules could not be read. Absent from the source is enough; not shown. |
+| `chatgpt-go` | Same as `chatgpt-plus`: **OpenAI forbids it**, and it is not in simple-icons. |
+| `microsoft-365` | Same as `xbox`: **Microsoft forbids it**, and it is not in simple-icons — which lists Microsoft among the brands it will not accept. |
+| `free-fire-diamants` | Not in simple-icons, under either "Free Fire" or "Garena". Absent from the source is enough; not shown. |
 | `supergrok` | Not in simple-icons. `x.ai` answered 403, so xAI's rules could not be read. Absent from the source is enough; not shown. |
 
 simple-icons' own `CONTRIBUTING.md` lists a "Forbidden Brands" set it will not
