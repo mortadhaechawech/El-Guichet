@@ -11,7 +11,6 @@ import Alert from '@mui/material/Alert';
 import Skeleton from '@mui/material/Skeleton';
 import Divider from '@mui/material/Divider';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
-import { SignInCard } from '@/components/admin/SignInCard';
 import { useCatalogue } from '@/components/admin/useCatalogue';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
 import { ALL_PAYMENT_METHODS, methodListText } from '@/lib/payments';
@@ -230,12 +229,10 @@ export function DashboardView() {
         sx={{
           display: 'grid',
           gap: 2,
-          gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+          gridTemplateColumns: '1fr',
           alignItems: 'start',
         }}
       >
-        <SignInCard />
-
         <Stack spacing={2}>
           <Card sx={{ p: { xs: 2.5, sm: 3 } }}>
             <Typography variant="h6" component="h2" sx={{ mb: 0.5 }}>

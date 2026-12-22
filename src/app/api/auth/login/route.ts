@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import {
+  NEXT_COOKIE,
   STATE_COOKIE,
   STATE_MAX_AGE,
+  safeNext,
   cookieOptions,
   isSecureRequest,
   newState,
@@ -24,7 +26,10 @@ export async function GET(request: Request) {
   const { config, missing } = readConfig();
   if (!config) {
     return NextResponse.redirect(
-      new URL(`/admin/?erreur=configuration&manque=${encodeURIComponent(missing.join(', '))}`, request.url),
+      new URL(
+        `/admin/connexion/?erreur=configuration&manque=${encodeURIComponent(missing.join(', '))}`,
+        request.url,
+      ),
     );
   }
 
@@ -37,10 +42,14 @@ export async function GET(request: Request) {
   authorize.searchParams.set('state', state);
 
   const response = NextResponse.redirect(authorize.toString());
+  const secure = isSecureRequest(request);
+  response.cookies.set(STATE_COOKIE, state, cookieOptions(secure, STATE_MAX_AGE, '/api/auth'));
+  // Where to land afterwards. It rides in a cookie rather than in the GitHub
+  // `state`, so the state stays a pure random value with nothing to parse.
   response.cookies.set(
-    STATE_COOKIE,
-    state,
-    cookieOptions(isSecureRequest(request), STATE_MAX_AGE, '/api/auth'),
+    NEXT_COOKIE,
+    safeNext(new URL(request.url).searchParams.get('suite')),
+    cookieOptions(secure, STATE_MAX_AGE, '/api/auth'),
   );
   return response;
 }

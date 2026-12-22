@@ -13,6 +13,31 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes, timingSafeEq
 
 export const SESSION_COOKIE = 'eg_admin';
 export const STATE_COOKIE = 'eg_oauth_state';
+/**
+ * Not secret, not HttpOnly: it only records that this browser has signed in
+ * before. It is what lets the login page tell "your session ran out" from
+ * "you have never signed in" once the browser has dropped the session cookie
+ * on its own, which is the only trace left of an expiry.
+ */
+export const NEXT_COOKIE = 'eg_suite';
+export const MARKER_COOKIE = 'eg_connu';
+export const MARKER_MAX_AGE = 30 * 24 * 60 * 60;
+
+/** The one admin page that does not need a session. */
+export const LOGIN_PATH = '/admin/connexion/';
+
+/**
+ * Where to go after signing in.
+ *
+ * Only a path inside the admin is allowed, and never the login page itself:
+ * taking the raw query value would turn this into an open redirect, where a
+ * crafted link signs the owner in and lands them on someone else's site.
+ */
+export function safeNext(value: string | null | undefined): string {
+  if (!value || !value.startsWith('/admin/') || value.startsWith('//')) return '/admin/';
+  if (value.startsWith(LOGIN_PATH)) return '/admin/';
+  return value;
+}
 
 /** How long a sign-in lasts before GitHub has to be asked again. */
 export const SESSION_MAX_AGE = 8 * 60 * 60;

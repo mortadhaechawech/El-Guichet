@@ -11,7 +11,6 @@ import DialogActions from '@mui/material/DialogActions';
 import Snackbar from '@mui/material/Snackbar';
 import CircularProgress from '@mui/material/CircularProgress';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
-import { SignInCard } from '@/components/admin/SignInCard';
 import { ProductList, type VisibilityFilter } from '@/components/admin/ProductList';
 import { ProductEditor } from '@/components/admin/ProductEditor';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
@@ -34,7 +33,7 @@ type Mode =
  * entirely and still gives a link worth bookmarking.
  */
 export function ProductsView() {
-  const { canWrite, status } = useAdminAuth();
+  const { canWrite } = useAdminAuth();
   const { items, loading, source, notice, reload, removeLocal } = useCatalogue();
 
   const [mode, setMode] = useState<Mode>({ kind: 'list' });
@@ -213,12 +212,6 @@ export function ProductsView() {
         >
           {notice.message}
         </Alert>
-      ) : null}
-
-      {mode.kind === 'list' && status !== 'signed-in' ? (
-        <div style={{ marginBottom: 24 }}>
-          <SignInCard />
-        </div>
       ) : null}
 
       {editing && draft ? (

@@ -10,7 +10,6 @@ import Snackbar from '@mui/material/Snackbar';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
-import { SignInCard } from '@/components/admin/SignInCard';
 import { PaymentMethodCard } from '@/components/admin/PaymentMethodCard';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
 import { describeChange } from '@/components/admin/paymentsChange';
@@ -121,7 +120,6 @@ export function PaymentsView() {
           title="Paiements"
           description="Choisissez les moyens de paiement proposés sur le site, leur ordre et leurs textes."
         />
-        <SignInCard />
       </>
     );
   }

@@ -62,6 +62,48 @@ function AccountChip() {
   );
 }
 
+/**
+ * Ends the session, then leaves for the login page.
+ *
+ * `replace`, not `push`: the dashboard must not sit one Back press away once
+ * the session is gone. Together with `Cache-Control: no-store` on every admin
+ * route, that is what stops the browser redrawing it from history.
+ */
+function SignOutButton({ variant }: { variant: 'bar' | 'sidebar' }) {
+  const { status, signOut } = useAdminAuth();
+  const [leaving, setLeaving] = useState(false);
+
+  if (status !== 'signed-in') return null;
+
+  const leave = async () => {
+    setLeaving(true);
+    await signOut();
+    window.location.replace('/admin/connexion/?raison=deconnexion');
+  };
+
+  if (variant === 'bar') {
+    return (
+      <Tooltip title="Se déconnecter">
+        <IconButton onClick={leave} disabled={leaving} aria-label="Se déconnecter" color="inherit" size="small">
+          <Iconify icon="logout" size={20} />
+        </IconButton>
+      </Tooltip>
+    );
+  }
+
+  return (
+    <Button
+      onClick={leave}
+      disabled={leaving}
+      color="inherit"
+      startIcon={<Iconify icon="logout" size={18} />}
+      sx={{ justifyContent: 'flex-start', height: 42, px: 1.5, color: 'text.secondary', fontWeight: 600 }}
+    >
+      {leaving ? 'Déconnexion…' : 'Se déconnecter'}
+    </Button>
+  );
+}
+
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname() || '/admin/';
   // `/admin/` would otherwise light up on every child route.
@@ -108,7 +150,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <NavList onNavigate={onNavigate} />
       <Box sx={{ flexGrow: 1 }} />
       <Divider sx={{ mx: 2, my: 2 }} />
-      <Box sx={{ px: 2 }}>
+      <Stack sx={{ px: 2 }}>
         <Button
           component="a"
           href="/"
@@ -118,7 +160,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         >
           Voir le site
         </Button>
-      </Box>
+        <SignOutButton variant="sidebar" />
+      </Stack>
       <Typography variant="caption" sx={{ px: 3.5, pt: 1.5, color: 'text.disabled', lineHeight: 1.5 }}>
         Les modifications sont enregistrées dans GitHub et mises en ligne automatiquement.
       </Typography>
@@ -137,6 +180,10 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 
   // Close the drawer whenever the route changes, or it stays over the new page.
   useEffect(() => setOpen(false), [pathname]);
+
+  // The login page is the one admin route without a session, so it gets no
+  // sidebar and no account chip: there is no account yet to show.
+  if (pathname?.startsWith('/admin/connexion')) return <>{children}</>;
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100dvh', bgcolor: 'background.default' }}>
@@ -181,6 +228,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 
           <Stack direction="row" spacing={1} alignItems="center">
             <AccountChip />
+            <SignOutButton variant="bar" />
             <ModeToggle />
           </Stack>
         </Toolbar>

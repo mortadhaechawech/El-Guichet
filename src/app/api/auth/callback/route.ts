@@ -1,8 +1,13 @@
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import {
+  MARKER_COOKIE,
+  MARKER_MAX_AGE,
+  NEXT_COOKIE,
   SESSION_COOKIE,
   SESSION_MAX_AGE,
   STATE_COOKIE,
+  safeNext,
   cookieOptions,
   isSecureRequest,
   readConfig,
@@ -14,9 +19,11 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 function fail(request: Request, reason: string) {
-  const response = NextResponse.redirect(new URL(`/admin/?erreur=${reason}`, request.url));
+  // Back to the login page, never to a dashboard the visitor cannot have.
+  const response = NextResponse.redirect(new URL(`/admin/connexion/?erreur=${reason}`, request.url));
   // Whatever went wrong, the attempt is over: the state must not be reusable.
   response.cookies.delete({ name: STATE_COOKIE, path: '/api/auth' });
+  response.cookies.delete({ name: NEXT_COOKIE, path: '/api/auth' });
   return response;
 }
 
@@ -88,12 +95,19 @@ export async function GET(request: Request) {
     return fail(request, 'compte-non-autorise');
   }
 
-  const response = NextResponse.redirect(new URL('/admin/?connecte=1', request.url));
+  // Straight to whatever was asked for before the detour through GitHub.
+  const destination = safeNext((await cookies()).get(NEXT_COOKIE)?.value);
+  const response = NextResponse.redirect(new URL(destination, request.url));
+  const secure = isSecureRequest(request);
   response.cookies.set(
     SESSION_COOKIE,
     seal({ login, token, exp: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE }, config.secret),
-    cookieOptions(isSecureRequest(request), SESSION_MAX_AGE),
+    cookieOptions(secure, SESSION_MAX_AGE),
   );
+  // Outlives the session on purpose: it is how the login page knows to say
+  // "session expired" rather than greeting a stranger.
+  response.cookies.set(MARKER_COOKIE, '1', { ...cookieOptions(secure, MARKER_MAX_AGE), httpOnly: false });
   response.cookies.delete({ name: STATE_COOKIE, path: '/api/auth' });
+  response.cookies.delete({ name: NEXT_COOKIE, path: '/api/auth' });
   return response;
 }
