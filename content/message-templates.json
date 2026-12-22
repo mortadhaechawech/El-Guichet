@@ -1,0 +1,65 @@
+{
+  "$comment": "Modèles de messages de suivi, envoyés à la main depuis /admin/messages. Modifiable depuis l'admin — ne pas éditer ici sauf nécessité. Les variables disponibles sont {produit}, {formule}, {reference}, {fin} et {politique} ; une variable laissée vide par le formulaire retire sa ligne entière, donc une ligne ne doit porter qu'une variable si elle est facultative. Aucun numéro de client n'est stocké dans ce fichier ni nulle part ailleurs dans le dépôt.",
+  "templates": [
+    {
+      "id": "paiement-recu",
+      "order": 1,
+      "icon": "check",
+      "label": {
+        "fr": "Paiement reçu, activation en cours",
+        "ar": "تمّ استلام الخلاص، التفعيل جارٍ",
+        "en": "Payment received, activation under way"
+      },
+      "body": {
+        "fr": "✅ Paiement bien reçu, merci.\n\n🛒 Produit : {produit}\n📦 Formule : {formule}\n🔖 Référence : {reference}\n\n⏳ L'activation est en cours. Je reviens vers vous dès qu'elle est terminée.\n\nelGuichet",
+        "ar": "✅ تمّ استلام الخلاص، شكرًا لك.\n\n🛒 المنتج: {produit}\n📦 الصيغة: {formule}\n🔖 المرجع: {reference}\n\n⏳ التفعيل جارٍ، ونرجع لك بمجرّد ما يكمل.\n\nelGuichet",
+        "en": "✅ Payment received, thank you.\n\n🛒 Product: {produit}\n📦 Plan: {formule}\n🔖 Reference: {reference}\n\n⏳ Activation is under way. I will come back to you as soon as it is done.\n\nelGuichet"
+      }
+    },
+    {
+      "id": "active",
+      "order": 2,
+      "icon": "sparkles",
+      "label": {
+        "fr": "Abonnement activé / code livré",
+        "ar": "الاشتراك مُفعّل / الكود تسلّم",
+        "en": "Subscription active / code delivered"
+      },
+      "body": {
+        "fr": "🎉 C'est activé, bonne utilisation !\n\n🛒 Produit : {produit}\n📦 Formule : {formule}\n🔖 Référence : {reference}\n📅 Valable jusqu'au {fin}\n\n📌 Gardez ce message : il vous sert de preuve d'achat.\n\n🛟 Si le service ne fonctionne pas, écrivez-moi : remplacement ou remboursement selon les cas.\n{politique}\n\nMerci de votre confiance.\nelGuichet",
+        "ar": "🎉 تمّ التفعيل، بالتوفيق في الاستعمال!\n\n🛒 المنتج: {produit}\n📦 الصيغة: {formule}\n🔖 المرجع: {reference}\n📅 صالح إلى {fin}\n\n📌 احتفظ بهذه الرسالة: تخدمك كإثبات شراء.\n\n🛟 إذا ما خدمتش الخدمة، راسلني: تبديل أو إرجاع للفلوس حسب الحالة.\n{politique}\n\nشكرًا على ثقتك.\nelGuichet",
+        "en": "🎉 It is active — enjoy!\n\n🛒 Product: {produit}\n📦 Plan: {formule}\n🔖 Reference: {reference}\n📅 Valid until {fin}\n\n📌 Keep this message: it is your proof of purchase.\n\n🛟 If the service does not work, write to me: replacement or refund depending on the case.\n{politique}\n\nThank you for your trust.\nelGuichet"
+      }
+    },
+    {
+      "id": "renouvellement",
+      "order": 3,
+      "icon": "clock",
+      "label": {
+        "fr": "Rappel de renouvellement",
+        "ar": "تذكير بالتجديد",
+        "en": "Renewal reminder"
+      },
+      "body": {
+        "fr": "⏰ Petit rappel : votre abonnement arrive à son terme.\n\n🛒 Produit : {produit}\n📦 Formule : {formule}\n📅 Fin : {fin}\n🔖 Référence : {reference}\n\nSouhaitez-vous le renouveler ? Répondez à ce message et je m'en occupe.\n\nelGuichet",
+        "ar": "⏰ تذكير بسيط: اشتراكك قرب يكمل.\n\n🛒 المنتج: {produit}\n📦 الصيغة: {formule}\n📅 ينتهي في: {fin}\n🔖 المرجع: {reference}\n\nتحبّ تجدّده؟ جاوب على هذه الرسالة ونتكفّل بيه.\n\nelGuichet",
+        "en": "⏰ A quick reminder: your subscription is about to end.\n\n🛒 Product: {produit}\n📦 Plan: {formule}\n📅 Ends: {fin}\n🔖 Reference: {reference}\n\nWould you like to renew it? Reply to this message and I will take care of it.\n\nelGuichet"
+      }
+    },
+    {
+      "id": "avis",
+      "order": 4,
+      "icon": "star",
+      "label": {
+        "fr": "Demande d'avis après livraison",
+        "ar": "طلب رأي بعد التسليم",
+        "en": "Review request after delivery"
+      },
+      "body": {
+        "fr": "⭐ Bonjour, j'espère que tout fonctionne bien.\n\n🛒 Produit : {produit}\n🔖 Référence : {reference}\n\nSi vous avez deux minutes, un petit mot sur votre expérience m'aiderait beaucoup — je le publierai sur le site uniquement avec votre accord, sous le prénom ou les initiales de votre choix.\n\nMerci beaucoup.\nelGuichet",
+        "ar": "⭐ سلام، نتمنّى كل شيء يخدم بالباهي.\n\n🛒 المنتج: {produit}\n🔖 المرجع: {reference}\n\nكان عندك دقيقتين، كلمة على تجربتك تنفعني برشا — ننشرها على الموقع بموافقتك فقط، بالاسم ولّا بالأحرف الأولى كيما تحبّ.\n\nشكرًا ياسر.\nelGuichet",
+        "en": "⭐ Hello, I hope everything is working well.\n\n🛒 Product: {produit}\n🔖 Reference: {reference}\n\nIf you have two minutes, a few words about your experience would help me a lot — I will only publish it on the site with your agreement, under the first name or initials of your choice.\n\nThank you very much.\nelGuichet"
+      }
+    }
+  ]
+}

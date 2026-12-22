@@ -18,6 +18,7 @@
 import type { Plan, Product } from '@/lib/catalog';
 import type { PaymentMethod } from '@/lib/payments';
 import type { Locale } from '@/i18n';
+import type { MessageTemplate } from '@/lib/messageTemplates';
 import type { Review } from '@/lib/reviews';
 
 export const REPO_OWNER = 'mortadhaechawech';
@@ -29,6 +30,7 @@ export const UPLOADS_PATH = 'public/uploads';
 export const PAYMENTS_PATH = 'content/payment-methods.json';
 export const CONTACT_PATH = 'content/contact.json';
 export const REVIEWS_PATH = 'content/reviews.json';
+export const TEMPLATES_PATH = 'content/message-templates.json';
 
 /** Same shape as the GitHub API, but the token is added on the server. */
 const PROXY = '/api/gh';
@@ -449,4 +451,44 @@ export async function uploadImage(file: File, slug: string): Promise<string> {
   const path = `${UPLOADS_PATH}/${name}`;
   await putFile(path, btoa(binary), `Image ajoutée : ${path}`);
   return `/uploads/${name}`;
+}
+
+/* --------------------------------------------------- message templates */
+
+export type StoredTemplates = { templates: MessageTemplate[]; comment?: string; sha: string };
+
+export async function loadTemplates(): Promise<StoredTemplates> {
+  const file = await request<ContentsFile>(`/repos/${REPO}/contents/${TEMPLATES_PATH}?ref=${BRANCH}`);
+  const parsed = JSON.parse(fromBase64(file.content)) as {
+    templates: MessageTemplate[];
+    $comment?: string;
+  };
+  return { templates: parsed.templates, comment: parsed.$comment, sha: file.sha };
+}
+
+/** Field by field, for the reason serializePayments spells out. */
+function serializeTemplates(templates: MessageTemplate[], comment?: string): string {
+  const ordered = {
+    ...(comment ? { $comment: comment } : {}),
+    templates: [...templates]
+      .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+      .map((t) => ({
+        id: t.id,
+        order: t.order,
+        icon: t.icon,
+        label: { fr: t.label.fr, ar: t.label.ar, en: t.label.en },
+        body: { fr: t.body.fr, ar: t.body.ar, en: t.body.en },
+      })),
+  };
+  return JSON.stringify(ordered, null, 2) + '\n';
+}
+
+export async function saveTemplates(
+  templates: MessageTemplate[],
+  sha: string,
+  message: string,
+  comment?: string,
+): Promise<string> {
+  const res = await putFile(TEMPLATES_PATH, toBase64(serializeTemplates(templates, comment)), message, sha);
+  return res.content.sha;
 }

@@ -28,6 +28,7 @@ export const ADMIN_NAV = [
   { href: '/admin/paiements/', label: 'Paiements', icon: 'wallet' },
   { href: '/admin/stats/', label: 'Statistiques', icon: 'chart' },
   { href: '/admin/avis/', label: 'Avis clients', icon: 'star' },
+  { href: '/admin/messages/', label: 'Messages clients', icon: 'mail' },
   { href: '/admin/contact/', label: 'Contact', icon: 'whatsapp' },
   { href: '/admin/historique/', label: 'Historique', icon: 'history' },
   { href: '/admin/guide/', label: 'Guide', icon: 'book' },
