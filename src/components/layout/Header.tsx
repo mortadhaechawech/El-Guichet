@@ -55,7 +55,14 @@ export function Header() {
    * footer keep their full titles; only the top bar is abbreviated.
    */
   const links: { key: string; href: string; mega?: boolean; labelKey?: string }[] = [
-    { key: 'shop', href: route(locale, 'shop'), mega: true },
+    /*
+     * "Catégories", not "Boutique": this entry opens the category panel, and
+     * the button on the right already goes to the shop. Two neighbouring
+     * links both reading "Boutique" said nothing about what each one did.
+     * The breadcrumbs, the footer and the mobile drawer keep "Boutique",
+     * which is the page's own name.
+     */
+    { key: 'shop', href: route(locale, 'shop'), mega: true, labelKey: 'nav.categories' },
     // Only while something is actually on offer: a "Deals" tab that opens on
     // "no deals at the moment" is a wasted click on every page of the site.
     ...(promoProducts().length ? [{ key: 'promos', href: route(locale, 'promos') }] : []),
