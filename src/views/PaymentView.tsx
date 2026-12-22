@@ -95,6 +95,13 @@ export function PaymentView() {
                 >
                   {m.details[locale]}
                 </Typography>
+
+                <Typography variant="overline" sx={{ color: 'text.secondary', display: 'block', mt: 2 }}>
+                  {t('payment.afterTitle')}
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+                  {m.afterPayment[locale]}
+                </Typography>
               </Card>
             </RevealItem>
           ))}

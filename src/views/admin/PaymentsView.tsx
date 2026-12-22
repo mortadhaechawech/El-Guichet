@@ -68,10 +68,19 @@ export function PaymentsView() {
 
   const activeCount = methods.filter((m) => m.enabled).length;
   const dirty = useMemo(() => JSON.stringify(methods) !== JSON.stringify(original), [methods, original]);
-  const invalid = methods.some((m) =>
-    (['label', 'short', 'summary', 'details'] as const).some((f) =>
-      (['fr', 'ar', 'en'] as const).some((l) => !m[f][l].trim()),
-    ),
+  /*
+   * `details` is required of a method that is shown, not of one that is
+   * hidden. A hidden method is one I have not set up yet — demanding its
+   * account number here would make the whole page unsavable until I had
+   * filled in every wallet I do not use. The switch on each card is what
+   * refuses to SHOW a method whose details are empty, which is where the
+   * promise to the customer actually lives.
+   */
+  const invalid = methods.some(
+    (m) =>
+      (['label', 'short', 'summary', 'afterPayment'] as const).some((f) =>
+        (['fr', 'ar', 'en'] as const).some((l) => !m[f][l].trim()),
+      ) || (m.enabled && (['fr', 'ar', 'en'] as const).some((l) => !m.details[l].trim())),
   );
 
   const update = (next: PaymentMethod) =>

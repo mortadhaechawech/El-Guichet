@@ -1,5 +1,5 @@
 {
-  "$comment": "Moyens de paiement. Modifiable depuis /admin/paiements — ne pas éditer à la main sauf nécessité. 'label' titre la carte, 'short' sert dans les phrases ('payer par D17, Flouci ou Wafacash'), 'details' est affiché tel quel : les numéros de compte vont ici et nulle part ailleurs. Au moins une méthode doit rester active.",
+  "$comment": "Moyens de paiement. Modifiable depuis /admin/paiements — ne pas éditer à la main sauf nécessité. 'label' titre la carte, 'short' sert dans les phrases, 'details' porte les coordonnées (numéro du portefeuille, titulaire et RIB, ou bénéficiaire et ville) et 'afterPayment' ce que le client fait une fois payé. L'admin refuse d'activer un moyen dont les coordonnées sont vides. Au moins une méthode doit rester active.",
   "methods": [
     {
       "id": "d17",
@@ -26,6 +26,11 @@
         "fr": "22205781",
         "ar": "22205781",
         "en": "22205781"
+      },
+      "afterPayment": {
+        "fr": "Envoyez la capture du reçu D17 sur WhatsApp avec votre référence de commande.",
+        "ar": "ابعث تصويرة وصل D17 على واتساب مع مرجع طلبك.",
+        "en": "Send the D17 receipt screenshot on WhatsApp with your order reference."
       }
     },
     {
@@ -50,9 +55,14 @@
         "en": "Transfer from your Flouci wallet."
       },
       "details": {
-        "fr": "TODO — numéro Flouci",
-        "ar": "TODO — رقم فلوسي",
-        "en": "TODO — Flouci number"
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "afterPayment": {
+        "fr": "Envoyez la capture du transfert Flouci sur WhatsApp avec votre référence de commande.",
+        "ar": "ابعث تصويرة تحويل Flouci على واتساب مع مرجع طلبك.",
+        "en": "Send the Flouci transfer screenshot on WhatsApp with your order reference."
       }
     },
     {
@@ -77,9 +87,14 @@
         "en": "Online transfer or a deposit at the bank counter."
       },
       "details": {
-        "fr": "TODO — banque, titulaire du compte et RIB",
-        "ar": "TODO — البنك، صاحب الحساب و RIB",
-        "en": "TODO — bank, account holder and RIB"
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "afterPayment": {
+        "fr": "Envoyez l'avis de virement ou sa capture sur WhatsApp avec votre référence de commande. Un virement met souvent un jour ouvré à arriver.",
+        "ar": "ابعث إشعار التحويل ولّا تصويرته على واتساب مع مرجع طلبك. التحويل البنكي يلزمه غالبًا يوم عمل باش يوصل.",
+        "en": "Send the transfer slip or a screenshot on WhatsApp with your order reference. A bank transfer often takes one working day to arrive."
       }
     },
     {
@@ -104,9 +119,78 @@
         "en": "Cash deposit at a Wafacash branch."
       },
       "details": {
-        "fr": "TODO — nom du bénéficiaire et ville",
-        "ar": "TODO — اسم المستفيد والمدينة",
-        "en": "TODO — beneficiary name and city"
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "afterPayment": {
+        "fr": "Envoyez la photo du reçu Wafacash sur WhatsApp avec votre référence de commande.",
+        "ar": "ابعث تصويرة وصل Wafacash على واتساب مع مرجع طلبك.",
+        "en": "Send a photo of the Wafacash receipt on WhatsApp with your order reference."
+      }
+    },
+    {
+      "id": "izi",
+      "enabled": false,
+      "order": 5,
+      "icon": "wallet",
+      "accent": "#00A79D",
+      "label": {
+        "fr": "IZI (Zitouna Paiement)",
+        "ar": "IZI (الزيتونة للدفع)",
+        "en": "IZI (Zitouna Paiement)"
+      },
+      "short": {
+        "fr": "IZI",
+        "ar": "IZI",
+        "en": "IZI"
+      },
+      "summary": {
+        "fr": "Portefeuille mobile de Zitouna Paiement, filiale de Banque Zitouna. Le transfert se fait d'un compte IZI à un autre, par numéro de téléphone.",
+        "ar": "محفظة موبايل متاع الزيتونة للدفع، فرع بنك الزيتونة. التحويل يتعمل من حساب IZI لحساب IZI آخر، برقم التليفون.",
+        "en": "A mobile wallet from Zitouna Paiement, a subsidiary of Banque Zitouna. The transfer goes from one IZI account to another, by phone number."
+      },
+      "details": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "afterPayment": {
+        "fr": "Envoyez la capture du transfert IZI sur WhatsApp avec votre référence de commande.",
+        "ar": "ابعث تصويرة تحويل IZI على واتساب مع مرجع طلبك.",
+        "en": "Send the IZI transfer screenshot on WhatsApp with your order reference."
+      }
+    },
+    {
+      "id": "kashy",
+      "enabled": false,
+      "order": 6,
+      "icon": "phone",
+      "accent": "#E2001A",
+      "label": {
+        "fr": "Kashy (Tunisie Telecom)",
+        "ar": "Kashy (اتصالات تونس)",
+        "en": "Kashy (Tunisie Telecom)"
+      },
+      "short": {
+        "fr": "Kashy",
+        "ar": "Kashy",
+        "en": "Kashy"
+      },
+      "summary": {
+        "fr": "Portefeuille mobile de Tunisie Telecom, avec Viamobile. Le compte est identifié par le numéro de téléphone.",
+        "ar": "محفظة موبايل متاع اتصالات تونس، مع Viamobile. الحساب يتعرّف برقم التليفون.",
+        "en": "A mobile wallet from Tunisie Telecom, with Viamobile. The account is identified by the phone number."
+      },
+      "details": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "afterPayment": {
+        "fr": "Envoyez la capture du transfert Kashy sur WhatsApp avec votre référence de commande.",
+        "ar": "ابعث تصويرة تحويل Kashy على واتساب مع مرجع طلبك.",
+        "en": "Send the Kashy transfer screenshot on WhatsApp with your order reference."
       }
     }
   ]

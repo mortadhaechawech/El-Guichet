@@ -11,7 +11,7 @@
 import methodsJson from '@/data/payment-methods.json';
 import type { Locale } from '@/i18n';
 
-export const PAYMENT_METHOD_IDS = ['d17', 'flouci', 'bank', 'wafacash'] as const;
+export const PAYMENT_METHOD_IDS = ['d17', 'flouci', 'bank', 'wafacash', 'izi', 'kashy'] as const;
 export type PaymentMethodId = (typeof PAYMENT_METHOD_IDS)[number];
 
 export type LocalisedText = Record<Locale, string>;
@@ -29,6 +29,19 @@ export interface PaymentMethod {
   summary: LocalisedText;
   /** Rendered verbatim — account numbers live here and nowhere else. */
   details: LocalisedText;
+  /** What the customer does once they have paid. */
+  afterPayment: LocalisedText;
+}
+
+/**
+ * Whether a method may be shown to customers.
+ *
+ * A method with no account details is one nobody can actually pay into, so
+ * enabling it would publish a card with an empty box under "Coordonnées".
+ * The admin uses this to refuse the switch and say which language is missing.
+ */
+export function missingDetails(method: PaymentMethod): Locale[] {
+  return (['fr', 'ar', 'en'] as Locale[]).filter((l) => !method.details[l]?.trim());
 }
 
 /** Every method, hidden ones included, in display order. Admin only. */

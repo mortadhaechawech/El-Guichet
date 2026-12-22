@@ -224,7 +224,8 @@
     "detailsTitle": "Coordonnées",
     "afterPayment": "Après le paiement",
     "afterPaymentText": "Envoyez-nous la capture ou le reçu sur WhatsApp avec votre référence de commande. Nous lançons l’activation dès réception.",
-    "noOnlinePayment": "Aucun paiement n’est encaissé sur ce site. Le règlement se fait directement par le moyen que vous choisissez."
+    "noOnlinePayment": "Aucun paiement n’est encaissé sur ce site. Le règlement se fait directement par le moyen que vous choisissez.",
+    "afterTitle": "Après le paiement"
   },
   "guides": {
     "title": "Guides",

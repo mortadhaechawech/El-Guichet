@@ -118,3 +118,26 @@ simple-icons currently ships; it does **not** re-read anyone's trademark page.
 When simple-icons is upgraded, skim its release notes for removals — a brand
 that asked to be removed from simple-icons is a brand that should come off this
 site too.
+
+## Payment methods
+
+None of the six payment brands is in simple-icons — checked against the
+package's 3478 icons for `d17`, `flouci`, `wafacash`, `izi`, `kashy`,
+`zitouna`, `viamobile`, `tunisietelecom` and `poste`. All six therefore keep a
+neutral icon from the site's own set, under the rule the products follow: a
+logo comes from a clean, freely licensed source or it is not used. Copying the
+artwork from each company's own site would be reusing their file without a
+licence, which is what that rule exists to prevent.
+
+| Method | Icon shown | Why no logo |
+| --- | --- | --- |
+| D17 (La Poste) | `phone` | Not in simple-icons. |
+| Flouci | `wallet` | Not in simple-icons. |
+| Virement bancaire | `bank` | Generic, no brand involved. |
+| Wafacash | `cash` | Not in simple-icons. |
+| IZI (Zitouna Paiement) | `wallet` | Not in simple-icons, under either name. |
+| Kashy (Tunisie Telecom) | `phone` | Not in simple-icons, under either name. |
+
+If a logo is ever wanted for one of these, the clean route is written
+permission from the company, or a file they publish under a licence that
+allows it — not a copy from the website.

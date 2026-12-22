@@ -5,6 +5,7 @@ import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Switch from '@mui/material/Switch';
+import Alert from '@mui/material/Alert';
 import Chip from '@mui/material/Chip';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
@@ -13,7 +14,7 @@ import Collapse from '@mui/material/Collapse';
 import Divider from '@mui/material/Divider';
 import { Iconify } from '@/components/ui/Iconify';
 import type { Locale } from '@/i18n';
-import type { PaymentMethod } from '@/lib/payments';
+import { missingDetails, type PaymentMethod } from '@/lib/payments';
 
 const LOCALES: { id: Locale; label: string }[] = [
   { id: 'fr', label: 'Français' },
@@ -40,9 +41,16 @@ const FIELDS = [
   {
     key: 'details' as const,
     label: 'Coordonnées',
-    help: 'Affiché tel quel au client : numéro, RIB, nom du bénéficiaire. Ne mets rien ici que tu ne veux pas rendre public.',
+    help: 'Affiché tel quel au client : numéro, RIB, nom du bénéficiaire. Ne mets rien ici que tu ne veux pas rendre public. Tant que ce champ est vide, le moyen ne peut pas être affiché.',
+  },
+  {
+    key: 'afterPayment' as const,
+    label: 'Après le paiement',
+    help: 'Ce que le client fait une fois qu’il a payé : envoyer la capture du reçu avec sa référence, par exemple.',
   },
 ];
+
+const LOCALE_NAMES: Record<string, string> = { fr: 'français', ar: 'arabe', en: 'anglais' };
 
 export function PaymentMethodCard({
   method,
@@ -70,6 +78,17 @@ export function PaymentMethodCard({
 
   const setText = (key: (typeof FIELDS)[number]['key'], locale: Locale, value: string) =>
     onChange({ ...method, [key]: { ...method[key], [locale]: value } });
+
+  /*
+   * A method with no account details cannot be shown: the card on the site
+   * would carry an empty box under "Coordonnées", and a customer would have
+   * nothing to pay into. The switch stays off and says what is missing,
+   * rather than letting the mistake reach the site and be found there.
+   */
+  const missing = method.enabled ? [] : missingDetails(method);
+  const blockedReason = missing.length
+    ? `Coordonnées vides (${missing.map((l) => LOCALE_NAMES[l]).join(', ')}). Renseignez-les avant d'afficher ce moyen.`
+    : '';
 
   return (
     <Card
@@ -144,13 +163,13 @@ export function PaymentMethodCard({
                 ? 'Impossible de masquer la dernière méthode active : le site doit toujours proposer une façon de payer.'
                 : method.enabled
                   ? 'Masquer partout sur le site'
-                  : 'Afficher sur le site'
+                  : blockedReason || 'Afficher sur le site'
             }
           >
             <span>
               <Switch
                 checked={method.enabled}
-                disabled={disabled || lastActive}
+                disabled={disabled || lastActive || Boolean(blockedReason)}
                 onChange={(e) => onChange({ ...method, enabled: e.target.checked })}
                 // slotProps, not inputProps: in MUI v7 the deprecated
                 // inputProps never reaches the input, leaving the switch with
@@ -173,6 +192,7 @@ export function PaymentMethodCard({
       <Collapse in={expanded} unmountOnExit>
         <Divider sx={{ my: 2.5 }} />
         <Stack spacing={3}>
+          {blockedReason ? <Alert severity="warning">{blockedReason}</Alert> : null}
           {FIELDS.map((field) => (
             <Box key={field.key}>
               <Typography variant="subtitle2" sx={{ mb: 0.5 }}>

@@ -224,7 +224,8 @@
     "detailsTitle": "Details",
     "afterPayment": "After paying",
     "afterPaymentText": "Send us the screenshot or receipt on WhatsApp with your order reference. We start the activation as soon as it arrives.",
-    "noOnlinePayment": "No payment is taken on this site. You pay directly through the method you choose."
+    "noOnlinePayment": "No payment is taken on this site. You pay directly through the method you choose.",
+    "afterTitle": "After payment"
   },
   "guides": {
     "title": "Guides",

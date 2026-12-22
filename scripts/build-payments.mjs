@@ -24,9 +24,17 @@ const srcFile = join(root, 'content', 'payment-methods.json');
 const outFile = join(root, 'src', 'data', 'payment-methods.json');
 
 /** The four methods elGuichet supports. Hiding one is allowed; losing one is not. */
-const KNOWN_IDS = ['d17', 'flouci', 'bank', 'wafacash'];
+const KNOWN_IDS = ['d17', 'flouci', 'bank', 'wafacash', 'izi', 'kashy'];
 const LOCALES = ['fr', 'ar', 'en'];
-const TEXT_FIELDS = ['label', 'short', 'summary', 'details'];
+const TEXT_FIELDS = ['label', 'short', 'summary', 'afterPayment'];
+/*
+ * `details` carries the account itself — a wallet number, a RIB, a
+ * beneficiary. It is the one field allowed to be empty, because a method
+ * that has not been set up yet must be storable without inventing one. The
+ * admin refuses to ENABLE a method whose details are empty, which is where
+ * the guarantee belongs: nothing empty can reach a customer.
+ */
+const OPTIONAL_TEXT_FIELDS = ['details'];
 
 const fail = (msg) => {
   console.error(`\n  content/payment-methods.json : ${msg}\n`);

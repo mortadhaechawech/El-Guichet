@@ -305,6 +305,7 @@ function serializePayments(methods: PaymentMethod[], comment?: string): string {
         short: { fr: m.short.fr, ar: m.short.ar, en: m.short.en },
         summary: { fr: m.summary.fr, ar: m.summary.ar, en: m.summary.en },
         details: { fr: m.details.fr, ar: m.details.ar, en: m.details.en },
+        afterPayment: { fr: m.afterPayment.fr, ar: m.afterPayment.ar, en: m.afterPayment.en },
       })),
   };
   return `${JSON.stringify(ordered, null, 2)}\n`;
