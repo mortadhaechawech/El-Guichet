@@ -138,6 +138,32 @@ licence, which is what that rule exists to prevent.
 | IZI (Zitouna Paiement) | `wallet` | Not in simple-icons, under either name. |
 | Kashy (Tunisie Telecom) | `phone` | Not in simple-icons, under either name. |
 
-If a logo is ever wanted for one of these, the clean route is written
-permission from the company, or a file they publish under a licence that
-allows it — not a copy from the website.
+### What was checked, 22 December 2026
+
+So nobody repeats the search:
+
+- **simple-icons** (3478 icons): none of the six, under any of their names —
+  `d17`, `flouci`, `wafacash`, `izi`, `kashy`, `zitouna`, `viamobile`,
+  `tunisietelecom`, `poste`.
+- **Wikimedia Commons and Wikipedia**: files exist for *Banque Zitouna* and
+  *Tunisie Telecom*, each tagged as a registered trademark used under
+  restriction, not under a free licence. They are also the parent companies'
+  logos, not IZI's or Kashy's, so they would be the wrong mark even if the
+  licence allowed it. Nothing at all for Flouci, Wafacash, IZI or Kashy.
+- **Official merchant kits**: none published. Banque Zitouna's "Kit Marchand
+  Zitoun@Pay" is an online card-payment product for merchant websites, not a
+  wallet acceptance kit with brand assets.
+- **Brandfetch, logosandtypes and similar sites** do list some of these marks.
+  They are not a licence: they republish artwork they do not own, and taking a
+  file from them is the same act as taking it from the company's own site,
+  with an extra step. Not used.
+
+One lead, unconfirmed: a Tunisian fintech blog reports that the Banque Centrale
+de Tunisie launched a single national mobile-payment label called **TunPay** in
+May 2026. If that exists and the BCT publishes it for merchants, it would be
+one badge covering every wallet, and the right thing to show. It could not be
+confirmed from a second source, so nothing has been done with it.
+
+The clean route for any of these remains written permission from the company,
+or a file they publish under a licence that allows it — not a copy from a
+website.
