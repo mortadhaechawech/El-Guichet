@@ -76,11 +76,16 @@ export type { PaymentMethod, PaymentMethodId } from '@/lib/payments';
  * Social links. Set a value to `null` to hide that icon.
  * TODO — replace the placeholders with the real pages, or set them to `null`.
  */
+/**
+ * Social profiles. A null one is hidden everywhere — footer, contact page and
+ * the Organization's `sameAs` — rather than shown as a dead or "coming soon"
+ * link. Fill one in and it appears by itself.
+ */
 export const SOCIAL = {
-  facebook: null as string | null, // TODO e.g. 'https://facebook.com/elguichet.tn'
-  instagram: null as string | null, // TODO e.g. 'https://instagram.com/elguichet.tn'
-  tiktok: null as string | null, // TODO
-  linkedin: null as string | null, // TODO
+  facebook: 'https://www.facebook.com/profile.php?id=61596246514597' as string | null,
+  instagram: null as string | null,
+  tiktok: null as string | null,
+  linkedin: null as string | null,
 } as const;
 
 /** Contact details shown on /contact. */

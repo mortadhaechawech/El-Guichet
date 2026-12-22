@@ -84,18 +84,15 @@ export function Footer() {
                     href={href as string}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={key}
+                    // "facebook" alone reads as a word, not a destination.
+                    aria-label={`${SITE.name} — ${key[0].toUpperCase()}${key.slice(1)}`}
                     size="small"
                   >
                     <Iconify icon={key} size={18} />
                   </IconButton>
                 ))}
               </Stack>
-            ) : (
-              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                {t('footer.noSocial')}
-              </Typography>
-            )}
+            ) : null}
           </Stack>
 
           {columns.map((col) => (

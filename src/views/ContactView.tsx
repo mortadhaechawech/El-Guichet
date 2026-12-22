@@ -20,9 +20,9 @@ import { trackContactClick } from '@/lib/analytics';
 const WHATSAPP_GREEN = '#25D366';
 
 const SOCIAL_ICONS: Record<string, string> = {
-  facebook: 'globe',
-  instagram: 'globe',
-  tiktok: 'music',
+  facebook: 'facebook',
+  instagram: 'instagram',
+  tiktok: 'tiktok',
   linkedin: 'briefcase',
 };
 
