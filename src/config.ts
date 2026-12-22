@@ -83,7 +83,7 @@ export const PAYMENT_METHODS = [
   },
   {
     id: 'flouci',
-    enabled: true,
+    enabled: false,
     icon: 'wallet',
     accent: '#5B4EE8',
     label: { fr: 'Flouci', ar: 'فلوسي', en: 'Flouci' },
@@ -97,7 +97,7 @@ export const PAYMENT_METHODS = [
   },
   {
     id: 'bank',
-    enabled: true,
+    enabled: false,
     icon: 'bank',
     accent: '#1E6FD9',
     label: { fr: 'Virement / versement bancaire', ar: 'تحويل أو إيداع بنكي', en: 'Bank transfer / deposit' },
@@ -115,7 +115,7 @@ export const PAYMENT_METHODS = [
   },
   {
     id: 'wafacash',
-    enabled: true,
+    enabled: false,
     icon: 'cash',
     accent: '#D4A017',
     label: { fr: 'Wafacash', ar: 'وفا كاش', en: 'Wafacash' },
