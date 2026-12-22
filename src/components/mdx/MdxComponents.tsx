@@ -45,7 +45,10 @@ export const mdxComponents: MDXComponents = {
       {...p}
     />
   ),
-  a: (p) => <Link {...p} />,
+  // Always underlined, never colour alone: a link sitting inside a paragraph
+  // has to stay recognisable to someone who cannot tell the two colours apart
+  // (WCAG 1.4.1), which `underline: 'hover'` does not satisfy.
+  a: (p) => <Link underline="always" sx={{ fontWeight: 600 }} {...p} />,
   strong: (p) => <Box component="strong" sx={{ color: 'text.primary', fontWeight: 700 }} {...p} />,
   hr: () => <Divider sx={{ my: 5 }} />,
   blockquote: (p) => (

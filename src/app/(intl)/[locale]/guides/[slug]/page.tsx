@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation';
 import { GuideView } from '@/views/GuideView';
 import { GUIDES, getGuide } from '@/data/guides';
 import { getGuideBody } from '@/content/guides/registry';
-import { PREFIXED_LOCALES, ROUTES, getDictionary, isLocale, localizedPath, route } from '@/i18n';
+import { PREFIXED_LOCALES, ROUTES, isLocale, localizedPath } from '@/i18n';
 import { absolute, buildMetadata, samePath } from '@/lib/seo';
-import { ArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { ArticleJsonLd } from '@/components/seo/JsonLd';
 
 export function generateStaticParams() {
   return PREFIXED_LOCALES.flatMap((locale) => GUIDES.map((g) => ({ locale, slug: g.slug })));
@@ -37,7 +37,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const Body = getGuideBody(slug, locale);
   if (!Body) notFound();
 
-  const dict = getDictionary(locale);
   const url = absolute(localizedPath(locale, `${ROUTES.guides}/${guide.slug}`));
 
   return (
@@ -52,13 +51,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         datePublished={guide.published}
         dateModified={guide.updated}
         image={`/og/${locale}.png`}
-      />
-      <BreadcrumbJsonLd
-        items={[
-          { name: dict.nav.home, url: absolute(route(locale, 'home')) },
-          { name: dict.nav.guides, url: absolute(route(locale, 'guides')) },
-          { name: guide.title[locale], url },
-        ]}
       />
     </>
   );

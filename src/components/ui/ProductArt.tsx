@@ -40,15 +40,28 @@ export function ProductArt({
   image?: string;
   /** The service's logo, when its owner permits showing it. */
   brand?: BrandLogo;
+  /**
+   * A description of the art, for the one place it carries meaning.
+   *
+   * Left out — the usual case — the whole tile is `aria-hidden` and the image
+   * inside carries `alt=""`. That is right for a card in a grid: the product
+   * name is the next thing in the DOM, so naming the picture too would make a
+   * screen reader say it twice.
+   *
+   * Passed, the tile stops being hidden and the image gets this text. The
+   * product page does that for its main art, because there it is the page's
+   * primary image and the one Google Images has to understand.
+   */
   alt?: string;
   size?: 'sm' | 'md' | 'lg';
 } & BoxProps) {
   const iconSize = size === 'lg' ? 56 : size === 'sm' ? 24 : 36;
   const tile = iconSize * 1.9;
+  const informative = Boolean(alt);
 
   return (
     <Box
-      aria-hidden
+      aria-hidden={informative ? undefined : true}
       sx={[
         {
           position: 'relative',
@@ -112,10 +125,12 @@ export function ProductArt({
             <Box
               component="img"
               src={brand.src}
-              // Decorative: the product name always sits beside the art, so
-              // naming the logo would make a screen reader say it twice. The
-              // whole tile is aria-hidden for the same reason.
-              alt=""
+              // Decorative by default: the product name always sits beside the
+              // art, so naming the logo would make a screen reader say it
+              // twice, and the whole tile is aria-hidden for the same reason.
+              // On the product page `alt` is passed and this becomes the
+              // page's primary image.
+              alt={alt ?? ''}
               width={tile}
               height={tile}
               loading="lazy"
@@ -130,7 +145,7 @@ export function ProductArt({
               }}
             />
           ) : (
-            <Iconify icon={icon} size={iconSize} />
+            <Iconify icon={icon} size={iconSize} label={informative ? alt : undefined} />
           )}
         </Box>
       )}

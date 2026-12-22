@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ShopView } from '@/views/ShopView';
-import { PREFIXED_LOCALES, ROUTES, getDictionary, isLocale } from '@/i18n';
-import { buildMetadata, samePath } from '@/lib/seo';
+import { ItemListJsonLd } from '@/components/seo/JsonLd';
+import { products } from '@/lib/catalog';
+import { absolute } from '@/lib/seo';
+import { PREFIXED_LOCALES, ROUTES, isLocale, localizedPath } from '@/i18n';
+import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
 
 export function generateStaticParams() {
   return PREFIXED_LOCALES.map((locale) => ({ locale }));
@@ -10,17 +14,28 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
   return buildMetadata({
     locale,
-    title: dict.shop.title,
-    description: dict.shop.subtitle,
+    title: pageMeta(locale, 'shop').title,
+    description: pageMeta(locale, 'shop').description,
     pathsByLocale: samePath(ROUTES.shop),
   });
 }
 
-export default function Page() {
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   return (
-    <ShopView />
+    <>
+      <ShopView />
+      <ItemListJsonLd
+        name={pageMeta(locale, 'shop').title}
+        url={absolute(localizedPath(locale, ROUTES.shop))}
+        items={products.map((p) => ({
+          name: p.name,
+          url: absolute(localizedPath(locale, `${ROUTES.product}/${p.slug}`)),
+        }))}
+      />
+    </>
   );
 }

@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import { LegalView } from '@/views/LegalView';
-import { getDictionary } from '@/i18n';
-import { buildMetadata, samePath } from '@/lib/seo';
+import {  } from '@/i18n';
+import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
 import { ROUTES } from '@/i18n';
 
-const dict = getDictionary('fr');
 
 export const metadata: Metadata = buildMetadata({
   locale: 'fr',
-  title: dict.legal.refund.title,
-  description: dict.legal.refund.subtitle,
+  title: pageMeta('fr', 'refund').title,
+  description: pageMeta('fr', 'refund').description,
   pathsByLocale: samePath(ROUTES.refund),
 });
 

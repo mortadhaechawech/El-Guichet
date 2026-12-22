@@ -23,7 +23,7 @@ export function Footer() {
   const columns = [
     {
       title: t('footer.shop'),
-      links: categories.map((c) => ({ label: localized(c.name, locale), href: `${route(locale, 'shop')}?c=${c.slug}` })),
+      links: categories.map((c) => ({ label: localized(c.name, locale), href: route(locale, 'category', c.slug) })),
     },
     {
       title: t('footer.help'),

@@ -76,7 +76,24 @@ export type IconName = keyof typeof PATHS | string;
 /** Every icon name, for the admin's icon picker. */
 export const ICON_NAMES = Object.keys(PATHS);
 
-export function Iconify({ icon, size = 24, sx }: { icon: IconName; size?: number; sx?: SxProps<Theme> }) {
+export function Iconify({
+  icon,
+  size = 24,
+  sx,
+  label,
+}: {
+  icon: IconName;
+  size?: number;
+  sx?: SxProps<Theme>;
+  /**
+   * Makes the icon an image with this accessible name, instead of decoration.
+   *
+   * Icons are decorative almost everywhere here — they sit beside text that
+   * already says the same thing — so the default stays `aria-hidden`. Pass a
+   * label only where the icon is the content.
+   */
+  label?: string;
+}) {
   const d = PATHS[icon] ?? PATHS.tag;
   return (
     <Box
@@ -87,7 +104,7 @@ export function Iconify({ icon, size = 24, sx }: { icon: IconName; size?: number
       fillRule="evenodd"
       width={size}
       height={size}
-      aria-hidden
+      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       focusable="false"
       sx={[{ flexShrink: 0, display: 'inline-block' }, ...(Array.isArray(sx) ? sx : [sx])]}
     >

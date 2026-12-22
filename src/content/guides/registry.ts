@@ -7,6 +7,18 @@ import ChatGptEn from './payer-chatgpt-plus-en-tunisie.en.mdx';
 import GiftCardsFr from './cartes-cadeaux-mode-emploi.fr.mdx';
 import GiftCardsAr from './cartes-cadeaux-mode-emploi.ar.mdx';
 import GiftCardsEn from './cartes-cadeaux-mode-emploi.en.mdx';
+import NetflixFr from './payer-netflix-en-tunisie.fr.mdx';
+import NetflixAr from './payer-netflix-en-tunisie.ar.mdx';
+import NetflixEn from './payer-netflix-en-tunisie.en.mdx';
+import SpotifyFr from './payer-spotify-premium-en-tunisie.fr.mdx';
+import SpotifyAr from './payer-spotify-premium-en-tunisie.ar.mdx';
+import SpotifyEn from './payer-spotify-premium-en-tunisie.en.mdx';
+import CardFr from './carte-technologique-tunisie.fr.mdx';
+import CardAr from './carte-technologique-tunisie.ar.mdx';
+import CardEn from './carte-technologique-tunisie.en.mdx';
+import PayFr from './payer-en-dinars-d17-flouci.fr.mdx';
+import PayAr from './payer-en-dinars-d17-flouci.ar.mdx';
+import PayEn from './payer-en-dinars-d17-flouci.en.mdx';
 
 /**
  * Guide bodies, keyed by slug then locale.
@@ -20,6 +32,10 @@ import GiftCardsEn from './cartes-cadeaux-mode-emploi.en.mdx';
 export const GUIDE_BODIES: Record<string, Record<Locale, ComponentType>> = {
   'payer-chatgpt-plus-en-tunisie': { fr: ChatGptFr, ar: ChatGptAr, en: ChatGptEn },
   'cartes-cadeaux-mode-emploi': { fr: GiftCardsFr, ar: GiftCardsAr, en: GiftCardsEn },
+  'payer-netflix-en-tunisie': { fr: NetflixFr, ar: NetflixAr, en: NetflixEn },
+  'payer-spotify-premium-en-tunisie': { fr: SpotifyFr, ar: SpotifyAr, en: SpotifyEn },
+  'carte-technologique-tunisie': { fr: CardFr, ar: CardAr, en: CardEn },
+  'payer-en-dinars-d17-flouci': { fr: PayFr, ar: PayAr, en: PayEn },
 };
 
 export function getGuideBody(slug: string, locale: Locale): ComponentType | undefined {

@@ -1,18 +1,22 @@
 import type { Metadata } from 'next';
 import { HomeView } from '@/views/HomeView';
-import { getDictionary } from '@/i18n';
-import { buildMetadata, samePath } from '@/lib/seo';
-import { SITE } from '@/config';
+import { WebSiteJsonLd } from '@/components/seo/JsonLd';
+import {  } from '@/i18n';
+import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
 
-const dict = getDictionary('fr');
 
 export const metadata: Metadata = buildMetadata({
   locale: 'fr',
-  title: `${SITE.name} — ${dict.brand.tagline}`,
-  description: dict.home.hero.subtitle,
+  title: pageMeta('fr', 'home').title,
+  description: pageMeta('fr', 'home').description,
   pathsByLocale: samePath('/'),
 });
 
 export default function Page() {
-  return <HomeView />;
+  return (
+    <>
+      <HomeView />
+      <WebSiteJsonLd locale="fr" />
+    </>
+  );
 }

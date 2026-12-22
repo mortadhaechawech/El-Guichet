@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import { PaymentView } from '@/views/PaymentView';
-import { getDictionary } from '@/i18n';
-import { buildMetadata, samePath } from '@/lib/seo';
+import {  } from '@/i18n';
+import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
 import { ROUTES } from '@/i18n';
 
-const dict = getDictionary('fr');
 
 export const metadata: Metadata = buildMetadata({
   locale: 'fr',
-  title: dict.payment.title,
-  description: dict.payment.subtitle,
+  title: pageMeta('fr', 'payment').title,
+  description: pageMeta('fr', 'payment').description,
   pathsByLocale: samePath(ROUTES.payment),
 });
 

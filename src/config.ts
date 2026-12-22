@@ -8,11 +8,30 @@
  * Search this file for `TODO` to find every value that still needs a real one.
  */
 
+/**
+ * The site's own address — the ONE value to change when a real domain arrives.
+ *
+ * Everything that has to name the site absolutely derives from it: canonical
+ * URLs, hreflang, the sitemap, robots.txt, Open Graph cards and every JSON-LD
+ * `url`. Nothing else in the codebase may hard-code a domain.
+ *
+ * It must be the address Google actually serves, with the scheme and no
+ * trailing slash. A canonical pointing at a domain that does not resolve is
+ * worse than none at all: it tells Google the real page is a duplicate of a
+ * page it cannot fetch, so nothing gets indexed.
+ *
+ * To move to elguichet.tn later: point the domain at the Vercel project, wait
+ * for the certificate, then change this one line. Everything follows, and the
+ * old address keeps working because Vercel redirects it.
+ */
+export const SITE_URL = 'https://elguichet.vercel.app';
+
 export const SITE = {
   name: 'elGuichet',
-  /** Used for canonical URLs, sitemap, hreflang and Open Graph. */
-  url: 'https://elguichet.tn',
-  domain: 'elguichet.tn',
+  /** Used for canonical URLs, sitemap, hreflang and Open Graph. Derived — do not edit. */
+  url: SITE_URL,
+  /** Host only, for display. Derived — do not edit. */
+  domain: new URL(SITE_URL).host,
   /** Shown in the footer. */
   madeBy: 'Made by Mortadha Echawech · KovaBrain',
   /** Country/currency the shop prices in. */
@@ -181,6 +200,29 @@ export const EVENTS = {
   order: 'commande-whatsapp',
   /** A click on a WhatsApp button that is not tied to a product. Carries a source. */
   contact: 'contact-whatsapp',
+} as const;
+
+/**
+ * Search-engine ownership verification.
+ *
+ * Both values are PUBLIC tokens. They prove you control the site to Google and
+ * Bing; they grant no access to anything and are safe in a static bundle.
+ *
+ * Google Search Console → Add property → URL prefix → "HTML tag". Google shows
+ *   <meta name="google-site-verification" content="XXXX" />
+ * Paste ONLY the content value (the XXXX) below, not the whole tag.
+ *
+ * Bing Webmaster Tools → Add site → "HTML Meta Tag". Same thing: paste only
+ * the content value. If you import the site from Search Console instead, Bing
+ * needs no tag at all and this can stay null.
+ *
+ * Leave a value as null and no tag is emitted for it.
+ */
+export const VERIFICATION = {
+  /** TODO — paste the content value from Google Search Console. */
+  google: null as string | null,
+  /** TODO — paste the content value from Bing Webmaster Tools, or leave null and import from Google. */
+  bing: null as string | null,
 } as const;
 
 /** Feature flags for sections that are built but intentionally empty. */

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { LOCALES, LOCALE_META, ROUTES, localizedPath, type Locale } from '@/i18n';
-import { products } from '@/lib/catalog';
+import { categories, products } from '@/lib/catalog';
 import { GUIDES } from '@/data/guides';
 import { LEGAL_UPDATED } from '@/data/legal';
 import { absolute } from '@/lib/seo';
@@ -26,6 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ROUTES.terms, priority: 0.3, changeFrequency: 'yearly', lastModified: LEGAL_UPDATED },
     { path: ROUTES.refund, priority: 0.3, changeFrequency: 'yearly', lastModified: LEGAL_UPDATED },
     { path: ROUTES.privacy, priority: 0.3, changeFrequency: 'yearly', lastModified: LEGAL_UPDATED },
+    ...categories.map((c) => ({
+      path: `${ROUTES.category}/${c.slug}`,
+      priority: 0.85,
+      changeFrequency: 'weekly' as const,
+    })),
     ...products.map((p) => ({
       path: `${ROUTES.product}/${p.slug}`,
       priority: 0.8,

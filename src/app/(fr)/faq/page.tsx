@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
 import { FaqView } from '@/views/FaqView';
-import { getDictionary } from '@/i18n';
-import { buildMetadata, samePath } from '@/lib/seo';
+import {  } from '@/i18n';
+import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
 import { getFaq } from '@/data/faq';
 import { FaqJsonLd } from '@/components/seo/JsonLd';
 import { ROUTES } from '@/i18n';
 
-const dict = getDictionary('fr');
 
 export const metadata: Metadata = buildMetadata({
   locale: 'fr',
-  title: dict.faq.title,
-  description: dict.faq.subtitle,
+  title: pageMeta('fr', 'faq').title,
+  description: pageMeta('fr', 'faq').description,
   pathsByLocale: samePath(ROUTES.faq),
 });
 

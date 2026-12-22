@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { SITE } from '@/config';
+import { SITE, VERIFICATION } from '@/config';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizedPath, type Locale } from '@/i18n';
+import { CATEGORY_META, PAGE_META, PRODUCT_META, type MetaCopy, type PageId } from '@/data/seo';
+import { localized, type Category, type Product } from '@/lib/catalog';
 
 /** Absolute URL for a site-relative path. */
 export const absolute = (path: string) => new URL(path, SITE.url).toString();
@@ -56,3 +58,84 @@ export function buildMetadata({
 
 /** Same path in every locale — the common case. */
 export const samePath = (p: string): Record<Locale, string> => ({ fr: p, ar: p, en: p });
+
+/**
+ * Ownership-verification tags for Google Search Console and Bing.
+ *
+ * Emitted on every page from the root layouts. Google only reads the one on
+ * the URL you submit, but a site-wide tag survives you verifying a different
+ * page later, and costs one short line of HTML.
+ *
+ * Returns undefined when neither token is set, so Next emits nothing at all
+ * rather than an empty `verification` object.
+ */
+export function verificationMeta(): Metadata['verification'] {
+  const google = VERIFICATION.google ?? undefined;
+  // Bing's tag name is literally `msvalidate.01`; Next has no named slot for
+  // it, so it goes through `other`.
+  const other = VERIFICATION.bing ? { 'msvalidate.01': VERIFICATION.bing } : undefined;
+  if (!google && !other) return undefined;
+  return { ...(google ? { google } : {}), ...(other ? { other } : {}) };
+}
+
+/* ------------------------------------------------------------------ *
+ * Search copy
+ *
+ * The strings live in src/data/seo.ts. These three helpers are the only
+ * way a page should obtain a title or a description, so that a page added
+ * later cannot quietly fall back to its on-page heading.
+ * ------------------------------------------------------------------ */
+
+/** Meta for a page with a fixed route. */
+export const pageMeta = (locale: Locale, id: PageId): MetaCopy => PAGE_META[id][locale];
+
+/** Meta for a category page, which always has hand-written copy. */
+export function categoryMeta(locale: Locale, category: Category): MetaCopy {
+  const written = CATEGORY_META[category.id]?.[locale];
+  if (written) return written;
+  // A category added without copy still gets something specific rather than
+  // the site-wide default.
+  const name = localized(category.name, locale);
+  const fallback: Record<Locale, MetaCopy> = {
+    fr: { title: `${name} en Tunisie, payés en dinars`, description: localized(category.description, locale) },
+    ar: { title: `${name} في تونس بالدينار`, description: localized(category.description, locale) },
+    en: { title: `${name} in Tunisia, paid in dinars`, description: localized(category.description, locale) },
+  };
+  return fallback[locale];
+}
+
+/**
+ * Meta for a product page.
+ *
+ * Hand-written copy wins. The fallback is for a product added from /admin:
+ * it is generic but still carries the two qualifiers every Tunisian query
+ * uses — the country and the currency — so a new product is findable the day
+ * it goes live, and can be given its own copy afterwards.
+ */
+export function productMeta(locale: Locale, product: Product): MetaCopy {
+  const written = PRODUCT_META[product.slug]?.[locale];
+  if (written) return written;
+  const name = product.name;
+  const gift = product.activationMethod === 'gift-card-code';
+  const fallback: Record<Locale, MetaCopy> = {
+    fr: {
+      title: `${name} en Tunisie, payé en dinars`,
+      description: gift
+        ? `Code ${name} officiel livré contre un paiement en dinars tunisiens par D17, Flouci, virement ou Wafacash.`
+        : `${name} réglé en dinars tunisiens par D17, Flouci, virement ou Wafacash, activé sur votre propre compte.`,
+    },
+    ar: {
+      title: `${name} في تونس بالدينار`,
+      description: gift
+        ? `كود ${name} رسمي يتسلّم مقابل خلاص بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي أو Wafacash.`
+        : `${name} يتخلّص بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي أو Wafacash، ويتفعّل على حسابك الشخصي.`,
+    },
+    en: {
+      title: `${name} in Tunisia, paid in dinars`,
+      description: gift
+        ? `An official ${name} code delivered against a Tunisian dinar payment with D17, Flouci, bank transfer or Wafacash.`
+        : `${name} paid in Tunisian dinars with D17, Flouci, bank transfer or Wafacash, activated on your own account.`,
+    },
+  };
+  return fallback[locale];
+}

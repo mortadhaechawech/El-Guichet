@@ -180,7 +180,7 @@ export function Header() {
                       <Box
                         key={c.id}
                         component={NextLink}
-                        href={`${route(locale, 'shop')}?c=${c.slug}`}
+                        href={route(locale, 'category', c.slug)}
                         sx={{
                           display: 'flex',
                           gap: 1.5,
@@ -264,7 +264,7 @@ export function Header() {
             <Button
               key={c.id}
               component={NextLink}
-              href={`${route(locale, 'shop')}?c=${c.slug}`}
+              href={route(locale, 'category', c.slug)}
               color="inherit"
               startIcon={<Iconify icon={c.icon} size={18} />}
               sx={{ justifyContent: 'flex-start', height: 40, px: 1.5, color: 'text.secondary', fontWeight: 500 }}

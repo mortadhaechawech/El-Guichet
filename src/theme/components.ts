@@ -55,6 +55,9 @@ export function buildComponents(): Components<Theme> {
             duration: 250,
           }),
         }),
+        // A text button is body-sized text on the page background, so it needs
+        // the same contrast-safe step as links; primary.main is 3.3:1 on white.
+        textPrimary: { color: 'var(--eg-accent)' },
         sizeSmall: { height: 30, paddingInline: 12 },
         sizeMedium: { height: 36, paddingInline: 16 },
         sizeLarge: { height: 48, paddingInline: 20, fontSize: '0.9375rem' },
@@ -172,7 +175,16 @@ export function buildComponents(): Components<Theme> {
     },
     MuiAccordionDetails: { styleOverrides: { root: ({ theme }) => ({ paddingInline: 0, paddingBottom: theme.spacing(3), color: theme.palette.text.secondary }) } },
 
-    MuiLink: { defaultProps: { underline: 'hover' } },
+    MuiLink: {
+      defaultProps: { underline: 'hover' },
+      styleOverrides: {
+        // primary.main is 3.3:1 on white, which fails AA for body text, and a
+        // link is body text almost everywhere. `--eg-accent` is the same hue
+        // at the contrast-safe step, already flipped per colour scheme.
+        root: ({ ownerState }: { ownerState: { color?: string } }) =>
+          ownerState.color === 'inherit' ? {} : { color: 'var(--eg-accent)' },
+      },
+    },
     MuiContainer: { defaultProps: { maxWidth: 'lg' } },
     MuiAppBar: { defaultProps: { color: 'transparent', elevation: 0 } },
     MuiDivider: { styleOverrides: { root: ({ theme }) => ({ borderColor: theme.palette.divider }) } },

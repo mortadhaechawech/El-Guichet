@@ -55,11 +55,17 @@ export function ShopView() {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('popular');
 
-  // The header's mega-menu links to `/boutique?c=<slug>`; pick that up once
-  // mounted rather than at render time, so the static HTML stays complete.
+  // Two query parameters are honoured, read once mounted rather than at render
+  // time so the static HTML stays complete:
+  //   ?c=<slug>  kept working for links made before the category pages existed
+  //   ?q=<text>  the WebSite SearchAction in our JSON-LD advertises this URL
+  //              to Google, so it has to be a search that really runs.
   useEffect(() => {
-    const c = new URLSearchParams(window.location.search).get('c');
+    const params = new URLSearchParams(window.location.search);
+    const c = params.get('c');
     if (c && categories.some((cat) => cat.slug === c)) setCategory(c);
+    const q = params.get('q');
+    if (q) setQuery(q);
   }, []);
 
   const visible = useMemo(() => {

@@ -133,7 +133,7 @@
     }
   },
   "shop": {
-    "title": "Shop",
+    "title": "Subscriptions and gift cards in dinars",
     "subtitle": "Subscriptions and gift cards payable in Tunisian dinars.",
     "search": "Search a service",
     "searchPlaceholder": "ChatGPT, Spotify, Steam…",
@@ -174,7 +174,9 @@
     "backToCategory": "Back to the category",
     "howToOrder": "How to order",
     "howToOrderText": "The button opens WhatsApp with a prefilled message. You can read it over and edit it before sending.",
-    "stockOut": "This product is temporarily unavailable. Message us to hear when it is back."
+    "stockOut": "This product is temporarily unavailable. Message us to hear when it is back.",
+    "artAlt": "subscription paid in dinars in Tunisia",
+    "guidesTitle": "Worth reading before you order"
   },
   "whatsapp": {
     "floatingLabel": "Order on WhatsApp",
@@ -271,5 +273,12 @@
   "a11y": {
     "switchTo": "Switch to {{lang}}",
     "toggleTheme": "Change theme"
+  },
+  "category": {
+    "count": "{n} products in this category.",
+    "guidesTitle": "Worth reading before you order",
+    "othersTitle": "Other categories",
+    "allProducts": "See the whole catalogue",
+    "h1": "{name} in Tunisia"
   }
 }

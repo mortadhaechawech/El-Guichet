@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { AppShell } from '@/app/shell';
 import { SITE } from '@/config';
 import { PREFIXED_LOCALES, getDictionary, isLocale, localizedPath } from '@/i18n';
-import { absolute } from '@/lib/seo';
+import { absolute, verificationMeta } from '@/lib/seo';
 import { intlFontVariables } from '@/theme/fonts-arabic';
 
 /** Only `/ar` and `/en` are generated here; French lives at the root. */
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
     manifest: '/site.webmanifest',
     alternates: { canonical: absolute(localizedPath(locale, '/')) },
+    verification: verificationMeta(),
   };
 }
 

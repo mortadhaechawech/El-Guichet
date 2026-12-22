@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { AppShell } from '@/app/shell';
 import { SITE } from '@/config';
 import { getDictionary } from '@/i18n';
-import { absolute } from '@/lib/seo';
+import { absolute, verificationMeta } from '@/lib/seo';
 import { latinFontVariables } from '@/theme/fonts';
 
 const dict = getDictionary('fr');
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',
   alternates: { canonical: absolute('/') },
+  verification: verificationMeta(),
 };
 
 export const viewport: Viewport = {

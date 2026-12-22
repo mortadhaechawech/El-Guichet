@@ -133,7 +133,7 @@
     }
   },
   "shop": {
-    "title": "Boutique",
+    "title": "Abonnements et cartes cadeaux en dinars",
     "subtitle": "Abonnements et cartes cadeaux payables en dinars tunisiens.",
     "search": "Rechercher un service",
     "searchPlaceholder": "ChatGPT, Spotify, Steam…",
@@ -174,7 +174,9 @@
     "backToCategory": "Retour à la catégorie",
     "howToOrder": "Comment commander",
     "howToOrderText": "Le bouton ouvre WhatsApp avec un message pré-rempli. Vous pouvez le relire et le modifier avant de l’envoyer.",
-    "stockOut": "Ce produit est momentanément indisponible. Écrivez-nous pour connaître la date de retour."
+    "stockOut": "Ce produit est momentanément indisponible. Écrivez-nous pour connaître la date de retour.",
+    "artAlt": "abonnement payé en dinars en Tunisie",
+    "guidesTitle": "À lire avant de commander"
   },
   "whatsapp": {
     "floatingLabel": "Commander sur WhatsApp",
@@ -271,5 +273,12 @@
   "a11y": {
     "switchTo": "Passer en {{lang}}",
     "toggleTheme": "Changer de thème"
+  },
+  "category": {
+    "count": "{n} produits dans cette catégorie.",
+    "guidesTitle": "À lire avant de commander",
+    "othersTitle": "Autres catégories",
+    "allProducts": "Voir tout le catalogue",
+    "h1": "{name} en Tunisie"
   }
 }

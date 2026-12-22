@@ -8,8 +8,11 @@ import MuiBreadcrumbs from '@mui/material/Breadcrumbs';
 import Link from '@mui/material/Link';
 import Container from '@mui/material/Container';
 import type { ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
+import { absolute } from '@/lib/seo';
+import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { Iconify } from './Iconify';
 import { Reveal } from './Motion';
 
@@ -39,8 +42,23 @@ export function PageHero({
 }) {
   const { locale, t } = useLocale();
   const centered = align === 'center';
+  const pathname = usePathname();
+
+  // The breadcrumb structured data is built from the very crumbs rendered
+  // below, so the two can never disagree — Google treats a BreadcrumbList that
+  // does not match the visible trail as a reason to ignore it. The last crumb
+  // is the page itself and carries no link, so its URL comes from the router.
+  const trail = [
+    { name: t('nav.home'), url: absolute(route(locale, 'home')) },
+    ...crumbs.map((c, i) => ({
+      name: c.label,
+      url: c.href && i < crumbs.length - 1 ? absolute(c.href) : absolute(pathname),
+    })),
+  ];
 
   return (
+    <>
+      {crumbs.length > 0 && <BreadcrumbJsonLd items={trail} />}
     <Box
       component="header"
       sx={{
@@ -103,5 +121,6 @@ export function PageHero({
         </Reveal>
       </Container>
     </Box>
+    </>
   );
 }

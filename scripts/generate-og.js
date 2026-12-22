@@ -62,5 +62,98 @@ const cards = [
     await p2.screenshot({ path: s === 180 ? '/home/user/El-Guichet/public/apple-touch-icon.png' : `/home/user/El-Guichet/public/icon-${s}.png` });
     console.log('icon', s);
   }
+
+  // ---- One card per product and per category -------------------------
+  //
+  // A shared card means every product link on Facebook, WhatsApp or X looks
+  // identical, which is exactly when people stop clicking. These carry the
+  // product's own name, its own colour wash and its own logo where we have
+  // one, so the preview says what the link is before the page loads.
+  //
+  // Generated once, committed, and served from /og — not rendered per request,
+  // so there is no runtime cost and no function to keep warm.
+  const products = require('../src/data/products.json');
+  const categories = require('../src/data/categories.json');
+  const brands = require('../src/data/brands.json');
+
+  const esc = (v) =>
+    String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  /** The subject card: a tile, a name, a line of context, the payment chips. */
+  const subject = ({ title, kicker, accent, logoDataUri, glyph }) => `<!doctype html><html><head><meta charset="utf-8">
+<style>
+  *{margin:0;box-sizing:border-box}
+  body{width:1200px;height:630px;display:flex;flex-direction:column;justify-content:center;gap:34px;
+       padding:84px;background:#fff;font-family:${SANS};
+       background-image:radial-gradient(72% 95% at 86% 4%, ${accent}2E 0%, transparent 60%),
+                        radial-gradient(58% 78% at -4% 2%, ${accent}1A 0%, transparent 54%);}
+  .top{display:flex;align-items:center;gap:30px}
+  .tile{width:132px;height:132px;border-radius:30px;background:#fff;border:1px solid rgba(145,158,171,.20);
+        display:grid;place-items:center;box-shadow:0 12px 32px rgba(28,37,46,.10);flex:none}
+  .tile img{width:58%;height:58%;object-fit:contain}
+  .tile .g{font-size:62px}
+  .brand{display:flex;align-items:baseline;font-size:34px;font-weight:800;letter-spacing:-.6px;color:#1C252E}
+  .brand .el{color:#637381}
+  .dot{width:9px;height:9px;border-radius:50%;background:#FA541C;margin-inline-start:5px}
+  .kick{font-size:27px;font-weight:600;color:#637381;margin-top:8px}
+  h1{font-size:64px;line-height:1.12;font-weight:800;color:#1C252E;max-width:1000px;letter-spacing:-1.4px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .chip{padding:11px 21px;border:1px solid rgba(145,158,171,.32);border-radius:12px;font-size:24px;font-weight:600;color:#454F5B;background:#fff}
+</style></head><body>
+<div class="top">
+  <div class="tile">${logoDataUri ? `<img src="${logoDataUri}" alt="">` : `<span class="g">${glyph}</span>`}</div>
+  <div>
+    <div class="brand"><span class="el">el</span><span>Guichet</span><span class="dot"></span></div>
+    <div class="kick">${esc(kicker)}</div>
+  </div>
+</div>
+<h1>${esc(title)}</h1>
+<div class="row">${LATIN_CHIPS.map((c) => `<div class="chip">${c}</div>`).join('')}</div>
+</body></html>`;
+
+  // A neutral mark for the products that keep their illustration. Deliberately
+  // not a brand glyph: those are only used where the owner allows it.
+  const GLYPH = '\u25C6';
+
+  const ctx3 = await b.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  const pg3 = await ctx3.newPage();
+
+  for (const p of products) {
+    const entry = p.brandLogo ? brands[p.slug] : null;
+    const logoDataUri = entry
+      ? 'data:image/svg+xml;base64,' +
+        fs.readFileSync(`/home/user/El-Guichet/public${entry.file}`).toString('base64')
+      : null;
+    await pg3.setContent(
+      subject({
+        title: `${p.name} en Tunisie`,
+        kicker: 'Payé en dinars, sur votre propre compte',
+        accent: p.accentColor || '#FA541C',
+        logoDataUri,
+        glyph: GLYPH,
+      }),
+      { waitUntil: 'load' },
+    );
+    await pg3.waitForTimeout(120);
+    await pg3.screenshot({ path: `/home/user/El-Guichet/public/og/produit-${p.slug}.png` });
+  }
+  console.log('og: ' + products.length + ' cartes produit');
+
+  for (const c of categories) {
+    await pg3.setContent(
+      subject({
+        title: `${c.name.fr} en Tunisie`,
+        kicker: 'Payé en dinars, sans carte internationale',
+        accent: c.accentColor || '#FA541C',
+        logoDataUri: null,
+        glyph: GLYPH,
+      }),
+      { waitUntil: 'load' },
+    );
+    await pg3.waitForTimeout(120);
+    await pg3.screenshot({ path: `/home/user/El-Guichet/public/og/categorie-${c.slug}.png` });
+  }
+  console.log('og: ' + categories.length + ' cartes catégorie');
+
   await b.close();
 })();

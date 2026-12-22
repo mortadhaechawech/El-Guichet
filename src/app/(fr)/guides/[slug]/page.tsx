@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation';
 import { GuideView } from '@/views/GuideView';
 import { GUIDES, getGuide } from '@/data/guides';
 import { getGuideBody } from '@/content/guides/registry';
-import { ROUTES, getDictionary, localizedPath, route } from '@/i18n';
+import { ROUTES, localizedPath } from '@/i18n';
 import { absolute, buildMetadata, samePath } from '@/lib/seo';
-import { ArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { ArticleJsonLd } from '@/components/seo/JsonLd';
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -32,7 +32,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const Body = getGuideBody(slug, 'fr');
   if (!guide || !Body) notFound();
 
-  const dict = getDictionary('fr');
   const url = absolute(localizedPath('fr', `${ROUTES.guides}/${guide.slug}`));
 
   return (
@@ -47,13 +46,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         datePublished={guide.published}
         dateModified={guide.updated}
         image="/og/fr.png"
-      />
-      <BreadcrumbJsonLd
-        items={[
-          { name: dict.nav.home, url: absolute(route('fr', 'home')) },
-          { name: dict.nav.guides, url: absolute(route('fr', 'guides')) },
-          { name: guide.title.fr, url },
-        ]}
       />
     </>
   );

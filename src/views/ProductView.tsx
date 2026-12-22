@@ -4,6 +4,7 @@ import NextLink from 'next/link';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
+import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
@@ -26,6 +27,7 @@ import { Iconify } from '@/components/ui/Iconify';
 import { Reveal } from '@/components/ui/Motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { OrderPanel } from '@/components/product/OrderPanel';
+import { GUIDES } from '@/data/guides';
 
 /** One labelled fact in the "delivery & activation" card. */
 function Fact({ icon, label, children }: { icon: string; label: string; children: React.ReactNode }) {
@@ -62,6 +64,12 @@ export function ProductView({ product }: { product: Product }) {
   const { locale, t } = useLocale();
   const category = getCategory(product.category);
   const own = product.activationMethod === 'own-account';
+  // Guides that answer the hesitation this page creates: "can I even pay for
+  // this from here?". The link ran only guide -> product before, which is the
+  // less useful direction — someone on a product page is the one with the
+  // question. Two at most, so the page does not turn into a link farm.
+  const guides = GUIDES.filter((g) => g.relatedProduct === product.slug).slice(0, 2);
+
   const related = productsInCategory(product.category)
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
@@ -97,7 +105,9 @@ export function ProductView({ product }: { product: Product }) {
                 accentColor={product.accentColor}
                 image={product.image || undefined}
                 brand={brandFor(product)}
-                alt={product.name}
+                // Distinct from the H1 just above it, so a screen reader is not
+                // told the name twice and Google Images gets the context.
+                alt={`${product.name} — ${t('product.artAlt')}`}
                 size="lg"
                 sx={{ aspectRatio: '16 / 7', borderRadius: 3 }}
               />
@@ -144,7 +154,7 @@ export function ProductView({ product }: { product: Product }) {
             {category ? (
               <Button
                 component={NextLink}
-                href={`${route(locale, 'shop')}?c=${category.slug}`}
+                href={route(locale, 'category', category.slug)}
                 color="inherit"
                 startIcon={<Iconify icon="arrowRight" size={16} sx={{ transform: 'scaleX(-1)' }} />}
                 sx={{ alignSelf: 'flex-start' }}
@@ -158,6 +168,38 @@ export function ProductView({ product }: { product: Product }) {
           <OrderPanel product={product} />
         </Box>
       </Container>
+
+      {guides.length ? (
+        <Container sx={{ pb: { xs: 2, md: 4 } }}>
+          <Box
+            sx={{
+              p: { xs: 2.5, md: 3 },
+              borderRadius: 2,
+              border: '1px solid',
+              borderColor: 'divider',
+              bgcolor: 'background.neutral',
+            }}
+          >
+            <Typography variant="subtitle1" component="h2" sx={{ mb: 1.5 }}>
+              {t('product.guidesTitle')}
+            </Typography>
+            <Stack spacing={1}>
+              {guides.map((g) => (
+                <Link
+                  key={g.slug}
+                  component={NextLink}
+                  href={route(locale, 'guides', g.slug)}
+                  underline="always"
+                  sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, fontWeight: 600 }}
+                >
+                  <Iconify icon="arrowRight" size={18} />
+                  {g.title[locale]}
+                </Link>
+              ))}
+            </Stack>
+          </Box>
+        </Container>
+      ) : null}
 
       {related.length ? (
         <Box component="section" sx={{ bgcolor: 'background.neutral', py: { xs: 8, md: 12 } }}>

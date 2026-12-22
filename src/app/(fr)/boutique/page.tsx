@@ -1,20 +1,32 @@
 import type { Metadata } from 'next';
 import { ShopView } from '@/views/ShopView';
-import { getDictionary } from '@/i18n';
-import { buildMetadata, samePath } from '@/lib/seo';
-import { ROUTES } from '@/i18n';
+import { ItemListJsonLd } from '@/components/seo/JsonLd';
+import { products } from '@/lib/catalog';
+import { absolute } from '@/lib/seo';
+import {  } from '@/i18n';
+import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
+import { ROUTES, localizedPath } from '@/i18n';
 
-const dict = getDictionary('fr');
 
 export const metadata: Metadata = buildMetadata({
   locale: 'fr',
-  title: dict.shop.title,
-  description: dict.shop.subtitle,
+  title: pageMeta('fr', 'shop').title,
+  description: pageMeta('fr', 'shop').description,
   pathsByLocale: samePath(ROUTES.shop),
 });
 
 export default function Page() {
   return (
-    <ShopView />
+    <>
+      <ShopView />
+      <ItemListJsonLd
+        name={pageMeta('fr', 'shop').title}
+        url={absolute(localizedPath('fr', ROUTES.shop))}
+        items={products.map((p) => ({
+          name: p.name,
+          url: absolute(localizedPath('fr', `${ROUTES.product}/${p.slug}`)),
+        }))}
+      />
+    </>
   );
 }

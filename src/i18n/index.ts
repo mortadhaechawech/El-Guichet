@@ -51,6 +51,8 @@ export const ROUTES = {
   home: '/',
   shop: '/boutique',
   product: '/boutique',
+  /** A real, indexable page per category — not a `?c=` filter on the shop. */
+  category: '/boutique/categorie',
   howItWorks: '/comment-ca-marche',
   payment: '/moyens-de-paiement',
   guides: '/guides',

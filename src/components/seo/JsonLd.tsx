@@ -1,6 +1,9 @@
-import { CONTACT, SITE, WHATSAPP } from '@/config';
+import { CONTACT, SITE, SOCIAL, WHATSAPP } from '@/config';
 import { absolute } from '@/lib/seo';
 import { getDictionary, localizedPath, type Locale } from '@/i18n';
+
+/** The social profiles that are actually filled in; `sameAs` must not be empty. */
+const SOCIAL_LINKS = Object.values(SOCIAL).filter((v): v is string => typeof v === 'string' && v.length > 0);
 
 /**
  * Structured data is emitted as a `<script type="application/ld+json">` with a
@@ -19,10 +22,16 @@ export function OrganizationJsonLd({ locale }: { locale: Locale }) {
       data={{
         '@context': 'https://schema.org',
         '@type': 'Organization',
+        '@id': `${absolute('/')}#organization`,
         name: SITE.name,
         url: absolute(localizedPath(locale, '/')),
+        // A logo lets Google show the brand in its knowledge panel. It must be
+        // a raster image it can fetch: an SVG favicon is not accepted here.
+        logo: { '@type': 'ImageObject', url: absolute('/icon-512.png'), width: 512, height: 512 },
+        image: absolute(`/og/${locale}.png`),
         description: dict.footer.about,
         slogan: dict.brand.tagline,
+        ...(SOCIAL_LINKS.length ? { sameAs: SOCIAL_LINKS } : {}),
         areaServed: { '@type': 'Country', name: 'Tunisia' },
         address: { '@type': 'PostalAddress', addressLocality: CONTACT.city, addressCountry: CONTACT.country },
         contactPoint: [
@@ -42,6 +51,7 @@ export function ProductJsonLd({
   name,
   description,
   url,
+  image,
   price,
   inStock,
   category,
@@ -49,6 +59,8 @@ export function ProductJsonLd({
   name: string;
   description: string;
   url: string;
+  /** Site-relative path to the product's card, e.g. /og/produit-netflix.png. */
+  image: string;
   price: number | null;
   inStock: boolean;
   category: string;
@@ -61,6 +73,7 @@ export function ProductJsonLd({
         name,
         description,
         url,
+        image: [absolute(image)],
         category,
         brand: { '@type': 'Brand', name: SITE.name },
         // Only advertise an offer once a real price exists.
@@ -123,8 +136,10 @@ export function ArticleJsonLd({
         datePublished,
         dateModified: dateModified ?? datePublished,
         ...(image ? { image: [absolute(image)] } : {}),
-        author: { '@type': 'Organization', name: SITE.name },
-        publisher: { '@type': 'Organization', name: SITE.name },
+        // Both point at the Organization node the shell emits on every page,
+        // rather than repeating a bare name Google cannot resolve.
+        author: { '@id': `${absolute('/')}#organization` },
+        publisher: { '@id': `${absolute('/')}#organization` },
       }}
     />
   );
@@ -141,6 +156,71 @@ export function BreadcrumbJsonLd({ items }: { items: { name: string; url: string
           position: i + 1,
           name: it.name,
           item: it.url,
+        })),
+      }}
+    />
+  );
+}
+
+/**
+ * WebSite, with the search action.
+ *
+ * Emitted once, on the home page of each locale. `SearchAction` tells Google
+ * the site has its own search and may earn a search box under the result —
+ * the `q` parameter below is the one ShopView already reads, so the URL it
+ * produces is a real, working search, not a promise.
+ */
+export function WebSiteJsonLd({ locale }: { locale: Locale }) {
+  const home = absolute(localizedPath(locale, '/'));
+  const shop = absolute(localizedPath(locale, '/boutique'));
+  return (
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${home}#website`,
+        name: SITE.name,
+        url: home,
+        inLanguage: locale,
+        publisher: { '@id': `${absolute('/')}#organization` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: { '@type': 'EntryPoint', urlTemplate: `${shop}?q={search_term_string}` },
+          'query-input': 'required name=search_term_string',
+        },
+      }}
+    />
+  );
+}
+
+/**
+ * An ordered list of products, for the shop and the category pages.
+ *
+ * Only names and URLs: the per-product detail belongs on the product page,
+ * and repeating prices here would mean two places to keep correct.
+ */
+export function ItemListJsonLd({
+  name,
+  url,
+  items,
+}: {
+  name: string;
+  url: string;
+  items: { name: string; url: string }[];
+}) {
+  return (
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name,
+        url,
+        numberOfItems: items.length,
+        itemListElement: items.map((it, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: it.name,
+          url: it.url,
         })),
       }}
     />

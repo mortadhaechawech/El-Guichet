@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { FaqView } from '@/views/FaqView';
-import { PREFIXED_LOCALES, ROUTES, getDictionary, isLocale } from '@/i18n';
-import { buildMetadata, samePath } from '@/lib/seo';
+import { PREFIXED_LOCALES, ROUTES, isLocale } from '@/i18n';
+import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
 import { getFaq } from '@/data/faq';
 import { FaqJsonLd } from '@/components/seo/JsonLd';
 
@@ -13,11 +13,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
   return buildMetadata({
     locale,
-    title: dict.faq.title,
-    description: dict.faq.subtitle,
+    title: pageMeta(locale, 'faq').title,
+    description: pageMeta(locale, 'faq').description,
     pathsByLocale: samePath(ROUTES.faq),
   });
 }

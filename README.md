@@ -229,19 +229,41 @@ flow at a stand-in GitHub in tests. Do not set them in production.
 deploy path**: a Netlify static publish cannot serve `/api/*`, so the admin
 sign-in would not work there. They are kept as a record of the header set.
 
-**For a custom domain**, set the real domain in `src/config.ts`:
+**For a custom domain**, change one line in `src/config.ts`:
 
 ```ts
-export const SITE = {
-  url: 'https://elguichet.tn',
-  domain: 'elguichet.tn',
-  ...
+export const SITE_URL = 'https://elguichet.vercel.app';
 ```
 
-`SITE.url` drives canonical URLs, hreflang, the sitemap and Open Graph, so a wrong
-value there is a wrong value in all of them.
+Everything that names the site absolutely derives from it: canonical URLs,
+hreflang, `sitemap.xml`, `robots.txt`, Open Graph cards and every `url` in the
+structured data. No other file hard-codes a domain.
+
+Point the domain at the Vercel project first and wait for the certificate, then
+change the line. A canonical that names a domain which does not resolve is
+worse than none at all — it tells Google the real page is a duplicate of a page
+it cannot fetch, so nothing gets indexed.
+
+See **[SEO.md](SEO.md)** for how search is wired, the Search Console steps, and
+what still needs doing.
 
 ---
+
+## Search
+
+Titles, descriptions and the keyword research behind them are in
+**[SEO.md](SEO.md)**; the live list of every page with its title and
+description is in **[INVENTAIRE-PAGES.md](INVENTAIRE-PAGES.md)**.
+
+In short:
+
+- `src/data/seo.ts` — 111 hand-written titles and descriptions, fr/ar/en.
+- `src/app/robots.ts`, `src/app/(fr)/sitemap.ts` — both generated from `SITE_URL`.
+- `src/components/seo/JsonLd.tsx` — Organization, WebSite + SearchAction,
+  BreadcrumbList, ItemList, Product + Offer (only when a real price exists),
+  FAQPage, Article.
+- `npm run og` — regenerates the Open Graph cards, one per product and category.
+- Six real category pages under `/boutique/categorie/<slug>/`.
 
 ## Security
 
