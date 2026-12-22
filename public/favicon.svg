@@ -1,5 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="elGuichet">
+  <!--
+    The elGuichet mark: the "E" of the Facebook page, redrawn rather than
+    traced from the photograph, so it stays sharp at 16 px and weighs nothing.
+    Dark ground, a violet glow at the top start and an orange one at the bottom
+    end, a geometric white E with flat terminals, and the brand's orange dot —
+    the same dot the wordmark carries after "elGuichet".
+  -->
+  <defs>
+    <radialGradient id="eg-violet" cx="22%" cy="18%" r="62%">
+      <stop offset="0" stop-color="#5B3E96" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#5B3E96" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eg-orange" cx="82%" cy="88%" r="60%">
+      <stop offset="0" stop-color="#FA541C" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FA541C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
   <rect width="64" height="64" rx="14" fill="#1C252E"/>
-  <text x="50%" y="52%" dy=".34em" text-anchor="middle" font-family="Barlow, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF">G</text>
-  <circle cx="50" cy="48" r="5" fill="#FA541C"/>
+  <rect width="64" height="64" rx="14" fill="url(#eg-violet)"/>
+  <rect width="64" height="64" rx="14" fill="url(#eg-orange)"/>
+  <g fill="#FFFFFF">
+    <rect x="22.9" y="19.7" width="6.4" height="27.2" rx="1.4"/>
+    <rect x="22.9" y="19.7" width="18.9" height="5.4" rx="1.4"/>
+    <rect x="22.9" y="30.2" width="14.4" height="5.4" rx="1.4"/>
+    <rect x="22.9" y="41.5" width="18.9" height="5.4" rx="1.4"/>
+  </g>
+  <circle cx="47.1" cy="44.2" r="3.8" fill="#FA541C"/>
 </svg>
