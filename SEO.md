@@ -89,43 +89,51 @@ voisines et vers les guides. Les anciens liens `?c=` continuent de fonctionner.
 
 ## 3. Ce que vous devez faire vous-même
 
-### Google Search Console
+### Google Search Console — fait
 
-1. Allez sur <https://search.google.com/search-console>, connecté avec
-   **mortadhaechawech@gmail.com**.
-2. **Ajouter une propriété** → choisissez la colonne de droite,
-   **« Préfixe d'URL »** (pas « Domaine » : celle-là exige un enregistrement DNS
-   que vous n'avez pas sur `vercel.app`).
-3. Saisissez exactement : `https://elguichet.vercel.app`
-4. Dans la liste des méthodes de validation, dépliez **« Balise HTML »**.
-   Google affiche une ligne de ce genre :
+La propriété **« Préfixe de l'URL »** `https://elguichet.vercel.app/` est
+créée, validée par la méthode **fichier HTML**.
 
-   ```html
-   <meta name="google-site-verification" content="AbCdEf123..." />
-   ```
+> ## ⚠️ `public/google328d8f709c4ea42b.html` ne doit JAMAIS être supprimé
+>
+> Ce fichier est la preuve que vous possédez le site. Google le revérifie
+> périodiquement, pas seulement au moment de la validation. S'il disparaît,
+> **la propriété est invalidée** et vous perdez l'accès aux données, aux
+> sitemaps soumis et aux demandes d'indexation.
+>
+> Il ne contient rien de secret et ne pèse rien. Laissez-le où il est.
 
-5. **Copiez uniquement la valeur de `content`** (le `AbCdEf123...`), pas la
-   balise entière.
-6. Collez-la dans `src/config.ts` :
+Son contenu est exactement la ligne que Google attend, sans retour à la ligne
+final :
 
-   ```ts
-   export const VERIFICATION = {
-     google: 'AbCdEf123...',
-     bing: null,
-   } as const;
-   ```
+```
+google-site-verification: google328d8f709c4ea42b.html
+```
 
-7. Committez et poussez. Attendez que Vercel ait redéployé (1 à 2 minutes),
-   puis cliquez sur **Valider** dans Search Console.
-8. Une fois validé : menu **Sitemaps**, saisissez `sitemap.xml`, **Envoyer**.
-9. Menu **Inspection de l'URL**, collez `https://elguichet.vercel.app/`, puis
+Il est servi en 200, en `text/html`, sans redirection, sans `X-Robots-Tag`, et
+il est absent du sitemap — c'est un justificatif, pas une page du site.
+
+#### Ce qu'il reste à faire dans Search Console
+
+1. Cliquez sur **Valider** si ce n'est pas déjà fait.
+2. Menu **Sitemaps** : saisissez `sitemap.xml`, **Envoyer**.
+3. Menu **Inspection de l'URL** : collez `https://elguichet.vercel.app/`, puis
    **Demander une indexation**. Faites de même pour `/boutique/` et pour deux
-   ou trois fiches produit. Inutile de le faire pour les 126 URL : le sitemap
+   ou trois fiches produit. Inutile de le faire pour les 126 URL — le sitemap
    s'en charge, c'est juste plus lent.
 
-> Si vous préférez ne pas toucher au code, Search Console propose aussi une
-> validation par **fichier HTML** à déposer à la racine. La balise est plus
-> simple ici, parce qu'elle survit à un changement de domaine.
+#### Si vous passez un jour à elguichet.tn
+
+Le fichier de validation est lié au domaine. Sur le nouveau domaine il faudra
+créer une nouvelle propriété et une nouvelle validation. Gardez l'ancienne
+propriété et l'ancien fichier quelques mois, le temps que Google bascule.
+
+#### L'autre méthode, si besoin un jour
+
+`src/config.ts` contient aussi `VERIFICATION.google`, qui émet la balise
+`<meta name="google-site-verification">` sur toutes les pages. Elle est à
+`null` puisque le fichier suffit. Les deux méthodes peuvent coexister sans
+conflit — en avoir deux est même une sécurité si l'une saute.
 
 ### Bing Webmaster Tools
 
