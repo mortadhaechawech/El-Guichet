@@ -40,34 +40,85 @@ export type OrderDraft = {
  * It deliberately carries no password, card or ID field — there is nowhere on
  * the site to type one.
  */
+/**
+ * One emoji per field, the same set in all three languages, so the message
+ * reads the same whatever the page's language.
+ */
+const EMOJI = {
+  product: '🛒',
+  plan: '📦',
+  price: '💰',
+  payment: '💳',
+  email: '📧',
+  name: '👤',
+  reference: '🔖',
+} as const;
+
+/**
+ * French puts a space before a colon, Arabic and English do not. A plain
+ * space, not a narrow no-break one: WhatsApp's own composer does not always
+ * render U+202F, and a box in place of a space would look worse than the
+ * typographic slip it fixes.
+ */
+const COLON: Record<Locale, string> = { fr: ' : ', ar: ': ', en: ': ' };
+
+/**
+ * The prefilled WhatsApp message, in the visitor's language.
+ *
+ * It deliberately carries no password, card or ID field — there is nowhere on
+ * the site to type one. The optional name and email lines are left out
+ * entirely when empty, rather than sent as an empty label.
+ */
 export function buildOrderMessage(draft: OrderDraft, locale: Locale, dict: Dictionary): string {
   const t = (k: string) => withMethods(translate(dict, k), locale);
-  const currency = t('common.currency');
-  const lines: string[] = [t('whatsapp.messageIntro'), ''];
+  const sep = COLON[locale];
+  const field = (emoji: string, label: string, value: string) => `${emoji} ${label}${sep}${value}`;
 
-  lines.push(`• ${t('whatsapp.messageProduct')}: ${draft.product.name}`);
-  lines.push(`• ${t('whatsapp.messagePlan')}: ${localized(draft.plan.label, locale)}`);
+  const lines: string[] = [t('whatsapp.messageGreeting'), t('whatsapp.messageIntro'), ''];
+
+  lines.push(field(EMOJI.product, t('whatsapp.messageProduct'), localized(draft.product.name, locale)));
+  lines.push(field(EMOJI.plan, t('whatsapp.messagePlan'), localized(draft.plan.label, locale)));
   lines.push(
-    `• ${t('whatsapp.messagePrice')}: ${
-      draft.plan.priceTND > 0 ? `${formatPrice(draft.plan.priceTND, locale)} ${currency}` : t('common.priceToConfirm')
-    }`,
+    field(
+      EMOJI.price,
+      t('whatsapp.messagePrice'),
+      draft.plan.priceTND > 0
+        ? `${formatPrice(draft.plan.priceTND, locale)} ${t('common.currency')}`
+        : t('common.priceToConfirm'),
+    ),
   );
 
   const method = findEnabledMethod(draft.paymentMethod);
-  if (method) lines.push(`• ${t('whatsapp.messagePayment')}: ${method.label[locale]}`);
-  if (draft.name?.trim()) lines.push(`• ${t('whatsapp.messageName')}: ${draft.name.trim()}`);
-  if (draft.email?.trim()) lines.push(`• ${t('whatsapp.messageEmail')}: ${draft.email.trim()}`);
+  if (method) lines.push(field(EMOJI.payment, t('whatsapp.messagePayment'), method.label[locale]));
+  if (draft.email?.trim()) lines.push(field(EMOJI.email, t('whatsapp.messageEmail'), draft.email.trim()));
+  if (draft.name?.trim()) lines.push(field(EMOJI.name, t('whatsapp.messageName'), draft.name.trim()));
 
-  lines.push(`• ${t('whatsapp.messageRef')}: ${draft.reference}`);
+  lines.push(field(EMOJI.reference, t('whatsapp.messageRef'), draft.reference));
   lines.push('', t('whatsapp.messageOutro'));
 
   return lines.join('\n');
 }
 
-/** `https://wa.me/<number>?text=<url-encoded message>`. */
+/**
+ * `https://api.whatsapp.com/send?phone=<number>&text=<url-encoded message>`.
+ *
+ * Not the shorter `wa.me/<number>`, which this message cannot survive. wa.me
+ * answers with a 301 to this very endpoint, and its redirect replaces every
+ * UTF-8 sequence longer than two bytes with U+FFFD, the replacement
+ * character. Measured against the live service, sending `👋 ✅ é مرحبا`:
+ *
+ *   wa.me ->    %EF%BF%BD %EF%BF%BD %C3%A9 %D9%85%D8%B1%D8%AD%D8%A8%D8%A7
+ *   this one -> %F0%9F%91%8B %E2%9C%85 %C3%A9 %D9%85%D8%B1%D8%AD%D8%A8%D8%A7
+ *
+ * So Arabic (two bytes a letter) and accented French came through either way,
+ * and every emoji arrived as a black diamond through wa.me. On a phone the
+ * link never reaches that server — the system hands it straight to the app —
+ * which is why the emoji look right on mobile and break on WhatsApp Web and
+ * the desktop app, where the browser really does follow the redirect.
+ */
 export function whatsappUrl(message?: string): string {
-  const base = `https://wa.me/${WHATSAPP.number}`;
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+  const base = `https://api.whatsapp.com/send?phone=${WHATSAPP.number}`;
+  return message ? `${base}&text=${encodeURIComponent(message)}` : base;
 }
 
 export function orderUrl(draft: OrderDraft, locale: Locale, dict: Dictionary): string {

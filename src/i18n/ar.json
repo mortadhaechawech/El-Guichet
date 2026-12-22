@@ -182,10 +182,11 @@
     "guidesTitle": "اقرا قبل ما تطلب"
   },
   "whatsapp": {
+    "messageGreeting": "👋 مرحبًا elGuichet،",
     "floatingLabel": "اطلب عبر واتساب",
     "barLabel": "اطلب عبر واتساب",
     "ariaLabel": "فتح محادثة واتساب مع elGuichet",
-    "messageIntro": "مرحبًا elGuichet، أودّ طلب:",
+    "messageIntro": "أودّ تسجيل طلب:",
     "messageProduct": "المنتج",
     "messagePlan": "الصيغة",
     "messagePrice": "السعر",
@@ -193,7 +194,7 @@
     "messageRef": "المرجع",
     "messageName": "الاسم",
     "messageEmail": "بريد الحساب",
-    "messageOutro": "أرجو تأكيد الخطوات التالية."
+    "messageOutro": "أرجو تأكيد التوفّر وخطوات الدفع. 🙏"
   },
   "howItWorks": {
     "title": "كيف يعمل",

@@ -182,10 +182,11 @@
     "guidesTitle": "À lire avant de commander"
   },
   "whatsapp": {
+    "messageGreeting": "👋 Bonjour elGuichet,",
     "floatingLabel": "Commander sur WhatsApp",
     "barLabel": "Commander sur WhatsApp",
     "ariaLabel": "Ouvrir une conversation WhatsApp avec elGuichet",
-    "messageIntro": "Bonjour elGuichet, je souhaite commander :",
+    "messageIntro": "Je souhaite passer une commande :",
     "messageProduct": "Produit",
     "messagePlan": "Formule",
     "messagePrice": "Prix",
@@ -193,7 +194,7 @@
     "messageRef": "Référence",
     "messageName": "Nom",
     "messageEmail": "E-mail du compte",
-    "messageOutro": "Merci de me confirmer la marche à suivre."
+    "messageOutro": "Merci de me confirmer la disponibilité et les étapes de paiement. 🙏"
   },
   "howItWorks": {
     "title": "Comment ça marche",

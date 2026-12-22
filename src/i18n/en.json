@@ -182,10 +182,11 @@
     "guidesTitle": "Worth reading before you order"
   },
   "whatsapp": {
+    "messageGreeting": "👋 Hello elGuichet,",
     "floatingLabel": "Order on WhatsApp",
     "barLabel": "Order on WhatsApp",
     "ariaLabel": "Open a WhatsApp conversation with elGuichet",
-    "messageIntro": "Hello elGuichet, I would like to order:",
+    "messageIntro": "I would like to place an order:",
     "messageProduct": "Product",
     "messagePlan": "Plan",
     "messagePrice": "Price",
@@ -193,7 +194,7 @@
     "messageRef": "Reference",
     "messageName": "Name",
     "messageEmail": "Account email",
-    "messageOutro": "Please confirm the next steps."
+    "messageOutro": "Please confirm availability and the payment steps. 🙏"
   },
   "howItWorks": {
     "title": "How it works",

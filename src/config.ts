@@ -44,7 +44,8 @@ export const SITE = {
  * WhatsApp is the only ordering channel.
  *
  * `number` is digits only, international format with no `+` and no spaces,
- * because that is what wa.me links require: country code then the 8 digits.
+ * because that is what the WhatsApp click-to-chat link requires: country code
+ * then the 8 digits.
  * `display` is the same number formatted for humans — keep the two in step.
  */
 export const WHATSAPP = {
