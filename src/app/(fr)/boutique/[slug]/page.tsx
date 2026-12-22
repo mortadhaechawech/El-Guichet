@@ -38,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <>
       <ProductView product={product} />
       <ProductJsonLd
-        name={product.name}
+        name={localized(product.name, 'fr')}
         description={localized(product.description, 'fr')}
         url={url}
         image={`/og/produit-${product.slug}.png`}

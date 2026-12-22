@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import type { Locale } from '@/i18n';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
@@ -25,9 +26,9 @@ type SortKey = 'popular' | 'priceAsc' | 'priceDesc' | 'nameAsc';
 /** Products are ordered by hand in the JSON, so "popular" is that order. */
 const BASE_ORDER = new Map(products.map((p, i) => [p.id, i]));
 
-function sortProducts(list: Product[], key: SortKey): Product[] {
+function sortProducts(list: Product[], key: SortKey, locale: Locale): Product[] {
   const out = [...list];
-  if (key === 'nameAsc') return out.sort((a, b) => a.name.localeCompare(b.name));
+  if (key === 'nameAsc') return out.sort((a, b) => localized(a.name, locale).localeCompare(localized(b.name, locale), locale));
   if (key === 'priceAsc' || key === 'priceDesc') {
     // Products with no published price always sort last, whichever direction.
     return out.sort((a, b) => {
@@ -75,12 +76,12 @@ export function ShopView() {
       if (category !== 'all' && cat?.slug !== category) return false;
       if (!q) return true;
       return (
-        p.name.toLocaleLowerCase(locale).includes(q) ||
+        localized(p.name, locale).toLocaleLowerCase(locale).includes(q) ||
         localized(p.description, locale).toLocaleLowerCase(locale).includes(q) ||
         (cat ? localized(cat.name, locale).toLocaleLowerCase(locale).includes(q) : false)
       );
     });
-    return sortProducts(filtered, sort);
+    return sortProducts(filtered, sort, locale);
   }, [category, query, sort, locale]);
 
   const dirty = category !== 'all' || query !== '' || sort !== 'popular';

@@ -68,7 +68,7 @@ export function useCatalogue(): CatalogueState {
 
     const snapshot = (): StoredProduct[] =>
       [...allProducts]
-        .sort((a: Product, b: Product) => a.order - b.order || a.name.localeCompare(b.name, 'fr'))
+        .sort((a: Product, b: Product) => a.order - b.order || a.name.fr.localeCompare(b.name.fr, 'fr'))
         .map((product) => ({ product, sha: '' }));
 
     if (status === 'checking') return;

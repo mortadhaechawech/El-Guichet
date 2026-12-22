@@ -1,6 +1,10 @@
 {
   "slug": "udemy-cours",
-  "name": "Achat de cours Udemy",
+  "name": {
+    "fr": "Achat de cours Udemy",
+    "ar": "شراء دورة Udemy",
+    "en": "Udemy course purchase"
+  },
   "category": "learning",
   "order": 110,
   "hidden": false,

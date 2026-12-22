@@ -1,6 +1,10 @@
 {
   "slug": "linkedin-premium",
-  "name": "LinkedIn Premium",
+  "name": {
+    "fr": "LinkedIn Premium",
+    "ar": "LinkedIn Premium",
+    "en": "LinkedIn Premium"
+  },
   "category": "design",
   "order": 60,
   "hidden": false,

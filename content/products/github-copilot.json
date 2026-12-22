@@ -1,6 +1,10 @@
 {
   "slug": "github-copilot",
-  "name": "GitHub Copilot",
+  "name": {
+    "fr": "GitHub Copilot",
+    "ar": "GitHub Copilot",
+    "en": "GitHub Copilot"
+  },
   "category": "dev",
   "order": 120,
   "hidden": false,

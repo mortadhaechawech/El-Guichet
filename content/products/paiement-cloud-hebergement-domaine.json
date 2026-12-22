@@ -1,6 +1,10 @@
 {
   "slug": "paiement-cloud-hebergement-domaine",
-  "name": "Paiement AWS / hébergement / domaine",
+  "name": {
+    "fr": "Paiement AWS / hébergement / domaine",
+    "ar": "خلاص AWS / استضافة / نطاق",
+    "en": "AWS / hosting / domain payment"
+  },
   "category": "dev",
   "order": 150,
   "hidden": false,

@@ -61,6 +61,14 @@ for (const file of files) {
   if (!Array.isArray(raw.plans) || raw.plans.length === 0) {
     throw new Error(`${where}: "plans" must have at least one entry`);
   }
+  // `name` used to be a plain string. A file still holding one would silently
+  // render "[object Object]" everywhere, so say so instead.
+  for (const field of ['name', 'description', 'deliveryTime']) {
+    const value = raw[field];
+    if (typeof value !== 'object' || ['fr', 'ar', 'en'].some((l) => !String(value[l] ?? '').trim())) {
+      throw new Error(`${where}: "${field}" needs a non-empty fr, ar and en.`);
+    }
+  }
   if (seen.has(raw.slug)) throw new Error(`${where}: duplicate slug "${raw.slug}"`);
   seen.add(raw.slug);
 
@@ -103,7 +111,7 @@ for (const file of files) {
   });
 }
 
-products.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'fr'));
+products.sort((a, b) => a.order - b.order || a.name.fr.localeCompare(b.name.fr, 'fr'));
 
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, JSON.stringify(products, null, 2) + '\n', 'utf8');

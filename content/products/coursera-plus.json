@@ -1,6 +1,10 @@
 {
   "slug": "coursera-plus",
-  "name": "Coursera Plus",
+  "name": {
+    "fr": "Coursera Plus",
+    "ar": "Coursera Plus",
+    "en": "Coursera Plus"
+  },
   "category": "learning",
   "order": 100,
   "hidden": false,

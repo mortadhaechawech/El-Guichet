@@ -129,7 +129,7 @@ const cards = [
       : null;
     await pg3.setContent(
       subject({
-        title: `${p.name} en Tunisie`,
+        title: `${p.name.fr} en Tunisie`,
         kicker: 'Payé en dinars, sur votre propre compte',
         accent: p.accentColor || '#FA541C',
         logoDataUri,

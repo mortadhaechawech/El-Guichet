@@ -1,6 +1,10 @@
 {
   "slug": "chatgpt-plus",
-  "name": "ChatGPT Plus",
+  "name": {
+    "fr": "ChatGPT Plus",
+    "ar": "ChatGPT Plus",
+    "en": "ChatGPT Plus"
+  },
   "category": "ai",
   "order": 10,
   "hidden": false,

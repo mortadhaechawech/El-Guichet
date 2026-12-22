@@ -88,7 +88,7 @@ export function GuideView({ guide, children }: { guide: Guide; children: ReactNo
                 />
               </Box>
               <Typography variant="h6" component="p" sx={{ mb: 0.5 }}>
-                {related.name}
+                {localized(related.name, locale)}
               </Typography>
               <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
                 {localized(related.description, locale)}

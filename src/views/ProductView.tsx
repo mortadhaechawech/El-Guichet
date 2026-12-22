@@ -78,9 +78,9 @@ export function ProductView({ product }: { product: Product }) {
     <>
       <PageHero
         eyebrow={category ? localized(category.name, locale) : undefined}
-        title={product.name}
+        title={localized(product.name, locale)}
         subtitle={localized(product.description, locale)}
-        crumbs={[{ label: t('nav.shop'), href: route(locale, 'shop') }, { label: product.name }]}
+        crumbs={[{ label: t('nav.shop'), href: route(locale, 'shop') }, { label: localized(product.name, locale) }]}
       >
         <Stack direction="row" spacing={1} sx={{ pt: 1 }}>
           <StockBadge inStock={product.inStock} labels={{ in: t('common.inStock'), out: t('common.outOfStock') }} />

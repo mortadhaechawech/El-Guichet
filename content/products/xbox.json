@@ -1,6 +1,10 @@
 {
   "slug": "xbox",
-  "name": "Xbox",
+  "name": {
+    "fr": "Xbox",
+    "ar": "Xbox",
+    "en": "Xbox"
+  },
   "category": "gaming",
   "order": 180,
   "hidden": false,

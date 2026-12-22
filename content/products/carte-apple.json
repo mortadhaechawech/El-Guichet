@@ -1,6 +1,10 @@
 {
   "slug": "carte-apple",
-  "name": "Carte cadeau Apple",
+  "name": {
+    "fr": "Carte cadeau Apple",
+    "ar": "بطاقة هدية Apple",
+    "en": "Apple gift card"
+  },
   "category": "gaming",
   "order": 200,
   "hidden": false,

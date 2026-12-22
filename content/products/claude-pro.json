@@ -1,6 +1,10 @@
 {
   "slug": "claude-pro",
-  "name": "Claude Pro",
+  "name": {
+    "fr": "Claude Pro",
+    "ar": "Claude Pro",
+    "en": "Claude Pro"
+  },
   "category": "ai",
   "order": 20,
   "hidden": false,

@@ -57,7 +57,7 @@ export function ProductCard({ product }: { product: Product }) {
           accentColor={product.accentColor}
           image={product.image || undefined}
           brand={brandFor(product)}
-          alt={product.name}
+          alt={localized(product.name, locale)}
           sx={{ aspectRatio: '16 / 10' }}
         />
         <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 20, insetInlineStart: 20 }}>
@@ -74,7 +74,7 @@ export function ProductCard({ product }: { product: Product }) {
         ) : null}
 
         <Typography variant="h6" component="h3" sx={{ lineHeight: 1.4 }}>
-          {product.name}
+          {localized(product.name, locale)}
         </Typography>
 
         <Stack direction="row" spacing={1} alignItems="baseline" sx={{ flexWrap: 'wrap' }}>

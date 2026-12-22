@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ShopView } from '@/views/ShopView';
 import { ItemListJsonLd } from '@/components/seo/JsonLd';
-import { products } from '@/lib/catalog';
+import { products, localized } from '@/lib/catalog';
 import { absolute } from '@/lib/seo';
 import { PREFIXED_LOCALES, ROUTES, isLocale, localizedPath } from '@/i18n';
 import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
@@ -32,7 +32,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         name={pageMeta(locale, 'shop').title}
         url={absolute(localizedPath(locale, ROUTES.shop))}
         items={products.map((p) => ({
-          name: p.name,
+          name: localized(p.name, locale),
           url: absolute(localizedPath(locale, `${ROUTES.product}/${p.slug}`)),
         }))}
       />

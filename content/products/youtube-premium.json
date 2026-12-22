@@ -1,6 +1,10 @@
 {
   "slug": "youtube-premium",
-  "name": "YouTube Premium",
+  "name": {
+    "fr": "YouTube Premium",
+    "ar": "YouTube Premium",
+    "en": "YouTube Premium"
+  },
   "category": "media",
   "order": 80,
   "hidden": false,

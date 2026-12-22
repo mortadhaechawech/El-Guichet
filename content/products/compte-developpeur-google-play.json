@@ -1,6 +1,10 @@
 {
   "slug": "compte-developpeur-google-play",
-  "name": "Frais développeur Google Play",
+  "name": {
+    "fr": "Frais développeur Google Play",
+    "ar": "معلوم مطوّر Google Play",
+    "en": "Google Play developer fee"
+  },
   "category": "dev",
   "order": 130,
   "hidden": false,

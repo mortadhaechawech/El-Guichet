@@ -1,6 +1,10 @@
 {
   "slug": "steam-wallet",
-  "name": "Steam Wallet",
+  "name": {
+    "fr": "Steam Wallet",
+    "ar": "Steam Wallet",
+    "en": "Steam Wallet"
+  },
   "category": "gaming",
   "order": 160,
   "hidden": false,

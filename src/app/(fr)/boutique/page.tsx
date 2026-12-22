@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ShopView } from '@/views/ShopView';
 import { ItemListJsonLd } from '@/components/seo/JsonLd';
-import { products } from '@/lib/catalog';
+import { products, localized } from '@/lib/catalog';
 import { absolute } from '@/lib/seo';
 import {  } from '@/i18n';
 import { buildMetadata, samePath, pageMeta } from '@/lib/seo';
@@ -23,7 +23,7 @@ export default function Page() {
         name={pageMeta('fr', 'shop').title}
         url={absolute(localizedPath('fr', ROUTES.shop))}
         items={products.map((p) => ({
-          name: p.name,
+          name: localized(p.name, 'fr'),
           url: absolute(localizedPath('fr', `${ROUTES.product}/${p.slug}`)),
         }))}
       />

@@ -42,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <ProductView product={product} />
       <ProductJsonLd
-        name={product.name}
+        name={localized(product.name, locale)}
         description={localized(product.description, locale)}
         url={url}
         image={`/og/produit-${product.slug}.png`}

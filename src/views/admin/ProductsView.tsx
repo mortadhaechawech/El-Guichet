@@ -176,7 +176,7 @@ export function ProductsView() {
     <>
       <AdminPageHeader
         eyebrow="Catalogue"
-        title={mode.kind === 'new' ? 'Nouveau produit' : mode.kind === 'edit' ? draft?.name || 'Modifier' : 'Produits'}
+        title={mode.kind === 'new' ? 'Nouveau produit' : mode.kind === 'edit' ? draft?.name.fr || 'Modifier' : 'Produits'}
         description={
           mode.kind === 'list'
             ? 'Ajouter, modifier, masquer ou supprimer un produit. Chaque enregistrement est un commit sur GitHub, et le site se remet en ligne tout seul.'
@@ -259,7 +259,7 @@ export function ProductsView() {
         <DialogTitle>Supprimer ce produit ?</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            <strong>{confirmDelete?.product.name}</strong> sera retiré du catalogue et sa page
+            <strong>{confirmDelete?.product.name.fr}</strong> sera retiré du catalogue et sa page
             <code> /boutique/{confirmDelete?.product.slug}/ </code>
             disparaîtra du site à la prochaine mise en ligne.
           </DialogContentText>

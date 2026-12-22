@@ -1,6 +1,10 @@
 {
   "slug": "netflix",
-  "name": "Netflix (votre compte)",
+  "name": {
+    "fr": "Netflix (votre compte)",
+    "ar": "Netflix (على حسابك)",
+    "en": "Netflix (your own account)"
+  },
   "category": "media",
   "order": 90,
   "hidden": false,

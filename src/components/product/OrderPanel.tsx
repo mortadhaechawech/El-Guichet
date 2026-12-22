@@ -221,7 +221,7 @@ export function OrderPanel({ product }: { product: Product }) {
           // Fire-and-forget: the link opens whether or not the event lands.
           onClick={() =>
             trackOrderClick({
-              product: product.name,
+              product: localized(product.name, 'fr'),
               plan: localized(plan.label, 'fr'),
               priceTND: plan.priceTND,
             })

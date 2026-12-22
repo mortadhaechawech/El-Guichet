@@ -1,6 +1,10 @@
 {
   "slug": "apple-developer-program",
-  "name": "Apple Developer Program",
+  "name": {
+    "fr": "Apple Developer Program",
+    "ar": "Apple Developer Program",
+    "en": "Apple Developer Program"
+  },
   "category": "dev",
   "order": 140,
   "hidden": false,

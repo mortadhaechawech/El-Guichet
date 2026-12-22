@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         name={localized(category.name, locale)}
         url={url}
         items={productsInCategory(category.id).map((p) => ({
-          name: p.name,
+          name: localized(p.name, locale),
           url: absolute(localizedPath(locale, `${ROUTES.product}/${p.slug}`)),
         }))}
       />

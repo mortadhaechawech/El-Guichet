@@ -1,6 +1,10 @@
 {
   "slug": "spotify-premium",
-  "name": "Spotify Premium Individual",
+  "name": {
+    "fr": "Spotify Premium Individual",
+    "ar": "Spotify Premium Individual",
+    "en": "Spotify Premium Individual"
+  },
   "category": "media",
   "order": 70,
   "hidden": false,

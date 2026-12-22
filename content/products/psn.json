@@ -1,6 +1,10 @@
 {
   "slug": "psn",
-  "name": "PlayStation Network",
+  "name": {
+    "fr": "PlayStation Network",
+    "ar": "PlayStation Network",
+    "en": "PlayStation Network"
+  },
   "category": "gaming",
   "order": 170,
   "hidden": false,

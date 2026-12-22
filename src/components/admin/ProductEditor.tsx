@@ -153,8 +153,14 @@ export function ProductEditor({
 
   // The slug follows the name until it is edited by hand, then it stops moving:
   // changing a slug renames the file and breaks the product's public URL.
-  const setName = (name: string) => {
-    setDraft({ ...draft, name, ...(slugTouched ? {} : { slug: slugify(name) }) });
+  // The French name drives the slug; the Arabic and English ones never do.
+  const setName = (loc: keyof Localized, value: string) => {
+    const name = { ...draft.name, [loc]: value };
+    setDraft({
+      ...draft,
+      name,
+      ...(loc === 'fr' && !slugTouched ? { slug: slugify(value) } : {}),
+    });
   };
 
   const setPlan = (index: number, patch: Partial<ProductDraft['plans'][number]>) => {
@@ -175,7 +181,7 @@ export function ProductEditor({
     setUploadError(null);
     setUploading(true);
     try {
-      const path = await uploadImage(file, draft.slug || slugify(draft.name));
+      const path = await uploadImage(file, draft.slug || slugify(draft.name.fr));
       if (localPreview) URL.revokeObjectURL(localPreview);
       setLocalPreview(URL.createObjectURL(file));
       set('image', path);
@@ -253,15 +259,23 @@ export function ProductEditor({
             Identité
           </Typography>
           <Stack spacing={2}>
-            <TextField
-              label="Nom du produit"
-              value={draft.name}
-              onChange={(e) => setName(e.target.value)}
-              fullWidth
-              required
-              error={Boolean(errors.name)}
-              helperText={errors.name || 'Le nom affiché partout sur le site, en texte simple.'}
-            />
+            {([
+              { id: 'fr', label: 'Nom du produit (français)', help: 'Le nom affiché sur le site français, en texte simple.' },
+              { id: 'ar', label: 'Nom du produit (arabe)', help: 'Vide : le site arabe reprend le nom français.' },
+              { id: 'en', label: 'Nom du produit (anglais)', help: 'Vide : le site anglais reprend le nom français.' },
+            ] as const).map((loc) => (
+              <TextField
+                key={loc.id}
+                label={loc.label}
+                value={draft.name[loc.id]}
+                onChange={(e) => setName(loc.id, e.target.value)}
+                fullWidth
+                required={loc.id === 'fr'}
+                error={Boolean(errors[`name.${loc.id}`])}
+                helperText={errors[`name.${loc.id}`] || loc.help}
+                slotProps={{ htmlInput: { dir: loc.id === 'ar' ? 'rtl' : 'ltr' } }}
+              />
+            ))}
             <TextField
               label="Identifiant (URL et nom de fichier)"
               value={draft.slug}

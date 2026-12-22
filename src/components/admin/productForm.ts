@@ -18,7 +18,7 @@ export type PlanDraft = {
 
 export type ProductDraft = {
   slug: string;
-  name: string;
+  name: Localized;
   category: string;
   order: string;
   hidden: boolean;
@@ -49,7 +49,7 @@ export function emptyPlan(): PlanDraft {
 export function emptyDraft(nextOrder: number): ProductDraft {
   return {
     slug: '',
-    name: '',
+    name: emptyLocalized(),
     category: categories[0]?.id ?? 'ai',
     order: String(nextOrder),
     hidden: false,
@@ -70,7 +70,7 @@ export function emptyDraft(nextOrder: number): ProductDraft {
 export function toDraft(product: Product): ProductDraft {
   return {
     slug: product.slug,
-    name: product.name,
+    name: { ...emptyLocalized(), ...product.name },
     category: product.category,
     order: String(product.order ?? 0),
     hidden: Boolean(product.hidden),
@@ -118,7 +118,11 @@ export function toProduct(draft: ProductDraft): Product {
     // `id` is not stored in the source files; the slug is the identity.
     id: draft.slug,
     slug: draft.slug,
-    name: draft.name.trim(),
+    name: {
+      fr: draft.name.fr.trim(),
+      ar: draft.name.ar.trim() || draft.name.fr.trim(),
+      en: draft.name.en.trim() || draft.name.fr.trim(),
+    },
     category: draft.category,
     order: Math.round(num(draft.order)),
     hidden: draft.hidden,
@@ -159,7 +163,7 @@ export type Errors = Record<string, string>;
 export function validate(draft: ProductDraft, takenSlugs: string[]): Errors {
   const errors: Errors = {};
 
-  if (!draft.name.trim()) errors.name = 'Le nom est obligatoire.';
+  if (!draft.name.fr.trim()) errors['name.fr'] = 'Le nom français est obligatoire.';
   if (!draft.slug.trim()) errors.slug = "L'identifiant est obligatoire.";
   else if (!SLUG_PATTERN.test(draft.slug)) {
     errors.slug = 'Minuscules, chiffres et tirets seulement (exemple : chatgpt-plus).';

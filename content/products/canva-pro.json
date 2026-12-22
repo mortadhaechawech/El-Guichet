@@ -1,6 +1,10 @@
 {
   "slug": "canva-pro",
-  "name": "Canva Pro (personnel)",
+  "name": {
+    "fr": "Canva Pro (personnel)",
+    "ar": "Canva Pro (شخصي)",
+    "en": "Canva Pro (personal)"
+  },
   "category": "design",
   "order": 50,
   "hidden": false,

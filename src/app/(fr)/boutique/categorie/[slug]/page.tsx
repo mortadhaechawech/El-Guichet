@@ -40,7 +40,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         name={localized(category.name, 'fr')}
         url={url}
         items={productsInCategory(category.id).map((p) => ({
-          name: p.name,
+          name: localized(p.name, 'fr'),
           url: absolute(localizedPath('fr', `${ROUTES.product}/${p.slug}`)),
         }))}
       />

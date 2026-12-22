@@ -174,7 +174,7 @@ export async function listProducts(): Promise<StoredProduct[]> {
   });
   await Promise.all(workers);
 
-  return out.sort((a, b) => a.product.order - b.product.order || a.product.name.localeCompare(b.product.name, 'fr'));
+  return out.sort((a, b) => a.product.order - b.product.order || a.product.name.fr.localeCompare(b.product.name.fr, 'fr'));
 }
 
 /** The date of the last commit that touched the catalogue, for the dashboard. */

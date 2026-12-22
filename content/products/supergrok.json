@@ -1,6 +1,10 @@
 {
   "slug": "supergrok",
-  "name": "SuperGrok",
+  "name": {
+    "fr": "SuperGrok",
+    "ar": "SuperGrok",
+    "en": "SuperGrok"
+  },
   "category": "ai",
   "order": 40,
   "hidden": false,

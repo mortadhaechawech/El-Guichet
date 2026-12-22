@@ -1,6 +1,10 @@
 {
   "slug": "carte-google-play",
-  "name": "Carte cadeau Google Play",
+  "name": {
+    "fr": "Carte cadeau Google Play",
+    "ar": "بطاقة هدية Google Play",
+    "en": "Google Play gift card"
+  },
   "category": "gaming",
   "order": 190,
   "hidden": false,

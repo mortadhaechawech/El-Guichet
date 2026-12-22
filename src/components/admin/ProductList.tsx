@@ -71,7 +71,7 @@ function Row({
         <Box sx={{ minWidth: 0, flexGrow: 1 }}>
           <Stack direction="row" spacing={1} alignItems="baseline" sx={{ minWidth: 0 }}>
             <Typography variant="subtitle1" noWrap sx={{ minWidth: 0 }}>
-              {product.name}
+              {product.name.fr}
             </Typography>
             <Typography variant="caption" sx={{ color: 'text.disabled', flexShrink: 0 }}>
               #{product.order}
@@ -146,7 +146,7 @@ export function ProductList({
       if (visibility === 'noprice' && fromPrice(product) !== null) return false;
       if (!q) return true;
       return (
-        product.name.toLowerCase().includes(q) ||
+        Object.values(product.name).join(' ').toLowerCase().includes(q) ||
         product.slug.toLowerCase().includes(q) ||
         product.description.fr.toLowerCase().includes(q)
       );

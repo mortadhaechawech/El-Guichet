@@ -1,6 +1,10 @@
 {
   "slug": "google-ai-pro",
-  "name": "Google AI Pro",
+  "name": {
+    "fr": "Google AI Pro",
+    "ar": "Google AI Pro",
+    "en": "Google AI Pro"
+  },
   "category": "ai",
   "order": 30,
   "hidden": false,

@@ -33,7 +33,17 @@ export type Plan = {
 export type Product = {
   id: string;
   slug: string;
-  name: string;
+  /**
+   * Translated, like `description`.
+   *
+   * It was a single string until seven of the twenty names turned out to carry
+   * a French word — "Carte cadeau Google Play", "Netflix (votre compte)" — which
+   * then appeared untranslated inside Arabic and English pages and WhatsApp
+   * messages. Stripping the qualifier was not an option: "Carte cadeau Google
+   * Play" and "Frais développeur Google Play" would both have become
+   * "Google Play".
+   */
+  name: Localized;
   category: string;
   description: Localized;
   plans: Plan[];
