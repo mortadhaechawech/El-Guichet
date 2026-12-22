@@ -96,17 +96,17 @@ function Row({
           </Button>
           <Tooltip title={canWrite ? 'Supprimer' : 'Connectez-vous pour supprimer'}>
             <span>
-              <IconButton onClick={onDelete} disabled={!canWrite} aria-label={`Supprimer ${product.name}`} color="error">
+              <IconButton onClick={onDelete} disabled={!canWrite} aria-label={`Supprimer ${product.name.fr}`} color="error">
                 <Iconify icon="trash" size={18} />
               </IconButton>
             </span>
           </Tooltip>
         </Stack>
         <Stack direction="row" spacing={0.25} sx={{ flexShrink: 0, display: { xs: 'flex', sm: 'none' } }}>
-          <IconButton onClick={onEdit} aria-label={`Modifier ${product.name}`} color="inherit">
+          <IconButton onClick={onEdit} aria-label={`Modifier ${product.name.fr}`} color="inherit">
             <Iconify icon="pencil" size={18} />
           </IconButton>
-          <IconButton onClick={onDelete} disabled={!canWrite} aria-label={`Supprimer ${product.name}`} color="error">
+          <IconButton onClick={onDelete} disabled={!canWrite} aria-label={`Supprimer ${product.name.fr}`} color="error">
             <Iconify icon="trash" size={18} />
           </IconButton>
         </Stack>

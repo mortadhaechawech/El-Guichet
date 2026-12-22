@@ -107,7 +107,7 @@ export function ProductView({ product }: { product: Product }) {
                 brand={brandFor(product)}
                 // Distinct from the H1 just above it, so a screen reader is not
                 // told the name twice and Google Images gets the context.
-                alt={`${product.name} — ${t('product.artAlt')}`}
+                alt={`${localized(product.name, locale)} — ${t('product.artAlt')}`}
                 size="lg"
                 sx={{ aspectRatio: '16 / 7', borderRadius: 3 }}
               />

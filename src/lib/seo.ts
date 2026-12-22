@@ -129,7 +129,7 @@ export function categoryMeta(locale: Locale, category: Category): MetaCopy {
 export function productMeta(locale: Locale, product: Product): MetaCopy {
   const written = PRODUCT_META[product.slug]?.[locale];
   if (written) return applyMethods(written, locale);
-  const name = product.name;
+  const name = localized(product.name, locale);
   const gift = product.activationMethod === 'gift-card-code';
   const fallback: Record<Locale, MetaCopy> = {
     fr: {

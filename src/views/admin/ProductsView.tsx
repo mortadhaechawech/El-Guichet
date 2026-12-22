@@ -139,8 +139,8 @@ export function ProductsView() {
 
       setToast(
         mode.kind === 'new'
-          ? `« ${product.name} » créé. Le site sera à jour dans une minute ou deux.`
-          : `« ${product.name} » enregistré. Le site sera à jour dans une minute ou deux.`,
+          ? `« ${product.name.fr} » créé. Le site sera à jour dans une minute ou deux.`
+          : `« ${product.name.fr} » enregistré. Le site sera à jour dans une minute ou deux.`,
       );
       backToList();
       reload();
@@ -156,7 +156,7 @@ export function ProductsView() {
     setDeleting(true);
     try {
       await deleteProduct(confirmDelete.product.slug, confirmDelete.sha);
-      setToast(`« ${confirmDelete.product.name} » supprimé.`);
+      setToast(`« ${confirmDelete.product.name.fr} » supprimé.`);
       removeLocal(confirmDelete.product.slug);
       setConfirmDelete(null);
       backToList();
