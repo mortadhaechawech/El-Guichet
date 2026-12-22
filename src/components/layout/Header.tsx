@@ -49,13 +49,20 @@ export function Header() {
     setMegaAnchor(null);
   }, [pathname]);
 
-  const links: { key: string; href: string; mega?: boolean }[] = [
+  /*
+   * `labelKey` is the menu's own wording, shorter than the page's own title
+   * where the full one is long. "Comment ça marche" and "Moyens de paiement"
+   * made the French bar overflow at 1440px and wrap onto two lines, while the
+   * same bar in English fitted easily. The pages, the breadcrumbs and the
+   * footer keep their full titles; only the top bar is abbreviated.
+   */
+  const links: { key: string; href: string; mega?: boolean; labelKey?: string }[] = [
     { key: 'shop', href: route(locale, 'shop'), mega: true },
     // Only while something is actually on offer: a "Deals" tab that opens on
     // "no deals at the moment" is a wasted click on every page of the site.
     ...(promoProducts().length ? [{ key: 'promos', href: route(locale, 'promos') }] : []),
-    { key: 'howItWorks', href: route(locale, 'howItWorks') },
-    { key: 'payment', href: route(locale, 'payment') },
+    { key: 'howItWorks', href: route(locale, 'howItWorks'), labelKey: 'nav.howItWorksShort' },
+    { key: 'payment', href: route(locale, 'payment'), labelKey: 'nav.paymentShort' },
     { key: 'guides', href: route(locale, 'guides') },
     { key: 'faq', href: route(locale, 'faq') },
   ];
@@ -106,11 +113,13 @@ export function Header() {
                     aria-expanded={Boolean(megaAnchor)}
                     sx={{
                       px: 1.5,
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
                       color: isActive(l.href) ? 'text.primary' : 'text.secondary',
                       fontWeight: isActive(l.href) ? 700 : 600,
                     }}
                   >
-                    {t(`nav.${l.key}`)}
+                    {t(l.labelKey ?? `nav.${l.key}`)}
                   </Button>
                 ) : (
                   <Button
@@ -120,11 +129,13 @@ export function Header() {
                     href={l.href}
                     sx={{
                       px: 1.5,
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
                       color: isActive(l.href) ? 'text.primary' : 'text.secondary',
                       fontWeight: isActive(l.href) ? 700 : 600,
                     }}
                   >
-                    {t(`nav.${l.key}`)}
+                    {t(l.labelKey ?? `nav.${l.key}`)}
                   </Button>
                 ),
               )}

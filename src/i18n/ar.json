@@ -18,7 +18,9 @@
     "categories": "الفئات",
     "allProducts": "كل المنتجات",
     "skipToContent": "تخطّي إلى المحتوى الرئيسي",
-    "promos": "تخفيضات"
+    "promos": "تخفيضات",
+    "howItWorksShort": "كيف يعمل",
+    "paymentShort": "الدفع"
   },
   "common": {
     "from": "ابتداءً من",

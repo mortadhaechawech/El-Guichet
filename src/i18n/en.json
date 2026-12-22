@@ -18,7 +18,9 @@
     "categories": "Categories",
     "allProducts": "All products",
     "skipToContent": "Skip to main content",
-    "promos": "Deals"
+    "promos": "Deals",
+    "howItWorksShort": "How it works",
+    "paymentShort": "Payment"
   },
   "common": {
     "from": "From",

@@ -82,7 +82,10 @@ export function HeaderSearch() {
             insetInline: { xs: 16, md: 'auto' },
             top: { xs: 12, md: 'auto' },
             zIndex: 2,
-            width: { md: 200, lg: 240 },
+            // Narrower than it was: the bar has to fit five links, the
+            // language switcher, the theme toggle and the order button, and
+            // the French labels are longer than the English ones.
+            width: { md: 150, lg: 190 },
           }}
         >
           <Iconify icon="search" size={18} sx={{ color: 'text.disabled', flexShrink: 0 }} />
