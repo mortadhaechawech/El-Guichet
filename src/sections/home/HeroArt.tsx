@@ -162,8 +162,11 @@ export function HeroArt() {
           px: 1.75,
           py: 1,
           borderRadius: 2,
-          bgcolor: 'primary.main',
-          color: 'primary.contrastText',
+          // primary.dark, not primary.main: white on #FA541C is 3.3:1, under
+          // the 4.5:1 AA floor. The chip carries real text — the currency —
+          // so it is not exempt as decoration.
+          bgcolor: 'primary.dark',
+          color: 'common.white',
           boxShadow: (th) => th.customShadows.primary,
           ...float(1.2),
         }}

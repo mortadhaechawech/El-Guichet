@@ -36,7 +36,7 @@ export function LanguageSwitcher() {
         startIcon={<Iconify icon="globe" size={18} />}
         aria-haspopup="menu"
         aria-expanded={Boolean(anchor)}
-        aria-label={t('common.language')}
+        aria-label={`${t('common.language')} : ${locale.toUpperCase()}`}
         sx={{ minWidth: 0, px: 1 }}
       >
         {locale.toUpperCase()}
