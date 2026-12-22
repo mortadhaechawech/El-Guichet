@@ -6,10 +6,17 @@ export type LegalDocId = 'terms' | 'refund' | 'privacy';
 export type LegalDoc = { updated: string; sections: LegalSection[] };
 
 /** Bump this when the wording changes; it is shown as "last updated". */
-export const LEGAL_UPDATED = '2026-12-21';
+export const LEGAL_UPDATED = '2026-12-22';
 
 const FR: Record<LegalDocId, LegalSection[]> = {
   terms: [
+    {
+      heading: 'Qui vend',
+      paragraphs: [
+        'Le vendeur est elGuichet, un service indépendant exploité par une personne, et non une société enregistrée. Nous ne publions donc ni matricule fiscal, ni registre du commerce, ni adresse de local : il n’y en a pas, et nous préférons le dire plutôt que d’afficher des mentions empruntées.',
+        'Le seul contact est le WhatsApp +216 22 205 781. C’est par là que passent les commandes, les questions et les réclamations, et c’est la trace écrite de vos échanges avec nous.',
+      ],
+    },
     {
       heading: 'Objet du service',
       paragraphs: [
@@ -92,7 +99,7 @@ const FR: Record<LegalDocId, LegalSection[]> = {
       ],
       bullets: [
         'Code de carte cadeau déjà transmis.',
-        'Abonnement déjà activé sur votre compte.',
+        'Abonnement activé et fonctionnel, lorsque vous changez d’avis.',
         'Région de compte erronée que vous nous avez indiquée.',
         'Compte suspendu ou fermé par la plateforme pour un motif qui lui est propre.',
         'Changement d’avis après activation.',
@@ -110,8 +117,29 @@ const FR: Record<LegalDocId, LegalSection[]> = {
         'Signalez-le-nous sans l’avoir partagé publiquement. Dans la très grande majorité des cas, il s’agit d’une non-correspondance de région. Si le code est bien de la bonne région et refuse d’être crédité, nous le vérifions auprès du fournisseur et le remplaçons si le défaut est confirmé.',
       ],
     },
+    {
+      heading: 'Si le service ne fonctionne pas après activation',
+      paragraphs: [
+        'Un abonnement payé qui ne s’active pas, qui s’arrête tout seul ou qui n’ouvre pas la formule commandée n’est pas votre problème : c’est le nôtre. Écrivez-nous sur WhatsApp avec votre référence.',
+      ],
+      bullets: [
+        'Signalez le défaut dans les 7 jours suivant l’activation.',
+        'Nous répondons sous 48 heures et vérifions auprès de la plateforme.',
+        'Défaut confirmé : nous remettons d’abord le service en état, ou le remplaçons par une activation équivalente.',
+        'Si le remplacement est impossible, vous êtes remboursé au prorata de la période non utilisée, sous 7 jours ouvrables après accord.',
+        'Un blocage dû à la plateforme elle-même (compte suspendu, règle de pays) n’ouvre pas droit à remboursement, mais nous vous disons ce que nous voyons.',
+      ],
+    },
   ],
   privacy: [
+    {
+      heading: 'Mesure d’audience',
+      paragraphs: [
+        'Nous comptons les visites avec Umami, un outil de mesure sans cookie, hébergé dans l’Union européenne. Il enregistre la page vue, le pays, le type d’appareil et le site d’où vous venez, sans adresse IP conservée, sans identifiant, et sans rien qui permette de vous suivre d’une visite à l’autre ou d’un site à l’autre.',
+        'Nous y ajoutons un seul événement : le clic sur un bouton de commande WhatsApp, avec le produit et la formule concernés. Il nous sert à voir ce qui intéresse, jamais à savoir qui a cliqué.',
+        'Il n’y a sur ce site aucun cookie publicitaire, aucun pixel de réseau social, aucun outil de reciblage et aucune revente de données. Nous n’en voulons pas, et un site qui n’en a pas n’a pas besoin de vous demander votre consentement.',
+      ],
+    },
     {
       heading: 'Ce que ce site collecte',
       paragraphs: [
@@ -156,6 +184,13 @@ const FR: Record<LegalDocId, LegalSection[]> = {
 
 const AR: Record<LegalDocId, LegalSection[]> = {
   terms: [
+    {
+      heading: 'من يبيع',
+      paragraphs: [
+        'البائع هو elGuichet، خدمة مستقلّة يديرها شخص واحد، وليست شركة مسجّلة. لذلك لا ننشر معرّفًا جبائيًا ولا سجلًّا تجاريًا ولا عنوان محلّ: لا وجود لها، ونفضّل قول ذلك على عرض بيانات مستعارة.',
+        'وسيلة الاتصال الوحيدة هي واتساب +216 22 205 781. منها تمرّ الطلبات والأسئلة والشكاوى، وهي الأثر المكتوب لمراسلاتك معنا.',
+      ],
+    },
     {
       heading: 'موضوع الخدمة',
       paragraphs: [
@@ -238,7 +273,7 @@ const AR: Record<LegalDocId, LegalSection[]> = {
       ],
       bullets: [
         'رمز بطاقة هدية سبق إرساله.',
-        'اشتراك سبق تفعيله على حسابك.',
+        'اشتراك مُفعّل ويشتغل، في صورة تغييرك لرأيك.',
         'منطقة حساب خاطئة أعلمتنا بها أنت.',
         'حساب علّقته أو أغلقته المنصّة لسبب يخصّها.',
         'تغيير رأي بعد التفعيل.',
@@ -251,6 +286,19 @@ const AR: Record<LegalDocId, LegalSection[]> = {
       ],
     },
     {
+      heading: 'إذا لم تشتغل الخدمة بعد التفعيل',
+      paragraphs: [
+        'اشتراك خلّصته ولم يتفعّل، أو توقّف من تلقاء نفسه، أو لم يفتح الصيغة التي طلبتها، ليس مشكلتك: هو مشكلتنا. راسلنا على واتساب مع مرجع طلبك.',
+      ],
+      bullets: [
+        'أبلغنا بالعطل في ظرف 7 أيّام من التفعيل.',
+        'نجاوبك في ظرف 48 ساعة ونتحقّق لدى المنصّة.',
+        'إذا تأكّد العطل: نُصلح الخدمة أوّلًا، أو نعوّضها بتفعيل مكافئ.',
+        'إذا تعذّر التعويض، نرجّع لك المبلغ على قدر المدّة غير المستعملة، في ظرف 7 أيّام عمل بعد الاتّفاق.',
+        'التعطيل الصادر عن المنصّة نفسها (حساب موقوف، قاعدة بلد) لا يفتح حقّ الإرجاع، لكنّنا نقول لك ما نراه.',
+      ],
+    },
+    {
       heading: 'إذا لم يعمل الرمز',
       paragraphs: [
         'أعلمنا دون أن تنشره علنًا. في الأغلبية الساحقة من الحالات تكون المسألة عدم تطابق في المنطقة. وإذا كان الرمز من المنطقة الصحيحة ورفض الشحن، نتحقّق منه لدى المزوّد ونعوّضه إذا تأكّد العيب.',
@@ -258,6 +306,14 @@ const AR: Record<LegalDocId, LegalSection[]> = {
     },
   ],
   privacy: [
+    {
+      heading: 'قياس الزيارات',
+      paragraphs: [
+        'نعدّ الزيارات بأداة Umami، وهي أداة قياس بلا كعكات (cookies)، مستضافة في الاتّحاد الأوروبي. تسجّل الصفحة المزارة والبلد ونوع الجهاز والموقع الذي جئت منه، دون الاحتفاظ بعنوان IP، ودون معرّف، ودون أي شيء يسمح بتتبّعك من زيارة إلى أخرى أو من موقع إلى آخر.',
+        'ونضيف إليها حدثًا واحدًا: الضغط على زرّ الطلب عبر واتساب، مع المنتج والصيغة المعنيّين. يفيدنا لمعرفة ما يهمّ الناس، لا لمعرفة من ضغط.',
+        'لا توجد في هذا الموقع أي كعكة إشهاريّة، ولا بكسل شبكات اجتماعيّة، ولا أداة إعادة استهداف، ولا بيع للمعطيات. لا نريدها، وموقع بلا هذا كلّه ليس بحاجة إلى طلب موافقتك.',
+      ],
+    },
     {
       heading: 'ما يجمعه هذا الموقع',
       paragraphs: [
@@ -302,6 +358,13 @@ const AR: Record<LegalDocId, LegalSection[]> = {
 
 const EN: Record<LegalDocId, LegalSection[]> = {
   terms: [
+    {
+      heading: 'Who sells',
+      paragraphs: [
+        'The seller is elGuichet, an independent service run by one person, not a registered company. We therefore publish no tax number, no trade register entry and no business address: there are none, and we would rather say so than display borrowed credentials.',
+        'The only contact is WhatsApp +216 22 205 781. Orders, questions and complaints all go through it, and it is the written record of your dealings with us.',
+      ],
+    },
     {
       heading: 'What the service is',
       paragraphs: [
@@ -384,7 +447,7 @@ const EN: Record<LegalDocId, LegalSection[]> = {
       ],
       bullets: [
         'A gift card code already sent.',
-        'A subscription already activated on your account.',
+        'A subscription that is active and working, when you change your mind.',
         'A wrong account region that you gave us.',
         'An account suspended or closed by the platform for its own reasons.',
         'A change of mind after activation.',
@@ -397,6 +460,19 @@ const EN: Record<LegalDocId, LegalSection[]> = {
       ],
     },
     {
+      heading: 'If the service does not work after activation',
+      paragraphs: [
+        'A subscription you paid for that will not activate, stops on its own, or does not open the plan you ordered is not your problem: it is ours. Write to us on WhatsApp with your reference.',
+      ],
+      bullets: [
+        'Report the fault within 7 days of activation.',
+        'We answer within 48 hours and check with the platform.',
+        'Fault confirmed: we first put the service right, or replace it with an equivalent activation.',
+        'Where replacement is impossible, you are refunded pro rata for the unused period, within 7 working days of agreement.',
+        'A block coming from the platform itself (suspended account, country rule) gives no right to a refund, but we tell you what we can see.',
+      ],
+    },
+    {
       heading: 'If a code does not work',
       paragraphs: [
         'Tell us without having shared it publicly. In the great majority of cases it is a region mismatch. If the code is from the right region and will not redeem, we check it with the supplier and replace it if the fault is confirmed.',
@@ -404,6 +480,14 @@ const EN: Record<LegalDocId, LegalSection[]> = {
     },
   ],
   privacy: [
+    {
+      heading: 'Audience measurement',
+      paragraphs: [
+        'We count visits with Umami, a cookieless analytics tool hosted in the European Union. It records the page viewed, the country, the device type and the site you came from, with no IP address kept, no identifier, and nothing that could follow you from one visit to the next or from one site to another.',
+        'We add a single event to it: the click on a WhatsApp order button, with the product and plan concerned. It tells us what people are interested in, never who clicked.',
+        'This site carries no advertising cookie, no social network pixel, no retargeting tool and no data resale. We do not want any, and a site without them has no need to ask for your consent.',
+      ],
+    },
     {
       heading: 'What this site collects',
       paragraphs: [
