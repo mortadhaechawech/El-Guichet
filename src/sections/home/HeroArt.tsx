@@ -5,6 +5,24 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { Iconify } from '@/components/ui/Iconify';
+import { formatPrice, getProduct, localized } from '@/lib/catalog';
+import { enabledMethods } from '@/lib/payments';
+
+/**
+ * The order shown on the card is a real one, read from the catalogue.
+ *
+ * It used to be a reference of zeroes over two grey bars, which read as a
+ * screen someone had not finished rather than as an example. The product, its
+ * plan, its price and the payment method all come from the same files the shop
+ * does, so the example cannot drift from what the shop actually sells — and a
+ * price change never has to be remembered here.
+ *
+ * The reference is fixed on purpose: a real one is drawn in the browser, and
+ * two different values between the server's HTML and the browser's first
+ * render is exactly what breaks hydration.
+ */
+const EXAMPLE_SLUG = 'chatgpt-plus';
+const EXAMPLE_REF = 'EG-261222-4TY9';
 
 /**
  * The idle float, as a CSS animation rather than a JS one.
@@ -31,7 +49,23 @@ const float = (delay: number) =>
  * cannot shift the layout.
  */
 export function HeroArt() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+
+  /*
+   * Falls back to nothing rather than to an invented product: if the example
+   * product is ever hidden or renamed, the card shows the shop's own wording
+   * instead of a line about something that is not for sale.
+   */
+  const product = getProduct(EXAMPLE_SLUG);
+  const plan = product?.plans[0];
+  const example =
+    product && plan
+      ? `${localized(product.name, locale)} · ${localized(plan.label, locale)} · ${formatPrice(
+          plan.priceTND,
+          locale,
+        )} ${t('common.currency')}`
+      : t('common.orderOnWhatsApp');
+  const payment = enabledMethods()[0]?.label[locale];
 
   // Kept clear of the central card: the card spans roughly 22–78% across and
   // 30–70% down, so the tiles sit in the corners and on the outer edges.
@@ -97,22 +131,24 @@ export function HeroArt() {
             </Box>
             <Box sx={{ minWidth: 0 }}>
               <Typography variant="subtitle2" noWrap>
-                {t('common.orderOnWhatsApp')}
+                {example}
               </Typography>
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                EG-000000-XXXX
+                {t('home.art.ref')} {EXAMPLE_REF}
               </Typography>
             </Box>
           </Stack>
 
           <Box sx={{ height: 1, bgcolor: 'divider' }} />
 
-          {[0, 1].map((i) => (
-            <Stack key={i} direction="row" justifyContent="space-between" alignItems="center">
-              <Box sx={{ height: 8, borderRadius: 1, bgcolor: 'action.hover', width: i === 0 ? '52%' : '38%' }} />
-              <Box sx={{ height: 8, borderRadius: 1, bgcolor: 'action.hover', width: i === 0 ? '22%' : '30%' }} />
+          {payment ? (
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Iconify icon="wallet" size={16} />
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {t('home.art.payment')} {payment}
+              </Typography>
             </Stack>
-          ))}
+          ) : null}
 
           <Stack
             direction="row"
@@ -122,7 +158,7 @@ export function HeroArt() {
           >
             <Iconify icon="check" size={16} />
             <Typography variant="caption" sx={{ fontWeight: 700 }}>
-              {t('common.inStock')}
+              {t('home.art.activated')}
             </Typography>
           </Stack>
         </Stack>

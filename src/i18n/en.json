@@ -134,6 +134,11 @@
     "faq": {
       "title": "Frequently asked questions",
       "subtitle": "The answers we give most often."
+    },
+    "art": {
+      "ref": "Ref.",
+      "payment": "Payment",
+      "activated": "Active"
     }
   },
   "shop": {
