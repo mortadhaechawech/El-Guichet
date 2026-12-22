@@ -9,7 +9,7 @@ import { useLocale } from '@/components/providers/LocaleProvider';
 import { Iconify } from '@/components/ui/Iconify';
 import { whatsappUrl } from '@/lib/order';
 import { trackContactClick } from '@/lib/analytics';
-import { WHATSAPP } from '@/config';
+import { openingHours } from '@/lib/contact';
 
 const WHATSAPP_GREEN = '#25D366';
 
@@ -22,6 +22,7 @@ const WHATSAPP_GREEN = '#25D366';
  */
 export function WhatsAppCta() {
   const { t, locale } = useLocale();
+  const hours = openingHours(locale);
   const href = whatsappUrl();
 
   return (
@@ -88,9 +89,11 @@ export function WhatsAppCta() {
           <Typography variant="subtitle2" sx={{ lineHeight: 1.2 }}>
             {t('whatsapp.floatingLabel')}
           </Typography>
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {WHATSAPP.hours[locale]}
-          </Typography>
+          {hours ? (
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+              {hours}
+            </Typography>
+          ) : null}
         </Box>
         <Fab
           href={href}

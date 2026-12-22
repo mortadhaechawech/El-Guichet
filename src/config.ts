@@ -52,12 +52,12 @@ export const WHATSAPP = {
   number: '21622205781',
   /** Shown to humans. */
   display: '+216 22 205 781',
-  /** Opening hours shown next to the button. TODO: confirm. */
-  hours: {
-    fr: 'Tous les jours, 9h – 22h',
-    ar: 'كل يوم، من 9 صباحًا إلى 10 مساءً',
-    en: 'Every day, 9am – 10pm',
-  },
+  /*
+   * The opening hours used to sit here, as "Tous les jours, 9h – 22h" with a
+   * TODO nobody had answered: hours nobody had confirmed, shown to customers.
+   * They now live in content/contact.json, edited from /admin/contact, and
+   * start empty — see src/lib/contact.ts.
+   */
 } as const;
 
 /**

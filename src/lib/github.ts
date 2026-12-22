@@ -17,6 +17,7 @@
 
 import type { Plan, Product } from '@/lib/catalog';
 import type { PaymentMethod } from '@/lib/payments';
+import type { Locale } from '@/i18n';
 
 export const REPO_OWNER = 'mortadhaechawech';
 export const REPO_NAME = 'El-Guichet';
@@ -25,6 +26,7 @@ export const BRANCH = 'main';
 export const PRODUCTS_PATH = 'content/products';
 export const UPLOADS_PATH = 'public/uploads';
 export const PAYMENTS_PATH = 'content/payment-methods.json';
+export const CONTACT_PATH = 'content/contact.json';
 
 /** Same shape as the GitHub API, but the token is added on the server. */
 const PROXY = '/api/gh';
@@ -315,6 +317,42 @@ export async function savePayments(
   comment?: string,
 ): Promise<string> {
   const res = await putFile(PAYMENTS_PATH, toBase64(serializePayments(methods, comment)), message, sha);
+  return res.content.sha;
+}
+
+/* ------------------------------------------------------------- contact */
+
+export type StoredContact = { hours: Record<Locale, string>; comment?: string; sha: string };
+
+export async function loadContact(): Promise<StoredContact> {
+  const file = await request<ContentsFile>(`/repos/${REPO}/contents/${CONTACT_PATH}?ref=${BRANCH}`);
+  const parsed = JSON.parse(fromBase64(file.content)) as {
+    hours?: Partial<Record<Locale, string>>;
+    $comment?: string;
+  };
+  return {
+    hours: {
+      fr: parsed.hours?.fr ?? '',
+      ar: parsed.hours?.ar ?? '',
+      en: parsed.hours?.en ?? '',
+    },
+    comment: parsed.$comment,
+    sha: file.sha,
+  };
+}
+
+export async function saveContact(
+  hours: Record<Locale, string>,
+  sha: string,
+  message: string,
+  comment?: string,
+): Promise<string> {
+  const body: Record<string, unknown> = {};
+  if (comment) body.$comment = comment;
+  // Trimmed, so a field holding only spaces counts as empty and the site hides
+  // it rather than printing a blank line where the hours should be.
+  body.hours = { fr: hours.fr.trim(), ar: hours.ar.trim(), en: hours.en.trim() };
+  const res = await putFile(CONTACT_PATH, toBase64(`${JSON.stringify(body, null, 2)}\n`), message, sha);
   return res.content.sha;
 }
 

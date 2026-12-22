@@ -1,0 +1,8 @@
+{
+  "$comment": "Édité depuis /admin/contact. Les horaires restent vides tant qu'ils ne sont pas connus : un champ vide disparaît du site, il n'affiche pas d'horaires inventés.",
+  "hours": {
+    "fr": "",
+    "ar": "",
+    "en": ""
+  }
+}

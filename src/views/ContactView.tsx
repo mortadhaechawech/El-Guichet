@@ -9,6 +9,7 @@ import Button from '@mui/material/Button';
 import Link from '@mui/material/Link';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { CONTACT, SOCIAL, WHATSAPP } from '@/config';
+import { openingHours } from '@/lib/contact';
 import { PageHero } from '@/components/ui/PageHero';
 import { Iconify } from '@/components/ui/Iconify';
 import { Reveal } from '@/components/ui/Motion';
@@ -27,6 +28,7 @@ const SOCIAL_ICONS: Record<string, string> = {
 
 export function ContactView() {
   const { locale, t } = useLocale();
+  const hours = openingHours(locale);
   const socials = Object.entries(SOCIAL).filter((entry): entry is [string, string] => Boolean(entry[1]));
 
   return (
@@ -89,19 +91,21 @@ export function ContactView() {
             </Card>
           </Reveal>
 
-          <Reveal>
-            <Card sx={{ p: { xs: 2.5, md: 3.5 }, height: '100%' }}>
-              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
-                <Iconify icon="clock" size={20} sx={{ color: 'primary.main' }} />
-                <Typography variant="subtitle1" component="h2">
-                  {t('contact.hoursTitle')}
+          {hours ? (
+            <Reveal>
+              <Card sx={{ p: { xs: 2.5, md: 3.5 }, height: '100%' }}>
+                <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
+                  <Iconify icon="clock" size={20} sx={{ color: 'primary.main' }} />
+                  <Typography variant="subtitle1" component="h2">
+                    {t('contact.hoursTitle')}
+                  </Typography>
+                </Stack>
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                  {hours}
                 </Typography>
-              </Stack>
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                {WHATSAPP.hours[locale]}
-              </Typography>
-            </Card>
-          </Reveal>
+              </Card>
+            </Reveal>
+          ) : null}
 
           <Reveal>
             <Card sx={{ p: { xs: 2.5, md: 3.5 }, height: '100%' }}>

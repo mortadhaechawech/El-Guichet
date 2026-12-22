@@ -17,3 +17,4 @@ design-reference/zoneui-httrack/
 # Generated from content/products/*.json by scripts/build-catalog.mjs
 src/data/products.json
 src/data/payment-methods.json
+src/data/contact.json
