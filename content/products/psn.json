@@ -30,7 +30,7 @@
         "en": "10 USD"
       },
       "durationMonths": 0,
-      "priceTND": 0
+      "priceTND": 40
     },
     {
       "label": {
@@ -39,7 +39,7 @@
         "en": "20 USD"
       },
       "durationMonths": 0,
-      "priceTND": 0
+      "priceTND": 80
     },
     {
       "label": {
@@ -48,7 +48,7 @@
         "en": "50 USD"
       },
       "durationMonths": 0,
-      "priceTND": 0
+      "priceTND": 200
     }
   ]
 }

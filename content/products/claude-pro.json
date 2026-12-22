@@ -30,7 +30,7 @@
         "en": "1 month"
       },
       "durationMonths": 1,
-      "priceTND": 0
+      "priceTND": 85
     },
     {
       "label": {
@@ -39,7 +39,7 @@
         "en": "12 months"
       },
       "durationMonths": 12,
-      "priceTND": 0
+      "priceTND": 790
     }
   ]
 }
