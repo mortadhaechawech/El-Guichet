@@ -1,0 +1,219 @@
+{
+  "slug": "iptv-12-mois",
+  "name": {
+    "fr": "Abonnement IPTV 12 mois",
+    "ar": "اشتراك IPTV لمدة 12 شهرًا",
+    "en": "IPTV subscription, 12 months"
+  },
+  "category": "tv",
+  "order": 410,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": "new",
+  "icon": "play",
+  "accentColor": "#FF5630",
+  "image": "",
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Un an de chaînes TV, films et séries sur Smart TV, box Android, téléphone ou PC. Choisissez le serveur : vous recevez vos identifiants et le guide d’installation par message.",
+    "ar": "سنة كاملة من القنوات والأفلام والمسلسلات على Smart TV أو Android box أو الهاتف أو الحاسوب. اختر السيرفر: تصلك بيانات الدخول ودليل التثبيت عبر رسالة.",
+    "en": "A year of TV channels, films and series on Smart TV, Android box, phone or PC. Pick the server: you get your login details and the setup guide by message."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Sonic · 12 mois",
+        "ar": "Sonic · 12 شهرًا",
+        "en": "Sonic · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 49
+    },
+    {
+      "label": {
+        "fr": "Sonic + Diwan Sport · 12 mois",
+        "ar": "Sonic + Diwan Sport · 12 شهرًا",
+        "en": "Sonic + Diwan Sport · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 67
+    },
+    {
+      "label": {
+        "fr": "Sonic + 24 TV · 12 mois",
+        "ar": "Sonic + 24 TV · 12 شهرًا",
+        "en": "Sonic + 24 TV · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 61
+    },
+    {
+      "label": {
+        "fr": "Orca Pro Lite · 12 mois",
+        "ar": "Orca Pro Lite · 12 شهرًا",
+        "en": "Orca Pro Lite · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 57
+    },
+    {
+      "label": {
+        "fr": "Orca Pro Max + Diwan Sport · 12 mois",
+        "ar": "Orca Pro Max + Diwan Sport · 12 شهرًا",
+        "en": "Orca Pro Max + Diwan Sport · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 72
+    },
+    {
+      "label": {
+        "fr": "ESP Lite · 12 mois",
+        "ar": "ESP Lite · 12 شهرًا",
+        "en": "ESP Lite · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 52
+    },
+    {
+      "label": {
+        "fr": "ESP + Diwan Sport · 12 mois",
+        "ar": "ESP + Diwan Sport · 12 شهرًا",
+        "en": "ESP + Diwan Sport · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 67
+    },
+    {
+      "label": {
+        "fr": "Avatar + Diwan Sport · 12 mois",
+        "ar": "Avatar + Diwan Sport · 12 شهرًا",
+        "en": "Avatar + Diwan Sport · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 67
+    },
+    {
+      "label": {
+        "fr": "Nova + Diwan Sport · 12 mois",
+        "ar": "Nova + Diwan Sport · 12 شهرًا",
+        "en": "Nova + Diwan Sport · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 67
+    },
+    {
+      "label": {
+        "fr": "WAKA TV · 12 mois",
+        "ar": "WAKA TV · 12 شهرًا",
+        "en": "WAKA TV · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 42
+    },
+    {
+      "label": {
+        "fr": "24 TV · 12 mois",
+        "ar": "24 TV · 12 شهرًا",
+        "en": "24 TV · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 29
+    },
+    {
+      "label": {
+        "fr": "MM TV · 12 mois",
+        "ar": "MM TV · 12 شهرًا",
+        "en": "MM TV · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 48
+    },
+    {
+      "label": {
+        "fr": "Prince · 12 mois",
+        "ar": "Prince · 12 شهرًا",
+        "en": "Prince · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 32
+    },
+    {
+      "label": {
+        "fr": "Challenge Pro · 12 mois",
+        "ar": "Challenge Pro · 12 شهرًا",
+        "en": "Challenge Pro · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 32
+    },
+    {
+      "label": {
+        "fr": "WiPlay · 12 mois",
+        "ar": "WiPlay · 12 شهرًا",
+        "en": "WiPlay · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 58
+    },
+    {
+      "label": {
+        "fr": "WiPlay + Diwan Sport · 12 mois",
+        "ar": "WiPlay + Diwan Sport · 12 شهرًا",
+        "en": "WiPlay + Diwan Sport · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 82
+    },
+    {
+      "label": {
+        "fr": "IPLEX · 12 mois",
+        "ar": "IPLEX · 12 شهرًا",
+        "en": "IPLEX · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 38
+    },
+    {
+      "label": {
+        "fr": "FOX · 12 mois",
+        "ar": "FOX · 12 شهرًا",
+        "en": "FOX · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 57
+    },
+    {
+      "label": {
+        "fr": "Smart X2 · 12 mois",
+        "ar": "Smart X2 · 12 شهرًا",
+        "en": "Smart X2 · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 45
+    },
+    {
+      "label": {
+        "fr": "Bueno · 12 mois",
+        "ar": "Bueno · 12 شهرًا",
+        "en": "Bueno · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 38
+    },
+    {
+      "label": {
+        "fr": "DMTN · 12 mois",
+        "ar": "DMTN · 12 شهرًا",
+        "en": "DMTN · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 72
+    }
+  ]
+}

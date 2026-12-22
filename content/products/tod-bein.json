@@ -1,0 +1,57 @@
+{
+  "slug": "tod-bein",
+  "name": {
+    "fr": "TOD (beIN)",
+    "ar": "TOD (beIN)",
+    "en": "TOD (beIN)"
+  },
+  "category": "tv",
+  "order": 400,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": null,
+  "icon": "play",
+  "accentColor": "#5A2D82",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "L’abonnement TOD de beIN sur votre compte : sport et divertissement en streaming. Indiquez la formule voulue (Mobile, Full HD ou 4K).",
+    "ar": "اشتراك TOD من beIN على حسابك: الرياضة والترفيه بالبثّ المباشر. حدّد الصيغة (Mobile أو Full HD أو 4K).",
+    "en": "beIN's TOD subscription on your own account: sport and entertainment streaming. Tell us the plan you want (Mobile, Full HD or 4K)."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Mobile · 1 mois",
+        "ar": "Mobile · شهر واحد",
+        "en": "Mobile · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "Full HD · 1 mois",
+        "ar": "Full HD · شهر واحد",
+        "en": "Full HD · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "4K · 1 mois",
+        "ar": "4K · شهر واحد",
+        "en": "4K · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    }
+  ]
+}

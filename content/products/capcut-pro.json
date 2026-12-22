@@ -1,0 +1,48 @@
+{
+  "slug": "capcut-pro",
+  "name": {
+    "fr": "CapCut Pro",
+    "ar": "CapCut Pro",
+    "en": "CapCut Pro"
+  },
+  "category": "design",
+  "order": 63,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "play",
+  "accentColor": "#000000",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "CapCut Pro sur votre compte : export sans filigrane jusqu’en 4K, outils IA, modèles premium et 1 To de stockage.",
+    "ar": "CapCut Pro على حسابك: تصدير دون علامة مائية حتى 4K، أدوات الذكاء الاصطناعي، قوالب مميّزة و1 تيرابايت تخزين.",
+    "en": "CapCut Pro on your own account: watermark-free exports up to 4K, AI tools, premium templates and 1 TB of storage."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 85
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 739
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "notion-business",
+  "name": {
+    "fr": "Notion Business",
+    "ar": "Notion Business",
+    "en": "Notion Business"
+  },
+  "category": "design",
+  "order": 66,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "briefcase",
+  "accentColor": "#000000",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Le forfait Business de Notion sur votre espace de travail : agent Notion, notes de réunion IA et espaces d’équipe privés. Prix par membre.",
+    "ar": "صيغة Business من Notion على مساحة عملك: وكيل Notion وملاحظات الاجتماعات بالذكاء الاصطناعي ومساحات فريق خاصة. السعر لكل عضو.",
+    "en": "Notion's Business plan on your workspace: Notion Agent, AI meeting notes and private teamspaces. Priced per member."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 85
+    },
+    {
+      "label": {
+        "fr": "3 mois",
+        "ar": "3 أشهر",
+        "en": "3 months"
+      },
+      "durationMonths": 3,
+      "priceTND": 249
+    }
+  ]
+}

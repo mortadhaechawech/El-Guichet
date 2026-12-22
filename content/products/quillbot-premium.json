@@ -1,0 +1,39 @@
+{
+  "slug": "quillbot-premium",
+  "name": {
+    "fr": "QuillBot Premium",
+    "ar": "QuillBot Premium",
+    "en": "QuillBot Premium"
+  },
+  "category": "design",
+  "order": 67,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "pencil",
+  "accentColor": "#499557",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "QuillBot Premium sur votre compte : reformulation illimitée, correcteur avancé, détecteur de plagiat et d’IA.",
+    "ar": "QuillBot Premium على حسابك: إعادة صياغة غير محدودة، مدقّق متقدّم، كاشف الانتحال والذكاء الاصطناعي.",
+    "en": "QuillBot Premium on your own account: unlimited paraphrasing, advanced grammar checks, plagiarism and AI detection."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 419
+    }
+  ]
+}

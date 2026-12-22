@@ -1,0 +1,48 @@
+{
+  "slug": "nordvpn",
+  "name": {
+    "fr": "NordVPN",
+    "ar": "NordVPN",
+    "en": "NordVPN"
+  },
+  "category": "software",
+  "order": 300,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "shield",
+  "accentColor": "#4687FF",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "NordVPN sur votre propre compte : jusqu’à 10 appareils, protection contre les menaces et serveurs dans plus de 100 pays.",
+    "ar": "NordVPN على حسابك الشخصي: حتى 10 أجهزة، حماية من التهديدات وخوادم في أكثر من 100 دولة.",
+    "en": "NordVPN on your own account: up to 10 devices, threat protection and servers in more than 100 countries."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 65
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 279
+    }
+  ]
+}

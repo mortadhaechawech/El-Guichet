@@ -1,0 +1,48 @@
+{
+  "slug": "figma-professional",
+  "name": {
+    "fr": "Figma Professional",
+    "ar": "Figma Professional",
+    "en": "Figma Professional"
+  },
+  "category": "design",
+  "order": 61,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "palette",
+  "accentColor": "#A259FF",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Un siège complet Figma Professional sur votre compte : fichiers illimités, historique des versions, Dev Mode et bibliothèques partagées.",
+    "ar": "مقعد كامل في Figma Professional على حسابك: ملفات غير محدودة، سجلّ النسخ، Dev Mode والمكتبات المشتركة.",
+    "en": "A Figma Professional full seat on your own account: unlimited files, version history, Dev Mode and shared libraries."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 85
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 790
+    }
+  ]
+}
