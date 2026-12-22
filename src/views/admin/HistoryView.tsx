@@ -14,7 +14,7 @@ import Divider from '@mui/material/Divider';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { Iconify } from '@/components/ui/Iconify';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
-import { CONTACT_PATH, PAYMENTS_PATH, PRODUCTS_PATH, REPO, ghUrl } from '@/lib/github';
+import { CONTACT_PATH, REVIEWS_PATH, PAYMENTS_PATH, PRODUCTS_PATH, REPO, ghUrl } from '@/lib/github';
 
 /**
  * Commits read per request. The list is NOT filtered by path server-side.
@@ -49,7 +49,7 @@ const FOLD_ABOVE = 3;
  * belongs in the history when its diff could not be read — signed out, where
  * the per-commit requests are skipped, or when one of them failed.
  */
-const PRODUCT_COMMIT = /^(Produit (ajouté|modifié|supprimé)|Image ajoutée|Paiement|Contact)\s*:/;
+const PRODUCT_COMMIT = /^(Produit (ajouté|modifié|supprimé)|Image ajoutée|Paiement|Contact|Avis)\s*:/;
 
 /**
  * The paths whose changes belong in the history.
@@ -58,7 +58,7 @@ const PRODUCT_COMMIT = /^(Produit (ajouté|modifié|supprimé)|Image ajoutée|Pa
  * payment-methods.json has to show up here — otherwise switching a method on
  * would be the one admin action that leaves no trace.
  */
-const WATCHED_PATHS = [PRODUCTS_PATH, PAYMENTS_PATH, CONTACT_PATH];
+const WATCHED_PATHS = [PRODUCTS_PATH, PAYMENTS_PATH, CONTACT_PATH, REVIEWS_PATH];
 const isWatched = (filename: string) =>
   WATCHED_PATHS.some((base) => filename === base || filename.startsWith(`${base}/`));
 
@@ -66,6 +66,7 @@ const isWatched = (filename: string) =>
 const fileLabel = (filename: string) => {
   if (filename === PAYMENTS_PATH) return 'moyens de paiement';
   if (filename === CONTACT_PATH) return 'contact';
+  if (filename === REVIEWS_PATH) return 'avis clients';
   return filename.replace(`${PRODUCTS_PATH}/`, '').replace(/\.json$/, '');
 };
 
@@ -96,6 +97,10 @@ const LABELS: Record<string, string> = {
   label: 'titre',
   accent: 'couleur',
   hours: 'horaires',
+  reviews: 'avis',
+  externalUrl: 'lien externe',
+  author: 'nom',
+  text: 'texte',
 };
 
 type Change = { key: string; from?: string; to?: string };

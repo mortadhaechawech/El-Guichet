@@ -18,6 +18,7 @@
 import type { Plan, Product } from '@/lib/catalog';
 import type { PaymentMethod } from '@/lib/payments';
 import type { Locale } from '@/i18n';
+import type { Review } from '@/lib/reviews';
 
 export const REPO_OWNER = 'mortadhaechawech';
 export const REPO_NAME = 'El-Guichet';
@@ -27,6 +28,7 @@ export const PRODUCTS_PATH = 'content/products';
 export const UPLOADS_PATH = 'public/uploads';
 export const PAYMENTS_PATH = 'content/payment-methods.json';
 export const CONTACT_PATH = 'content/contact.json';
+export const REVIEWS_PATH = 'content/reviews.json';
 
 /** Same shape as the GitHub API, but the token is added on the server. */
 const PROXY = '/api/gh';
@@ -353,6 +355,65 @@ export async function saveContact(
   // it rather than printing a blank line where the hours should be.
   body.hours = { fr: hours.fr.trim(), ar: hours.ar.trim(), en: hours.en.trim() };
   const res = await putFile(CONTACT_PATH, toBase64(`${JSON.stringify(body, null, 2)}\n`), message, sha);
+  return res.content.sha;
+}
+
+/* ------------------------------------------------------------- reviews */
+
+export type StoredReviews = {
+  reviews: Review[];
+  externalUrl: string;
+  externalLabel: string;
+  comment?: string;
+  sha: string;
+};
+
+export async function loadReviews(): Promise<StoredReviews> {
+  const file = await request<ContentsFile>(`/repos/${REPO}/contents/${REVIEWS_PATH}?ref=${BRANCH}`);
+  const parsed = JSON.parse(fromBase64(file.content)) as {
+    reviews?: Review[];
+    externalUrl?: string;
+    externalLabel?: string;
+    $comment?: string;
+  };
+  return {
+    reviews: parsed.reviews ?? [],
+    externalUrl: parsed.externalUrl ?? '',
+    externalLabel: parsed.externalLabel ?? '',
+    comment: parsed.$comment,
+    sha: file.sha,
+  };
+}
+
+/**
+ * Field by field, like the other serialisers here, so a field the form does
+ * not know about fails in the type checker rather than vanishing from a
+ * customer's review on the next save.
+ */
+export function serializeReviews(stored: Omit<StoredReviews, 'sha'>): string {
+  const body: Record<string, unknown> = {};
+  if (stored.comment) body.$comment = stored.comment;
+  body.externalUrl = stored.externalUrl.trim();
+  body.externalLabel = stored.externalLabel.trim();
+  body.reviews = stored.reviews.map((r) => ({
+    id: r.id,
+    author: r.author.trim(),
+    productSlug: r.productSlug,
+    text: r.text.trim(),
+    lang: r.lang,
+    date: r.date,
+    screenshot: r.screenshot.trim(),
+    hidden: r.hidden,
+  }));
+  return `${JSON.stringify(body, null, 2)}\n`;
+}
+
+export async function saveReviews(
+  stored: Omit<StoredReviews, 'sha'>,
+  sha: string,
+  message: string,
+): Promise<string> {
+  const res = await putFile(REVIEWS_PATH, toBase64(serializeReviews(stored)), message, sha);
   return res.content.sha;
 }
 
