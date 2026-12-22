@@ -13,12 +13,12 @@ import { getFaq } from '@/data/faq';
 import { PageHero } from '@/components/ui/PageHero';
 import { Iconify } from '@/components/ui/Iconify';
 import { Reveal } from '@/components/ui/Motion';
-import { whatsappUrl } from '@/lib/order';
+import { questionUrl } from '@/lib/order';
 
 const WHATSAPP_GREEN = '#25D366';
 
 export function FaqView() {
-  const { locale, t } = useLocale();
+  const { locale, t, dict } = useLocale();
   const items = getFaq(locale);
 
   return (
@@ -58,7 +58,7 @@ export function FaqView() {
               <Button
                 size="large"
                 variant="contained"
-                href={whatsappUrl()}
+                href={questionUrl(dict, locale)}
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<Iconify icon="whatsapp" size={20} />}

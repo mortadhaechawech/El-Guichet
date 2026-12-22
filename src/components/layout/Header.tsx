@@ -25,8 +25,6 @@ import { Iconify } from '@/components/ui/Iconify';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ModeToggle } from './ModeToggle';
 import { HeaderSearch } from './HeaderSearch';
-import { whatsappUrl } from '@/lib/order';
-import { trackContactClick } from '@/lib/analytics';
 
 const HEADER = { xs: 64, md: 72 };
 
@@ -147,17 +145,22 @@ export function Header() {
                 <LanguageSwitcher />
               </Box>
               <ModeToggle />
+              {/*
+                * The shop, not WhatsApp. This button used to open WhatsApp
+                * with an empty composer, leaving the customer to type the
+                * product, the plan and the price themselves. The only
+                * WhatsApp order button left is the one on a product page,
+                * which carries the whole order.
+                */}
               <Button
                 variant="contained"
                 color="inherit"
-                href={whatsappUrl()}
-                onClick={() => trackContactClick('header')}
-                target="_blank"
-                rel="noopener noreferrer"
-                startIcon={<Iconify icon="whatsapp" size={18} />}
+                component={NextLink}
+                href={route(locale, 'shop')}
+                startIcon={<Iconify icon="grid" size={18} />}
                 sx={{ display: { xs: 'none', lg: 'inline-flex' }, ml: 1 }}
               >
-                {t('common.order')}
+                {t('nav.viewShop')}
               </Button>
             </Stack>
           </Toolbar>

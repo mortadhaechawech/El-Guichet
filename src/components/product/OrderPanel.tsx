@@ -49,12 +49,19 @@ export function OrderPanel({ product }: { product: Product }) {
   const discount = discountPercent(plan);
   const needsEmail = product.activationMethod === 'own-account';
 
-  const href = useMemo(() => {
-    if (!reference) return whatsappUrl();
-    return whatsappUrl(
-      buildOrderMessage({ product, plan, paymentMethod: method, name, email, reference }, locale, dict),
-    );
-  }, [product, plan, method, name, email, reference, locale, dict]);
+  /*
+   * Before hydration there is no reference yet, so the message is built
+   * without one rather than left out altogether: a tap that lands in that
+   * first instant must still arrive with the product, the plan and the price,
+   * not in an empty composer. The reference joins it a moment later.
+   */
+  const href = useMemo(
+    () =>
+      whatsappUrl(
+        buildOrderMessage({ product, plan, paymentMethod: method, name, email, reference }, locale, dict),
+      ),
+    [product, plan, method, name, email, reference, locale, dict],
+  );
 
   return (
     <Card sx={{ p: { xs: 2.5, md: 3 }, position: { lg: 'sticky' }, top: { lg: 96 } }}>

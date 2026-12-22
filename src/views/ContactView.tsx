@@ -14,7 +14,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Iconify } from '@/components/ui/Iconify';
 import { Reveal } from '@/components/ui/Motion';
 import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
-import { whatsappUrl } from '@/lib/order';
+import { questionUrl } from '@/lib/order';
 import { trackContactClick } from '@/lib/analytics';
 
 const WHATSAPP_GREEN = '#25D366';
@@ -27,7 +27,7 @@ const SOCIAL_ICONS: Record<string, string> = {
 };
 
 export function ContactView() {
-  const { locale, t } = useLocale();
+  const { locale, t, dict } = useLocale();
   const hours = openingHours(locale);
   const socials = Object.entries(SOCIAL).filter((entry): entry is [string, string] => Boolean(entry[1]));
 
@@ -74,7 +74,7 @@ export function ContactView() {
               <Button
                 size="large"
                 variant="contained"
-                href={whatsappUrl()}
+                href={questionUrl(dict, locale)}
                 onClick={() => trackContactClick('contact')}
                 target="_blank"
                 rel="noopener noreferrer"

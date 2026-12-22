@@ -2,7 +2,6 @@ import Box from '@mui/material/Box';
 import type { ReactNode } from 'react';
 import { Header } from './Header';
 import { Footer } from './Footer';
-import { WhatsAppCta } from './WhatsAppCta';
 import { SkipLink } from './SkipLink';
 
 /** Header + main + footer + the persistent WhatsApp call to action. */
@@ -23,7 +22,6 @@ export function MainLayout({ children }: { children: ReactNode }) {
         {children}
       </Box>
       <Footer />
-      <WhatsAppCta />
     </Box>
   );
 }

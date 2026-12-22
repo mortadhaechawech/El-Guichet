@@ -20,7 +20,8 @@
     "skipToContent": "Aller au contenu principal",
     "promos": "Promotions",
     "howItWorksShort": "Fonctionnement",
-    "paymentShort": "Paiement"
+    "paymentShort": "Paiement",
+    "viewShop": "Voir la boutique"
   },
   "common": {
     "from": "À partir de",
@@ -194,7 +195,8 @@
     "messageRef": "Référence",
     "messageName": "Nom",
     "messageEmail": "E-mail du compte",
-    "messageOutro": "Merci de me confirmer la disponibilité et les étapes de paiement. 🙏"
+    "messageOutro": "Merci de me confirmer la disponibilité et les étapes de paiement. 🙏",
+    "messageQuestion": "👋 Bonjour elGuichet,\n\nJ'ai une question :\n"
   },
   "howItWorks": {
     "title": "Comment ça marche",

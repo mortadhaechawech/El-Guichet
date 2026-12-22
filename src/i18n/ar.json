@@ -20,7 +20,8 @@
     "skipToContent": "تخطّي إلى المحتوى الرئيسي",
     "promos": "تخفيضات",
     "howItWorksShort": "كيف يعمل",
-    "paymentShort": "الدفع"
+    "paymentShort": "الدفع",
+    "viewShop": "تصفّح المتجر"
   },
   "common": {
     "from": "ابتداءً من",
@@ -194,7 +195,8 @@
     "messageRef": "المرجع",
     "messageName": "الاسم",
     "messageEmail": "بريد الحساب",
-    "messageOutro": "أرجو تأكيد التوفّر وخطوات الدفع. 🙏"
+    "messageOutro": "أرجو تأكيد التوفّر وخطوات الدفع. 🙏",
+    "messageQuestion": "👋 مرحبًا elGuichet،\n\nعندي سؤال:\n"
   },
   "howItWorks": {
     "title": "كيف يعمل",

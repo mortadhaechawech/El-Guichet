@@ -93,7 +93,8 @@ export function buildOrderMessage(draft: OrderDraft, locale: Locale, dict: Dicti
   if (draft.email?.trim()) lines.push(field(EMOJI.email, t('whatsapp.messageEmail'), draft.email.trim()));
   if (draft.name?.trim()) lines.push(field(EMOJI.name, t('whatsapp.messageName'), draft.name.trim()));
 
-  lines.push(field(EMOJI.reference, t('whatsapp.messageRef'), draft.reference));
+  // Empty only in the instant before hydration generates it.
+  if (draft.reference) lines.push(field(EMOJI.reference, t('whatsapp.messageRef'), draft.reference));
   lines.push('', t('whatsapp.messageOutro'));
 
   return lines.join('\n');
@@ -123,4 +124,18 @@ export function whatsappUrl(message?: string): string {
 
 export function orderUrl(draft: OrderDraft, locale: Locale, dict: Dictionary): string {
   return whatsappUrl(buildOrderMessage(draft, locale, dict));
+}
+
+/**
+ * The one WhatsApp link that carries no order: the contact path, for a
+ * question.
+ *
+ * It still arrives with a greeting and an opening line, so nobody lands in an
+ * empty composer wondering what to write. Everywhere else a WhatsApp link
+ * must carry the whole order — product, plan, price, payment, reference —
+ * which is what buildOrderMessage is for. A button that opens WhatsApp with
+ * nothing in it asks the customer to do the shop's work.
+ */
+export function questionUrl(dict: Dictionary, locale: Locale): string {
+  return whatsappUrl(withMethods(translate(dict, 'whatsapp.messageQuestion'), locale));
 }

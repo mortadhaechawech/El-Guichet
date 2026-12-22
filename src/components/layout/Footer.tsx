@@ -14,11 +14,11 @@ import { categories, localized } from '@/lib/catalog';
 import { SITE, SOCIAL, WHATSAPP } from '@/config';
 import { Logo } from '@/components/ui/Logo';
 import { Iconify } from '@/components/ui/Iconify';
-import { whatsappUrl } from '@/lib/order';
+import { questionUrl } from '@/lib/order';
 import { trackContactClick } from '@/lib/analytics';
 
 export function Footer() {
-  const { locale, t } = useLocale();
+  const { locale, t, dict } = useLocale();
 
   const columns = [
     {
@@ -65,7 +65,7 @@ export function Footer() {
             <Stack direction="row" spacing={1} alignItems="center">
               <Iconify icon="whatsapp" size={18} />
               <Link
-                href={whatsappUrl()}
+                href={questionUrl(dict, locale)}
                 onClick={() => trackContactClick('footer')}
                 target="_blank"
                 rel="noopener noreferrer"

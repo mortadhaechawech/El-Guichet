@@ -20,7 +20,8 @@
     "skipToContent": "Skip to main content",
     "promos": "Deals",
     "howItWorksShort": "How it works",
-    "paymentShort": "Payment"
+    "paymentShort": "Payment",
+    "viewShop": "Browse the shop"
   },
   "common": {
     "from": "From",
@@ -194,7 +195,8 @@
     "messageRef": "Reference",
     "messageName": "Name",
     "messageEmail": "Account email",
-    "messageOutro": "Please confirm availability and the payment steps. 🙏"
+    "messageOutro": "Please confirm availability and the payment steps. 🙏",
+    "messageQuestion": "👋 Hello elGuichet,\n\nI have a question:\n"
   },
   "howItWorks": {
     "title": "How it works",
