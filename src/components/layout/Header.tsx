@@ -19,7 +19,7 @@ import Grow from '@mui/material/Grow';
 import ClickAwayListener from '@mui/material/ClickAwayListener';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
-import { categories, localized } from '@/lib/catalog';
+import { categories, localized, promoProducts } from '@/lib/catalog';
 import { Logo } from '@/components/ui/Logo';
 import { Iconify } from '@/components/ui/Iconify';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -50,6 +50,9 @@ export function Header() {
 
   const links: { key: string; href: string; mega?: boolean }[] = [
     { key: 'shop', href: route(locale, 'shop'), mega: true },
+    // Only while something is actually on offer: a "Deals" tab that opens on
+    // "no deals at the moment" is a wasted click on every page of the site.
+    ...(promoProducts().length ? [{ key: 'promos', href: route(locale, 'promos') }] : []),
     { key: 'howItWorks', href: route(locale, 'howItWorks') },
     { key: 'payment', href: route(locale, 'payment') },
     { key: 'guides', href: route(locale, 'guides') },

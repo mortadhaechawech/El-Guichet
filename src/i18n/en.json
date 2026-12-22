@@ -17,7 +17,8 @@
     "closeMenu": "Close menu",
     "categories": "Categories",
     "allProducts": "All products",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "promos": "Deals"
   },
   "common": {
     "from": "From",
@@ -280,5 +281,13 @@
     "othersTitle": "Other categories",
     "allProducts": "See the whole catalogue",
     "h1": "{name} in Tunisia"
+  },
+  "promos": {
+    "title": "Current deals",
+    "subtitle": "Subscriptions and gift cards on offer right now. The struck-through prices are ours, not the platform’s.",
+    "empty": "No deals at the moment. The prices on the shop are our usual ones.",
+    "emptyCta": "Browse the shop",
+    "countOne": "1 product on offer",
+    "countOther": "{n} products on offer"
   }
 }

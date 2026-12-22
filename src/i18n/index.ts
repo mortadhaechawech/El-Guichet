@@ -56,6 +56,8 @@ export const ROUTES = {
   howItWorks: '/comment-ca-marche',
   payment: '/moyens-de-paiement',
   guides: '/guides',
+  /** Only linked from the menu while at least one product is on offer. */
+  promos: '/promotions',
   faq: '/faq',
   contact: '/contact',
   terms: '/conditions',

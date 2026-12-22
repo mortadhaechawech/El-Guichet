@@ -17,7 +17,8 @@
     "closeMenu": "Fermer le menu",
     "categories": "Catégories",
     "allProducts": "Tous les produits",
-    "skipToContent": "Aller au contenu principal"
+    "skipToContent": "Aller au contenu principal",
+    "promos": "Promotions"
   },
   "common": {
     "from": "À partir de",
@@ -280,5 +281,13 @@
     "othersTitle": "Autres catégories",
     "allProducts": "Voir tout le catalogue",
     "h1": "{name} en Tunisie"
+  },
+  "promos": {
+    "title": "Promotions en cours",
+    "subtitle": "Les abonnements et cartes cadeaux à prix réduit du moment. Les prix barrés sont les nôtres, pas ceux de la plateforme.",
+    "empty": "Aucune promotion en ce moment. Les prix affichés sur la boutique sont nos prix habituels.",
+    "emptyCta": "Voir la boutique",
+    "countOne": "1 produit en promotion",
+    "countOther": "{n} produits en promotion"
   }
 }

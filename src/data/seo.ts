@@ -46,6 +46,7 @@ export type PageId =
   | 'shop'
   | 'howItWorks'
   | 'payment'
+  | 'promos'
   | 'guides'
   | 'faq'
   | 'contact'
@@ -138,6 +139,23 @@ export const PAGE_META: Record<PageId, MetaByLocale> = {
       title: 'Guides: paying for a foreign service from Tunisia',
       description:
         'Why a Tunisian card gets declined, what the technology card is, and how to pay for ChatGPT, Netflix or Spotify in dinars.',
+    },
+  },
+  promos: {
+    fr: {
+      title: 'Promotions en cours sur les abonnements, en dinars',
+      description:
+        'Les abonnements et cartes cadeaux à prix réduit du moment, réglables en dinars tunisiens par {paiements}, sans carte internationale.',
+    },
+    ar: {
+      title: 'التخفيضات الجارية على الاشتراكات، بالدينار',
+      description:
+        'الاشتراكات وبطاقات الهدايا بأسعار مخفّضة حاليًا، تُخلّص بالدينار التونسي عبر {paiements}، دون بطاقة دولية.',
+    },
+    en: {
+      title: 'Current deals on subscriptions, in dinars',
+      description:
+        'Subscriptions and gift cards on offer right now, payable in Tunisian dinars with {paiements}, no international card.',
     },
   },
   faq: {

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { LOCALES, LOCALE_META, ROUTES, localizedPath, type Locale } from '@/i18n';
-import { categories, products } from '@/lib/catalog';
+import { categories, products, promoProducts } from '@/lib/catalog';
 import { GUIDES } from '@/data/guides';
 import { LEGAL_UPDATED } from '@/data/legal';
 import { absolute } from '@/lib/seo';
@@ -20,6 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ROUTES.shop, priority: 0.9, changeFrequency: 'weekly' },
     { path: ROUTES.howItWorks, priority: 0.7, changeFrequency: 'monthly' },
     { path: ROUTES.payment, priority: 0.7, changeFrequency: 'monthly' },
+    // Listed only while it has something on it; an empty deals page is a thin
+    // page, and asking Google to crawl one weekly is asking for nothing.
+    ...(promoProducts().length
+      ? [{ path: ROUTES.promos, priority: 0.8, changeFrequency: 'daily' as const }]
+      : []),
     { path: ROUTES.guides, priority: 0.6, changeFrequency: 'weekly' },
     { path: ROUTES.faq, priority: 0.6, changeFrequency: 'monthly' },
     { path: ROUTES.contact, priority: 0.5, changeFrequency: 'yearly' },
