@@ -6,7 +6,7 @@ export type LegalDocId = 'terms' | 'refund' | 'privacy';
 export type LegalDoc = { updated: string; sections: LegalSection[] };
 
 /** Bump this when the wording changes; it is shown as "last updated". */
-export const LEGAL_UPDATED = '2026-12-22';
+export const LEGAL_UPDATED = '2026-12-24';
 
 const FR: Record<LegalDocId, LegalSection[]> = {
   terms: [
@@ -118,12 +118,19 @@ const FR: Record<LegalDocId, LegalSection[]> = {
       ],
     },
     {
+      heading: 'Pendant combien de temps',
+      paragraphs: [
+        'Lorsqu’une durée de garantie est indiquée sur la fiche d’un produit, elle court à compter de l’activation. Pendant toute cette période, un service qui cesse de fonctionner est remis en état ou remplacé dans les conditions ci-dessous. Lorsque la fiche n’indique aucune durée, la garantie est de 7 jours à compter de l’activation.',
+        'La durée qui s’applique est celle affichée sur la fiche au moment de votre commande, même si elle change ensuite.',
+      ],
+    },
+    {
       heading: 'Si le service ne fonctionne pas après activation',
       paragraphs: [
         'Un abonnement payé qui ne s’active pas, qui s’arrête tout seul ou qui n’ouvre pas la formule commandée n’est pas votre problème : c’est le nôtre. Écrivez-nous sur WhatsApp avec votre référence.',
       ],
       bullets: [
-        'Signalez le défaut dans les 7 jours suivant l’activation.',
+        'Signalez le défaut pendant la période de garantie, et dans les 7 jours après l’avoir constaté.',
         'Nous répondons sous 48 heures et vérifions auprès de la plateforme.',
         'Défaut confirmé : nous remettons d’abord le service en état, ou le remplaçons par une activation équivalente.',
         'Si le remplacement est impossible, vous êtes remboursé au prorata de la période non utilisée, sous 7 jours ouvrables après accord.',
@@ -286,12 +293,19 @@ const AR: Record<LegalDocId, LegalSection[]> = {
       ],
     },
     {
+      heading: 'مدّة الضمان',
+      paragraphs: [
+        'إذا ذُكرت مدّة ضمان في صفحة المنتج، فهي تبدأ من وقت التفعيل. طوال هذه المدّة، كلّ خدمة تتوقّف عن العمل نُعيدها إلى العمل أو نعوّضها وفق الشروط أسفله. وإذا لم تذكر الصفحة أيّ مدّة، فالضمان 7 أيّام من وقت التفعيل.',
+        'المدّة المعتمدة هي المعروضة في صفحة المنتج وقت طلبك، حتّى إن تغيّرت بعد ذلك.',
+      ],
+    },
+    {
       heading: 'إذا لم تشتغل الخدمة بعد التفعيل',
       paragraphs: [
         'اشتراك خلّصته ولم يتفعّل، أو توقّف من تلقاء نفسه، أو لم يفتح الصيغة التي طلبتها، ليس مشكلتك: هو مشكلتنا. راسلنا على واتساب مع مرجع طلبك.',
       ],
       bullets: [
-        'أبلغنا بالعطل في ظرف 7 أيّام من التفعيل.',
+        'أبلغنا بالعطل خلال مدّة الضمان، وفي ظرف 7 أيّام من ملاحظته.',
         'نجاوبك في ظرف 48 ساعة ونتحقّق لدى المنصّة.',
         'إذا تأكّد العطل: نُصلح الخدمة أوّلًا، أو نعوّضها بتفعيل مكافئ.',
         'إذا تعذّر التعويض، نرجّع لك المبلغ على قدر المدّة غير المستعملة، في ظرف 7 أيّام عمل بعد الاتّفاق.',
@@ -460,12 +474,19 @@ const EN: Record<LegalDocId, LegalSection[]> = {
       ],
     },
     {
+      heading: 'How long the guarantee runs',
+      paragraphs: [
+        'Where a guarantee period is shown on a product page, it runs from activation. Throughout that period, a service that stops working is put right or replaced on the terms below. Where the page shows no period, the guarantee is 7 days from activation.',
+        'The period that applies is the one shown on the product page when you ordered, even if it changes later.',
+      ],
+    },
+    {
       heading: 'If the service does not work after activation',
       paragraphs: [
         'A subscription you paid for that will not activate, stops on its own, or does not open the plan you ordered is not your problem: it is ours. Write to us on WhatsApp with your reference.',
       ],
       bullets: [
-        'Report the fault within 7 days of activation.',
+        'Report the fault within the guarantee period, and within 7 days of noticing it.',
         'We answer within 48 hours and check with the platform.',
         'Fault confirmed: we first put the service right, or replace it with an equivalent activation.',
         'Where replacement is impossible, you are refunded pro rata for the unused period, within 7 working days of agreement.',
