@@ -673,6 +673,40 @@ export function ProductEditor({
                 <MenuItem value="out">Rupture de stock</MenuItem>
                 <MenuItem value="on-request">Sur demande</MenuItem>
               </TextField>
+              {/*
+                * The guarantee is a promise the shop keeps at its own cost, so
+                * the field starts empty and an empty field publishes nothing.
+                * It is two inputs rather than free text so the duration can be
+                * written correctly in the three languages, and read by search
+                * engines, without anyone translating anything.
+                */}
+              <Stack direction="row" spacing={1.5} sx={{ maxWidth: 360 }}>
+                <TextField
+                  label="Garantie"
+                  value={draft.warrantyValue}
+                  onChange={(e) => set('warrantyValue', e.target.value)}
+                  error={Boolean(errors.warrantyValue)}
+                  helperText={
+                    errors.warrantyValue ||
+                    (draft.warrantyValue.trim()
+                      ? 'Affiché sur la fiche. Vous vous engagez à remettre le service en état pendant cette durée.'
+                      : 'Vide : aucune garantie annoncée sur cette fiche.')
+                  }
+                  inputMode="numeric"
+                  sx={{ flex: 1 }}
+                />
+                <TextField
+                  select
+                  label="Unité"
+                  value={draft.warrantyUnit}
+                  onChange={(e) => set('warrantyUnit', e.target.value as ProductDraft['warrantyUnit'])}
+                  disabled={!draft.warrantyValue.trim()}
+                  sx={{ width: 130 }}
+                >
+                  <MenuItem value="day">Jours</MenuItem>
+                  <MenuItem value="month">Mois</MenuItem>
+                </TextField>
+              </Stack>
               <FormControlLabel
                 control={<Switch checked={draft.featured} onChange={(e) => set('featured', e.target.checked)} />}
                 label="Mis en avant sur la page d'accueil"

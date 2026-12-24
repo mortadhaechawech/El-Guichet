@@ -17,6 +17,7 @@ import {
   getCategory,
   localized,
   productsInCategory,
+  warrantyDuration,
   type Product,
 } from '@/lib/catalog';
 import { PageHero } from '@/components/ui/PageHero';
@@ -128,6 +129,24 @@ export function ProductView({ product }: { product: Product }) {
                   {localized(product.deliveryTime, locale)}
                 </Fact>
                 <Divider />
+                {/*
+                  * Shown only when the product carries one. A guarantee is a
+                  * promise, so an absent one says nothing rather than "aucune".
+                  */}
+                {product.warranty ? (
+                  <>
+                    <Fact icon="refresh" label={t('product.warranty')}>
+                      <Box
+                        component="span"
+                        sx={{ display: 'block', color: 'text.primary', fontWeight: 600, mb: 0.5 }}
+                      >
+                        {warrantyDuration(product.warranty, locale)}
+                      </Box>
+                      {t('product.warrantyText')}
+                    </Fact>
+                    <Divider />
+                  </>
+                ) : null}
                 <Fact icon={own ? 'shield' : 'gift'} label={t('product.activationMethod')}>
                   <Box component="span" sx={{ display: 'block', color: 'text.primary', fontWeight: 600, mb: 0.5 }}>
                     {own ? t('product.activationOwn') : t('product.activationGift')}

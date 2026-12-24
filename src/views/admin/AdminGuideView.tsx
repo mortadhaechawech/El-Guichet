@@ -213,9 +213,25 @@ export function AdminGuideView() {
           lead="Masquer retire le produit du site mais garde la fiche ici, prête à revenir. Supprimer efface le fichier."
         >
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Pour une rupture temporaire, utilisez plutôt l&apos;interrupteur <strong>En stock</strong> : la fiche reste
-            en ligne avec une mention claire, et le client peut toujours vous écrire. Même supprimé, un produit reste
-            dans l&apos;historique GitHub et peut être retrouvé.
+            Pour une rupture temporaire, utilisez plutôt le choix <strong>Disponibilité</strong> : « Rupture de stock »
+            garde la fiche en ligne avec un badge rouge et remplace le bouton de commande par « Me prévenir », et « Sur
+            demande » laisse la commande possible. Même supprimé, un produit reste dans l&apos;historique GitHub et peut
+            être retrouvé.
+          </Typography>
+        </Chapter>
+
+        <Chapter
+          icon="refresh"
+          title="Annoncer une garantie"
+          lead="Le champ Garantie de chaque fiche est vide au départ, et une fiche sans garantie n'annonce rien."
+        >
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Entrez un nombre et choisissez l&apos;unité : la durée s&apos;écrit toute seule en français, en arabe et en
+            anglais, et part aussi dans les données que lit Google. Ne l&apos;annoncez que si vous pouvez la tenir :
+            pendant cette durée vous vous engagez à remettre le service en état ou à le remplacer, à vos frais. La page
+            <strong> Politique de remplacement</strong> demande au client de signaler le problème dans les 7 jours
+            suivant l&apos;activation : ces deux durées ne disent pas la même chose, l&apos;une est le délai pour
+            signaler, l&apos;autre la période couverte. Si vous annoncez une garantie longue, relisez cette page.
           </Typography>
         </Chapter>
 

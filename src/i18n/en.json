@@ -164,6 +164,8 @@
   "product": {
     "choosePlan": "Choose your plan",
     "deliveryTime": "Delivery time",
+    "warranty": "Guarantee",
+    "warrantyText": "If the service stops working during this period, we restore it or replace it. The detail is on the Replacement policy page.",
     "activationMethod": "Activation method",
     "activationOwn": "On your own account",
     "activationOwnText": "We pay for the subscription on the personal account you already use. You keep full control of the account.",

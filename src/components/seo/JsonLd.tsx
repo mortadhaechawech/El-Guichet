@@ -1,4 +1,4 @@
-import type { StockStatus } from '@/lib/catalog';
+import type { StockStatus, Warranty } from '@/lib/catalog';
 import { CONTACT, SITE, SOCIAL, WHATSAPP } from '@/config';
 import { absolute } from '@/lib/seo';
 import { getDictionary, localizedPath, type Locale } from '@/i18n';
@@ -56,6 +56,7 @@ export function ProductJsonLd({
   price,
   stock,
   category,
+  warranty,
 }: {
   name: string;
   description: string;
@@ -65,6 +66,7 @@ export function ProductJsonLd({
   price: number | null;
   stock: StockStatus;
   category: string;
+  warranty?: Warranty;
 }) {
   return (
     <JsonLd
@@ -97,6 +99,20 @@ export function ProductJsonLd({
                 // name: a seller with no url is an incomplete entity, and
                 // Google reads the @id back to the one emitted site-wide.
                 seller: { '@id': `${absolute('/')}#organization` },
+                // UN/CEFACT codes, which is what schema.org expects here:
+                // DAY for a day, MON for a month.
+                ...(warranty
+                  ? {
+                      warranty: {
+                        '@type': 'WarrantyPromise',
+                        durationOfWarranty: {
+                          '@type': 'QuantitativeValue',
+                          value: warranty.value,
+                          unitCode: warranty.unit === 'month' ? 'MON' : 'DAY',
+                        },
+                      },
+                    }
+                  : {}),
               },
             }
           : {}),

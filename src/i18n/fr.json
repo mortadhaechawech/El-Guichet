@@ -164,6 +164,8 @@
   "product": {
     "choosePlan": "Choisissez votre formule",
     "deliveryTime": "Délai de livraison",
+    "warranty": "Garantie",
+    "warrantyText": "Si le service cesse de fonctionner pendant cette période, nous le remettons en état ou le remplaçons. Le détail est sur la page Politique de remplacement.",
     "activationMethod": "Méthode d’activation",
     "activationOwn": "Sur votre propre compte",
     "activationOwnText": "Nous réglons l’abonnement sur le compte personnel que vous utilisez déjà. Vous gardez le contrôle total du compte.",

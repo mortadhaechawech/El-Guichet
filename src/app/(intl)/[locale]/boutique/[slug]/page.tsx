@@ -48,6 +48,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         image={`/og/produit-${product.slug}.png`}
         price={fromPrice(product)}
         stock={product.stock}
+        warranty={product.warranty}
         category={category ? localized(category.name, locale) : ''}
       />
     </>

@@ -14,6 +14,30 @@ import type { Locale } from '@/i18n';
  */
 export type StockStatus = 'in' | 'out' | 'on-request';
 
+/**
+ * A commercial guarantee: how long we undertake to put a subscription back in
+ * working order. A product without one advertises nothing — there is no
+ * "0 mois" and no empty badge, because a guarantee shown is a guarantee owed.
+ */
+export type Warranty = { value: number; unit: 'day' | 'month' };
+
+/**
+ * The duration in words. Not a template: Arabic marks one, two, a few (3-10)
+ * and many (11+) with different forms, and "6 شهر" reads as broken to a native
+ * speaker. French "mois" is invariable where "jour" is not.
+ */
+export function warrantyDuration(w: Warranty, locale: Locale): string {
+  const n = w.value;
+  if (locale === 'ar') {
+    if (n === 1) return w.unit === 'month' ? 'شهر واحد' : 'يوم واحد';
+    if (n === 2) return w.unit === 'month' ? 'شهران' : 'يومان';
+    if (n <= 10) return `${n} ${w.unit === 'month' ? 'أشهر' : 'أيام'}`;
+    return `${n} ${w.unit === 'month' ? 'شهرًا' : 'يومًا'}`;
+  }
+  if (locale === 'en') return `${n} ${w.unit}${n > 1 ? 's' : ''}`;
+  return w.unit === 'month' ? `${n} mois` : `${n} jour${n > 1 ? 's' : ''}`;
+}
+
 /** Whether the one-click order button makes sense for this product. */
 export function isOrderable(stock: StockStatus): boolean {
   return stock !== 'out';
@@ -76,6 +100,8 @@ export type Product = {
   order: number;
   /** Optional uploaded image, served from /uploads. Takes precedence over everything. */
   image?: string;
+  /** Absent means no guarantee is advertised for this product. */
+  warranty?: Warranty;
   /**
    * Show this service's own logo instead of the generated illustration.
    * Only true for brands whose owner permits a third party to show it, and

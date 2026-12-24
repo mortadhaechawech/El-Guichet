@@ -21,6 +21,20 @@ import { fileURLToPath } from 'node:url';
 /** Availability. An unknown or missing value is read as available. */
 const STOCK = ['in', 'out', 'on-request'];
 
+/*
+ * A guarantee is a promise the shop has to keep, so it reaches the site only
+ * when it is a real duration: a known unit and a whole number of at least 1.
+ * Anything else is dropped rather than published as "0 mois".
+ */
+const WARRANTY_UNITS = ['day', 'month'];
+function warrantyOf(raw) {
+  const w = raw.warranty;
+  if (!w || !WARRANTY_UNITS.includes(w.unit)) return {};
+  const value = Number(w.value);
+  if (!Number.isInteger(value) || value < 1) return {};
+  return { warranty: { value, unit: w.unit } };
+}
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'content', 'products');
 const outFile = join(root, 'src', 'data', 'products.json');
@@ -104,6 +118,7 @@ for (const file of files) {
     accentColor: raw.accentColor || '#FA541C',
     order: Number(raw.order ?? 999),
     ...(raw.image ? { image: raw.image } : {}),
+    ...warrantyOf(raw),
     // Checked here, resolved at render time by brandFor() in src/lib/catalog.ts,
     // so the admin — which reads these files straight from GitHub — resolves it
     // the same way the site does.

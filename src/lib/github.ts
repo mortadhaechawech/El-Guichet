@@ -221,6 +221,7 @@ function serialize(product: Product): string {
     order: product.order,
     hidden: product.hidden,
     stock: product.stock,
+    ...(product.warranty ? { warranty: product.warranty } : {}),
     featured: product.featured,
     badge: product.badge,
     icon: product.icon,

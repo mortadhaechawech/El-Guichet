@@ -31,6 +31,9 @@ export type ProductDraft = {
   accentColor: string;
   image: string;
   activationMethod: Product['activationMethod'];
+  /** Empty means no guarantee: nothing is shown on the site. */
+  warrantyValue: string;
+  warrantyUnit: 'day' | 'month';
   deliveryTime: Localized;
   description: Localized;
   plans: PlanDraft[];
@@ -61,6 +64,8 @@ export function emptyDraft(nextOrder: number): ProductDraft {
     accentColor: '#FA541C',
     image: '',
     activationMethod: 'own-account',
+    warrantyValue: '',
+    warrantyUnit: 'month',
     deliveryTime: { fr: '1 à 6 heures', ar: 'من ساعة إلى 6 ساعات', en: '1 to 6 hours' },
     description: emptyLocalized(),
     plans: [emptyPlan()],
@@ -82,6 +87,8 @@ export function toDraft(product: Product): ProductDraft {
     accentColor: product.accentColor,
     image: product.image ?? '',
     activationMethod: product.activationMethod,
+    warrantyValue: product.warranty ? String(product.warranty.value) : '',
+    warrantyUnit: product.warranty?.unit ?? 'month',
     deliveryTime: { ...emptyLocalized(), ...product.deliveryTime },
     description: { ...emptyLocalized(), ...product.description },
     plans: product.plans.map((plan) => ({
@@ -134,6 +141,11 @@ export function toProduct(draft: ProductDraft): Product {
     accentColor: draft.accentColor,
     image: draft.image.trim(),
     activationMethod: draft.activationMethod,
+    // Same rule as the catalogue build: only a whole number of at least 1
+    // becomes a guarantee. A blank field leaves the product without one.
+    ...(Number.isInteger(num(draft.warrantyValue, 0)) && num(draft.warrantyValue, 0) >= 1
+      ? { warranty: { value: num(draft.warrantyValue, 0), unit: draft.warrantyUnit } }
+      : {}),
     deliveryTime: { ...draft.deliveryTime },
     description: { ...draft.description },
     plans,
@@ -176,6 +188,13 @@ export function validate(draft: ProductDraft, takenSlugs: string[]): Errors {
   if (!draft.deliveryTime.fr.trim()) errors['deliveryTime.fr'] = 'Le délai de livraison français est obligatoire.';
   if (!/^#[0-9a-fA-F]{6}$/.test(draft.accentColor)) errors.accentColor = 'Couleur hexadécimale, par exemple #FA541C.';
   if (draft.order.trim() === '' || !Number.isFinite(Number(draft.order))) errors.order = 'Entrez un nombre.';
+
+  if (draft.warrantyValue.trim()) {
+    const w = num(draft.warrantyValue, -1);
+    if (!Number.isInteger(w) || w < 1) {
+      errors.warrantyValue = 'Entrez un nombre entier de 1 ou plus, ou laissez vide.';
+    }
+  }
 
   if (draft.plans.length === 0) errors.plans = 'Ajoutez au moins une formule.';
 
