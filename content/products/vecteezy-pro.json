@@ -1,0 +1,48 @@
+{
+  "slug": "vecteezy-pro",
+  "name": {
+    "fr": "Vecteezy Pro",
+    "ar": "Vecteezy Pro",
+    "en": "Vecteezy Pro"
+  },
+  "category": "design",
+  "order": 70,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": null,
+  "icon": "image",
+  "accentColor": "#FF7C00",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Vecteezy Pro sur votre compte : vecteurs, photos et vidéos premium avec licence commerciale.",
+    "ar": "Vecteezy Pro على حسابك: رسوم متّجهة وصور وفيديوهات مميّزة برخصة تجارية.",
+    "en": "Vecteezy Pro on your own account: premium vectors, photos and videos with a commercial licence."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

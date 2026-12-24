@@ -1,0 +1,48 @@
+{
+  "slug": "mobbin-pro",
+  "name": {
+    "fr": "Mobbin",
+    "ar": "Mobbin",
+    "en": "Mobbin"
+  },
+  "category": "design",
+  "order": 73,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": null,
+  "icon": "image",
+  "accentColor": "#000000",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Mobbin sur votre compte : la bibliothèque d’écrans et de parcours d’applications réelles pour vos maquettes UI/UX.",
+    "ar": "Mobbin على حسابك: مكتبة شاشات ومسارات تطبيقات حقيقية لتصاميم UI/UX.",
+    "en": "Mobbin on your own account: the library of real app screens and flows for your UI/UX work."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

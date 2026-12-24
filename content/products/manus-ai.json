@@ -1,0 +1,48 @@
+{
+  "slug": "manus-ai",
+  "name": {
+    "fr": "Manus AI",
+    "ar": "Manus AI",
+    "en": "Manus AI"
+  },
+  "category": "ai",
+  "order": 45,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "sparkles",
+  "accentColor": "#111827",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "L’agent IA Manus sur votre propre compte : il enchaîne recherches, documents et tâches à votre place. Nous réglons l’abonnement, les crédits mensuels restent les vôtres.",
+    "ar": "وكيل الذكاء الاصطناعي Manus على حسابك الشخصي: ينجز عنك البحث والمستندات والمهام. نخلّص الاشتراك والرصيد الشهري يبقى لك.",
+    "en": "The Manus AI agent on your own account: it handles research, documents and tasks for you. We pay the subscription, the monthly credits stay yours."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Standard · 1 mois",
+        "ar": "Standard · شهر واحد",
+        "en": "Standard · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 85
+    },
+    {
+      "label": {
+        "fr": "Personnalisé · 1 mois",
+        "ar": "Customizable · شهر واحد",
+        "en": "Customizable · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 165
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "epidemic-sound",
+  "name": {
+    "fr": "Epidemic Sound",
+    "ar": "Epidemic Sound",
+    "en": "Epidemic Sound"
+  },
+  "category": "design",
+  "order": 72,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": null,
+  "icon": "music",
+  "accentColor": "#000000",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Epidemic Sound sur votre compte : musique et effets sonores libres de droits pour vos vidéos YouTube, TikTok et Instagram.",
+    "ar": "Epidemic Sound على حسابك: موسيقى ومؤثرات صوتية خالية من الحقوق لفيديوهات YouTube وTikTok وInstagram.",
+    "en": "Epidemic Sound on your own account: royalty-free music and sound effects for your YouTube, TikTok and Instagram videos."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

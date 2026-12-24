@@ -1,0 +1,48 @@
+{
+  "slug": "adobe-creative-cloud-pro",
+  "name": {
+    "fr": "Adobe Creative Cloud Pro",
+    "ar": "Adobe Creative Cloud Pro",
+    "en": "Adobe Creative Cloud Pro"
+  },
+  "category": "design",
+  "order": 62,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": null,
+  "icon": "palette",
+  "accentColor": "#FA0F00",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Toutes les applications Adobe (Photoshop, Illustrator, Premiere, Acrobat…) sur votre propre Adobe ID. Le prix dépend de la formule : demandez-le sur WhatsApp.",
+    "ar": "كل تطبيقات Adobe (Photoshop وIllustrator وPremiere وAcrobat…) على معرّف Adobe الخاص بك. السعر حسب الصيغة: اطلبه عبر واتساب.",
+    "en": "Every Adobe app (Photoshop, Illustrator, Premiere, Acrobat…) on your own Adobe ID. The price depends on the plan: ask on WhatsApp."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

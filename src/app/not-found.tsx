@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: `${dict.notFound.title} · ${SITE.name}`,
   description: dict.notFound.subtitle,
-  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  icons: { icon: [{ url: '/favicon-e.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: '48x48' }], apple: '/apple-touch-icon.png' },
   robots: { index: false, follow: false },
 };
 

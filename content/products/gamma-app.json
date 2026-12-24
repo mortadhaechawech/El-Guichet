@@ -1,0 +1,48 @@
+{
+  "slug": "gamma-app",
+  "name": {
+    "fr": "Gamma",
+    "ar": "Gamma",
+    "en": "Gamma"
+  },
+  "category": "design",
+  "order": 65,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "grid",
+  "accentColor": "#7C3AED",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Gamma sur votre compte : présentations, documents et sites créés par IA, sans le badge Gamma.",
+    "ar": "Gamma على حسابك: عروض تقديمية ومستندات ومواقع بالذكاء الاصطناعي، دون شارة Gamma.",
+    "en": "Gamma on your own account: AI-made presentations, documents and sites, without the Gamma badge."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Plus · 12 mois",
+        "ar": "Plus · 12 شهرًا",
+        "en": "Plus · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 449
+    },
+    {
+      "label": {
+        "fr": "Pro · 12 mois",
+        "ar": "Pro · 12 شهرًا",
+        "en": "Pro · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 890
+    }
+  ]
+}

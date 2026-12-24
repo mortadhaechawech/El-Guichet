@@ -1,0 +1,48 @@
+{
+  "slug": "runway-ml",
+  "name": {
+    "fr": "Runway",
+    "ar": "Runway",
+    "en": "Runway"
+  },
+  "category": "design",
+  "order": 64,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "play",
+  "accentColor": "#000000",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Runway sur votre compte pour générer et monter des vidéos par IA. Crédits mensuels selon la formule choisie.",
+    "ar": "Runway على حسابك لتوليد الفيديوهات وتركيبها بالذكاء الاصطناعي. رصيد شهري حسب الصيغة المختارة.",
+    "en": "Runway on your own account to generate and edit AI video. Monthly credits depend on the plan you choose."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Standard · 1 mois",
+        "ar": "Standard · شهر واحد",
+        "en": "Standard · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 65
+    },
+    {
+      "label": {
+        "fr": "Pro · 1 mois",
+        "ar": "Pro · شهر واحد",
+        "en": "Pro · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 145
+    }
+  ]
+}

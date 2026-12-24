@@ -1,0 +1,48 @@
+{
+  "slug": "factory-ai",
+  "name": {
+    "fr": "Factory AI (Droid)",
+    "ar": "Factory AI (Droid)",
+    "en": "Factory AI (Droid)"
+  },
+  "category": "ai",
+  "order": 46,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "code",
+  "accentColor": "#0F172A",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "L’abonnement Factory sur votre compte : les agents Droid pour coder, relire et corriger, dans l’application, le terminal et le SDK.",
+    "ar": "اشتراك Factory على حسابك: وكلاء Droid للبرمجة والمراجعة والإصلاح، في التطبيق والطرفية وSDK.",
+    "en": "Your Factory subscription on your own account: Droid agents that write, review and fix code in the app, the terminal and the SDK."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Pro · 1 mois",
+        "ar": "Pro · شهر واحد",
+        "en": "Pro · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 85
+    },
+    {
+      "label": {
+        "fr": "Plus · 1 mois",
+        "ar": "Plus · شهر واحد",
+        "en": "Plus · 1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 410
+    }
+  ]
+}

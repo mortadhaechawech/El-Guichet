@@ -70,5 +70,29 @@
       "ar": "Steam وPlayStation وXbox وGoogle Play وApple: رموز رسمية تُسلَّم عبر رسالة.",
       "en": "Steam, PlayStation, Xbox, Google Play, Apple: official codes delivered by message."
     }
+  },
+  {
+    "id": "tv",
+    "slug": "tv-iptv",
+    "icon": "play",
+    "accentColor": "#5A2D82",
+    "name": { "fr": "TV & IPTV", "ar": "التلفزة وIPTV", "en": "TV & IPTV" },
+    "description": {
+      "fr": "IPTV 12 mois au choix du serveur, TOD et IBO Player : vos chaînes et films payés en dinars.",
+      "ar": "IPTV لمدة 12 شهرًا مع اختيار السيرفر وTOD وIBO Player: قنواتك وأفلامك مدفوعة بالدينار.",
+      "en": "12-month IPTV with your choice of server, TOD and IBO Player: your channels and films paid in dinars."
+    }
+  },
+  {
+    "id": "software",
+    "slug": "vpn-securite",
+    "icon": "shield",
+    "accentColor": "#4687FF",
+    "name": { "fr": "VPN & sécurité", "ar": "VPN والأمان", "en": "VPN & security" },
+    "description": {
+      "fr": "NordVPN et les outils qui protègent votre connexion, réglés sur votre propre compte.",
+      "ar": "NordVPN والأدوات التي تحمي اتصالك، مفعّلة على حسابك الشخصي.",
+      "en": "NordVPN and the tools that protect your connection, paid on your own account."
+    }
   }
 ]

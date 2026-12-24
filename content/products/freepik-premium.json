@@ -1,0 +1,48 @@
+{
+  "slug": "freepik-premium",
+  "name": {
+    "fr": "Freepik Premium",
+    "ar": "Freepik Premium",
+    "en": "Freepik Premium"
+  },
+  "category": "design",
+  "order": 68,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "image",
+  "accentColor": "#1273EB",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Freepik Premium sur votre compte : tout le contenu premium, licence commerciale et crédits IA chaque mois.",
+    "ar": "Freepik Premium على حسابك: كل المحتوى المميّز، رخصة تجارية ورصيد ذكاء اصطناعي كل شهر.",
+    "en": "Freepik Premium on your own account: all premium content, a commercial licence and AI credits every month."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 85
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 719
+    }
+  ]
+}

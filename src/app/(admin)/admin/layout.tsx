@@ -21,6 +21,7 @@ import { latinFontVariables } from '@/theme/fonts';
 export const metadata: Metadata = {
   title: { default: 'Administration · elGuichet', template: '%s · Administration elGuichet' },
   description: "Espace d'administration d'elGuichet.",
+  icons: { icon: [{ url: '/favicon-e.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: '48x48' }], apple: '/apple-touch-icon.png' },
   // Belt and braces with the X-Robots-Tag header: the admin is never indexed,
   // never archived, and is absent from sitemap.xml.
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },

@@ -1,0 +1,48 @@
+{
+  "slug": "motion-array",
+  "name": {
+    "fr": "Motion Array",
+    "ar": "Motion Array",
+    "en": "Motion Array"
+  },
+  "category": "design",
+  "order": 71,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": null,
+  "icon": "image",
+  "accentColor": "#5B2EE5",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "Motion Array sur votre compte : modèles vidéo, musiques, effets sonores et plugins pour Premiere, After Effects et DaVinci.",
+    "ar": "Motion Array على حسابك: قوالب فيديو وموسيقى ومؤثرات صوتية وإضافات لـ Premiere وAfter Effects وDaVinci.",
+    "en": "Motion Array on your own account: video templates, music, sound effects and plugins for Premiere, After Effects and DaVinci."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 0
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 0
+    }
+  ]
+}

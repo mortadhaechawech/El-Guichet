@@ -1,0 +1,48 @@
+{
+  "slug": "datacamp-premium",
+  "name": {
+    "fr": "DataCamp Premium",
+    "ar": "DataCamp Premium",
+    "en": "DataCamp Premium"
+  },
+  "category": "learning",
+  "order": 105,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "book",
+  "accentColor": "#03EF62",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "Sous 24 heures",
+    "ar": "في أقل من 24 ساعة",
+    "en": "Within 24 hours"
+  },
+  "description": {
+    "fr": "DataCamp Premium sur votre compte : tous les cours de data, IA et programmation, les projets et les certifications.",
+    "ar": "DataCamp Premium على حسابك: كل دورات البيانات والذكاء الاصطناعي والبرمجة، المشاريع والشهادات.",
+    "en": "DataCamp Premium on your own account: every data, AI and programming course, plus projects and certifications."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 145
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 1349
+    }
+  ]
+}

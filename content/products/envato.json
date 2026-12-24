@@ -1,0 +1,48 @@
+{
+  "slug": "envato",
+  "name": {
+    "fr": "Envato",
+    "ar": "Envato",
+    "en": "Envato"
+  },
+  "category": "design",
+  "order": 69,
+  "hidden": false,
+  "stock": "in",
+  "featured": false,
+  "badge": null,
+  "icon": "image",
+  "accentColor": "#82B541",
+  "image": "",
+  "activationMethod": "own-account",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "L’abonnement Envato sur votre compte : téléchargements illimités de modèles, vidéos, musiques, polices et graphismes, licence commerciale.",
+    "ar": "اشتراك Envato على حسابك: تحميل غير محدود للقوالب والفيديوهات والموسيقى والخطوط والتصاميم، برخصة تجارية.",
+    "en": "An Envato subscription on your own account: unlimited downloads of templates, footage, music, fonts and graphics, with a commercial licence."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "1 mois",
+        "ar": "شهر واحد",
+        "en": "1 month"
+      },
+      "durationMonths": 1,
+      "priceTND": 165
+    },
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 819
+    }
+  ]
+}
