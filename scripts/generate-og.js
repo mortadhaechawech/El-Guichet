@@ -35,8 +35,8 @@ const PAYMENTS = require('../src/data/payment-methods.json').filter((m) => m.ena
 const chipsFor = (locale) => PAYMENTS.map((m) => m.short[locale]);
 
 const cards = [
-  ['default', 'Paie tes abonnements <span class="hi">en dinars</span><br>sans carte internationale', 'ltr', SANS, chipsFor('fr')],
-  ['fr', 'Paie tes abonnements <span class="hi">en dinars</span><br>sans carte internationale', 'ltr', SANS, chipsFor('fr')],
+  ['default', 'Payez vos abonnements <span class="hi">en dinars</span><br>sans carte internationale', 'ltr', SANS, chipsFor('fr')],
+  ['fr', 'Payez vos abonnements <span class="hi">en dinars</span><br>sans carte internationale', 'ltr', SANS, chipsFor('fr')],
   ['en', 'Pay your subscriptions <span class="hi">in dinars</span><br>without an international card', 'ltr', SANS, chipsFor('en')],
   ['ar', 'ادفع اشتراكاتك <span class="hi">بالدينار</span><br>دون بطاقة بنكية دولية', 'rtl', AR, chipsFor('ar')],
 ];

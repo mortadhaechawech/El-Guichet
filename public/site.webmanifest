@@ -1,7 +1,7 @@
 {
   "name": "elGuichet",
   "short_name": "elGuichet",
-  "description": "Ton guichet pour payer tous tes abonnements en dinars",
+  "description": "Votre guichet pour payer tous vos abonnements en dinars",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",

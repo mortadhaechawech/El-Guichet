@@ -41,7 +41,7 @@ const FIELDS = [
   {
     key: 'details' as const,
     label: 'Coordonnées',
-    help: 'Affiché tel quel au client : numéro, RIB, nom du bénéficiaire. Ne mets rien ici que tu ne veux pas rendre public. Tant que ce champ est vide, le moyen ne peut pas être affiché.',
+    help: 'Affiché tel quel au client : numéro, RIB, nom du bénéficiaire. Ne mettez rien ici que vous ne voulez pas rendre public. Tant que ce champ est vide, le moyen ne peut pas être affiché.',
   },
   {
     key: 'afterPayment' as const,

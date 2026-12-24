@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "elGuichet",
-    "tagline": "Ton guichet pour payer tous tes abonnements en dinars",
+    "tagline": "Votre guichet pour payer tous vos abonnements en dinars",
     "madeBy": "Made by Mortadha Echawech · KovaBrain"
   },
   "nav": {
@@ -68,10 +68,10 @@
   "home": {
     "hero": {
       "eyebrow": "Abonnements internationaux, payés en dinars",
-      "titleLine1": "Paie tes abonnements",
+      "titleLine1": "Payez vos abonnements",
       "titleHighlight": "en dinars",
       "titleLine2": "sans carte internationale",
-      "subtitle": "elGuichet règle pour toi tes abonnements et cartes cadeaux internationaux. Tu paies en dinars par {paiements}, et tu reçois ton activation ou ton code.",
+      "subtitle": "elGuichet règle vos abonnements et cartes cadeaux internationaux à votre place. Vous payez en dinars par {paiements}, et vous recevez votre activation ou votre code.",
       "ctaPrimary": "Voir la boutique",
       "ctaSecondary": "Comment ça marche",
       "noPassword": "Nous ne demandons jamais votre mot de passe sur ce site."

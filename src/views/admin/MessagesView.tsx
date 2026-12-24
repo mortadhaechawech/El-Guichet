@@ -110,7 +110,7 @@ export function MessagesView() {
       <AdminPageHeader
         eyebrow="Administration"
         title="Messages clients"
-        description="Remplis les champs, choisis un modèle, WhatsApp s’ouvre avec le texte prêt. Rien n’est envoyé automatiquement : c’est toi qui appuies sur Envoyer."
+        description="Remplissez les champs, choisissez un modèle, WhatsApp s’ouvre avec le texte prêt. Rien n’est envoyé automatiquement : c’est vous qui appuyez sur Envoyer."
       />
 
       <Stack spacing={3}>
@@ -309,7 +309,7 @@ export function MessagesView() {
                   </Button>
                   <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                     {ready
-                      ? 'WhatsApp s’ouvre avec le message ; c’est toi qui appuies sur Envoyer.'
+                      ? 'WhatsApp s’ouvre avec le message ; c’est vous qui appuyez sur Envoyer.'
                       : 'Il manque le numéro ou le modèle.'}
                   </Typography>
                 </Stack>
