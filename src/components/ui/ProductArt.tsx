@@ -100,10 +100,16 @@ export function ProductArt({
           loading="lazy"
           decoding="async"
           sx={{
-            position: 'relative',
+            // Absolute, not a percentage max-height on a static image: the
+            // tile gets its height from aspect-ratio, so a percentage height
+            // does not resolve there and the picture spilled past the tile and
+            // was cropped. Against a positioned parent it resolves.
+            position: 'absolute',
+            inset: 0,
+            margin: 'auto',
             zIndex: 1,
-            maxWidth: '72%',
-            maxHeight: '72%',
+            width: '76%',
+            height: '92%',
             objectFit: 'contain',
             // A picture can be any aspect ratio; contain keeps it undistorted
             // and the wash behind it fills whatever is left.

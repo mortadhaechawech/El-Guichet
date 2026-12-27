@@ -171,6 +171,17 @@ export function formatPrice(value: number, locale: Locale): string {
  * own `icon` and `accentColor` in the files — the admin still edits them, and
  * the admin list still shows them — but the shop no longer reads them.
  */
+/**
+ * The 3D box generated for a product by `npm run art`.
+ *
+ * A picture uploaded in /admin takes priority over it: see ProductArt. The
+ * box carries the product's name and its category's colour and icon, and no
+ * mark belonging to another company.
+ */
+export function productArt(slug: string): string {
+  return `/art/${slug}.webp`;
+}
+
 export function categoryArt(categoryId: string): { icon: string; accentColor: string } {
   const c = getCategory(categoryId);
   return { icon: c?.icon ?? 'tag', accentColor: c?.accentColor ?? '#FA541C' };

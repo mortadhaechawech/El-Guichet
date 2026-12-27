@@ -15,7 +15,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Skeleton from '@mui/material/Skeleton';
 import { Iconify } from '@/components/ui/Iconify';
 import { ProductArt } from '@/components/ui/ProductArt';
-import { categories, categoryArt, formatPrice, fromPrice, getCategory, localized } from '@/lib/catalog';
+import { categories, categoryArt, formatPrice, fromPrice, getCategory, localized, productArt } from '@/lib/catalog';
 import type { StoredProduct } from '@/lib/github';
 
 export type VisibilityFilter = 'all' | 'visible' | 'hidden' | 'noprice' | 'nowarranty';
@@ -67,7 +67,7 @@ function Row({
       <Stack direction="row" spacing={2} alignItems="center">
         <ProductArt
           {...categoryArt(product.category)}
-          image={product.image || undefined}
+          image={product.image || productArt(product.slug)}
           alt=""
           size="sm"
           sx={{ width: 56, height: 56, flexShrink: 0, borderRadius: 1.5 }}
