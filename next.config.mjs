@@ -41,7 +41,9 @@ const nextConfig = {
      * ranking they had and tells a visitor nothing. The shop is the nearest
      * useful page, since no single product replaces them.
      */
-    const dropped = ['iptv-12-mois', 'ibo-pro-player', 'tod-bein', 'categorie/tv-iptv'];
+    // TOD stays: beIN's own service on the customer's account is not IPTV.
+    // It moved to Musique & vidéo, keeping its URL, so it must NOT redirect.
+    const dropped = ['iptv-12-mois', 'ibo-pro-player', 'categorie/tv-iptv'];
     const tv = ['', '/ar', '/en'].flatMap((prefix) =>
       dropped.map((slug) => ({
         source: `${prefix}/boutique/${slug}`,
