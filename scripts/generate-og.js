@@ -77,7 +77,6 @@ const cards = [
   // so there is no runtime cost and no function to keep warm.
   const products = require('../src/data/products.json');
   const categories = require('../src/data/categories.json');
-  const brands = require('../src/data/brands.json');
 
   const esc = (v) =>
     String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -104,7 +103,7 @@ const cards = [
   .chip{padding:11px 21px;border:1px solid rgba(145,158,171,.32);border-radius:12px;font-size:24px;font-weight:600;color:#454F5B;background:#fff}
 </style></head><body>
 <div class="top">
-  <div class="tile">${logoDataUri ? `<img src="${logoDataUri}" alt="">` : `<span class="g">${glyph}</span>`}</div>
+  <div class="tile"><span class="g">${glyph}</span></div>
   <div>
     <div class="brand"><span class="el">el</span><span>Guichet</span><span class="dot"></span></div>
     <div class="kick">${esc(kicker)}</div>
@@ -114,25 +113,22 @@ const cards = [
 <div class="row">${chipsFor('fr').map((c) => `<div class="chip">${c}</div>`).join('')}</div>
 </body></html>`;
 
-  // A neutral mark for the products that keep their illustration. Deliberately
-  // not a brand glyph: those are only used where the owner allows it.
+  // A neutral mark. No brand glyph is used anywhere: the product's own name,
+  // set as the card's headline, is what identifies it.
   const GLYPH = '\u25C6';
 
   const ctx3 = await b.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   const pg3 = await ctx3.newPage();
 
   for (const p of products) {
-    const entry = p.brandLogo ? brands[p.slug] : null;
-    const logoDataUri = entry
-      ? 'data:image/svg+xml;base64,' +
-        fs.readFileSync(`/home/user/El-Guichet/public${entry.file}`).toString('base64')
-      : null;
+    // The card's colour is the category's, like the illustration on the site.
+    const cat = categories.find((c) => c.id === p.category);
     await pg3.setContent(
       subject({
         title: `${p.name.fr} en Tunisie`,
         kicker: 'Payé en dinars, sur votre propre compte',
-        accent: p.accentColor || '#FA541C',
-        logoDataUri,
+        accent: cat?.accentColor || '#FA541C',
+        logoDataUri: null,
         glyph: GLYPH,
       }),
       { waitUntil: 'load' },

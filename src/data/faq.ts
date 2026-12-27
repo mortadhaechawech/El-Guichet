@@ -44,7 +44,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'Êtes-vous affiliés à ChatGPT, Netflix, Spotify ou aux autres marques ?',
-      a: "Non. elGuichet est un service tunisien indépendant. Les marques et logos cités appartiennent à leurs propriétaires respectifs, et nous ne sommes affiliés à aucun d’eux, ni sponsorisés, ni mandatés par eux. Nous les nommons et affichons leur logo uniquement pour vous dire ce que vous achetez : nous payons pour vous un abonnement personnel sur votre propre compte, ou nous vous fournissons une carte cadeau officielle.",
+      a: "Non. elGuichet est un service tunisien indépendant. Les marques citées appartiennent à leurs propriétaires respectifs, et nous ne sommes affiliés à aucun d’eux, ni sponsorisés, ni mandatés par eux. Nous n’affichons aucun logo de marque : nous les nommons uniquement pour vous dire ce que vous achetez : nous payons pour vous un abonnement personnel sur votre propre compte, ou nous vous fournissons une carte cadeau officielle.",
     },
   ],
   ar: [
@@ -82,7 +82,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'هل أنتم تابعون لـ ChatGPT أو Netflix أو Spotify أو غيرها من العلامات؟',
-      a: 'لا. elGuichet خدمة تونسية مستقلّة. العلامات التجارية والشعارات المذكورة ملك لأصحابها، ولسنا تابعين لأيٍّ منها ولا مدعومين ولا مفوَّضين منها. نذكر أسماءها ونعرض شعاراتها فقط لنوضّح لك ما تشتريه: ندفع عنك اشتراكًا شخصيًا على حسابك الخاص، أو نوفّر لك بطاقة هدية رسمية.',
+      a: 'لا. elGuichet خدمة تونسية مستقلّة. العلامات التجارية المذكورة ملك لأصحابها، ولسنا تابعين لأيٍّ منها ولا مدعومين ولا مفوَّضين منها. لا نعرض أيّ شعار تجاري: نذكر أسماءها فقط لنوضّح لك ما تشتريه: ندفع عنك اشتراكًا شخصيًا على حسابك الخاص، أو نوفّر لك بطاقة هدية رسمية.',
     },
   ],
   en: [
@@ -120,7 +120,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'Are you affiliated with ChatGPT, Netflix, Spotify or the other brands?',
-      a: 'No. elGuichet is an independent Tunisian service. The brands and logos mentioned belong to their respective owners, and we are not affiliated with, sponsored by or authorised by any of them. We name them and show their logo only to tell you what you are buying: we pay for a personal subscription on your own account, or we supply an official gift card.',
+      a: 'No. elGuichet is an independent Tunisian service. The brands mentioned belong to their respective owners, and we are not affiliated with, sponsored by or authorised by any of them. We show no brand logo: we name them only to tell you what you are buying: we pay for a personal subscription on your own account, or we supply an official gift card.',
     },
   ],
 };

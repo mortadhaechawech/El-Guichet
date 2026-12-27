@@ -13,7 +13,7 @@ import Divider from '@mui/material/Divider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
 import {
-  brandFor,
+  categoryArt,
   getCategory,
   localized,
   productsInCategory,
@@ -105,10 +105,9 @@ export function ProductView({ product }: { product: Product }) {
           <Stack spacing={4}>
             <Reveal>
               <ProductArt
-                icon={product.icon}
-                accentColor={product.accentColor}
+                {...categoryArt(product.category)}
                 image={product.image || undefined}
-                brand={brandFor(product)}
+                name={localized(product.name, locale)}
                 // Distinct from the H1 just above it, so a screen reader is not
                 // told the name twice and Google Images gets the context.
                 alt={`${localized(product.name, locale)} — ${t('product.artAlt')}`}
