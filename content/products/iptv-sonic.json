@@ -1,0 +1,57 @@
+{
+  "slug": "iptv-sonic",
+  "name": {
+    "fr": "IPTV Sonic",
+    "ar": "IPTV Sonic",
+    "en": "IPTV Sonic"
+  },
+  "category": "tv",
+  "order": 410,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": "none",
+  "icon": "play",
+  "accentColor": "#FF5630",
+  "image": "",
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Un an de chaînes TV, films et séries sur le serveur Sonic : Smart TV, box Android, téléphone ou PC. Vous recevez vos identifiants et le guide d’installation par message.",
+    "ar": "سنة كاملة من القنوات والأفلام والمسلسلات على سيرفر Sonic: Smart TV أو Android box أو الهاتف أو الحاسوب. تصلك بيانات الدخول ودليل التثبيت عبر رسالة.",
+    "en": "A year of TV channels, films and series on the Sonic server: Smart TV, Android box, phone or PC. You get your login details and the setup guide by message."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "12 mois",
+        "ar": "12 شهرًا",
+        "en": "12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 49
+    },
+    {
+      "label": {
+        "fr": "Avec Diwan Sport · 12 mois",
+        "ar": "مع Diwan Sport · 12 شهرًا",
+        "en": "With Diwan Sport · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 67
+    },
+    {
+      "label": {
+        "fr": "Avec 24 TV · 12 mois",
+        "ar": "مع 24 TV · 12 شهرًا",
+        "en": "With 24 TV · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 61
+    }
+  ]
+}

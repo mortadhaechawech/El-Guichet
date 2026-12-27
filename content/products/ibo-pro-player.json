@@ -1,0 +1,39 @@
+{
+  "slug": "ibo-pro-player",
+  "name": {
+    "fr": "IBO Pro Player",
+    "ar": "IBO Pro Player",
+    "en": "IBO Pro Player"
+  },
+  "category": "tv",
+  "order": 420,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": null,
+  "icon": "play",
+  "accentColor": "#1C252E",
+  "image": "",
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "L’activation de l’application IBO Pro Player sur votre téléviseur ou votre box, pour lire votre abonnement IPTV. Envoyez-nous l’adresse MAC de l’appareil.",
+    "ar": "تفعيل تطبيق IBO Pro Player على تلفازك أو جهازك لتشغيل اشتراك IPTV. أرسل لنا عنوان MAC للجهاز.",
+    "en": "Activation of the IBO Pro Player app on your TV or box, to play your IPTV subscription. Send us the device's MAC address."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Activation",
+        "ar": "تفعيل",
+        "en": "Activation"
+      },
+      "durationMonths": 0,
+      "priceTND": 28
+    }
+  ]
+}
