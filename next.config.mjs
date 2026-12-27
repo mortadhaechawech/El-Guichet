@@ -41,19 +41,15 @@ const nextConfig = {
      * ranking they had and tells a visitor nothing. The shop is the nearest
      * useful page, since no single product replaces them.
      */
-    // TOD stays: beIN's own service on the customer's account is not IPTV.
-    // It moved to Musique & vidéo, keeping its URL, so it must NOT redirect.
-    const dropped = ['iptv-12-mois', 'ibo-pro-player', 'categorie/tv-iptv'];
-    const tv = ['', '/ar', '/en'].flatMap((prefix) =>
-      dropped.map((slug) => ({
-        source: `${prefix}/boutique/${slug}`,
-        destination: `${prefix}/boutique/`,
-        // 301 rather than `permanent: true`, which Next serves as 308. Search
-        // engines treat the two alike, but 301 is what was asked for and what
-        // every tool reports plainly.
-        statusCode: 301,
-      })),
-    );
+    // The grouped "Abonnement IPTV 12 mois" page is gone: its 16 servers each
+    // have their own page now. Its URL was indexed, so it points at the
+    // category, where all 16 are listed.
+    const tv = ['', '/ar', '/en'].map((prefix) => ({
+      source: `${prefix}/boutique/iptv-12-mois`,
+      destination: `${prefix}/boutique/categorie/tv-iptv/`,
+      // 301 rather than `permanent: true`, which Next serves as 308.
+      statusCode: 301,
+    }));
 
     return [...guides, ...tv];
   },

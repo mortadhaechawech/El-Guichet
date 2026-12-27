@@ -1,0 +1,48 @@
+{
+  "slug": "iptv-esp",
+  "name": {
+    "fr": "IPTV ESP",
+    "ar": "IPTV ESP",
+    "en": "IPTV ESP"
+  },
+  "category": "tv",
+  "order": 430,
+  "hidden": false,
+  "stock": "on-request",
+  "featured": false,
+  "badge": "none",
+  "icon": "play",
+  "accentColor": "#FF5630",
+  "image": "",
+  "activationMethod": "gift-card-code",
+  "deliveryTime": {
+    "fr": "1 à 6 heures",
+    "ar": "من ساعة إلى 6 ساعات",
+    "en": "1 to 6 hours"
+  },
+  "description": {
+    "fr": "Un an de chaînes TV, films et séries sur le serveur ESP : Smart TV, box Android, téléphone ou PC. Vous recevez vos identifiants et le guide d’installation par message.",
+    "ar": "سنة كاملة من القنوات والأفلام والمسلسلات على سيرفر ESP: Smart TV أو Android box أو الهاتف أو الحاسوب. تصلك بيانات الدخول ودليل التثبيت عبر رسالة.",
+    "en": "A year of TV channels, films and series on the ESP server: Smart TV, Android box, phone or PC. You get your login details and the setup guide by message."
+  },
+  "plans": [
+    {
+      "label": {
+        "fr": "Lite · 12 mois",
+        "ar": "Lite · 12 شهرًا",
+        "en": "Lite · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 52
+    },
+    {
+      "label": {
+        "fr": "Avec Diwan Sport · 12 mois",
+        "ar": "مع Diwan Sport · 12 شهرًا",
+        "en": "With Diwan Sport · 12 months"
+      },
+      "durationMonths": 12,
+      "priceTND": 67
+    }
+  ]
+}

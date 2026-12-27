@@ -110,5 +110,21 @@
       "ar": "NordVPN والأدوات التي تحمي اتصالك، مفعّلة على حسابك الشخصي.",
       "en": "NordVPN and the tools that protect your connection, paid on your own account."
     }
+  },
+  {
+    "id": "tv",
+    "slug": "tv-iptv",
+    "icon": "play",
+    "accentColor": "#5A2D82",
+    "name": {
+      "fr": "TV & IPTV",
+      "ar": "التلفزة وIPTV",
+      "en": "TV & IPTV"
+    },
+    "description": {
+      "fr": "Un serveur IPTV par fiche, 12 mois, et IBO Pro Player : vos chaînes et films payés en dinars.",
+      "ar": "سيرفر IPTV واحد في كل صفحة لمدة 12 شهرًا، وIBO Pro Player: قنواتك وأفلامك مدفوعة بالدينار.",
+      "en": "One IPTV server per page, 12 months, and IBO Pro Player: your channels and films paid in dinars."
+    }
   }
 ]
