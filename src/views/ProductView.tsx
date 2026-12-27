@@ -12,14 +12,7 @@ import Alert from '@mui/material/Alert';
 import Divider from '@mui/material/Divider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
-import {
-  categoryArt,
-  getCategory,
-  localized,
-  productsInCategory,
-  warrantyDuration,
-  type Product,
-} from '@/lib/catalog';
+import { categoryArt, getCategory, localized, productArt, productsInCategory, type Product, warrantyDuration } from '@/lib/catalog';
 import { PageHero } from '@/components/ui/PageHero';
 import { ProductArt } from '@/components/ui/ProductArt';
 import { ProductCard } from '@/components/ui/ProductCard';
@@ -106,7 +99,7 @@ export function ProductView({ product }: { product: Product }) {
             <Reveal>
               <ProductArt
                 {...categoryArt(product.category)}
-                image={product.image || undefined}
+                image={product.image || productArt(product.slug)}
                 name={localized(product.name, locale)}
                 // Distinct from the H1 just above it, so a screen reader is not
                 // told the name twice and Google Images gets the context.

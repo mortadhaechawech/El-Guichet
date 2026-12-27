@@ -12,7 +12,7 @@ import Divider from '@mui/material/Divider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
 import type { Guide } from '@/data/guides';
-import { categoryArt, getProduct, localized } from '@/lib/catalog';
+import { categoryArt, getProduct, localized, productArt } from '@/lib/catalog';
 import { PageHero } from '@/components/ui/PageHero';
 import { Iconify } from '@/components/ui/Iconify';
 import { ProductArt } from '@/components/ui/ProductArt';
@@ -82,6 +82,7 @@ export function GuideView({ guide, children }: { guide: Guide; children: ReactNo
               <Box sx={{ my: 1.5 }}>
                 <ProductArt
                   {...categoryArt(related.category)}
+                  image={related.image || productArt(related.slug)}
                   name={localized(related.name, locale)}
                   sx={{ aspectRatio: '16 / 9' }}
                 />

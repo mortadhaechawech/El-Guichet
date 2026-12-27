@@ -7,15 +7,7 @@ import Typography from '@mui/material/Typography';
 import Link from 'next/link';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
-import {
-  categoryArt,
-  discountPercent,
-  formatPrice,
-  fromPrice,
-  getCategory,
-  localized,
-  type Product,
-} from '@/lib/catalog';
+import { categoryArt, discountPercent, formatPrice, fromPrice, getCategory, localized, productArt, type Product } from '@/lib/catalog';
 import { Iconify } from './Iconify';
 import { ProductArt } from './ProductArt';
 import { DiscountBadge, ProductBadge, StockBadge } from './Badges';
@@ -54,7 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Box sx={{ position: 'relative', p: 1.5, pb: 0 }}>
         <ProductArt
           {...categoryArt(product.category)}
-          image={product.image || undefined}
+          image={product.image || productArt(product.slug)}
           name={localized(product.name, locale)}
           alt={localized(product.name, locale)}
           sx={{ aspectRatio: '16 / 10' }}

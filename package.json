@@ -18,7 +18,8 @@
     "check": "npm run typecheck && npm run lint && npm run build",
     "payments": "node scripts/build-payments.mjs",
     "contact": "node scripts/build-contact.mjs",
-    "reviews": "node scripts/build-reviews.mjs"
+    "reviews": "node scripts/build-reviews.mjs",
+    "art": "node scripts/generate-product-art.js"
   },
   "engines": {
     "node": ">=20.9.0"
