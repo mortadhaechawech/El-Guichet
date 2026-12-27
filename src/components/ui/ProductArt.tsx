@@ -143,11 +143,15 @@ export function ProductArt({
               // just outside this tile. This is the picture's own caption.
               component="span"
               sx={{
-                color: 'text.primary',
-                fontWeight: 700,
-                lineHeight: 1.25,
+                // Deliberately quieter than the card's own title (h6, 17-18px,
+                // weight 600): smaller, lighter and in the secondary colour, so
+                // the tile labels the picture without competing with the
+                // heading two lines below it.
+                color: 'text.secondary',
+                fontWeight: 600,
+                lineHeight: 1.3,
                 textAlign: 'center',
-                fontSize: size === 'lg' ? { xs: 18, sm: 22 } : { xs: 13, sm: 14 },
+                fontSize: size === 'lg' ? { xs: 15, sm: 17 } : { xs: 12, sm: 12.5 },
                 // Two lines at most: a long name wraps once and then clips,
                 // rather than pushing the icon out of a fixed-ratio tile.
                 display: '-webkit-box',
