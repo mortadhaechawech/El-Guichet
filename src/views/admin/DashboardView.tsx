@@ -122,6 +122,7 @@ export function DashboardView() {
   const total = items.length;
   const hidden = items.filter((i) => i.product.hidden).length;
   const noPrice = items.filter((i) => fromPrice(i.product) === null).length;
+  const noWarranty = items.filter((i) => !i.product.warranty).length;
   // Read from the build-time copy, not from GitHub: the dashboard should load
   // fast and this is one short file, already in the bundle.
   const activePayments = ALL_PAYMENT_METHODS.filter((m) => m.enabled).length;
@@ -201,6 +202,19 @@ export function DashboardView() {
           tone="warning"
           loading={loading}
           href="/admin/produits/?v=noprice"
+        />
+        <KpiCard
+          label="Sans garantie"
+          value={String(noWarranty)}
+          hint={
+            noWarranty
+              ? 'Leur fiche n’annonce aucune durée'
+              : 'Chaque fiche annonce une durée'
+          }
+          icon="refresh"
+          tone="warning"
+          loading={loading}
+          href="/admin/produits/?v=nowarranty"
         />
         <KpiCard
           label="Moyens de paiement"

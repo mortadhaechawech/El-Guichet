@@ -78,7 +78,8 @@ export function ProductsView() {
     if (linkHandled || loading) return;
     const params = new URLSearchParams(window.location.search);
     const v = params.get('v');
-    if (v === 'hidden' || v === 'visible' || v === 'noprice' || v === 'all') setVisibility(v);
+    if (v === 'hidden' || v === 'visible' || v === 'noprice' || v === 'nowarranty' || v === 'all')
+      setVisibility(v);
     const slug = params.get('p');
     if (params.get('nouveau')) openNew();
     else if (slug) {

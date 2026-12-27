@@ -18,13 +18,14 @@ import { ProductArt } from '@/components/ui/ProductArt';
 import { categories, categoryArt, formatPrice, fromPrice, getCategory, localized } from '@/lib/catalog';
 import type { StoredProduct } from '@/lib/github';
 
-export type VisibilityFilter = 'all' | 'visible' | 'hidden' | 'noprice';
+export type VisibilityFilter = 'all' | 'visible' | 'hidden' | 'noprice' | 'nowarranty';
 
 const VISIBILITY_OPTIONS: { value: VisibilityFilter; label: string }[] = [
   { value: 'all', label: 'Tous les états' },
   { value: 'visible', label: 'Visibles' },
   { value: 'hidden', label: 'Masqués' },
   { value: 'noprice', label: 'Sans prix' },
+  { value: 'nowarranty', label: 'Sans garantie' },
 ];
 
 function StatusChips({ item }: { item: StoredProduct }) {
@@ -36,6 +37,11 @@ function StatusChips({ item }: { item: StoredProduct }) {
       {product.stock === 'out' ? <Chip size="small" color="error" label="Rupture" /> : null}
       {product.stock === 'on-request' ? <Chip size="small" color="warning" label="Sur demande" /> : null}
       {price === null ? <Chip size="small" color="warning" label="Sans prix" /> : null}
+      {/* Shown here and nowhere else: a product with no guarantee simply says
+          nothing about one on its page, so a customer never reads a placeholder. */}
+      {!product.warranty ? (
+        <Chip size="small" variant="outlined" color="warning" label="Garantie à remplir" />
+      ) : null}
       {product.featured ? <Chip size="small" color="info" label="Mis en avant" /> : null}
     </Stack>
   );
@@ -143,6 +149,7 @@ export function ProductList({
       if (visibility === 'visible' && product.hidden) return false;
       if (visibility === 'hidden' && !product.hidden) return false;
       if (visibility === 'noprice' && fromPrice(product) !== null) return false;
+      if (visibility === 'nowarranty' && product.warranty) return false;
       if (!q) return true;
       return (
         Object.values(product.name).join(' ').toLowerCase().includes(q) ||
