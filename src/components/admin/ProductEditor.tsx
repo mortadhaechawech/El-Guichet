@@ -21,7 +21,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import { Iconify } from '@/components/ui/Iconify';
 import { ICON_NAMES } from '@/components/ui/Iconify';
 import { ProductCard } from '@/components/ui/ProductCard';
-import { brandFor, categories, localized, type Badge, type Localized } from '@/lib/catalog';
+import { categories, localized, type Badge, type Localized } from '@/lib/catalog';
 import { uploadImage } from '@/lib/github';
 import {
   emptyPlan,
@@ -134,13 +134,6 @@ export function ProductEditor({
   }, [localPreview]);
 
   // A logo is offered only when one has actually been vendored for this slug.
-  // The flag alone is not enough: build-brands.mjs decides which brands are
-  // allowed, so a product whose brand is not on that list must not be able to
-  // ask for one — the build would then fail on save.
-  const vendored = useMemo(() => brandFor({ slug: draft.slug, brandLogo: true }), [draft.slug]);
-  const hasVendoredLogo = Boolean(vendored);
-  const brandTitle = vendored?.title ?? '';
-
   const preview = useMemo(() => {
     const p = toProduct(draft);
     return localPreview ? { ...p, image: localPreview } : p;
@@ -404,24 +397,10 @@ export function ProductEditor({
                 onChange={(e) => void pickImage(e.target.files?.[0])}
               />
 
-              {hasVendoredLogo ? (
-                <FormControlLabel
-                  control={
-                    <Switch
-                      checked={draft.brandLogo}
-                      onChange={(e) => set('brandLogo', e.target.checked)}
-                      disabled={!canWrite}
-                    />
-                  }
-                  label={`Afficher le logo ${brandTitle} au lieu de l'icône`}
-                />
-              ) : null}
               <Alert severity="info" icon={<Iconify icon="info" size={18} />} sx={{ py: 0.5 }}>
                 {draft.image
-                  ? "L'image téléversée est affichée en priorité, avant le logo et avant l'icône."
-                  : hasVendoredLogo
-                    ? "Une image téléversée passerait avant le logo. Sans image ni logo, c'est l'icône qui s'affiche."
-                    : "Aucun logo officiel n'est disponible pour ce produit — soit la marque ne l'autorise pas, soit elle n'est pas dans notre source libre. Téléversez une image ou gardez l'icône."}
+                  ? "L'image téléversée est affichée sur la fiche, à la place de l'illustration."
+                  : "Sans image, la fiche montre l'illustration de sa catégorie avec le nom du produit écrit dessus. Aucun logo de marque n'est affiché sur le site."}
               </Alert>
 
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

@@ -29,11 +29,31 @@ const nextConfig = {
     // keep the link Google has already indexed.
     const from = 'payer-en-dinars-d17-flouci';
     const to = 'payer-en-dinars-en-tunisie';
-    return ['/guides', '/ar/guides', '/en/guides'].map((prefix) => ({
+    const guides = ['/guides', '/ar/guides', '/en/guides'].map((prefix) => ({
       source: `${prefix}/${from}`,
       destination: `${prefix}/${to}/`,
       permanent: true,
     }));
+
+    /*
+     * TV & IPTV is gone from the shop. These four pages were indexed, so they
+     * get a 301 to the shop rather than a 404: a dead link loses whatever
+     * ranking they had and tells a visitor nothing. The shop is the nearest
+     * useful page, since no single product replaces them.
+     */
+    const dropped = ['iptv-12-mois', 'ibo-pro-player', 'tod-bein', 'categorie/tv-iptv'];
+    const tv = ['', '/ar', '/en'].flatMap((prefix) =>
+      dropped.map((slug) => ({
+        source: `${prefix}/boutique/${slug}`,
+        destination: `${prefix}/boutique/`,
+        // 301 rather than `permanent: true`, which Next serves as 308. Search
+        // engines treat the two alike, but 301 is what was asked for and what
+        // every tool reports plainly.
+        statusCode: 301,
+      })),
+    );
+
+    return [...guides, ...tv];
   },
   eslint: { ignoreDuringBuilds: false },
   productionBrowserSourceMaps: false,

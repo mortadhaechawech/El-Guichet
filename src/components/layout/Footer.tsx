@@ -118,9 +118,9 @@ export function Footer() {
 
         <Divider sx={{ my: 4 }} />
 
-        {/* Nominative use: the catalogue names services and shows the logos of
-            the ones whose owners allow it, so the site has to say plainly that
-            it speaks for none of them. */}
+        {/* Nominative use: the catalogue names services — no logo of theirs is
+            shown anywhere — so the site has to say plainly that it speaks for
+            none of them. */}
         <Typography
           variant="caption"
           component="p"

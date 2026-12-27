@@ -4,7 +4,11 @@
     "slug": "outils-ia",
     "icon": "sparkles",
     "accentColor": "#8E33FF",
-    "name": { "fr": "Outils IA", "ar": "أدوات الذكاء الاصطناعي", "en": "AI tools" },
+    "name": {
+      "fr": "Outils IA",
+      "ar": "أدوات الذكاء الاصطناعي",
+      "en": "AI tools"
+    },
     "description": {
       "fr": "ChatGPT, Claude, Gemini, Grok : les abonnements IA payés en dinars, activés sur votre propre compte.",
       "ar": "ChatGPT وClaude وGemini وGrok: اشتراكات الذكاء الاصطناعي مدفوعة بالدينار ومفعّلة على حسابك الشخصي.",
@@ -16,7 +20,11 @@
     "slug": "design-productivite",
     "icon": "palette",
     "accentColor": "#00B8D9",
-    "name": { "fr": "Design & productivité", "ar": "التصميم والإنتاجية", "en": "Design & productivity" },
+    "name": {
+      "fr": "Design & productivité",
+      "ar": "التصميم والإنتاجية",
+      "en": "Design & productivity"
+    },
     "description": {
       "fr": "Canva, LinkedIn Premium et les outils qui font gagner du temps au quotidien.",
       "ar": "Canva وLinkedIn Premium والأدوات التي توفّر الوقت يوميًا.",
@@ -28,7 +36,11 @@
     "slug": "musique-video",
     "icon": "play",
     "accentColor": "#FF5630",
-    "name": { "fr": "Musique & vidéo", "ar": "الموسيقى والفيديو", "en": "Music & video" },
+    "name": {
+      "fr": "Musique & vidéo",
+      "ar": "الموسيقى والفيديو",
+      "en": "Music & video"
+    },
     "description": {
       "fr": "Spotify, YouTube Premium, Netflix : vos abonnements de streaming sur votre compte.",
       "ar": "Spotify وYouTube Premium وNetflix: اشتراكات البثّ على حسابك.",
@@ -40,7 +52,11 @@
     "slug": "formation",
     "icon": "book",
     "accentColor": "#22C55E",
-    "name": { "fr": "Formation", "ar": "التكوين", "en": "Learning" },
+    "name": {
+      "fr": "Formation",
+      "ar": "التكوين",
+      "en": "Learning"
+    },
     "description": {
       "fr": "Coursera, Udemy : payez vos cours et certifications sans carte internationale.",
       "ar": "Coursera وUdemy: ادفع دوراتك وشهاداتك دون بطاقة دولية.",
@@ -52,7 +68,11 @@
     "slug": "services-developpeurs",
     "icon": "code",
     "accentColor": "#1C252E",
-    "name": { "fr": "Services développeurs & cloud", "ar": "خدمات المطوّرين والسحابة", "en": "Developer & cloud services" },
+    "name": {
+      "fr": "Services développeurs & cloud",
+      "ar": "خدمات المطوّرين والسحابة",
+      "en": "Developer & cloud services"
+    },
     "description": {
       "fr": "Copilot, comptes développeur, hébergement, noms de domaine et factures cloud.",
       "ar": "Copilot وحسابات المطوّرين والاستضافة وأسماء النطاقات وفواتير السحابة.",
@@ -64,7 +84,11 @@
     "slug": "cartes-cadeaux-gaming",
     "icon": "gamepad",
     "accentColor": "#FFAB00",
-    "name": { "fr": "Cartes cadeaux & gaming", "ar": "بطاقات الهدايا والألعاب", "en": "Gift cards & gaming" },
+    "name": {
+      "fr": "Cartes cadeaux & gaming",
+      "ar": "بطاقات الهدايا والألعاب",
+      "en": "Gift cards & gaming"
+    },
     "description": {
       "fr": "Steam, PlayStation, Xbox, Google Play, Apple : codes officiels livrés par message.",
       "ar": "Steam وPlayStation وXbox وGoogle Play وApple: رموز رسمية تُسلَّم عبر رسالة.",
@@ -72,23 +96,15 @@
     }
   },
   {
-    "id": "tv",
-    "slug": "tv-iptv",
-    "icon": "play",
-    "accentColor": "#5A2D82",
-    "name": { "fr": "TV & IPTV", "ar": "التلفزة وIPTV", "en": "TV & IPTV" },
-    "description": {
-      "fr": "IPTV 12 mois au choix du serveur, TOD et IBO Player : vos chaînes et films payés en dinars.",
-      "ar": "IPTV لمدة 12 شهرًا مع اختيار السيرفر وTOD وIBO Player: قنواتك وأفلامك مدفوعة بالدينار.",
-      "en": "12-month IPTV with your choice of server, TOD and IBO Player: your channels and films paid in dinars."
-    }
-  },
-  {
     "id": "software",
     "slug": "vpn-securite",
     "icon": "shield",
     "accentColor": "#4687FF",
-    "name": { "fr": "VPN & sécurité", "ar": "VPN والأمان", "en": "VPN & security" },
+    "name": {
+      "fr": "VPN & sécurité",
+      "ar": "VPN والأمان",
+      "en": "VPN & security"
+    },
     "description": {
       "fr": "NordVPN et les outils qui protègent votre connexion, réglés sur votre propre compte.",
       "ar": "NordVPN والأدوات التي تحمي اتصالك، مفعّلة على حسابك الشخصي.",

@@ -1,30 +1,28 @@
 import Box, { type BoxProps } from '@mui/material/Box';
-import type { BrandLogo } from '@/lib/catalog';
+import Typography from '@mui/material/Typography';
 import { Iconify } from './Iconify';
 
 /**
  * The "photo" slot of a product card.
  *
- * Three ways to fill it, in order:
+ * Two ways to fill it:
  *
  *  1. `image` — a picture uploaded in /admin. Always wins, so the owner can
- *     override anything from the phone without touching the code.
- *  2. `brand` — the service's own logo, vendored from simple-icons into
- *     /brands and served from this origin. Only the brands whose owners allow
- *     it get one; see BRAND-LOGOS.md.
- *  3. `icon` — the generated illustration, which is what every product had
- *     before and what the eight unlicensed ones still have.
+ *     put a photo of their own on a product without touching the code.
+ *  2. the generated illustration — a wash in the category's colour, the
+ *     category's icon, and the product's name written underneath.
  *
- * A logo sits on a plain white tile at its official colour, never recoloured,
- * never stretched, with clear space around it. The tile is white in both
- * colour schemes on purpose: these marks are specified for light backgrounds,
- * and a dark tile would swallow the black ones (Steam, GitHub Copilot).
+ * It used to show each service's own logo, vendored from simple-icons. That
+ * is gone: no mark belonging to another company is reproduced here, whatever
+ * its licence. The name in text is what tells a customer which product this
+ * is, and it works for every product rather than the quarter of them whose
+ * logo happened to be freely licensed.
  */
 export function ProductArt({
   icon,
   accentColor,
   image,
-  brand,
+  name,
   alt,
   size = 'md',
   sx,
@@ -38,8 +36,14 @@ export function ProductArt({
    * without still read as the same shape.
    */
   image?: string;
-  /** The service's logo, when its owner permits showing it. */
-  brand?: BrandLogo;
+  /**
+   * The product's name, written on the art.
+   *
+   * Left out, the tile is the icon alone — which is what a guide card and the
+   * admin's small thumbnails want. Omitted at `sm` too, where there is no room
+   * for text that anyone could read.
+   */
+  name?: string;
   /**
    * A description of the art, for the one place it carries meaning.
    *
@@ -55,9 +59,10 @@ export function ProductArt({
   alt?: string;
   size?: 'sm' | 'md' | 'lg';
 } & BoxProps) {
-  const iconSize = size === 'lg' ? 56 : size === 'sm' ? 24 : 36;
+  const iconSize = size === 'lg' ? 48 : size === 'sm' ? 24 : 32;
   const tile = iconSize * 1.9;
   const informative = Boolean(alt);
+  const showName = Boolean(name) && size !== 'sm' && !image;
 
   return (
     <Box
@@ -110,43 +115,51 @@ export function ProductArt({
           sx={{
             position: 'relative',
             zIndex: 1,
-            display: 'grid',
-            placeItems: 'center',
-            width: tile,
-            height: tile,
-            borderRadius: size === 'sm' ? 1.5 : 2.5,
-            bgcolor: brand ? '#FFFFFF' : 'background.paper',
-            // Keeps a white tile from dissolving into a pale wash in light mode.
-            border: brand ? '1px solid rgba(145, 158, 171, 0.18)' : 'none',
-            boxShadow: (t) => t.customShadows.z8,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: showName ? (size === 'lg' ? 1.75 : 1.25) : 0,
+            px: 2,
+            maxWidth: '100%',
           }}
         >
-          {brand ? (
-            <Box
-              component="img"
-              src={brand.src}
-              // Decorative by default: the product name always sits beside the
-              // art, so naming the logo would make a screen reader say it
-              // twice, and the whole tile is aria-hidden for the same reason.
-              // On the product page `alt` is passed and this becomes the
-              // page's primary image.
-              alt={alt ?? ''}
-              width={tile}
-              height={tile}
-              loading="lazy"
-              decoding="async"
+          <Box
+            sx={{
+              display: 'grid',
+              placeItems: 'center',
+              width: tile,
+              height: tile,
+              borderRadius: size === 'sm' ? 1.5 : 2.5,
+              bgcolor: 'background.paper',
+              boxShadow: (t) => t.customShadows.z8,
+              flexShrink: 0,
+            }}
+          >
+            <Iconify icon={icon} size={iconSize} label={informative && !showName ? alt : undefined} />
+          </Box>
+          {showName ? (
+            <Typography
+              // Not a heading: the card and the page both carry the real one
+              // just outside this tile. This is the picture's own caption.
+              component="span"
               sx={{
-                // Clear space: the glyph never fills more than 56% of the
-                // tile, which keeps a margin wider than the marks' own
-                // published minimums on every side.
-                width: '56%',
-                height: '56%',
-                objectFit: 'contain',
+                color: 'text.primary',
+                fontWeight: 700,
+                lineHeight: 1.25,
+                textAlign: 'center',
+                fontSize: size === 'lg' ? { xs: 18, sm: 22 } : { xs: 13, sm: 14 },
+                // Two lines at most: a long name wraps once and then clips,
+                // rather than pushing the icon out of a fixed-ratio tile.
+                display: '-webkit-box',
+                WebkitBoxOrient: 'vertical',
+                WebkitLineClamp: 2,
+                overflow: 'hidden',
+                textWrap: 'balance',
               }}
-            />
-          ) : (
-            <Iconify icon={icon} size={iconSize} label={informative ? alt : undefined} />
-          )}
+            >
+              {name}
+            </Typography>
+          ) : null}
         </Box>
       )}
     </Box>

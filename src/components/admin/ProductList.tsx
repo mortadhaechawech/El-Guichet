@@ -15,7 +15,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Skeleton from '@mui/material/Skeleton';
 import { Iconify } from '@/components/ui/Iconify';
 import { ProductArt } from '@/components/ui/ProductArt';
-import { brandFor, categories, formatPrice, fromPrice, getCategory, localized } from '@/lib/catalog';
+import { categories, categoryArt, formatPrice, fromPrice, getCategory, localized } from '@/lib/catalog';
 import type { StoredProduct } from '@/lib/github';
 
 export type VisibilityFilter = 'all' | 'visible' | 'hidden' | 'noprice';
@@ -60,10 +60,8 @@ function Row({
     <Card sx={{ p: { xs: 1.5, sm: 2 }, opacity: product.hidden ? 0.72 : 1 }}>
       <Stack direction="row" spacing={2} alignItems="center">
         <ProductArt
-          icon={product.icon}
-          accentColor={product.accentColor}
+          {...categoryArt(product.category)}
           image={product.image || undefined}
-          brand={brandFor(product)}
           alt=""
           size="sm"
           sx={{ width: 56, height: 56, flexShrink: 0, borderRadius: 1.5 }}

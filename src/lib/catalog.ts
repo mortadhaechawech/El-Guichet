@@ -1,5 +1,4 @@
 import productsJson from '@/data/products.json';
-import brandsJson from '@/data/brands.json';
 import categoriesJson from '@/data/categories.json';
 import type { Locale } from '@/i18n';
 
@@ -47,18 +46,6 @@ export type Localized = { fr: string; ar: string; en: string };
 
 export type ActivationMethod = 'own-account' | 'gift-card-code';
 
-/** One row of src/data/brands.json, as scripts/build-brands.mjs writes it. */
-type BrandEntry = { file: string; title: string; hex: string; source: string };
-
-/** A vendored brand logo, served from /brands. */
-export type BrandLogo = {
-  /** Path under public/, e.g. /brands/spotify.svg. Never a third-party URL. */
-  src: string;
-  /** The brand's own name, used as the image's accessible name. */
-  title: string;
-  /** The brand's official colour, already baked into the SVG. */
-  hex: string;
-};
 export type Badge = 'bestseller' | 'new' | 'promo' | null;
 
 export type Plan = {
@@ -102,12 +89,6 @@ export type Product = {
   image?: string;
   /** Absent means no guarantee is advertised for this product. */
   warranty?: Warranty;
-  /**
-   * Show this service's own logo instead of the generated illustration.
-   * Only true for brands whose owner permits a third party to show it, and
-   * only when scripts/build-brands.mjs has vendored one. See BRAND-LOGOS.md.
-   */
-  brandLogo?: boolean;
   /** True while no plan of this product carries a price. Derived at build time. */
   priceTodo?: boolean;
 };
@@ -182,8 +163,15 @@ export function formatPrice(value: number, locale: Locale): string {
  * reads content/products/*.json straight from GitHub, without this build step
  * — shows exactly what the shop shows.
  */
-export function brandFor(product: Pick<Product, 'slug' | 'brandLogo'>): BrandLogo | undefined {
-  if (!product.brandLogo) return undefined;
-  const entry: BrandEntry | undefined = (brandsJson as Record<string, BrandEntry>)[product.slug];
-  return entry ? { src: entry.file, title: entry.title, hex: entry.hex } : undefined;
+/**
+ * The art a product shows, which is its category's and not its own.
+ *
+ * One illustration per category, carrying the product's name as text, says
+ * what a product is without reproducing anybody's mark. A product keeps its
+ * own `icon` and `accentColor` in the files — the admin still edits them, and
+ * the admin list still shows them — but the shop no longer reads them.
+ */
+export function categoryArt(categoryId: string): { icon: string; accentColor: string } {
+  const c = getCategory(categoryId);
+  return { icon: c?.icon ?? 'tag', accentColor: c?.accentColor ?? '#FA541C' };
 }

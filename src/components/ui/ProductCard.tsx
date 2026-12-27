@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
 import {
-  brandFor,
+  categoryArt,
   discountPercent,
   formatPrice,
   fromPrice,
@@ -53,10 +53,9 @@ export function ProductCard({ product }: { product: Product }) {
     >
       <Box sx={{ position: 'relative', p: 1.5, pb: 0 }}>
         <ProductArt
-          icon={product.icon}
-          accentColor={product.accentColor}
+          {...categoryArt(product.category)}
           image={product.image || undefined}
-          brand={brandFor(product)}
+          name={localized(product.name, locale)}
           alt={localized(product.name, locale)}
           sx={{ aspectRatio: '16 / 10' }}
         />
