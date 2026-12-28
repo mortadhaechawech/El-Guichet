@@ -295,6 +295,46 @@ date ne bouge pas toute seule. Pour rafraîchir les dates, lancez
 `npm run catalog` sur un clone complet et commitez `src/data/lastmod.json`.
 Les pages TV & IPTV en sont volontairement absentes.
 
+### IndexNow
+
+Signale à Bing et Yandex les pages à explorer, sans attendre leur passage.
+
+La clé vit dans `content/indexnow-key.txt`. **Ce n'est pas un secret** : IndexNow
+prouve la propriété du site en servant la clé à une URL qui porte son nom, donc
+elle est publique par construction et reste dans le dépôt plutôt que dans une
+variable d'environnement. `scripts/build-indexnow.mjs`, lancé par
+`npm run catalog`, écrit `public/<clé>.txt`. Pour changer de clé, modifiez
+`content/indexnow-key.txt` : l'ancien fichier est retiré au build suivant.
+
+`scripts/build-indexnow.mjs` ne supprime que les fichiers `public/*.txt` dont le
+contenu est exactement leur propre nom — c'est toute la convention IndexNow, et
+c'est assez précis pour ne jamais toucher à
+`public/google328d8f709c4ea42b.html`, qui ne doit jamais disparaître.
+
+`scripts/indexnow-ping.mjs` tourne en `postbuild`, donc à chaque build Vercel.
+Il sort immédiatement si `VERCEL_ENV` n'est pas `production` : annoncer
+elguichet.com depuis une préversion serait faux.
+
+Il **ne fait jamais échouer le build**. Panne réseau, clé refusée, sitemap
+absent : tout est journalisé et le code de sortie reste 0. Une page non indexée
+est un petit problème, un déploiement bloqué par un ping en est un gros.
+
+La liste d'URL est lue dans le sitemap que Next vient de prérendre
+(`.next/server/app/sitemap.xml.body`), pas reconstruite depuis le catalogue :
+c'est littéralement ce que le site s'apprête à servir, donc les deux ne peuvent
+pas diverger, et `/admin` en est absent par construction.
+
+Toutes les pages du sitemap sont soumises, **TV & IPTV comprise**. La règle qui
+tient ces pages à l'écart du travail SEO porte sur le fait de ne pas les
+rédiger ni les mailler ; donner leurs URL existantes à Bing est un autre geste,
+et il a été demandé.
+
+Pour voir ce qui serait envoyé sans rien envoyer :
+
+```bash
+VERCEL_ENV=production INDEXNOW_DRY_RUN=1 node scripts/indexnow-ping.mjs
+```
+
 ### security.txt
 
 `public/.well-known/security.txt` est **généré** par `scripts/build-security-txt.mjs`,
