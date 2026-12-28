@@ -19,6 +19,34 @@ export function alternates(locale: Locale, pathsByLocale: Record<Locale, string>
   return { canonical: absolute(localizedPath(locale, pathsByLocale[locale])), languages };
 }
 
+/**
+ * How wide a `<title>` may be before Google cuts it. Google measures pixels,
+ * not characters, and the cut lands near 60 Latin characters.
+ */
+const TITLE_LIMIT = 60;
+
+/** ` · elGuichet`, the suffix the layouts append through `title.template`. */
+const BRAND_SUFFIX = ` · ${SITE.name}`;
+
+/**
+ * Appends the brand to a page title, but only while it fits.
+ *
+ * The layouts add ` · elGuichet` to every title through Next's
+ * `title.template`. Twelve characters is cheap on `Payer ChatGPT Plus en
+ * Tunisie, en dinars` and ruinous on the longest guide titles, where the cut
+ * fell inside the brand and the result read `… et ses limites · elGui`. Worse,
+ * on a title already at the limit the suffix pushes the keywords themselves
+ * out of the visible part.
+ *
+ * So the suffix is earned, not automatic: a title that would overflow with it
+ * goes out alone, as `title.absolute`, which bypasses the template. Google
+ * often appends the site name itself anyway, and a whole headline beats a
+ * truncated one with half a brand hanging off it.
+ */
+function withBrand(title: string): Metadata['title'] {
+  return title.length + BRAND_SUFFIX.length <= TITLE_LIMIT ? title : { absolute: title };
+}
+
 export function buildMetadata({
   locale,
   title,
@@ -40,7 +68,7 @@ export function buildMetadata({
   const alt = alternates(locale, pathsByLocale);
   const image = absolute(ogImage ?? `/og/${locale}.png`);
   return {
-    title,
+    title: withBrand(title),
     description,
     alternates: alt,
     robots: noIndex ? { index: false, follow: false } : undefined,
