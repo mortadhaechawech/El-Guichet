@@ -13,6 +13,23 @@
       "fr": "ChatGPT, Claude, Gemini, Grok : les abonnements IA payés en dinars, activés sur votre propre compte.",
       "ar": "ChatGPT وClaude وGemini وGrok: اشتراكات الذكاء الاصطناعي مدفوعة بالدينار ومفعّلة على حسابك الشخصي.",
       "en": "ChatGPT, Claude, Gemini, Grok: AI subscriptions paid in dinars, activated on your own account."
+    },
+    "intro": {
+      "fr": [
+        "Les abonnements d'IA se règlent au mois, en dollars ou en euros, chez des éditeurs qui n'acceptent pas les cartes tunisiennes. C'est précisément le blocage que cette page lève : vous payez en dinars avec les moyens dont vous disposez déjà, et l'abonnement est activé sur votre propre compte.",
+        "Rien n'est partagé, rien n'est revendu. Vos conversations, vos projets et votre historique restent sous votre identifiant, et vous gardez la main sur le compte : vous pouvez changer votre mot de passe quand vous le souhaitez. Nous ne vous le demandons jamais.",
+        "Si vous utilisez déjà la version gratuite, gardez votre compte : l'abonnement se pose dessus, vous ne repartez pas de zéro et vous ne perdez rien de ce que vous y avez écrit."
+      ],
+      "ar": [
+        "اشتراكات الذكاء الاصطناعي تتخلّص بالشهر، بالدولار ولا باليورو، عند شركات ما تقبلش البطاقات التونسية. هاذي بالضبط العقدة اللي تحلّها هاذي الصفحة: تخلّص بالدينار بالوسائل اللي عندك أصلًا، والاشتراك يتفعّل على حسابك إنت.",
+        "حتى حاجة ما تتشارك وحتى حاجة ما تتباع من جديد. المحادثات والمشاريع والتاريخ متاعك يقعدوا تحت المعرّف متاعك، والحساب يبقى في يدّك: تنجّم تبدّل كلمة السرّ وقت ما تحبّ. إحنا ما نطلبوهاش منك.",
+        "كان تستعمل النسخة المجانية، خلّي حسابك كيما هو: الاشتراك يتزاد عليه، ما ترجعش تبدا من الصفر وما تخسر شي من اللي كتبته فيه."
+      ],
+      "en": [
+        "AI subscriptions are billed monthly, in dollars or euros, by companies that do not accept Tunisian cards. That is exactly the blocker this page removes: you pay in dinars with the methods you already have, and the subscription is activated on your own account.",
+        "Nothing is shared and nothing is resold. Your conversations, your projects and your history stay under your own login, and you keep control of the account: you can change your password whenever you want. We never ask you for it.",
+        "If you already use the free version, keep your account: the subscription goes on top of it, so you do not start over and you lose none of what you have written there."
+      ]
     }
   },
   {
@@ -29,6 +46,23 @@
       "fr": "Canva, LinkedIn Premium et les outils qui font gagner du temps au quotidien.",
       "ar": "Canva وLinkedIn Premium والأدوات التي توفّر الوقت يوميًا.",
       "en": "Canva, LinkedIn Premium and the tools that save time every day."
+    },
+    "intro": {
+      "fr": [
+        "C'est la famille la plus fournie du catalogue : seize outils de création et d'organisation, de Canva et Figma aux banques de ressources comme Envato, Freepik ou Epidemic Sound. Tous se paient en devises, et c'est souvent le seul obstacle entre un freelance tunisien et l'outil dont il a besoin.",
+        "Pour du travail facturé, le compte compte autant que l'outil. Les licences, les exports sans filigrane et les droits d'utilisation sont rattachés au compte qui a souscrit : ici, c'est le vôtre. Vous pouvez donc livrer un client sans vous demander à qui appartient la ressource que vous avez téléchargée.",
+        "Pensez à vérifier si vous avez besoin d'une formule individuelle ou d'une formule équipe avant de commander : les deux existent chez la plupart de ces éditeurs, et elles ne donnent pas les mêmes droits."
+      ],
+      "ar": [
+        "هاذي أكبر عائلة في الكاتالوڨ: ستطاش أداة للتصميم والتنظيم، من Canva وFigma حتى لمكتبات الموارد كيما Envato وFreepik وEpidemic Sound. الكلّ يتخلّص بالعملة الصعبة، وهاذا في برشا مرّات العائق الوحيد بين مستقلّ تونسي والأداة اللي يحتاجها.",
+        "في خدمة بفاتورة، الحساب يسوى قدّ الأداة. الرخص والتصدير بلا علامة مائية وحقوق الاستعمال مربوطين بالحساب اللي اشترك: هوني، هو حسابك إنت. هكّاكا تنجّم تسلّم لحريفك بلا ما تسقسي روحك شكون صاحب المورد اللي حمّلته.",
+        "قبل ما تطلب، شوف واش تحتاج صيغة فردية ولا صيغة فريق: الزوز موجودين عند أغلب هاذي الشركات، وما يعطيوش نفس الحقوق."
+      ],
+      "en": [
+        "This is the largest family in the catalogue: sixteen tools for creating and organising, from Canva and Figma to resource libraries such as Envato, Freepik and Epidemic Sound. All of them are billed in foreign currency, which is often the only obstacle between a Tunisian freelancer and the tool they need.",
+        "For paid work, the account matters as much as the tool. Licences, watermark-free exports and usage rights are attached to the account that subscribed — here, that is yours. So you can deliver to a client without wondering who owns the asset you downloaded.",
+        "Before ordering, check whether you need an individual plan or a team plan: most of these publishers offer both, and they do not grant the same rights."
+      ]
     }
   },
   {
@@ -45,6 +79,23 @@
       "fr": "Spotify, YouTube Premium, Netflix : vos abonnements de streaming sur votre compte.",
       "ar": "Spotify وYouTube Premium وNetflix: اشتراكات البثّ على حسابك.",
       "en": "Spotify, YouTube Premium, Netflix: your streaming subscriptions on your account."
+    },
+    "intro": {
+      "fr": [
+        "Musique, vidéo et sport : quatre abonnements que presque tout le monde utilise déjà, et ceux pour lesquels on vous proposera le plus souvent un « compte partagé » ailleurs. Ici, non. L'abonnement est posé sur votre compte, avec vos profils, vos playlists et votre historique.",
+        "La différence n'est pas théorique. Sur un compte partagé, vos recommandations sont faussées par les écoutes des autres, vous pouvez être déconnecté sans prévenir, et le jour où le mot de passe change, vous n'avez aucun recours. Sur le vôtre, rien de tout cela n'arrive.",
+        "Vérifiez simplement le nombre d'écrans ou de profils inclus dans la formule que vous choisissez : c'est ce qui change le plus d'un abonnement à l'autre dans cette catégorie."
+      ],
+      "ar": [
+        "موسيقى وفيديو ورياضة: أربع اشتراكات يستعملهم تقريبًا الكلّ، وهوما اللي في بلايص أخرى يعرضولك عليهم أكثر «حساب مشترك». هوني، لا. الاشتراك يتحطّ على حسابك إنت، بالبروفايلات والقائمات والتاريخ متاعك.",
+        "الفرق موش نظري. في حساب مشترك، التوصيات متاعك تتخربق بسماع الناس الأخرى، تنجّم تتقطع بلا ما يقولولك، ونهار اللي تتبدّل كلمة السرّ ما عندك حتى حلّ. في حسابك إنت، حتى حاجة من هاذا ما تصير.",
+        "برك شوف قدّاش من شاشة ولا بروفايل داخلين في الصيغة اللي تختارها: هاذا هو اللي يتبدّل أكثر من اشتراك لاشتراك في هاذي الفئة."
+      ],
+      "en": [
+        "Music, video and sport: four subscriptions almost everyone already uses, and the ones you will most often be offered as a “shared account” elsewhere. Not here. The subscription goes on your own account, with your profiles, your playlists and your history.",
+        "The difference is not theoretical. On a shared account your recommendations are skewed by what other people play, you can be signed out without warning, and the day the password changes you have no recourse. On your own, none of that happens.",
+        "Just check how many screens or profiles the plan you pick includes: in this category, that is what varies most from one subscription to the next."
+      ]
     }
   },
   {
@@ -61,6 +112,23 @@
       "fr": "Coursera, Udemy : payez vos cours et certifications sans carte internationale.",
       "ar": "Coursera وUdemy: ادفع دوراتك وشهاداتك دون بطاقة دولية.",
       "en": "Coursera, Udemy: pay for your courses and certifications without an international card."
+    },
+    "intro": {
+      "fr": [
+        "Trois plateformes pour se former : Coursera, DataCamp et les cours Udemy. Leur point commun est qu'elles se paient en devises, et que leur valeur réelle tient à une chose que beaucoup oublient au moment d'acheter : le certificat porte le nom du titulaire du compte.",
+        "C'est la raison pour laquelle l'abonnement est activé sur votre compte, jamais sur un compte prêté. Une attestation obtenue sous un autre nom ne vous sert à rien dans un dossier de candidature, et votre progression reste attachée là où vous l'avez faite.",
+        "Regardez aussi la durée avant de commander : certaines plateformes facturent un abonnement reconduit, d'autres un accès au cours acheté une fois pour toutes. Ce n'est pas le même engagement."
+      ],
+      "ar": [
+        "ثلاث منصّات للتكوين: Coursera وDataCamp ودروس Udemy. القاسم المشترك بيناتهم إلّي يتخلّصوا بالعملة الصعبة، وإلّي قيمتهم الحقيقية تتعلّق بحاجة برشا ناس تنساها وقت الشراء: الشهادة تحمل اسم صاحب الحساب.",
+        "علاش هكّا الاشتراك يتفعّل على حسابك إنت، عمرها ما تكون على حساب مسلّف. شهادة بإسم آخر ما تنفعك في حتى ملفّ ترشّح، وتقدّمك يقعد مربوط بالبلاصة اللي عملته فيها.",
+        "شوف زادا المدّة قبل ما تطلب: فمّا منصّات تفوتر اشتراك يتجدّد، وفمّا أخرى تبيع دخول للدرس مرّة وحدة وخلاص. موش نفس الالتزام."
+      ],
+      "en": [
+        "Three learning platforms: Coursera, DataCamp and Udemy courses. What they have in common is that they are billed in foreign currency, and that their real value rests on something many people overlook when buying: the certificate carries the account holder's name.",
+        "That is why the subscription is activated on your own account, never on a borrowed one. A certificate issued under someone else's name is worthless in a job application, and your progress stays attached where you earned it.",
+        "Check the term before ordering too: some platforms bill a renewing subscription, others sell one-off access to a course you keep. That is not the same commitment."
+      ]
     }
   },
   {
@@ -77,6 +145,23 @@
       "fr": "Copilot, comptes développeur, hébergement, noms de domaine et factures cloud.",
       "ar": "Copilot وحسابات المطوّرين والاستضافة وأسماء النطاقات وفواتير السحابة.",
       "en": "Copilot, developer accounts, hosting, domain names and cloud invoices."
+    },
+    "intro": {
+      "fr": [
+        "Publier une application ou mettre un projet en ligne suppose de payer un éditeur étranger : les frais du compte développeur Google Play, la cotisation annuelle du programme Apple, l'abonnement GitHub Copilot, ou une facture d'hébergement et de nom de domaine. Aucun ne se règle en dinars.",
+        "C'est souvent le seul point de blocage d'un projet par ailleurs terminé. Le paiement est fait pour vous, et le compte développeur reste le vôtre : vos applications, vos clés de signature et vos revenus y sont rattachés, et c'est indispensable, car ces comptes ne se transfèrent pas simplement.",
+        "Pour l'hébergement, le cloud et les noms de domaine, le montant dépend de la facture : envoyez-la au moment de la commande et vous recevrez le prix en dinars avant de payer quoi que ce soit."
+      ],
+      "ar": [
+        "باش تنشر أبليكاسيون ولا تحطّ مشروع على الخطّ، لازمك تخلّص شركة برّانية: مصاريف حساب المطوّر متاع Google Play، الاشتراك السنوي متاع برنامج Apple، اشتراك GitHub Copilot، ولا فاتورة استضافة واسم نطاق. حتى وحدة ما تتخلّص بالدينار.",
+        "هاذا في برشا مرّات نقطة البلوكاج الوحيدة في مشروع كمّلته. الخلاص يتعمل عليك، وحساب المطوّر يبقى متاعك: الأبليكاسيونات والمفاتيح متاع التوقيع والمداخيل مربوطين بيه، وهاذا ضروري خاطر هاذي الحسابات ما تتحوّلش بالساهل.",
+        "بالنسبة للاستضافة والكلود وأسماء النطاق، المبلغ يتبع الفاتورة: ابعثها وقت الطلب وتوصلك التسعيرة بالدينار قبل ما تخلّص حتى حاجة."
+      ],
+      "en": [
+        "Publishing an app or putting a project online means paying a foreign company: the Google Play developer account fee, the yearly Apple Developer Program membership, a GitHub Copilot subscription, or a hosting and domain-name invoice. None of them can be settled in dinars.",
+        "That is often the only thing blocking an otherwise finished project. The payment is made for you, and the developer account stays yours: your apps, your signing keys and your revenue are attached to it, which matters because these accounts cannot simply be transferred.",
+        "For hosting, cloud and domain names the amount follows the invoice: send it when you order and you will get the price in dinars before paying anything."
+      ]
     }
   },
   {
@@ -93,6 +178,23 @@
       "fr": "Steam, PlayStation, Xbox, Google Play, Apple : codes officiels livrés par message.",
       "ar": "Steam وPlayStation وXbox وGoogle Play وApple: رموز رسمية تُسلَّم عبر رسالة.",
       "en": "Steam, PlayStation, Xbox, Google Play, Apple: official codes delivered by message."
+    },
+    "intro": {
+      "fr": [
+        "Six recharges pour les boutiques où l'on achète des jeux, des applications et du contenu : Steam, PlayStation, Xbox, Google Play, Apple et les diamants Free Fire. C'est la seule catégorie du site qui fonctionne majoritairement par code : vous recevez un code officiel, que vous saisissez vous-même dans la boutique.",
+        "Un détail décide de tout, et c'est celui qu'on oublie le plus souvent : une carte cadeau est rattachée à une boutique et à un pays. Un code acheté pour une autre région sera simplement refusé au moment de l'ajouter. Précisez donc la région de votre compte au moment de la commande.",
+        "Les diamants Free Fire font exception : ils ne passent pas par un code mais sont crédités directement sur le compte de jeu, à partir de son identifiant."
+      ],
+      "ar": [
+        "ستّ تعبئات للمتاجر اللي تشري منها ألعاب وأبليكاسيونات ومحتوى: Steam وPlayStation وXbox وGoogle Play وApple وألماسات Free Fire. هاذي الفئة الوحيدة في الموقع اللي تخدم في أغلبها بالكود: توصلك كود رسمي وتدخّله إنت بيدّك في المتجر.",
+        "فمّا تفصيل يقرّر الكلّ، وهو اللي ينتسى أكثر: البطاقة مربوطة بمتجر وببلاد. كود مشري لجهة أخرى باش يتردّ برك وقت ما تحاول تزيده. خاطرك قلّنا شنوّة الجهة متاع حسابك وقت الطلب.",
+        "ألماسات Free Fire استثناء: ما يمرّوش بكود، يتحطّوا مباشرة في حساب اللعبة انطلاقًا من المعرّف متاعه."
+      ],
+      "en": [
+        "Six top-ups for the stores where you buy games, apps and content: Steam, PlayStation, Xbox, Google Play, Apple and Free Fire diamonds. This is the only category on the site that works mostly by code: you receive an official code and enter it yourself in the store.",
+        "One detail decides everything, and it is the one most often forgotten: a gift card is tied to a store and to a country. A code bought for another region will simply be refused when you try to redeem it. So tell us which region your account uses when you order.",
+        "Free Fire diamonds are the exception: they do not go through a code but are credited straight to the game account, from its player ID."
+      ]
     }
   },
   {
@@ -109,6 +211,23 @@
       "fr": "NordVPN et les outils qui protègent votre connexion, réglés sur votre propre compte.",
       "ar": "NordVPN والأدوات التي تحمي اتصالك، مفعّلة على حسابك الشخصي.",
       "en": "NordVPN and the tools that protect your connection, paid on your own account."
+    },
+    "intro": {
+      "fr": [
+        "Cette catégorie ne compte pour l'instant qu'un seul abonnement, NordVPN. Elle est volontairement courte : un VPN se juge sur la confiance qu'on accorde à l'éditeur, et nous préférons une référence que nous savons activer proprement plutôt qu'une liste longue.",
+        "Comme partout ailleurs sur le site, l'abonnement est souscrit sur votre propre compte. Nous ne vendons pas de clés de licence et nous ne revendons pas d'accès : vous installez l'application officielle, vous vous connectez avec vos identifiants, et la protection vous suit sur vos appareils.",
+        "Si vous cherchez un autre fournisseur, écrivez-nous : nous préférons vous dire franchement si nous pouvons l'obtenir plutôt que d'allonger la liste avec des produits que nous ne maîtrisons pas."
+      ],
+      "ar": [
+        "هاذي الفئة فيها توّا اشتراك واحد برك، NordVPN. قصيرة بقصد: الـVPN يتحكم عليه بالثقة في الشركة اللي ورّاه، ونفضّلو مرجع واحد نعرفو نفعّلوه كيما يلزم على قائمة طويلة.",
+        "كيما كلّ بلاصة أخرى في الموقع، الاشتراك يتعمل على حسابك إنت. ما نبيعوش مفاتيح رخص وما نبيعوش دخول من جديد: تركّب الأبليكاسيون الرسمية، تدخل بالمعرّفات متاعك، والحماية تمشي معاك على الأجهزة متاعك.",
+        "كان تلوّج على مزوّد آخر، أكتبلنا: نحبّو نقولولك بصراحة كان نجّمو نجيبوه بدل ما نطوّلو القائمة بمنتجات ما نتحكّموش فيها."
+      ],
+      "en": [
+        "This category currently holds a single subscription, NordVPN. It is deliberately short: a VPN is judged on how far you trust the company behind it, and we would rather carry one we know how to activate properly than a long list.",
+        "As everywhere else on the site, the subscription is taken out on your own account. We do not sell licence keys and we do not resell access: you install the official app, sign in with your own credentials, and the protection follows you across your devices.",
+        "If you are looking for another provider, write to us: we would rather tell you honestly whether we can get it than pad the list with products we do not know."
+      ]
     }
   },
   {
