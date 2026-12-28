@@ -17,19 +17,37 @@ per product into `public/art/`:
   colour, a punch hole, a "CODE NUMERIQUE" kicker and an optional region badge;
 - an **app-icon tile** for everything else.
 
-Logos come from `simple-icons` and from nowhere else. Each entry there carries
-the brand's own guidelines URL, and that URL is what the credits file lists.
-Nothing is taken from a reseller's site, nothing is redrawn by hand, and no
-tracing is distorted. simple-icons publishes them monochrome; they are laid in
-white, or in a dark tone mixed from the brand's own colour when that colour is
-too light for white to stay readable. The brand colour itself is never changed.
+Logos have two sources, both recorded per product in the credits file.
 
-**21 of 58 products have a logo.** simple-icons no longer carries ChatGPT,
-Canva, Microsoft, LinkedIn, Adobe, CapCut, Xbox, AWS, Free Fire and others —
-several were withdrawn at the brand's own request — and the 17 IPTV servers
-have no published mark at all. Those products get the tile with their name set
-large, which is what the owner asked for in that case: no invented logo, and
-nothing lifted from somewhere it should not be.
+1. **The brand's own guidelines page.** The file is downloaded from there and
+   kept, byte for byte, in `assets/brands/`, with its provenance and the rules
+   it comes with in `assets/brands/sources.json`. Only ChatGPT qualifies so far
+   (OpenAI publishes a kit at <https://openai.com/brand/>), and its rules are
+   followed: the complete file, white, no crop, no recolouring, on a plain
+   ground.
+2. **`simple-icons`**, whose every entry carries the brand's own guidelines URL.
+
+Nothing is taken from a reseller's site, nothing is redrawn by hand, and no
+tracing is distorted or recoloured. simple-icons publishes its tracings
+monochrome; they are laid in white, or in a dark tone mixed from the brand's
+own colour when that colour is too light for white to stay readable. The brand
+colour itself is never changed.
+
+**23 of 58 products have a logo.** The rest were checked, brand by brand, on
+28 December 2026:
+
+- **LinkedIn** publishes a kit, and is deliberately left out: its guidelines
+  say the brand "may only be used as outlined in these guidelines or with
+  express written permission".
+- **AWS** licenses only the "Powered by AWS" logo, and only to its own
+  customers.
+- **Microsoft 365, Adobe, Xbox, Canva, CapCut, Free Fire**: no public kit a
+  third party may take.
+- The **17 IPTV servers** have no published mark at all.
+
+Those products get the tile with their name set large, which is what the owner
+asked for in that case: no invented logo, and nothing lifted from somewhere it
+should not be.
 
 The site still **names** the services it sells, which is ordinary nominative
 use and is what tells a customer what they are buying. The footer and the FAQ

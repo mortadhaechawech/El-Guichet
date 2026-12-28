@@ -68,6 +68,40 @@ const LOGOS = {
   nordvpn: 'nordvpn',
 };
 
+/*
+ * Logos taken straight from the brand's own guidelines page, kept in
+ * assets/brands/ with their provenance in sources.json. Used only where the
+ * brand publishes a kit AND its rules allow a third party to display it.
+ *
+ * LinkedIn publishes one too, and is deliberately absent: its guidelines say
+ * the brand "may only be used as outlined in these guidelines or with express
+ * written permission". Adobe, Microsoft, Xbox, Canva and AWS publish no kit a
+ * reseller may take; AWS licenses only the "Powered by AWS" logo, to its own
+ * customers. Those products keep the lettered tile.
+ */
+const BRANDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/brands/sources.json'), 'utf8'));
+const VENDORED = {
+  'chatgpt-plus': 'chatgpt-lockup-white.svg',
+  'chatgpt-go': 'chatgpt-lockup-white.svg',
+};
+
+/*
+ * Why a product has no logo. Written from what was actually checked on each
+ * brand's own pages on 28 December 2026, not guessed.
+ */
+const NO_LOGO = {
+  'linkedin-premium':
+    'LinkedIn publie un kit, mais sa charte réserve la marque à ses propres règles ou à une autorisation écrite.',
+  'microsoft-365': 'Aucun kit public téléchargeable trouvé.',
+  'adobe-creative-cloud-pro': 'Aucun kit public téléchargeable trouvé.',
+  'canva-pro': 'Le pôle de marque Canva n’expose aucun fichier téléchargeable.',
+  xbox: 'Aucun kit public téléchargeable trouvé.',
+  'paiement-cloud-hebergement-domaine':
+    'AWS ne concède que le logo « Powered by AWS », à ses propres clients.',
+  'capcut-pro': 'Aucune page de charte accessible.',
+  'free-fire-diamants': 'Aucune page de charte accessible.',
+};
+
 const ICONS = {};
 for (const icon of Object.values(si)) if (icon && icon.slug) ICONS[icon.slug] = icon;
 
@@ -219,6 +253,10 @@ function tile({ title, label, g, logo }) {
     ${label ? `<div class="plan">${esc(label)}</div>` : ''}`,
     `body{align-content:center}
     .logo{fill:${g.ink}}
+    /* An official file is scaled, never redrawn: the svg keeps its own fills
+       and its own clear space, and only the box around it is sized. */
+    .vendor{position:relative;z-index:1;width:374px}
+    .vendor svg{width:100%;height:auto;display:block}
     .sq{position:relative;width:436px;height:436px;border-radius:112px;display:grid;place-items:center;
       background:linear-gradient(145deg,${g.light} 0%,${g.base} 52%,${g.dark} 100%);
       transform:rotateY(9deg) rotateZ(-4deg)}
@@ -253,15 +291,23 @@ function tile({ title, label, g, logo }) {
 
   for (const product of products) {
     const cat = byId[product.category];
-    const icon = ICONS[LOGOS[product.slug]];
-    const brand = icon ? `#${icon.hex}` : (product.accentColor || (cat && cat.accentColor) || '#FA541C');
+    const vendorFile = VENDORED[product.slug];
+    const vendor = vendorFile ? BRANDS[vendorFile] : null;
+    const icon = vendor ? null : ICONS[LOGOS[product.slug]];
+    const brand = vendor
+      ? vendor.ground
+      : icon
+        ? `#${icon.hex}`
+        : product.accentColor || (cat && cat.accentColor) || '#FA541C';
     const g = palette(brand);
     const { title, label } = wording(product);
     const asCard = product.activationMethod === 'gift-card-code';
     const size = asCard ? 148 : 188;
-    const logo = icon
-      ? `<svg class="logo" role="img" viewBox="0 0 24 24" width="${size}" height="${size}"><path d="${icon.path}"/></svg>`
-      : '';
+    const logo = vendor
+      ? `<div class="vendor">${fs.readFileSync(path.join(ROOT, 'assets/brands', vendorFile), 'utf8')}</div>`
+      : icon
+        ? `<svg class="logo" role="img" viewBox="0 0 24 24" width="${size}" height="${size}"><path d="${icon.path}"/></svg>`
+        : '';
 
     await page.setContent((asCard ? card : tile)({ title, label, g, logo, region: product.region }), {
       waitUntil: 'load',
@@ -277,8 +323,10 @@ function tile({ title, label, g, logo }) {
       slug: product.slug,
       name: title,
       template: asCard ? 'carte' : 'tuile',
-      logo: icon ? icon.title : null,
-      source: icon ? icon.source : null,
+      logo: vendor ? vendor.brand : icon ? icon.title : null,
+      source: vendor ? vendor.guidelines : icon ? icon.source : null,
+      origin: vendor ? 'charte' : icon ? 'simple-icons' : null,
+      rules: vendor ? vendor.rules : null,
       hex: brand,
     });
   }
@@ -286,30 +334,47 @@ function tile({ title, label, g, logo }) {
   await browser.close();
 
   const withLogo = credits.filter((c) => c.logo);
+  const fromBrand = withLogo.filter((c) => c.origin === 'charte');
+  const fromSimple = withLogo.filter((c) => c.origin === 'simple-icons');
+  const siVersion = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'node_modules/simple-icons/package.json'), 'utf8'),
+  ).version;
+
   const lines = [
     '# Sources des logos',
     '',
-    "Généré par `npm run art`. Ne pas modifier à la main.",
+    "Généré par `npm run art`. Ne pas modifier à la main : la provenance des fichiers de `assets/brands/` se corrige dans `assets/brands/sources.json`.",
     '',
-    `Les logos viennent tous du paquet [simple-icons](https://simpleicons.org) (v${
-      JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules/simple-icons/package.json'), 'utf8')).version
-    }), qui publie ses tracés sous CC0 et cite, pour chaque marque, la page de charte dont le tracé est repris. Cette page est reportée ci-dessous.`,
+    "Aucun logo n'est repris du site d'un revendeur, aucun n'est redessiné, recadré ni déformé, et aucune couleur de marque n'est modifiée.",
     '',
-    "Aucun logo n'est repris du site d'un revendeur, et aucun n'est redessiné ni déformé : le tracé publié est affiché tel quel, sur un fond repris de la couleur officielle de la marque. simple-icons publie ces tracés en monochrome ; ils sont posés en blanc, ou en un ton sombre tiré de la marque elle-même quand sa couleur est trop claire pour que du blanc reste lisible. La couleur de la marque, elle, n'est jamais modifiée.",
+    'Les marques et logos cités appartiennent à leurs propriétaires respectifs. elGuichet n’est affilié à aucune d’elles.',
     '',
-    `Les marques citées appartiennent à leurs propriétaires respectifs. elGuichet n'est affilié à aucune d'elles.`,
+    `## Repris de la charte de la marque (${fromBrand.length})`,
     '',
-    `## Produits avec logo (${withLogo.length})`,
+    "Fichier téléchargé sur la page de charte de la marque elle-même, conservé tel quel dans `assets/brands/`.",
+    '',
+    ...fromBrand.flatMap((c) => [
+      `### ${c.logo} — \`${c.slug}\``,
+      '',
+      `- Charte : ${c.source}`,
+      `- Règles : ${c.rules}`,
+      '',
+    ]),
+    `## Repris de simple-icons (${fromSimple.length})`,
+    '',
+    `Le paquet [simple-icons](https://simpleicons.org) (v${siVersion}) publie ses tracés sous CC0 et cite, pour chaque marque, la page dont le tracé est repris. C'est cette page qui figure ci-dessous. Les tracés y sont monochromes : ils sont posés en blanc, ou en un ton sombre tiré de la marque quand sa couleur est trop claire pour que du blanc reste lisible.`,
     '',
     '| Produit | Marque | Couleur | Source citée par simple-icons |',
     '| --- | --- | --- | --- |',
-    ...withLogo.map((c) => `| \`${c.slug}\` | ${c.logo} | \`${c.hex}\` | ${c.source} |`),
+    ...fromSimple.map((c) => `| \`${c.slug}\` | ${c.logo} | \`${c.hex}\` | ${c.source} |`),
     '',
-    `## Produits sans logo (${credits.length - withLogo.length})`,
+    `## Sans logo (${credits.length - withLogo.length})`,
     '',
-    "simple-icons ne porte pas ces marques — plusieurs en ont été retirées à la demande de leur propriétaire — et aucun logo n'a été pris ailleurs. Leur vignette porte le nom du produit en grand, dans la couleur de la catégorie.",
+    "Pour ces produits, aucune source utilisable n'a été trouvée : soit la marque ne publie pas de fichier qu'un tiers puisse reprendre, soit sa charte l'interdit, soit elle n'a pas de marque publiée — c'est le cas des 17 serveurs IPTV. Leur vignette porte le nom du produit en grand. Aucun logo n'est inventé.",
     '',
-    ...credits.filter((c) => !c.logo).map((c) => `- \`${c.slug}\` — ${c.name}`),
+    '| Produit | Pourquoi |',
+    '| --- | --- |',
+    ...credits.filter((c) => !c.logo).map((c) => `| \`${c.slug}\` | ${NO_LOGO[c.slug] || 'Pas de marque publiée.'} |`),
     '',
   ];
   fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
