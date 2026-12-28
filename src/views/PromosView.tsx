@@ -46,7 +46,7 @@ export function PromosView() {
               sx={{
                 display: 'grid',
                 gap: 2.5,
-                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+                gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
               }}
             >
               {promos.map((p) => (

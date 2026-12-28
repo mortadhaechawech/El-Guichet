@@ -111,7 +111,9 @@ export function ProductView({ product }: { product: Product }) {
                 // told the name twice and Google Images gets the context.
                 alt={`${localized(product.name, locale)} — ${t('product.artAlt')}`}
                 size="lg"
-                sx={{ aspectRatio: '16 / 9', borderRadius: 3 }}
+                fit="contain"
+                priority
+                sx={{ aspectRatio: '1 / 1', borderRadius: 3 }}
               />
             </Reveal>
 
@@ -229,7 +231,7 @@ export function ProductView({ product }: { product: Product }) {
               sx={{
                 display: 'grid',
                 gap: 2.5,
-                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
+                gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
               }}
             >
               {related.map((p) => (
