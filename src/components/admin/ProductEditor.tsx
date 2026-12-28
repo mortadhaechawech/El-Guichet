@@ -518,7 +518,7 @@ export function ProductEditor({
             </Button>
           </Stack>
           <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-            Un prix à 0 signifie « pas encore publié » : la fiche affiche « Prix à confirmer » et reste commandable.
+            Un prix à 0 signifie « pas encore publié ». Tant qu’aucune formule n’a de prix, le produit est retiré de la boutique et sa fiche passe en noindex ; il revient tout seul dès qu’un prix est saisi.
           </Typography>
 
           {errors.plans ? (

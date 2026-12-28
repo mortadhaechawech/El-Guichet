@@ -35,5 +35,6 @@
       "durationMonths": 0,
       "priceTND": 0
     }
-  ]
+  ],
+  "quoteOnly": true
 }

@@ -111,6 +111,8 @@ for (const file of files) {
     // A product is "price not published yet" whenever no plan carries a price,
     // so the flag follows the data instead of having to be maintained by hand.
     priceTodo: raw.plans.every((p) => !Number(p.priceTND)),
+    // A quote is an answer, not a blank: this product stays in the shop.
+    quoteOnly: raw.quoteOnly === true,
   });
 }
 

@@ -201,8 +201,9 @@ export function AdminGuideView() {
               l&apos;ancien prix dans « Ancien prix » : il sera barré et le pourcentage calculé tout seul.
             </Step>
             <Step n={3} title="Enregistrer">
-              Un prix à <code>0</code> ne veut pas dire « gratuit » : la fiche affiche « Prix à confirmer » et reste
-              commandable par WhatsApp.
+              Un prix à <code>0</code> ne veut pas dire « gratuit » : tant qu&apos;aucune formule n&apos;a de prix, le
+              produit est retiré de la boutique et sa fiche passe en noindex. Il revient tout seul dès qu&apos;un prix
+              est saisi.
             </Step>
           </Stack>
         </Chapter>

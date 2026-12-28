@@ -63,7 +63,8 @@
       "new": "New",
       "promo": "Sale"
     },
-    "onRequest": "On request"
+    "onRequest": "On request",
+    "priceOnQuote": "On quote"
   },
   "home": {
     "hero": {

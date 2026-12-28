@@ -63,7 +63,8 @@
       "new": "Nouveau",
       "promo": "Promo"
     },
-    "onRequest": "Sur demande"
+    "onRequest": "Sur demande",
+    "priceOnQuote": "Sur devis"
   },
   "home": {
     "hero": {

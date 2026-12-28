@@ -197,7 +197,7 @@ export function DashboardView() {
         <KpiCard
           label="Sans prix"
           value={String(noPrice)}
-          hint={noPrice ? 'Affichent « Prix à confirmer »' : 'Tous les produits ont un prix'}
+          hint={noPrice ? 'Retirés de la boutique' : 'Tous les produits ont un prix'}
           icon="warning"
           tone="warning"
           loading={loading}

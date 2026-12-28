@@ -220,7 +220,7 @@ export function hints(draft: ProductDraft): string[] {
     out.push("La description arabe ou anglaise est vide : les pages /ar et /en afficheront le texte français.");
   }
   if (draft.plans.every((p) => num(p.priceTND) <= 0)) {
-    out.push('Aucune formule n’a de prix : la fiche affichera « Prix à confirmer ».');
+    out.push('Aucune formule n’a de prix : le produit sera retiré de la boutique jusqu’à ce qu’un prix soit saisi.');
   }
   if (draft.plans.some((p) => !p.label.ar.trim() || !p.label.en.trim())) {
     out.push("Certaines formules n'ont pas d'intitulé arabe ou anglais.");

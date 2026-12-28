@@ -97,6 +97,12 @@ export type Product = {
   warranty?: Warranty;
   /** True while no plan of this product carries a price. Derived at build time. */
   priceTodo?: boolean;
+  /**
+   * True when the single plan is a quote, not a price we failed to fill in.
+   * `paiement-cloud-hebergement-domaine` is billed on the customer's own
+   * invoice, so it has no number by design and must stay in the shop.
+   */
+  quoteOnly?: boolean;
 };
 
 export type Category = {
@@ -135,10 +141,32 @@ export const allProducts = productsJson as Product[];
 export const products = allProducts.filter((p) => !p.hidden);
 export const categories = categoriesJson as Category[];
 
+/**
+ * Can a visitor actually order this?
+ *
+ * A plan with no price used to render "Prix à confirmer" and stay orderable,
+ * which asked someone to commit to a purchase before being told what it costs.
+ * A product is listed only once at least one plan carries a price — or once it
+ * is explicitly a quote, which is a price answer, not a missing one.
+ */
+export const isListable = (p: Product) =>
+  p.quoteOnly === true || p.plans.some((plan) => plan.priceTND > 0);
+
+/**
+ * The catalogue the shop, the categories, the home page and the sitemap show.
+ *
+ * Deliberately NOT the list `generateStaticParams` builds from: a product
+ * pulled for want of a price keeps its page and answers 200, so the links
+ * already out there — and the URLs Google has just been given — do not turn
+ * into 404s. The page is `noindex` while it is unlisted, and the product
+ * returns on its own the moment a price is saved in /admin.
+ */
+export const listedProducts = products.filter(isListable);
+
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const getCategory = (id: string) => categories.find((c) => c.id === id);
 export const getCategoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
-export const productsInCategory = (id: string) => products.filter((p) => p.category === id);
+export const productsInCategory = (id: string) => listedProducts.filter((p) => p.category === id);
 
 /** Lowest published price across a product's plans, or null when none is set. */
 export function fromPrice(product: Product): number | null {
@@ -156,8 +184,8 @@ export function discountPercent(plan: Plan): number | null {
   return Math.round(((plan.oldPriceTND - plan.priceTND) / plan.oldPriceTND) * 100);
 }
 
-export const featuredProducts = () => products.filter((p) => p.featured);
-export const promoProducts = () => products.filter(hasPromo);
+export const featuredProducts = () => listedProducts.filter((p) => p.featured);
+export const promoProducts = () => listedProducts.filter(hasPromo);
 
 export const localized = (v: Localized, locale: Locale) => v[locale] ?? v.fr;
 

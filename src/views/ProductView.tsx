@@ -12,7 +12,7 @@ import Alert from '@mui/material/Alert';
 import Divider from '@mui/material/Divider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
-import { categoryArt, getCategory, localized, productArt, productsInCategory, type Product, warrantyDuration } from '@/lib/catalog';
+import { categoryArt, getCategory, isListable, localized, productArt, productsInCategory, type Product, warrantyDuration } from '@/lib/catalog';
 import { PageHero } from '@/components/ui/PageHero';
 import { ProductArt } from '@/components/ui/ProductArt';
 import { ProductCard } from '@/components/ui/ProductCard';
@@ -56,6 +56,11 @@ function Fact({ icon, label, children }: { icon: string; label: string; children
 
 export function ProductView({ product }: { product: Product }) {
   const { locale, t } = useLocale();
+  // No plan carries a price, and this is not a quote: the product is pulled
+  // from the shop rather than shown at "Prix à confirmer", which asked someone
+  // to commit before being told the cost. The page stays reachable for anyone
+  // holding the link, and says plainly that it cannot be ordered right now.
+  const orderable = isListable(product);
   const category = getCategory(product.category);
   // Three methods now, so a boolean no longer says it. The suffix picks the
   // matching three strings at once, which keeps them from drifting apart.
@@ -96,7 +101,7 @@ export function ProductView({ product }: { product: Product }) {
           sx={{
             display: 'grid',
             gap: { xs: 4, lg: 6 },
-            gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 420px' },
+            gridTemplateColumns: { xs: '1fr', lg: orderable ? 'minmax(0, 1fr) 420px' : 'minmax(0, 1fr)' },
             alignItems: 'start',
           }}
         >
@@ -117,7 +122,7 @@ export function ProductView({ product }: { product: Product }) {
               />
             </Reveal>
 
-            {product.stock === 'out' ? (
+            {product.stock === 'out' || !orderable ? (
               <Alert severity="warning" variant="outlined" sx={{ borderRadius: 2 }}>
                 {t('product.stockOut')}
               </Alert>
@@ -201,8 +206,8 @@ export function ProductView({ product }: { product: Product }) {
             ) : null}
           </Stack>
 
-          {/* Right column: the order panel. */}
-          <OrderPanel product={product} />
+          {/* Right column: the order panel, when there is something to order. */}
+          {orderable ? <OrderPanel product={product} /> : null}
         </Box>
       </Container>
 
