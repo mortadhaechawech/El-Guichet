@@ -25,6 +25,38 @@ export function makeOrderRef(now: Date = new Date()): string {
   return `EG-${date}-${suffix}`;
 }
 
+/**
+ * Where the browser keeps the reference it generated.
+ *
+ * A fresh one on every mount would be a different reference each time the page
+ * is reloaded, and the "I have paid" button would then quote a reference the
+ * order was never sent under. One key per product, because a customer can have
+ * two orders open in two tabs.
+ */
+const REF_KEY = (slug: string) => `eg-ref-${slug}`;
+
+/**
+ * The reference for this product: the one already issued if there is one, a
+ * new one otherwise. Browser-only — it is called from an effect, never during
+ * render, so the server and the first client pass agree.
+ */
+export function orderRef(slug: string): string {
+  try {
+    const kept = window.localStorage.getItem(REF_KEY(slug));
+    if (kept && /^EG-\d{6}-[A-Z0-9]{4}$/.test(kept)) return kept;
+  } catch {
+    // Private browsing can refuse storage outright. A reference that lasts
+    // only for this page is still better than none.
+  }
+  const fresh = makeOrderRef();
+  try {
+    window.localStorage.setItem(REF_KEY(slug), fresh);
+  } catch {
+    /* ignored, as above */
+  }
+  return fresh;
+}
+
 export type OrderDraft = {
   product: Product;
   plan: Plan;
@@ -117,6 +149,40 @@ export function buildOrderMessage(draft: OrderDraft, locale: Locale, dict: Dicti
  * which is why the emoji look right on mobile and break on WhatsApp Web and
  * the desktop app, where the browser really does follow the redirect.
  */
+/**
+ * The second message of the flow: the customer has paid and is about to
+ * attach the screenshot.
+ *
+ * It carries the reference and the amount and nothing else that matters —
+ * the screenshot itself goes through WhatsApp, never through this site, so
+ * there is no upload here and no file to store anywhere.
+ */
+export function buildProofMessage(draft: OrderDraft, locale: Locale, dict: Dictionary): string {
+  const t = (k: string) => withMethods(translate(dict, k), locale);
+  const sep = COLON[locale];
+  const field = (emoji: string, label: string, value: string) => `${emoji} ${label}${sep}${value}`;
+
+  const lines: string[] = [t('whatsapp.messageGreeting'), t('whatsapp.messageProofIntro'), ''];
+
+  if (draft.reference) lines.push(field(EMOJI.reference, t('whatsapp.messageRef'), draft.reference));
+  lines.push(field(EMOJI.product, t('whatsapp.messageProduct'), localized(draft.product.name, locale)));
+  lines.push(field(EMOJI.plan, t('whatsapp.messagePlan'), localized(draft.plan.label, locale)));
+  if (draft.plan.priceTND > 0) {
+    lines.push(
+      field(
+        EMOJI.price,
+        t('whatsapp.messageProofAmount'),
+        `${formatPrice(draft.plan.priceTND, locale)} ${t('common.currency')}`,
+      ),
+    );
+  }
+  const method = findEnabledMethod(draft.paymentMethod);
+  if (method) lines.push(field(EMOJI.payment, t('whatsapp.messagePayment'), method.label[locale]));
+
+  lines.push('', t('whatsapp.messageProofOutro'));
+  return lines.join('\n');
+}
+
 export function whatsappUrl(message?: string): string {
   const base = `https://api.whatsapp.com/send?phone=${WHATSAPP.number}`;
   return message ? `${base}&text=${encodeURIComponent(message)}` : base;
