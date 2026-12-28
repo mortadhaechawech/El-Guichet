@@ -78,7 +78,12 @@ export function ProductJsonLd({
         url,
         image: [absolute(image)],
         category,
-        brand: { '@type': 'Brand', name: SITE.name },
+        // No `brand`. It declared elGuichet as the brand of ChatGPT Plus,
+        // which is false: elGuichet is the seller, and `seller` below says so.
+        // The real brand is OpenAI, Netflix, Valve — but the catalogue holds
+        // no field for it, and Google would rather read nothing than read a
+        // brand that contradicts the product name it is matching against.
+        // Worth adding properly the day each product carries its vendor.
         // Only advertise an offer once a real price exists.
         ...(price !== null
           ? {
