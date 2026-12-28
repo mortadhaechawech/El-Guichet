@@ -1,6 +1,7 @@
 'use client';
 
 import NextLink from 'next/link';
+import { usePathname } from 'next/navigation';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
@@ -9,16 +10,18 @@ import Divider from '@mui/material/Divider';
 import Link from '@mui/material/Link';
 import IconButton from '@mui/material/IconButton';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { route } from '@/i18n';
+import { route, LOCALES, LOCALE_META } from '@/i18n';
 import { categories, localized } from '@/lib/catalog';
 import { SITE, SOCIAL, WHATSAPP } from '@/config';
 import { Logo } from '@/components/ui/Logo';
 import { Iconify } from '@/components/ui/Iconify';
 import { questionUrl } from '@/lib/order';
 import { trackContactClick } from '@/lib/analytics';
+import { targetHref } from '@/components/layout/LanguageSwitcher';
 
 export function Footer() {
   const { locale, t, dict } = useLocale();
+  const pathname = usePathname() || '/';
 
   const columns = [
     {
@@ -141,6 +144,37 @@ export function Footer() {
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {SITE.madeBy}
           </Typography>
+        </Stack>
+
+        {/* The same page in the other two languages, as plain links.
+            The switcher in the header is a MUI menu: its items are anchors,
+            but the menu only exists once it is opened, so the served HTML
+            held no link at all from one language to another. A crawl of the
+            French home reached all 61 French pages and none of the 122 others
+            — Arabic and English were left to hreflang and the sitemap, which
+            Google treats as hints rather than paths. These three lines give
+            each language a way in from every page. */}
+        <Stack
+          component="nav"
+          aria-label={t('common.language')}
+          direction="row"
+          spacing={2}
+          sx={{ mt: 2, flexWrap: 'wrap' }}
+        >
+          {LOCALES.filter((l) => l !== locale).map((l) => (
+            <Link
+              key={l}
+              component={NextLink}
+              href={targetHref(pathname, l)}
+              hrefLang={LOCALE_META[l].hreflang}
+              lang={LOCALE_META[l].htmlLang}
+              variant="caption"
+              underline="hover"
+              sx={{ color: 'text.secondary' }}
+            >
+              {LOCALE_META[l].nativeLabel}
+            </Link>
+          ))}
         </Stack>
       </Container>
     </Box>
