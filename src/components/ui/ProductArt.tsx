@@ -12,11 +12,11 @@ import { Iconify } from './Iconify';
  *  2. the generated illustration — a wash in the category's colour, the
  *     category's icon, and the product's name written underneath.
  *
- * It used to show each service's own logo, vendored from simple-icons. That
- * is gone: no mark belonging to another company is reproduced here, whatever
- * its licence. The name in text is what tells a customer which product this
- * is, and it works for every product rather than the quarter of them whose
- * logo happened to be freely licensed.
+ * The generated picture is a square produced by `npm run art`: a retail card
+ * for the products delivered as a code, an app-icon tile for the rest, with
+ * the brand's logo where simple-icons carries one and the product's name set
+ * large where it does not. Every one is 800x800, so the grid stays even
+ * whatever shape the artwork inside takes.
  */
 export function ProductArt({
   icon,
@@ -106,14 +106,14 @@ export function ProductArt({
             // was cropped. Against a positioned parent it resolves.
             position: 'absolute',
             inset: 0,
-            margin: 'auto',
             zIndex: 1,
-            width: '76%',
-            height: '92%',
+            width: '100%',
+            height: '100%',
+            // The art is square and the slot is not, so contain letterboxes it
+            // against the tinted wash rather than cropping it. No shadow here:
+            // the picture carries its own, and a second one muddied it.
             objectFit: 'contain',
-            // A picture can be any aspect ratio; contain keeps it undistorted
-            // and the wash behind it fills whatever is left.
-            filter: 'drop-shadow(0 6px 16px rgba(0,0,0,0.12))',
+            padding: size === 'sm' ? 0.5 : 1.5,
           }}
         />
       ) : (

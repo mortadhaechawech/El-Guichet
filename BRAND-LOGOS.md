@@ -1,21 +1,35 @@
 # Brand logos
 
-**No brand logo is shown on this site, and none is stored in this repository.**
+**Brand logos are shown again, and the full list of sources is in
+[`docs/logo-sources.md`](docs/logo-sources.md), which `npm run art` writes.**
 
-Products used to display the service's own mark, vendored from the simple-icons
-npm package (CC0) into `public/brands/` and served from this origin. That was
-removed in December 2026 at the owner's request: no mark belonging to another
-company is reproduced here, whatever its licence.
+The history, because this changed twice. The site first showed each service's
+mark, vendored from the `simple-icons` npm package. That was removed in
+December 2026 at the owner's request, and replaced by a category illustration
+carrying the product's name as text. In December 2026 the owner asked for real
+product pictures in the style of a digital-goods store, logos included, and
+this is where that landed.
 
-What replaced it: one illustration per category — the category's colour and
-icon, in the site's own style — with the **product's name written on it as
-text**. It identifies every product rather than the quarter of them whose logo
-happened to be freely licensed, and it reproduces nothing.
+How it works now. `scripts/generate-product-art.js` renders one 800x800 WebP
+per product into `public/art/`:
 
-Removed with it: `scripts/build-brands.mjs`, `src/data/brands.json`,
-`public/brands/`, the `brandLogo` field on products, and the admin switch that
-turned a logo on. An uploaded image still overrides the illustration — that one
-is the owner's own file.
+- a **retail card** for the five products delivered as a code, with the brand
+  colour, a punch hole, a "CODE NUMERIQUE" kicker and an optional region badge;
+- an **app-icon tile** for everything else.
+
+Logos come from `simple-icons` and from nowhere else. Each entry there carries
+the brand's own guidelines URL, and that URL is what the credits file lists.
+Nothing is taken from a reseller's site, nothing is redrawn by hand, and no
+tracing is distorted. simple-icons publishes them monochrome; they are laid in
+white, or in a dark tone mixed from the brand's own colour when that colour is
+too light for white to stay readable. The brand colour itself is never changed.
+
+**21 of 58 products have a logo.** simple-icons no longer carries ChatGPT,
+Canva, Microsoft, LinkedIn, Adobe, CapCut, Xbox, AWS, Free Fire and others —
+several were withdrawn at the brand's own request — and the 17 IPTV servers
+have no published mark at all. Those products get the tile with their name set
+large, which is what the owner asked for in that case: no invented logo, and
+nothing lifted from somewhere it should not be.
 
 The site still **names** the services it sells, which is ordinary nominative
 use and is what tells a customer what they are buying. The footer and the FAQ

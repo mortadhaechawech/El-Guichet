@@ -100,6 +100,7 @@ for (const file of files) {
     activationMethod: assertActivation(raw.activationMethod, where),
     stock: STOCK.includes(raw.stock) ? raw.stock : 'in',
     badge: raw.badge || null,
+    region: (raw.region || '').trim() || null,
     featured: raw.featured === true,
     hidden: raw.hidden === true,
     icon: raw.icon || 'sparkles',

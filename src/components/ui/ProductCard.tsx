@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
           image={product.image || productArt(product.slug)}
           name={localized(product.name, locale)}
           alt={localized(product.name, locale)}
-          sx={{ aspectRatio: '16 / 10' }}
+          sx={{ aspectRatio: '4 / 3' }}
         />
         <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 20, insetInlineStart: 20 }}>
           {bestDiscount ? <DiscountBadge percent={bestDiscount} /> : null}
