@@ -13,10 +13,12 @@ import { Iconify } from './Iconify';
  *     category's icon, and the product's name written underneath.
  *
  * The generated picture is a square produced by `npm run art`: a retail card
- * for the products delivered as a code, an app-icon tile for the rest, with
- * the brand's logo where simple-icons carries one and the product's name set
- * large where it does not. Every one is 800x800, so the grid stays even
- * whatever shape the artwork inside takes.
+ * for the products delivered as a code, a brand panel for the rest, with the
+ * brand's logo where one is published and the product's name set large where
+ * it is not. Each one fills its frame edge to edge, the way a digital-goods
+ * shop shows a product, and is written at 800x800 with a 400x400 copy beside
+ * it for phones. The wash and icon below are what a product with no picture
+ * at all falls back to.
  */
 export function ProductArt({
   icon,
@@ -24,6 +26,8 @@ export function ProductArt({
   image,
   name,
   alt,
+  fit = 'cover',
+  priority = false,
   size = 'md',
   sx,
   ...other
@@ -57,6 +61,24 @@ export function ProductArt({
    * primary image and the one Google Images has to understand.
    */
   alt?: string;
+  /**
+   * How the picture meets its frame.
+   *
+   * `cover` — the default, and what a shop grid wants: the art runs edge to
+   * edge and the frame is the product image, with no wash showing around it.
+   * The art is square, so a square frame loses nothing.
+   *
+   * `contain` — for the product page, where the frame is wider than it is
+   * tall. Covering there would cut the top and bottom off the artwork, so it
+   * is fitted whole against the wash instead.
+   */
+  fit?: 'cover' | 'contain';
+  /**
+   * Set on the few pictures visible without scrolling. They load at once
+   * instead of lazily: the first card's picture is what Lighthouse times as
+   * the largest paint, and deferring it held that back.
+   */
+  priority?: boolean;
   size?: 'sm' | 'md' | 'lg';
 } & BoxProps) {
   const iconSize = size === 'lg' ? 48 : size === 'sm' ? 24 : 32;
@@ -96,8 +118,17 @@ export function ProductArt({
         <Box
           component="img"
           src={image}
+          /* Only the generated art has a half-size copy; a picture uploaded
+             in /admin is served exactly as it was given. */
+          {...(image.startsWith('/art/')
+            ? {
+                srcSet: `${image.replace(/\.webp$/, '-400.webp')} 400w, ${image} 800w`,
+                sizes: size === 'lg' ? '(max-width: 900px) 92vw, 620px' : '(max-width: 600px) 45vw, 320px',
+              }
+            : null)}
           alt={alt ?? ''}
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           sx={{
             // Absolute, not a percentage max-height on a static image: the
@@ -109,11 +140,7 @@ export function ProductArt({
             zIndex: 1,
             width: '100%',
             height: '100%',
-            // The art is square and the slot is not, so contain letterboxes it
-            // against the tinted wash rather than cropping it. No shadow here:
-            // the picture carries its own, and a second one muddied it.
-            objectFit: 'contain',
-            padding: size === 'sm' ? 0.5 : 1.5,
+            objectFit: fit,
           }}
         />
       ) : (

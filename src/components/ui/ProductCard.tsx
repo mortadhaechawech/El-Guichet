@@ -19,7 +19,15 @@ import { DiscountBadge, ProductBadge, StockBadge } from './Badges';
  * The whole card is one link, so there is a single tab stop and the hit area is
  * the full card on touch.
  */
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  /* The grid sets this on its first row, which is what a visitor sees before
+     scrolling. */
+  priority = false,
+}: {
+  product: Product;
+  priority?: boolean;
+}) {
   const { locale, t } = useLocale();
   const category = getCategory(product.category);
   const price = fromPrice(product);
@@ -47,9 +55,10 @@ export function ProductCard({ product }: { product: Product }) {
         <ProductArt
           {...categoryArt(product.category)}
           image={product.image || productArt(product.slug)}
+          priority={priority}
           name={localized(product.name, locale)}
           alt={localized(product.name, locale)}
-          sx={{ aspectRatio: '4 / 3' }}
+          sx={{ aspectRatio: '1 / 1' }}
         />
         <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 20, insetInlineStart: 20 }}>
           {bestDiscount ? <DiscountBadge percent={bestDiscount} /> : null}
@@ -87,10 +96,12 @@ export function ProductCard({ product }: { product: Product }) {
 
         <Box sx={{ flexGrow: 1 }} />
 
+        {/* Two cards sit side by side on a phone now, and on one line the
+            delivery time was cut to "1 à 6…". Stacked, it reads in full. */}
         <Stack
-          direction="row"
-          spacing={1}
-          alignItems="center"
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={{ xs: 1, sm: 1 }}
+          alignItems={{ xs: 'flex-start', sm: 'center' }}
           justifyContent="space-between"
           sx={{ pt: 1.5, borderTop: (th) => `1px dashed ${th.palette.divider}` }}
         >

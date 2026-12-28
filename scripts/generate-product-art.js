@@ -144,17 +144,22 @@ const lum = (c) =>
 function palette(brand) {
   const light = lum(brand) > 0.45;
   const ink = light ? mix(brand, '#000000', 0.86) : '#ffffff';
+  /* Digidar sets the plan word apart in gold. Gold on a yellow or orange
+     ground would vanish, so it is used only where it actually separates. */
+  const gold = '#FFC43D';
+  const ratio = (a, b2) => {
+    const [x, y] = [lum(a), lum(b2)].sort((m, n) => n - m);
+    return (x + 0.05) / (y + 0.05);
+  };
   return {
-    light: mix(brand, '#ffffff', 0.16),
+    light: mix(brand, '#ffffff', 0.22),
     base: brand,
-    dark: mix(brand, '#000000', 0.26),
+    dark: mix(brand, '#000000', 0.34),
     ink,
-    /* An overlay has to go the other way on a pale card. */
-    veil: light ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.16)',
-    veilStrong: light ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.20)',
-    soft: light ? 'rgba(0,0,0,.62)' : 'rgba(255,255,255,.76)',
-    gloss: light ? 'rgba(255,255,255,.34)' : 'rgba(255,255,255,.20)',
-    pillText: ink === '#ffffff' ? brand : ink,
+    accent: !light && ratio(gold, brand) >= 2.6 ? gold : ink,
+    veil: light ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.18)',
+    soft: light ? 'rgba(0,0,0,.60)' : 'rgba(255,255,255,.78)',
+    notch: light ? 'rgba(0,0,0,.30)' : 'rgba(0,0,0,.34)',
   };
 }
 
@@ -165,8 +170,9 @@ function wording(product) {
   let title = (paren ? paren[1] : raw).trim();
   let label = '';
 
-  const iptv = title.match(/^IPTV\s+(.+)$/i);
-  if (iptv) return { title: iptv[1].trim(), label: 'IPTV' };
+  /* Kept whole. Split into "Sonic" + "IPTV" the panel read "Sonic IPTV",
+     which is not what the product is called. */
+  if (/^IPTV\s+/i.test(title)) return { title, label: '' };
 
   title = title.replace(/^Carte cadeau\s+/i, '').replace(/^Achat de cours\s+/i, '');
 
@@ -181,14 +187,14 @@ function wording(product) {
   return { title, label };
 }
 
-/* A long name has to shrink, or it runs out of the square. */
+/* A long name has to shrink, or it runs out of the frame. */
 const fit = (text, big) => {
   const n = text.length;
-  if (n <= 7) return big;
-  if (n <= 11) return Math.round(big * 0.78);
-  if (n <= 16) return Math.round(big * 0.6);
-  if (n <= 24) return Math.round(big * 0.46);
-  return Math.round(big * 0.37);
+  if (n <= 8) return big;
+  if (n <= 12) return Math.round(big * 0.8);
+  if (n <= 18) return Math.round(big * 0.62);
+  if (n <= 26) return Math.round(big * 0.47);
+  return Math.round(big * 0.38);
 };
 
 const FONTS =
@@ -198,12 +204,11 @@ const FONTS =
 
 const SHELL = (body, css) => `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{width:800px;height:800px;background:transparent;display:grid;place-items:center;
+  /* The picture fills its frame edge to edge, the way a shop like Digidar
+     does it: no floating tile on a pale wash, no tilt, no cast shadow. The
+     brand's colour is the panel. */
+  body{width:800px;height:800px;overflow:hidden;position:relative;
        font-family:'DM Sans','Inter',sans-serif;-webkit-font-smoothing:antialiased}
-  .stage{perspective:2000px}
-  /* The shadow sits on a wrapper: a filter on the masked element itself
-     would be clipped by the mask and lose the punch hole. */
-  .shadow{filter:drop-shadow(0 26px 34px rgba(16,24,40,.30))}
   .logo{display:block}
   ${css}
 </style></head><body>${body}</body></html>`;
@@ -211,65 +216,56 @@ const SHELL = (body, css) => `<!doctype html><html><head><meta charset="utf-8">$
 /* ---- template: hanging retail card ---------------------------------- */
 function card({ title, label, g, logo, region }) {
   return SHELL(
-    `<div class="stage"><div class="shadow"><div class="card">
-      <div class="kick">Code numérique</div>
-      ${region ? `<div class="region">${esc(region)}</div>` : ''}
-      <div class="mark">${logo}</div>
-      <div class="name">${esc(title)}</div>
-      ${label ? `<div class="plan">${esc(label)}</div>` : ''}
-      <div class="strip"></div>
-    </div></div></div>`,
+    `<div class="notch"></div>
+     <div class="kick">Code numérique</div>
+     ${region ? `<div class="region">${esc(region)}</div>` : ''}
+     <div class="mark">${logo}</div>
+     <h1>${esc(title)}${label ? ` <span>${esc(label)}</span>` : ''}</h1>
+     <div class="strip"></div>`,
     `.logo{fill:${g.ink}}
-    .card{position:relative;width:452px;height:612px;border-radius:30px;
-      background:linear-gradient(148deg,${g.light} 0%,${g.base} 48%,${g.dark} 100%);
-      transform:rotateY(10deg) rotateZ(-5deg);
-      /* The hang hole every rack card has, punched clean through so the
-         page shows behind it. */
-      -webkit-mask-image:radial-gradient(circle 19px at 226px 52px,transparent 0 19px,#000 20px);
-      mask-image:radial-gradient(circle 19px at 226px 52px,transparent 0 19px,#000 20px)}
-    .card::after{content:'';position:absolute;inset:0;border-radius:30px;
-      background:radial-gradient(90% 60% at 12% 4%,${g.gloss},transparent 62%)}
-    .kick{position:absolute;left:34px;top:104px;font-size:17px;font-weight:700;
-      letter-spacing:3px;text-transform:uppercase;color:${g.soft}}
-    .region{position:absolute;right:30px;top:98px;padding:7px 15px;border-radius:999px;
-      background:${g.veilStrong};color:${g.ink};font-size:17px;font-weight:700;white-space:nowrap}
-    .mark{position:absolute;left:0;right:0;top:206px;display:grid;place-items:center}
-    .name{position:absolute;left:34px;right:34px;top:392px;text-align:center;color:${g.ink};
-      font-family:'Barlow','Inter',sans-serif;font-weight:800;font-size:${fit(title, 54)}px;
-      line-height:1.08;letter-spacing:-.4px}
-    .plan{position:absolute;left:0;right:0;top:474px;text-align:center;color:${g.soft};
-      font-size:19px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}
-    .strip{position:absolute;left:34px;right:34px;bottom:38px;height:52px;border-radius:12px;
-      background:${g.veil}}`,
+    body{background:linear-gradient(152deg,${g.light} 0%,${g.base} 46%,${g.dark} 100%)}
+    body::after{content:'';position:absolute;inset:0;
+      background:radial-gradient(70% 46% at 14% 2%,rgba(255,255,255,.17),transparent 62%)}
+    /* The punch slot every rack card has. Drawn, not cut: the panel now runs
+       to the edges, so a hole would show the page through the artwork. */
+    .notch{position:absolute;left:50%;top:34px;width:132px;height:26px;margin-left:-66px;
+      border-radius:13px;background:${g.notch};z-index:2}
+    .kick{position:absolute;left:46px;top:92px;z-index:2;font-size:25px;font-weight:700;
+      letter-spacing:3.4px;text-transform:uppercase;color:${g.soft}}
+    .region{position:absolute;right:42px;top:82px;z-index:2;padding:10px 20px;border-radius:999px;
+      background:${g.veil};color:${g.ink};font-size:25px;font-weight:700;white-space:nowrap}
+    .mark{position:absolute;left:0;right:0;top:210px;z-index:2;display:grid;place-items:center}
+    h1{position:absolute;left:52px;right:52px;top:520px;z-index:2;text-align:center;color:${g.ink};
+      font-family:'Barlow','Inter',sans-serif;font-weight:800;line-height:1.04;letter-spacing:-1px;
+      font-size:${fit(title, 86)}px}
+    h1 span{color:${g.accent}}
+    .strip{position:absolute;left:46px;right:46px;bottom:56px;height:60px;border-radius:14px;
+      background:${g.veil};z-index:2}`,
   );
 }
 
-/* ---- template: app-icon tile ---------------------------------------- */
+/* ---- template: subscription panel ----------------------------------- */
 function tile({ title, label, g, logo }) {
+  const named = Boolean(logo);
   return SHELL(
-    `<div class="stage"><div class="shadow"><div class="sq">
-      ${logo || `<div class="word">${esc(title)}</div>`}
-    </div></div></div>
-    ${label ? `<div class="plan">${esc(label)}</div>` : ''}`,
-    `body{align-content:center}
-    .logo{fill:${g.ink}}
+    `${logo ? `<div class="mark">${logo}</div>` : ''}
+     <h1 class="${named ? 'under' : 'solo'}">${esc(title)}${label ? ` <span>${esc(label)}</span>` : ''}</h1>`,
+    `.logo{fill:${g.ink}}
+    body{background:linear-gradient(145deg,${g.light} 0%,${g.base} 50%,${g.dark} 100%)}
+    body::after{content:'';position:absolute;inset:0;
+      background:radial-gradient(74% 50% at 16% 4%,rgba(255,255,255,.18),transparent 62%)}
+    .mark{position:absolute;left:0;right:0;top:186px;z-index:2;display:grid;place-items:center}
     /* An official file is scaled, never redrawn: the svg keeps its own fills
        and its own clear space, and only the box around it is sized. */
-    .vendor{position:relative;z-index:1;width:374px}
+    .vendor{width:588px}
     .vendor svg{width:100%;height:auto;display:block}
-    .sq{position:relative;width:436px;height:436px;border-radius:112px;display:grid;place-items:center;
-      background:linear-gradient(145deg,${g.light} 0%,${g.base} 52%,${g.dark} 100%);
-      transform:rotateY(9deg) rotateZ(-4deg)}
-    .sq::after{content:'';position:absolute;inset:0;border-radius:112px;
-      background:radial-gradient(80% 58% at 16% 6%,${g.gloss},transparent 60%)}
-    .word{position:relative;z-index:1;padding:0 34px;text-align:center;color:${g.ink};
-      font-family:'Barlow','Inter',sans-serif;font-weight:800;font-size:${fit(title, 104)}px;
-      line-height:1.04;letter-spacing:-1px;text-wrap:balance}
-    /* Sized to survive the shrink: at the size a shop card gives the art,
-       anything under about 34px here came out as an unreadable smudge. */
-    .plan{margin-top:26px;padding:13px 30px;border-radius:999px;background:#fff;
-      color:${g.pillText};font-size:36px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
-      box-shadow:0 10px 22px rgba(16,24,40,.16)}`,
+    h1{position:absolute;left:56px;right:56px;z-index:2;text-align:center;color:${g.ink};
+      font-family:'Barlow','Inter',sans-serif;font-weight:800;line-height:1.02;letter-spacing:-1.5px;
+      text-wrap:balance}
+    h1 span{color:${g.accent}}
+    /* With a mark above it the name sits under; alone, it owns the middle. */
+    .under{top:534px;font-size:${fit(title, 92)}px}
+    .solo{top:50%;transform:translateY(-50%);font-size:${fit(title, 132)}px}`,
   );
 }
 
@@ -302,7 +298,7 @@ function tile({ title, label, g, logo }) {
     const g = palette(brand);
     const { title, label } = wording(product);
     const asCard = product.activationMethod === 'gift-card-code';
-    const size = asCard ? 148 : 188;
+    const size = asCard ? 250 : 288;
     const logo = vendor
       ? `<div class="vendor">${fs.readFileSync(path.join(ROOT, 'assets/brands', vendorFile), 'utf8')}</div>`
       : icon
@@ -315,7 +311,15 @@ function tile({ title, label, g, logo }) {
     await page.evaluate(() => document.fonts.ready);
     const png = await page.screenshot({ omitBackground: true });
     const file = path.join(OUT, `${product.slug}.webp`);
-    await sharp(png).webp({ quality: 88, alphaQuality: 90, effort: 6 }).toFile(file);
+    await sharp(png).webp({ quality: 88, effort: 6 }).toFile(file);
+    /* A phone shows the card about 180 CSS px wide. Handing it the 800 px
+       file wasted most of the bytes it downloaded, and the picture is the
+       largest thing on the shop page, so a half-size copy goes beside it and
+       the markup lets the browser pick. */
+    await sharp(png)
+      .resize(400, 400)
+      .webp({ quality: 86, effort: 6 })
+      .toFile(file.replace(/\.webp$/, '-400.webp'));
     const kb = fs.statSync(file).size / 1024;
     if (kb > 60) big += 1;
 
@@ -381,7 +385,7 @@ function tile({ title, label, g, logo }) {
   fs.writeFileSync(path.join(ROOT, 'docs/logo-sources.md'), lines.join('\n'));
 
   console.log(
-    `art: ${credits.length} images -> public/art  (${withLogo.length} avec logo, ` +
+    `art: ${credits.length} images (+ autant en 400 px) -> public/art  (${withLogo.length} avec logo, ` +
       `${credits.length - withLogo.length} en toutes lettres` +
       (big ? `, ${big} au-dessus de 60 Ko` : '') +
       ')',

@@ -14,8 +14,15 @@ How it works now. `scripts/generate-product-art.js` renders one 800x800 WebP
 per product into `public/art/`:
 
 - a **retail card** for the five products delivered as a code, with the brand
-  colour, a punch hole, a "CODE NUMERIQUE" kicker and an optional region badge;
-- an **app-icon tile** for everything else.
+  colour, a punch slot, a "CODE NUMERIQUE" kicker and an optional region badge;
+- a **brand panel** for everything else.
+
+Both fill the frame edge to edge, flat and front-facing, and carry the product
+name inside the picture, with the plan word ("Plus", "Pro") set apart in gold
+where the ground is dark enough for gold to read. That is the shape a
+digital-goods shop uses; the earlier version floated a small tilted tile on a
+pale wash, which read as a placeholder. Each picture is written at 800x800
+with a 400x400 copy beside it, and the markup lets a phone pick the small one.
 
 Logos have two sources, both recorded per product in the credits file.
 
