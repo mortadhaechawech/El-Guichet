@@ -14,7 +14,7 @@
   "icon": "play",
   "accentColor": "#1C252E",
   "image": "",
-  "activationMethod": "gift-card-code",
+  "activationMethod": "credentials",
   "deliveryTime": {
     "fr": "1 à 6 heures",
     "ar": "من ساعة إلى 6 ساعات",

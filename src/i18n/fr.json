@@ -89,7 +89,7 @@
       },
       "step3": {
         "title": "Recevoir",
-        "text": "Recevez l’activation sur votre propre compte, ou votre code de carte cadeau."
+        "text": "Recevez l’activation sur votre propre compte, votre code de carte cadeau ou vos identifiants de connexion."
       }
     },
     "categories": {
@@ -190,7 +190,10 @@
     "artAlt": "abonnement payé en dinars en Tunisie",
     "guidesTitle": "À lire avant de commander",
     "notifyMe": "Me prévenir sur WhatsApp",
-    "outOfStockNote": "Ce produit est momentanément en rupture. Écrivez-moi et je vous préviens dès qu'il revient."
+    "outOfStockNote": "Ce produit est momentanément en rupture. Écrivez-moi et je vous préviens dès qu'il revient.",
+    "activationCredentials": "Identifiants envoyés",
+    "activationCredentialsText": "Vous recevez vos identifiants de connexion et le guide d’installation par message, à utiliser sur votre téléviseur, votre box, votre téléphone ou votre PC.",
+    "whatWeNeedCredentials": "L’appareil sur lequel vous allez regarder, et la formule souhaitée. C’est tout."
   },
   "whatsapp": {
     "messageGreeting": "👋 Bonjour elGuichet,",
