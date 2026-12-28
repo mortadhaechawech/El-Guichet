@@ -9,7 +9,8 @@ the CDN.
 
 - **Stack** — Next.js 15 (App Router), TypeScript, MUI v7, framer-motion, MDX
 - **Languages** — French (default, no URL prefix), Arabic (full RTL), English
-- **Deploy target** — Vercel, live at **https://elguichet.vercel.app**
+- **Deploy target** — Vercel, live at **https://elguichet.com** (the
+  `elguichet.vercel.app` address still resolves; `www` redirects to the apex)
 
 ### Why this is not `output: 'export'` any more
 
@@ -258,7 +259,7 @@ sign-in would not work there. They are kept as a record of the header set.
 **For a custom domain**, change one line in `src/config.ts`:
 
 ```ts
-export const SITE_URL = 'https://elguichet.vercel.app';
+export const SITE_URL = 'https://elguichet.com';
 ```
 
 Everything that names the site absolutely derives from it: canonical URLs,
@@ -377,7 +378,7 @@ Made by Mortadha Echawech · KovaBrain
 
 ## The admin area
 
-**https://elguichet.vercel.app/admin/** — no server, no database, no paid
+**https://elguichet.com/admin/** — no server, no database, no paid
 service, and no third-party CMS. It is part of this Next.js app: the same
 theme, the same components, the same `ProductCard`, prerendered like every
 other page. Writes go to this repo through the GitHub contents API, and Vercel
@@ -528,6 +529,14 @@ in.
 Umami Cloud, free Hobby plan, EU data region: 100,000 events a month,
 cookieless, so no cookie banner. Set `enabled: false` in `src/config.ts` to drop
 the script from every page — nothing is emitted at all when it is off.
+
+**The domain lives in Umami, not in this repo.** Nothing here names the site's
+own host: the tag carries only `websiteId`, and there is no `data-domains`
+attribute, so the code needs no change when the site moves. The address is
+recorded once in Umami Cloud, under *Settings -> Websites -> elGuichet ->
+Edit -> Domain*, and it was set to `elguichet.vercel.app`. After the move to
+`elguichet.com` it has to be changed there, by hand, or the dashboard keeps
+reporting under the old name.
 
 **Two hosts, and they are not interchangeable.** The tracker *file* is served
 from `cloud.umami.is`, but the tracker *posts its data* to
