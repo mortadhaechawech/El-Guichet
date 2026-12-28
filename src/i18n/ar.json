@@ -63,7 +63,8 @@
       "new": "جديد",
       "promo": "تخفيض"
     },
-    "onRequest": "حسب الطلب"
+    "onRequest": "حسب الطلب",
+    "priceOnQuote": "حسب التقدير"
   },
   "home": {
     "hero": {

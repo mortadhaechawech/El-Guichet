@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { LOCALES, LOCALE_META, ROUTES, localizedPath, type Locale } from '@/i18n';
-import { categories, products, promoProducts } from '@/lib/catalog';
+import { categories, listedProducts, promoProducts } from '@/lib/catalog';
 import { GUIDES } from '@/data/guides';
 import { LEGAL_UPDATED } from '@/data/legal';
 import LASTMOD from '@/data/lastmod.json';
@@ -46,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       lastModified: changed(`category:${c.slug}`),
     })),
-    ...products.map((p) => ({
+    ...listedProducts.map((p) => ({
       path: `${ROUTES.product}/${p.slug}`,
       priority: 0.8,
       changeFrequency: 'weekly' as const,

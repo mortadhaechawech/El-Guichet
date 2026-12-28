@@ -15,7 +15,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import { visuallyHidden } from '@mui/utils';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { categories, fromPrice, localized, products, type Product } from '@/lib/catalog';
+import { categories, fromPrice, listedProducts, localized, type Product } from '@/lib/catalog';
 import { PageHero } from '@/components/ui/PageHero';
 import { ProductCard } from '@/components/ui/ProductCard';
 import { Iconify } from '@/components/ui/Iconify';
@@ -24,7 +24,7 @@ import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
 type SortKey = 'popular' | 'priceAsc' | 'priceDesc' | 'nameAsc';
 
 /** Products are ordered by hand in the JSON, so "popular" is that order. */
-const BASE_ORDER = new Map(products.map((p, i) => [p.id, i]));
+const BASE_ORDER = new Map(listedProducts.map((p, i) => [p.id, i]));
 
 function sortProducts(list: Product[], key: SortKey, locale: Locale): Product[] {
   const out = [...list];
@@ -71,7 +71,7 @@ export function ShopView() {
 
   const visible = useMemo(() => {
     const q = query.trim().toLocaleLowerCase(locale);
-    const filtered = products.filter((p) => {
+    const filtered = listedProducts.filter((p) => {
       const cat = categories.find((c) => c.id === p.category);
       if (category !== 'all' && cat?.slug !== category) return false;
       if (!q) return true;

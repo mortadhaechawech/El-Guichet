@@ -89,7 +89,10 @@ export function ProductCard({
             </>
           ) : (
             <Typography variant="subtitle2" sx={{ color: 'text.secondary' }}>
-              {t('common.priceToConfirm')}
+              {/* Only a quote product reaches this now: anything else with no
+                  price is pulled from the shop rather than listed at a price
+                  nobody can read. */}
+              {t(product.quoteOnly ? 'common.priceOnQuote' : 'common.priceToConfirm')}
             </Typography>
           )}
         </Stack>

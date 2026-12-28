@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ProductView } from '@/views/ProductView';
 import { ROUTES, localizedPath } from '@/i18n';
-import { fromPrice, getCategory, getProduct, localized, products } from '@/lib/catalog';
+import { fromPrice, getCategory, getProduct, isListable, localized, products } from '@/lib/catalog';
 import { absolute, buildMetadata, productMeta, samePath } from '@/lib/seo';
 import { ProductJsonLd } from '@/components/seo/JsonLd';
 
@@ -23,6 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: meta.description,
     pathsByLocale: samePath(`${ROUTES.product}/${product.slug}`),
     ogImage: `/og/produit-${product.slug}.png`,
+    // Unlisted for want of a price: the page still answers 200 so no link
+    // breaks, but Google is told to drop it rather than index a product
+    // nobody can order. It comes back the moment a price is saved.
+    noIndex: !isListable(product),
   });
 }
 
