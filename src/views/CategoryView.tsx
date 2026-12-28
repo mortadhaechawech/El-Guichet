@@ -34,6 +34,12 @@ export function CategoryView({ category }: { category: Category }) {
   const { locale, t } = useLocale();
   const items = productsInCategory(category.id);
   const siblings = categories.filter((c) => c.id !== category.id);
+  // What makes this family awkward to pay for from Tunisia, and what that
+  // means for the buyer. Written per category rather than shared, because a
+  // paragraph that would fit all seven says nothing: region locking only
+  // concerns gift cards, a certificate only carries a name in Formation.
+  // Categories without copy — TV & IPTV — simply render nothing here.
+  const intro = category.intro?.[locale] ?? [];
 
   // Guides whose related product sits in this category: the reader is on a
   // listing page because they have not decided yet, and the guide is what
@@ -70,6 +76,16 @@ export function CategoryView({ category }: { category: Category }) {
       />
 
       <Container sx={{ py: { xs: 5, md: 7 } }}>
+        {intro.length > 0 && (
+          <Stack component="section" spacing={2} sx={{ mb: 4, maxWidth: '68ch' }}>
+            {intro.map((paragraph) => (
+              <Typography key={paragraph.slice(0, 24)} sx={{ color: 'text.secondary', lineHeight: 1.75 }}>
+                {paragraph}
+              </Typography>
+            ))}
+          </Stack>
+        )}
+
         <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
           {t('category.count').replace('{n}', String(items.length))}
         </Typography>

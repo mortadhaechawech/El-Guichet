@@ -106,6 +106,18 @@ export type Category = {
   accentColor: string;
   name: Localized;
   description: Localized;
+  /**
+   * The paragraphs the category page opens with, one entry per paragraph.
+   *
+   * `description` is one line and does double duty as the meta description,
+   * so it cannot carry this. Without `intro` a category page was the hero,
+   * a product grid and two link blocks — 240 words at the median, thin for
+   * a page meant to rank on a query as broad as "cartes cadeaux Tunisie".
+   *
+   * Optional on purpose: TV & IPTV has none, and a category added later
+   * renders exactly as before until someone writes its copy.
+   */
+  intro?: { fr: string[]; ar: string[]; en: string[] };
 };
 
 /**
