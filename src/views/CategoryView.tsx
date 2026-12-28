@@ -38,10 +38,20 @@ export function CategoryView({ category }: { category: Category }) {
   // Guides whose related product sits in this category: the reader is on a
   // listing page because they have not decided yet, and the guide is what
   // answers "can I even pay for this from Tunisia?".
-  const related = GUIDES.filter((g) => {
-    if (!g.relatedProduct) return false;
-    return items.some((p) => p.slug === g.relatedProduct);
-  }).slice(0, 2);
+  const onThisPage = GUIDES.filter(
+    (g) => g.relatedProduct && items.some((p) => p.slug === g.relatedProduct),
+  );
+  // Topped up with the guides that carry no related product — "payer en
+  // dinars en Tunisie" and "la carte technologique". They answer the question
+  // behind every category, not one product, yet the rule above could never
+  // reach them: one of the two ended up with a single inbound link in the
+  // whole site, the weakest page of the lot, while targeting one of the
+  // broadest queries. A category with no matching guide used to show none.
+  // TV & IPTV is left out of the top-up on the owner's instruction: those
+  // pages are to stay exactly as they are, and a block of links is a change
+  // like any other. It keeps whatever the product rule gives it, as before.
+  const general = category.slug === 'tv-iptv' ? [] : GUIDES.filter((g) => !g.relatedProduct);
+  const related = [...onThisPage, ...general].slice(0, 2);
 
   return (
     <>
