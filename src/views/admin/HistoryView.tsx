@@ -12,6 +12,7 @@ import Link from '@mui/material/Link';
 import Skeleton from '@mui/material/Skeleton';
 import Divider from '@mui/material/Divider';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
+import { OrderTracker } from '@/components/admin/OrderTracker';
 import { Iconify } from '@/components/ui/Iconify';
 import { useAdminAuth } from '@/components/admin/AdminAuth';
 import { CONTACT_PATH, REVIEWS_PATH, TEMPLATES_PATH, PAYMENTS_PATH, PRODUCTS_PATH, REPO, ghUrl } from '@/lib/github';
@@ -376,8 +377,13 @@ export function HistoryView() {
       <AdminPageHeader
         eyebrow="Journal"
         title="Historique"
-        description="Qui a modifié quel produit, quand, et quels champs ont bougé. Lu directement dans les commits du dépôt — rien n'est stocké ailleurs."
+        description="Vos commandes en cours, puis le journal des modifications du catalogue."
       />
+
+      {/* Two different histories on one page. The orders come first because
+          they are what gets looked at daily; the catalogue log below answers a
+          different question — who changed which product, and when. */}
+      <OrderTracker />
 
       {status !== 'signed-in' ? (
         <Alert severity="info" sx={{ mb: 3 }} icon={<Iconify icon="info" size={20} />}>
