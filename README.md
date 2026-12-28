@@ -277,6 +277,24 @@ what still needs doing.
 ---
 
 
+
+### Les dates du sitemap
+
+`src/data/lastmod.json` dit quand le contenu de chaque page a changé pour de
+bon. Il est **généré puis commité**, par `scripts/build-lastmod.mjs`, à partir
+du dernier commit git qui a touché le fichier derrière la page.
+
+Pourquoi commité plutôt que calculé au build : Vercel construit depuis un clone
+superficiel, où `git log` ne voit qu'un commit et répond « aujourd'hui » pour
+tout. Le premier déploiement a daté 156 URL du jour du build — le mensonge même
+que ce fichier existe pour éviter, et que Google sanctionne en ignorant le
+`lastmod` du site entier. Le script détecte ce cas et garde le fichier commité.
+
+Conséquence pratique : quand vous enregistrez une fiche depuis `/admin`, sa
+date ne bouge pas toute seule. Pour rafraîchir les dates, lancez
+`npm run catalog` sur un clone complet et commitez `src/data/lastmod.json`.
+Les pages TV & IPTV en sont volontairement absentes.
+
 ### security.txt
 
 `public/.well-known/security.txt` est **généré** par `scripts/build-security-txt.mjs`,

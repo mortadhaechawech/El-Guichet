@@ -13,9 +13,10 @@
  * a lie on every page that did not change, and Google drops a lastmod it
  * finds unreliable, taking the honest ones down with it.
  *
- * When git cannot answer (a shallow clone, a build from a tarball), the entry
- * is left out and the sitemap omits lastmod for that page, exactly as before.
- * A missing date costs little; a wrong one costs trust.
+ * The dates are computed where the full history is — a developer machine or
+ * this session — and the result is committed. A build on a shallow clone, as
+ * Vercel's is, keeps the committed file rather than recomputing: see
+ * `gitCanAnswer` below for why that matters.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -23,6 +24,32 @@ import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const outFile = join(root, 'src', 'data', 'lastmod.json');
+
+/**
+ * Whether git here can see far enough back to answer honestly.
+ *
+ * Vercel builds from a shallow clone. `git log -1 -- <file>` then reports the
+ * only commit it holds — the one being built — so every page comes back dated
+ * today. The first deploy of this script did exactly that: 156 URL stamped
+ * with the build date, which is the lie the whole file exists to avoid.
+ *
+ * So the dates are computed here, where the full history is, and committed in
+ * src/data/lastmod.json. A build that cannot see the history leaves that file
+ * alone rather than overwriting good dates with today's.
+ */
+function gitCanAnswer() {
+  try {
+    const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return shallow === 'false';
+  } catch {
+    return false;
+  }
+}
 
 /** The committer date of the last commit touching `file`, as YYYY-MM-DD. */
 function gitDate(file) {
@@ -40,6 +67,12 @@ function gitDate(file) {
 }
 
 const newest = (dates) => dates.filter(Boolean).sort().at(-1) ?? null;
+
+if (!gitCanAnswer()) {
+  const kept = existsSync(outFile) ? Object.keys(JSON.parse(readFileSync(outFile, 'utf8'))).length : 0;
+  console.log(`lastmod: historique git incomplet, les ${kept} dates commitées sont gardées telles quelles`);
+  process.exit(0);
+}
 
 const products = JSON.parse(readFileSync(join(root, 'src', 'data', 'products.json'), 'utf8'));
 const categories = JSON.parse(readFileSync(join(root, 'src', 'data', 'categories.json'), 'utf8'));
@@ -90,7 +123,7 @@ for (const [key, file] of [
   if (date) out[key] = date;
 }
 
-writeFileSync(join(root, 'src', 'data', 'lastmod.json'), `${JSON.stringify(out, null, 2)}\n`);
+writeFileSync(outFile, `${JSON.stringify(out, null, 2)}\n`);
 const total = Object.keys(out).length;
 console.log(
   total
