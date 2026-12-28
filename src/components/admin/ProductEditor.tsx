@@ -49,6 +49,7 @@ const BADGES: { value: Badge; label: string }[] = [
 const ACTIVATIONS: { value: ProductDraft['activationMethod']; label: string }[] = [
   { value: 'own-account', label: 'Sur le compte du client' },
   { value: 'gift-card-code', label: 'Code de carte cadeau' },
+  { value: 'credentials', label: 'Identifiants envoyés' },
 ];
 
 /** A field group that holds the same text in the three languages. */

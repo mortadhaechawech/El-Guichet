@@ -57,7 +57,13 @@ function Fact({ icon, label, children }: { icon: string; label: string; children
 export function ProductView({ product }: { product: Product }) {
   const { locale, t } = useLocale();
   const category = getCategory(product.category);
-  const own = product.activationMethod === 'own-account';
+  // Three methods now, so a boolean no longer says it. The suffix picks the
+  // matching three strings at once, which keeps them from drifting apart.
+  const method = product.activationMethod;
+  const suffix =
+    method === 'own-account' ? 'Own' : method === 'credentials' ? 'Credentials' : 'Gift';
+  const methodIcon =
+    method === 'own-account' ? 'shield' : method === 'credentials' ? 'play' : 'gift';
   // Guides that answer the hesitation this page creates: "can I even pay for
   // this from here?". The link ran only guide -> product before, which is the
   // less useful direction — someone on a product page is the one with the
@@ -139,15 +145,15 @@ export function ProductView({ product }: { product: Product }) {
                     <Divider />
                   </>
                 ) : null}
-                <Fact icon={own ? 'shield' : 'gift'} label={t('product.activationMethod')}>
+                <Fact icon={methodIcon} label={t('product.activationMethod')}>
                   <Box component="span" sx={{ display: 'block', color: 'text.primary', fontWeight: 600, mb: 0.5 }}>
-                    {own ? t('product.activationOwn') : t('product.activationGift')}
+                    {t(`product.activation${suffix}`)}
                   </Box>
-                  {own ? t('product.activationOwnText') : t('product.activationGiftText')}
+                  {t(`product.activation${suffix}Text`)}
                 </Fact>
                 <Divider />
                 <Fact icon="lock" label={t('product.whatWeNeed')}>
-                  {own ? t('product.whatWeNeedOwn') : t('product.whatWeNeedGift')}
+                  {t(`product.whatWeNeed${suffix}`)}
                 </Fact>
               </Stack>
             </Card>

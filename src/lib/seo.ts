@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SITE, VERIFICATION } from '@/config';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizedPath, type Locale } from '@/i18n';
 import { CATEGORY_META, PAGE_META, PRODUCT_META, type MetaCopy, type PageId } from '@/data/seo';
-import { localized, type Category, type Product } from '@/lib/catalog';
+import { localized, type ActivationMethod, type Category, type Product } from '@/lib/catalog';
 
 /** Absolute URL for a site-relative path. */
 export const absolute = (path: string) => new URL(path, SITE.url).toString();
@@ -130,25 +130,43 @@ export function productMeta(locale: Locale, product: Product): MetaCopy {
   const written = PRODUCT_META[product.slug]?.[locale];
   if (written) return applyMethods(written, locale);
   const name = localized(product.name, locale);
-  const gift = product.activationMethod === 'gift-card-code';
+  // Three activation methods, so a gift/not-gift branch would describe an IPTV
+  // page as "activated on your own account", which is false.
+  const method = product.activationMethod;
+  const pay = {
+    fr: 'en dinars tunisiens par D17, Flouci, virement ou Wafacash',
+    ar: 'بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي أو Wafacash',
+    en: 'in Tunisian dinars with D17, Flouci, bank transfer or Wafacash',
+  };
+  const describe: Record<Locale, Record<ActivationMethod, string>> = {
+    fr: {
+      'gift-card-code': `Code ${name} officiel livré contre un paiement ${pay.fr}.`,
+      'own-account': `${name} réglé ${pay.fr}, activé sur votre propre compte.`,
+      credentials: `${name} réglé ${pay.fr} : vos identifiants de connexion vous sont envoyés.`,
+    },
+    ar: {
+      'gift-card-code': `كود ${name} رسمي يتسلّم مقابل خلاص ${pay.ar}.`,
+      'own-account': `${name} يتخلّص ${pay.ar}، ويتفعّل على حسابك الشخصي.`,
+      credentials: `${name} يتخلّص ${pay.ar}: بيانات الدخول تُرسل إليك.`,
+    },
+    en: {
+      'gift-card-code': `An official ${name} code delivered against a payment ${pay.en}.`,
+      'own-account': `${name} paid ${pay.en}, activated on your own account.`,
+      credentials: `${name} paid ${pay.en}: your login details are sent to you.`,
+    },
+  };
   const fallback: Record<Locale, MetaCopy> = {
     fr: {
       title: `${name} en Tunisie, payé en dinars`,
-      description: gift
-        ? `Code ${name} officiel livré contre un paiement en dinars tunisiens par D17, Flouci, virement ou Wafacash.`
-        : `${name} réglé en dinars tunisiens par D17, Flouci, virement ou Wafacash, activé sur votre propre compte.`,
+      description: describe.fr[method],
     },
     ar: {
       title: `${name} في تونس بالدينار`,
-      description: gift
-        ? `كود ${name} رسمي يتسلّم مقابل خلاص بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي أو Wafacash.`
-        : `${name} يتخلّص بالدينار التونسي عبر D17 أو Flouci أو تحويل بنكي أو Wafacash، ويتفعّل على حسابك الشخصي.`,
+      description: describe.ar[method],
     },
     en: {
       title: `${name} in Tunisia, paid in dinars`,
-      description: gift
-        ? `An official ${name} code delivered against a Tunisian dinar payment with D17, Flouci, bank transfer or Wafacash.`
-        : `${name} paid in Tunisian dinars with D17, Flouci, bank transfer or Wafacash, activated on your own account.`,
+      description: describe.en[method],
     },
   };
   return applyMethods(fallback[locale], locale);

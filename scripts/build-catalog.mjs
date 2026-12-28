@@ -39,6 +39,15 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'content', 'products');
 const outFile = join(root, 'src', 'data', 'products.json');
 
+const ACTIVATIONS = ['own-account', 'gift-card-code', 'credentials'];
+function assertActivation(value, where) {
+  // Unchecked before, which let an IPTV page say "gift card code" while its
+  // own description promised login details.
+  if (!ACTIVATIONS.includes(value)) {
+    throw new Error(`${where}: activationMethod "${value}" inconnu (attendu : ${ACTIVATIONS.join(', ')})`);
+  }
+  return value;
+}
 const REQUIRED = ['slug', 'name', 'category', 'description', 'plans', 'deliveryTime', 'activationMethod'];
 
 const files = readdirSync(srcDir).filter((f) => f.endsWith('.json')).sort();
@@ -88,7 +97,7 @@ for (const file of files) {
       return plan;
     }),
     deliveryTime: raw.deliveryTime,
-    activationMethod: raw.activationMethod,
+    activationMethod: assertActivation(raw.activationMethod, where),
     stock: STOCK.includes(raw.stock) ? raw.stock : 'in',
     badge: raw.badge || null,
     featured: raw.featured === true,

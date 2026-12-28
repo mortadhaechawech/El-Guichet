@@ -44,7 +44,7 @@ export function isOrderable(stock: StockStatus): boolean {
 
 export type Localized = { fr: string; ar: string; en: string };
 
-export type ActivationMethod = 'own-account' | 'gift-card-code';
+export type ActivationMethod = 'own-account' | 'gift-card-code' | 'credentials';
 
 export type Badge = 'bestseller' | 'new' | 'promo' | null;
 

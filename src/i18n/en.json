@@ -89,7 +89,7 @@
       },
       "step3": {
         "title": "Receive",
-        "text": "Get the subscription activated on your own account, or receive your gift card code."
+        "text": "Get the subscription activated on your own account, or receive your gift card code or your login details."
       }
     },
     "categories": {
@@ -190,7 +190,10 @@
     "artAlt": "subscription paid in dinars in Tunisia",
     "guidesTitle": "Worth reading before you order",
     "notifyMe": "Let me know on WhatsApp",
-    "outOfStockNote": "This product is out of stock for the moment. Write to me and I will let you know as soon as it is back."
+    "outOfStockNote": "This product is out of stock for the moment. Write to me and I will let you know as soon as it is back.",
+    "activationCredentials": "Login details sent to you",
+    "activationCredentialsText": "You get your login details and the setup guide by message, to use on your TV, box, phone or PC.",
+    "whatWeNeedCredentials": "The device you will watch on, and the plan you want. That is all."
   },
   "whatsapp": {
     "messageGreeting": "👋 Hello elGuichet,",
