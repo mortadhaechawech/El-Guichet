@@ -25,6 +25,7 @@ export type ProductDraft = {
   stock: StockStatus;
   featured: boolean;
   badge: Badge;
+  region: string | null;
   icon: string;
   accentColor: string;
   image: string;
@@ -61,6 +62,7 @@ export function emptyDraft(nextOrder: number): ProductDraft {
     accentColor: '#FA541C',
     image: '',
     activationMethod: 'own-account',
+    region: null,
     warrantyValue: '',
     warrantyUnit: 'month',
     deliveryTime: { fr: '1 à 6 heures', ar: 'من ساعة إلى 6 ساعات', en: '1 to 6 hours' },
@@ -79,6 +81,7 @@ export function toDraft(product: Product): ProductDraft {
     stock: product.stock ?? 'in',
     featured: Boolean(product.featured),
     badge: product.badge ?? null,
+    region: product.region ?? null,
     icon: product.icon,
     accentColor: product.accentColor,
     image: product.image ?? '',
@@ -132,6 +135,7 @@ export function toProduct(draft: ProductDraft): Product {
     stock: draft.stock,
     featured: draft.featured,
     badge: draft.badge,
+    region: draft.region,
     icon: draft.icon,
     accentColor: draft.accentColor,
     image: draft.image.trim(),

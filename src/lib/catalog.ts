@@ -78,6 +78,12 @@ export type Product = {
   activationMethod: ActivationMethod;
   stock: StockStatus;
   badge: Badge;
+  /**
+   * The region a code is valid in, written as it should appear: "USA · USD".
+   * Only a card product needs one, and only the owner knows it, so nothing is
+   * guessed here — left empty the badge simply does not appear on the art.
+   */
+  region: string | null;
   featured: boolean;
   /** Hidden products stay in the repo and in the CMS, but never reach the site. */
   hidden: boolean;

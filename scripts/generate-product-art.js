@@ -1,130 +1,324 @@
 /*
- * One 3D box per product, rendered here rather than drawn by hand.
+ * One product image per product, 800x800 WebP on a transparent ground.
  *
- * The reference sites show each subscription as a boxed retail product. We do
- * the same, in elGuichet's own style and with elGuichet's own parts: the
- * category's colour and icon, and the product's name set as text. No mark
- * belonging to another company is reproduced, so nothing here needs a licence.
+ * Two templates, picked by how the product is actually sold:
  *
- * The background is transparent: ProductArt already centres an image on the
- * category wash, so the box drops onto that wash the way the reference's box
- * sits on its plain backdrop, and no layout changes.
+ *   card  - the five products delivered as a code (activationMethod
+ *           'gift-card-code'): a hanging retail card, brand colour, punch
+ *           hole at the top, "CODE NUMERIQUE" kicker, scratch panel.
+ *   tile  - everything else: an app-icon squircle in the brand colour.
  *
- * Output: public/art/<slug>.png, picked up automatically by the site.
+ * Netflix and Spotify sit in `tile` even though the brief listed them with
+ * the cards: elGuichet sells them as a subscription on the customer's own
+ * account, not as a code, so a card reading "CODE NUMERIQUE" would say
+ * something untrue about them.
+ *
+ * Logos come from the `simple-icons` package and nowhere else. Each entry
+ * there carries the brand's own guidelines URL, which is what docs/
+ * logo-sources.md is built from. A brand simple-icons does not carry gets
+ * its name set large instead: no mark is drawn by hand or taken from a
+ * reseller.
+ *
+ * Run with `npm run art`. Not chained into the build: it needs a browser and
+ * the fonts, and the output is committed.
  */
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-// sharp already ships with Next. WebP cuts these flat-colour boxes to about a
-// fifth of the PNG, which matters when a shop page holds fifty of them.
 const sharp = require('sharp');
+const si = require('simple-icons');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public/art');
-
 const products = require('../src/data/products.json');
 const categories = require('../src/data/categories.json');
 
-// The icon set lives in a TSX component. Reading the path data straight out of
-// it keeps the box and the site on one set of icons: add an icon there and the
-// box uses it, with no second copy to forget.
-const SRC = fs.readFileSync(path.join(ROOT, 'src/components/ui/Iconify.tsx'), 'utf8');
-const BODY = SRC.slice(SRC.indexOf('const PATHS'), SRC.indexOf('};', SRC.indexOf('const PATHS')));
+/*
+ * Product slug -> simple-icons slug. Every one of these was checked against
+ * the installed package; a name that stops resolving fails the run rather
+ * than quietly dropping to text.
+ *
+ * Missing on purpose, because simple-icons does not carry them (several were
+ * withdrawn at the brand's request): ChatGPT, Canva, Microsoft, LinkedIn,
+ * Adobe, CapCut, Xbox, AWS, Free Fire, Runway, Gamma, QuillBot, Vecteezy,
+ * Motion Array, Epidemic Sound, Mobbin, Manus, Factory, TOD. Those use the
+ * lettered tile.
+ */
+const LOGOS = {
+  'claude-pro': 'claude',
+  'google-ai-pro': 'googlegemini',
+  supergrok: 'x',
+  'figma-professional': 'figma',
+  'notion-business': 'notion',
+  'freepik-premium': 'freepik',
+  envato: 'envato',
+  'spotify-premium': 'spotify',
+  'youtube-premium': 'youtube',
+  netflix: 'netflix',
+  'coursera-plus': 'coursera',
+  'datacamp-premium': 'datacamp',
+  'udemy-cours': 'udemy',
+  'github-copilot': 'githubcopilot',
+  'compte-developpeur-google-play': 'googleplay',
+  'apple-developer-program': 'apple',
+  'steam-wallet': 'steam',
+  psn: 'playstation',
+  'carte-google-play': 'googleplay',
+  'carte-apple': 'apple',
+  nordvpn: 'nordvpn',
+};
+
 const ICONS = {};
-for (const m of BODY.matchAll(/^\s{2}([A-Za-z0-9]+):\s*'([^']+)'/gm)) ICONS[m[1]] = m[2];
+for (const icon of Object.values(si)) if (icon && icon.slug) ICONS[icon.slug] = icon;
+
+/* Words that name an edition rather than the product. */
+const EDITIONS = [
+  'Plus', 'Pro', 'Premium', 'Business', 'Professional', 'Go', 'Max',
+  'Individual', 'Advanced', 'Personnel', 'Copilot',
+];
+
+/* A parenthesis is a formula only when it names one: "Netflix (votre compte)"
+   is a reassurance, not a plan, and had been printing as one. */
+const PAREN_LABELS = ['personnel', 'famille', 'diamants', 'droid'];
 
 const esc = (s) =>
-  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const SANS = `'DM Sans','Barlow','Noto Sans','DejaVu Sans',sans-serif`;
+/* ---- colour helpers ------------------------------------------------- */
+const rgb = (hex) => {
+  const h = hex.replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+const hex = ([r, g, b]) =>
+  '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
+/* Relative luminance, WCAG. Decides whether white can sit on the colour. */
+const lum = (c) =>
+  rgb(c)
+    .map((v) => v / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
 
-const box = ({ name, category, accent, icon }) => `<!doctype html><html><head><meta charset="utf-8"><style>
+/*
+ * The brand's colour is the ground, untouched: darkening Envato's green or
+ * Xbox's yellow until white held would have stopped being their colour. What
+ * adapts is the ink. On a light ground the glyph is drawn in a near-black
+ * mixed from the brand itself rather than in white, which keeps the mark
+ * readable without recolouring it into something it is not. Monochrome is
+ * how simple-icons publishes these tracings in the first place.
+ */
+function palette(brand) {
+  const light = lum(brand) > 0.45;
+  const ink = light ? mix(brand, '#000000', 0.86) : '#ffffff';
+  return {
+    light: mix(brand, '#ffffff', 0.16),
+    base: brand,
+    dark: mix(brand, '#000000', 0.26),
+    ink,
+    /* An overlay has to go the other way on a pale card. */
+    veil: light ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.16)',
+    veilStrong: light ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.20)',
+    soft: light ? 'rgba(0,0,0,.62)' : 'rgba(255,255,255,.76)',
+    gloss: light ? 'rgba(255,255,255,.34)' : 'rgba(255,255,255,.20)',
+    pillText: ink === '#ffffff' ? brand : ink,
+  };
+}
+
+/* ---- what to write on the art --------------------------------------- */
+function wording(product) {
+  const raw = (product.name && (product.name.fr || product.name)) || product.slug;
+  const paren = raw.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+  let title = (paren ? paren[1] : raw).trim();
+  let label = '';
+
+  const iptv = title.match(/^IPTV\s+(.+)$/i);
+  if (iptv) return { title: iptv[1].trim(), label: 'IPTV' };
+
+  title = title.replace(/^Carte cadeau\s+/i, '').replace(/^Achat de cours\s+/i, '');
+
+  const words = title.split(/\s+/);
+  const at = words.findIndex((w) => EDITIONS.includes(w));
+  if (at > 0) {
+    label = words[at];
+    title = words.slice(0, at).join(' ');
+  } else if (paren && PAREN_LABELS.includes(paren[2].toLowerCase())) {
+    label = paren[2];
+  }
+  return { title, label };
+}
+
+/* A long name has to shrink, or it runs out of the square. */
+const fit = (text, big) => {
+  const n = text.length;
+  if (n <= 7) return big;
+  if (n <= 11) return Math.round(big * 0.78);
+  if (n <= 16) return Math.round(big * 0.6);
+  if (n <= 24) return Math.round(big * 0.46);
+  return Math.round(big * 0.37);
+};
+
+const FONTS =
+  '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?' +
+  'family=Barlow:wght@700;800&family=DM+Sans:wght@500;700&display=block">';
+
+const SHELL = (body, css) => `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{width:740px;height:950px;display:grid;place-items:center;background:transparent;font-family:${SANS}}
-  /* The shadow lives on a wrapper, never on .box: a filter on the element that
-     carries transform-style:preserve-3d forces it back to flat, which hides
-     the spine and the top and leaves a flat card. */
-  .shadow{filter:drop-shadow(-22px 28px 30px rgba(16,24,40,.26))}
-  .scene{perspective:2400px}
-  /* Faces are centred on the box, then pushed out to their own plane. Turning
-     the box to the right brings its left side into view, which is the side the
-     spine sits on, exactly as a package stands on a shelf. */
-  .box{position:relative;width:520px;height:720px;transform-style:preserve-3d;
-       transform:rotateX(2deg) rotateY(19deg)}
-  .face{position:absolute;left:50%;top:50%}
-  .front{width:520px;height:720px;margin:-360px 0 0 -260px;transform:translateZ(58px);
-         background:linear-gradient(152deg,#fff 0%,#fff 54%,#F6F8FA 100%);border-radius:3px;
-         display:flex;flex-direction:column;align-items:center;padding:66px 46px 0;overflow:hidden}
-  .spine{width:116px;height:720px;margin:-360px 0 0 -58px;
-         transform:rotateY(-90deg) translateZ(260px);
-         background:linear-gradient(100deg,var(--aDark) 0%,var(--a) 100%);border-radius:3px;
-         display:flex;align-items:center;justify-content:center}
-  /* writing-mode, not rotate(): a rotated label is still LAID OUT at its full
-     width, and on a face turned 90 degrees that width runs in depth, straight
-     at the camera, which wrecks the perspective. Vertical writing keeps the
-     label inside the spine's 116px. */
-  .spine span{writing-mode:vertical-rl;white-space:nowrap;max-height:620px;overflow:hidden;
-              color:#fff;font-weight:800;font-size:27px;letter-spacing:.4px}
-  .top{width:520px;height:116px;margin:-58px 0 0 -260px;
-       transform:rotateX(90deg) translateZ(360px);
-       background:linear-gradient(170deg,#F2F4F7,#D7DCE2);border-radius:3px}
-  .kick{position:relative;z-index:1;font-size:21px;font-weight:700;letter-spacing:2.6px;
-        text-transform:uppercase;color:var(--a);text-align:center;line-height:1.3}
-  .art{position:relative;z-index:1;margin-top:54px;width:224px;height:224px;border-radius:52px;
-       display:grid;place-items:center;
-       background:linear-gradient(150deg,color-mix(in srgb,var(--a) 22%,#fff) 0%,color-mix(in srgb,var(--a) 7%,#fff) 100%);
-       box-shadow:inset 0 2px 0 rgba(255,255,255,.9)}
-  .art svg{width:124px;height:124px;color:var(--a)}
-  h1{position:relative;z-index:1;margin-top:48px;font-size:52px;line-height:1.1;font-weight:800;
-     color:#1C252E;text-align:center;letter-spacing:-1.2px;text-wrap:balance;
-     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  /* A wave of the category colour along the foot, echoing the site's curves. */
-  .wave{position:absolute;left:-12%;bottom:-150px;width:124%;height:320px;border-radius:50%;
-        background:linear-gradient(180deg,color-mix(in srgb,var(--a) 28%,#fff) 0%,color-mix(in srgb,var(--a) 12%,#fff) 100%)}
-</style></head><body>
-<div class="shadow"><div class="scene"><div class="box" style="--a:${accent};--aDark:color-mix(in srgb,${accent} 70%, #000)">
-  <div class="face top"></div>
-  <div class="face spine"><span>${esc(name)}</span></div>
-  <div class="face front">
-    <div class="wave"></div>
-    <div class="kick">${esc(category)}</div>
-    <div class="art"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="${icon}"/></svg></div>
-    <h1>${esc(name)}</h1>
-  </div>
-</div></div></div>
-</body></html>`;
+  body{width:800px;height:800px;background:transparent;display:grid;place-items:center;
+       font-family:'DM Sans','Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  .stage{perspective:2000px}
+  /* The shadow sits on a wrapper: a filter on the masked element itself
+     would be clipped by the mask and lose the punch hole. */
+  .shadow{filter:drop-shadow(0 26px 34px rgba(16,24,40,.30))}
+  .logo{display:block}
+  ${css}
+</style></head><body>${body}</body></html>`;
 
+/* ---- template: hanging retail card ---------------------------------- */
+function card({ title, label, g, logo, region }) {
+  return SHELL(
+    `<div class="stage"><div class="shadow"><div class="card">
+      <div class="kick">Code numérique</div>
+      ${region ? `<div class="region">${esc(region)}</div>` : ''}
+      <div class="mark">${logo}</div>
+      <div class="name">${esc(title)}</div>
+      ${label ? `<div class="plan">${esc(label)}</div>` : ''}
+      <div class="strip"></div>
+    </div></div></div>`,
+    `.logo{fill:${g.ink}}
+    .card{position:relative;width:452px;height:612px;border-radius:30px;
+      background:linear-gradient(148deg,${g.light} 0%,${g.base} 48%,${g.dark} 100%);
+      transform:rotateY(10deg) rotateZ(-5deg);
+      /* The hang hole every rack card has, punched clean through so the
+         page shows behind it. */
+      -webkit-mask-image:radial-gradient(circle 19px at 226px 52px,transparent 0 19px,#000 20px);
+      mask-image:radial-gradient(circle 19px at 226px 52px,transparent 0 19px,#000 20px)}
+    .card::after{content:'';position:absolute;inset:0;border-radius:30px;
+      background:radial-gradient(90% 60% at 12% 4%,${g.gloss},transparent 62%)}
+    .kick{position:absolute;left:34px;top:104px;font-size:17px;font-weight:700;
+      letter-spacing:3px;text-transform:uppercase;color:${g.soft}}
+    .region{position:absolute;right:30px;top:98px;padding:7px 15px;border-radius:999px;
+      background:${g.veilStrong};color:${g.ink};font-size:17px;font-weight:700;white-space:nowrap}
+    .mark{position:absolute;left:0;right:0;top:206px;display:grid;place-items:center}
+    .name{position:absolute;left:34px;right:34px;top:392px;text-align:center;color:${g.ink};
+      font-family:'Barlow','Inter',sans-serif;font-weight:800;font-size:${fit(title, 54)}px;
+      line-height:1.08;letter-spacing:-.4px}
+    .plan{position:absolute;left:0;right:0;top:474px;text-align:center;color:${g.soft};
+      font-size:19px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}
+    .strip{position:absolute;left:34px;right:34px;bottom:38px;height:52px;border-radius:12px;
+      background:${g.veil}}`,
+  );
+}
+
+/* ---- template: app-icon tile ---------------------------------------- */
+function tile({ title, label, g, logo }) {
+  return SHELL(
+    `<div class="stage"><div class="shadow"><div class="sq">
+      ${logo || `<div class="word">${esc(title)}</div>`}
+    </div></div></div>
+    ${label ? `<div class="plan">${esc(label)}</div>` : ''}`,
+    `body{align-content:center}
+    .logo{fill:${g.ink}}
+    .sq{position:relative;width:436px;height:436px;border-radius:112px;display:grid;place-items:center;
+      background:linear-gradient(145deg,${g.light} 0%,${g.base} 52%,${g.dark} 100%);
+      transform:rotateY(9deg) rotateZ(-4deg)}
+    .sq::after{content:'';position:absolute;inset:0;border-radius:112px;
+      background:radial-gradient(80% 58% at 16% 6%,${g.gloss},transparent 60%)}
+    .word{position:relative;z-index:1;padding:0 34px;text-align:center;color:${g.ink};
+      font-family:'Barlow','Inter',sans-serif;font-weight:800;font-size:${fit(title, 104)}px;
+      line-height:1.04;letter-spacing:-1px;text-wrap:balance}
+    /* Sized to survive the shrink: at the size a shop card gives the art,
+       anything under about 34px here came out as an unreadable smudge. */
+    .plan{margin-top:26px;padding:13px 30px;border-radius:999px;background:#fff;
+      color:${g.pillText};font-size:36px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+      box-shadow:0 10px 22px rgba(16,24,40,.16)}`,
+  );
+}
+
+/* --------------------------------------------------------------------- */
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const b = await chromium.launch({ args: ['--no-sandbox'] });
-  const ctx = await b.newContext({ viewport: { width: 740, height: 950 }, deviceScaleFactor: 1 });
-  const pg = await ctx.newPage();
+  const byId = Object.fromEntries(categories.map((c) => [c.id, c]));
+  const credits = [];
 
-  let n = 0;
-  const missing = new Set();
-  for (const p of products) {
-    const cat = categories.find((c) => c.id === p.category);
-    const iconName = cat?.icon || 'tag';
-    const icon = ICONS[iconName];
-    if (!icon) { missing.add(iconName); continue; }
-    await pg.setContent(
-      box({
-        name: p.name.fr,
-        category: cat?.name.fr || '',
-        accent: cat?.accentColor || '#FA541C',
-        icon,
-      }),
-      { waitUntil: 'load' },
-    );
-    await pg.waitForTimeout(90);
-    const png = await pg.screenshot({ omitBackground: true });
-    await sharp(png).webp({ quality: 90, alphaQuality: 90 }).toFile(path.join(OUT, `${p.slug}.webp`));
-    n += 1;
-  }
-  await b.close();
-  if (missing.size) {
-    console.error('art: icône introuvable -> ' + [...missing].join(', '));
+  const missing = Object.entries(LOGOS).filter(([, s]) => !ICONS[s]);
+  if (missing.length) {
+    console.error('simple-icons ne contient plus : ' + missing.map(([p, s]) => `${p} -> ${s}`).join(', '));
     process.exit(1);
   }
-  console.log('art: ' + n + ' boîtes produit');
+
+  const browser = await chromium.launch({ args: ['--no-sandbox'] });
+  const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
+  let big = 0;
+
+  for (const product of products) {
+    const cat = byId[product.category];
+    const icon = ICONS[LOGOS[product.slug]];
+    const brand = icon ? `#${icon.hex}` : (product.accentColor || (cat && cat.accentColor) || '#FA541C');
+    const g = palette(brand);
+    const { title, label } = wording(product);
+    const asCard = product.activationMethod === 'gift-card-code';
+    const size = asCard ? 148 : 188;
+    const logo = icon
+      ? `<svg class="logo" role="img" viewBox="0 0 24 24" width="${size}" height="${size}"><path d="${icon.path}"/></svg>`
+      : '';
+
+    await page.setContent((asCard ? card : tile)({ title, label, g, logo, region: product.region }), {
+      waitUntil: 'load',
+    });
+    await page.evaluate(() => document.fonts.ready);
+    const png = await page.screenshot({ omitBackground: true });
+    const file = path.join(OUT, `${product.slug}.webp`);
+    await sharp(png).webp({ quality: 88, alphaQuality: 90, effort: 6 }).toFile(file);
+    const kb = fs.statSync(file).size / 1024;
+    if (kb > 60) big += 1;
+
+    credits.push({
+      slug: product.slug,
+      name: title,
+      template: asCard ? 'carte' : 'tuile',
+      logo: icon ? icon.title : null,
+      source: icon ? icon.source : null,
+      hex: brand,
+    });
+  }
+
+  await browser.close();
+
+  const withLogo = credits.filter((c) => c.logo);
+  const lines = [
+    '# Sources des logos',
+    '',
+    "Généré par `npm run art`. Ne pas modifier à la main.",
+    '',
+    `Les logos viennent tous du paquet [simple-icons](https://simpleicons.org) (v${
+      JSON.parse(fs.readFileSync(path.join(ROOT, 'node_modules/simple-icons/package.json'), 'utf8')).version
+    }), qui publie ses tracés sous CC0 et cite, pour chaque marque, la page de charte dont le tracé est repris. Cette page est reportée ci-dessous.`,
+    '',
+    "Aucun logo n'est repris du site d'un revendeur, et aucun n'est redessiné ni déformé : le tracé publié est affiché tel quel, sur un fond repris de la couleur officielle de la marque. simple-icons publie ces tracés en monochrome ; ils sont posés en blanc, ou en un ton sombre tiré de la marque elle-même quand sa couleur est trop claire pour que du blanc reste lisible. La couleur de la marque, elle, n'est jamais modifiée.",
+    '',
+    `Les marques citées appartiennent à leurs propriétaires respectifs. elGuichet n'est affilié à aucune d'elles.`,
+    '',
+    `## Produits avec logo (${withLogo.length})`,
+    '',
+    '| Produit | Marque | Couleur | Source citée par simple-icons |',
+    '| --- | --- | --- | --- |',
+    ...withLogo.map((c) => `| \`${c.slug}\` | ${c.logo} | \`${c.hex}\` | ${c.source} |`),
+    '',
+    `## Produits sans logo (${credits.length - withLogo.length})`,
+    '',
+    "simple-icons ne porte pas ces marques — plusieurs en ont été retirées à la demande de leur propriétaire — et aucun logo n'a été pris ailleurs. Leur vignette porte le nom du produit en grand, dans la couleur de la catégorie.",
+    '',
+    ...credits.filter((c) => !c.logo).map((c) => `- \`${c.slug}\` — ${c.name}`),
+    '',
+  ];
+  fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'docs/logo-sources.md'), lines.join('\n'));
+
+  console.log(
+    `art: ${credits.length} images -> public/art  (${withLogo.length} avec logo, ` +
+      `${credits.length - withLogo.length} en toutes lettres` +
+      (big ? `, ${big} au-dessus de 60 Ko` : '') +
+      ')',
+  );
 })();

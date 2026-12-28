@@ -305,6 +305,13 @@ export function ProductEditor({
                 ))}
               </TextField>
               <TextField
+                label="Région du code"
+                value={draft.region ?? ''}
+                onChange={(e) => set('region', e.target.value.trim() || null)}
+                fullWidth
+                helperText="Écrit sur la carte, en haut à droite. Par exemple : USA · USD. Vide, rien ne s’affiche."
+              />
+              <TextField
                 select
                 label="Badge"
                 value={draft.badge ?? ''}
