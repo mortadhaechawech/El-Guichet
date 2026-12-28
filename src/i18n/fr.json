@@ -195,6 +195,23 @@
     "activationCredentialsText": "Vous recevez vos identifiants de connexion et le guide d’installation par message, à utiliser sur votre téléviseur, votre box, votre téléphone ou votre PC.",
     "whatWeNeedCredentials": "L’appareil sur lequel vous allez regarder, et la formule souhaitée. C’est tout."
   },
+  "checkout": {
+    "stepsTitle": "Après avoir envoyé votre commande",
+    "step1Title": "Payez",
+    "step1": "Réglez le montant par {paiements}, en indiquant votre référence de commande en commentaire.",
+    "step2Title": "Envoyez la preuve",
+    "step2": "Renvoyez-nous la capture d’écran du paiement sur WhatsApp, avec la même référence.",
+    "step3Title": "Vérification",
+    "step3": "Nous vérifions la réception du paiement de notre côté.",
+    "step4Title": "Réception",
+    "step4": "Vous recevez votre accès et le guide d’activation.",
+    "delivery": "Livraison sous 1 à 24 h après validation du paiement.",
+    "proofButton": "J’ai payé — envoyer ma preuve",
+    "proofHint": "Ouvre WhatsApp avec votre référence et le montant déjà écrits. Il ne vous reste qu’à joindre la capture du paiement.",
+    "amount": "Montant à payer",
+    "noUpload": "Rien à téléverser ici : la capture part par WhatsApp, elle ne transite pas par ce site.",
+    "orderSent": "Commande envoyée sur WhatsApp."
+  },
   "whatsapp": {
     "messageGreeting": "👋 Bonjour elGuichet,",
     "floatingLabel": "Commander sur WhatsApp",
@@ -210,7 +227,10 @@
     "messageEmail": "E-mail du compte",
     "messageOutro": "Merci de me confirmer la disponibilité et les étapes de paiement. 🙏",
     "messageQuestion": "👋 Bonjour elGuichet,\n\nJ'ai une question :\n",
-    "messageNotify": "👋 Bonjour elGuichet,\n\nLe produit suivant est en rupture. Pouvez-vous me prévenir dès qu'il revient ?\n\n🛒 Produit : "
+    "messageNotify": "👋 Bonjour elGuichet,\n\nLe produit suivant est en rupture. Pouvez-vous me prévenir dès qu'il revient ?\n\n🛒 Produit : ",
+    "messageProofIntro": "J’ai effectué le paiement de ma commande :",
+    "messageProofAmount": "Montant payé",
+    "messageProofOutro": "Je joins la capture du paiement juste après ce message. 📎"
   },
   "howItWorks": {
     "title": "Comment ça marche",

@@ -142,6 +142,12 @@ export const EVENTS = {
   order: 'commande-whatsapp',
   /** A click on a WhatsApp button that is not tied to a product. Carries a source. */
   contact: 'contact-whatsapp',
+  /**
+   * A click on "I have paid, send my proof". Counted apart from the order
+   * click: the gap between the two is the share of orders that stall at the
+   * payment step, which nothing else on a site without a checkout can show.
+   */
+  proof: 'preuve-whatsapp',
 } as const;
 
 /**

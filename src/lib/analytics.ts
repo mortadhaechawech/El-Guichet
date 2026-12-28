@@ -49,6 +49,16 @@ export function trackOrderClick(args: { product: string; plan: string; priceTND:
   });
 }
 
+/**
+ * A click on "I have paid, send my proof".
+ *
+ * Same properties as the order click, so the two line up row for row in the
+ * dashboard and the drop-off between them can be read directly.
+ */
+export function trackProofClick(args: { product: string; plan: string; priceTND: number }) {
+  send(EVENTS.proof, { produit: args.product, formule: args.plan, prix: args.priceTND });
+}
+
 /** A click on a WhatsApp button that is not tied to a product. */
 export function trackContactClick(source: 'header' | 'floating' | 'mobile-bar' | 'footer' | 'contact') {
   send(EVENTS.contact, { source });

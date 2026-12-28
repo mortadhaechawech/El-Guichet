@@ -13,13 +13,17 @@ import Alert from '@mui/material/Alert';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { enabledMethods, type PaymentMethodId } from '@/lib/payments';
 import { discountPercent, formatPrice, localized, type Product } from '@/lib/catalog';
-import { buildOrderMessage, makeOrderRef, notifyUrl, whatsappUrl } from '@/lib/order';
+import { buildOrderMessage, buildProofMessage, orderRef, notifyUrl, whatsappUrl } from '@/lib/order';
+import { CheckoutSteps } from './CheckoutSteps';
 import { Iconify } from '@/components/ui/Iconify';
 import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
-import { trackOrderClick } from '@/lib/analytics';
+import { trackOrderClick, trackProofClick } from '@/lib/analytics';
 
 const ENABLED_METHODS = enabledMethods();
 const WHATSAPP_GREEN = '#25D366';
+
+/** Marks that the order message was sent for this product, so the steps come back on a reload. */
+const SENT_KEY = (slug: string) => `eg-sent-${slug}`;
 
 /**
  * Plan selector + the small order form that prefills the WhatsApp message.
@@ -40,10 +44,33 @@ export function OrderPanel({ product }: { product: Product }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [reference, setReference] = useState('');
+  /*
+   * Whether this visitor has already sent the order message. It survives a
+   * reload, because the stretch between paying and sending the receipt is
+   * exactly when someone closes the tab and comes back: the steps and the
+   * proof button have to still be there when they do.
+   */
+  const [sent, setSent] = useState(false);
 
-  // Generated in the browser, after mount: a value baked into the static HTML
-  // would be the same for every visitor and would break hydration.
-  useEffect(() => setReference(makeOrderRef()), []);
+  // Read in the browser, after mount: a value baked into the static HTML would
+  // be the same for every visitor and would break hydration.
+  useEffect(() => {
+    setReference(orderRef(product.slug));
+    try {
+      setSent(window.localStorage.getItem(SENT_KEY(product.slug)) === '1');
+    } catch {
+      // Storage refused: the steps then show for this visit only.
+    }
+  }, [product.slug]);
+
+  const markSent = () => {
+    setSent(true);
+    try {
+      window.localStorage.setItem(SENT_KEY(product.slug), '1');
+    } catch {
+      /* ignored, as above */
+    }
+  };
 
   const plan = product.plans[planIndex] ?? product.plans[0];
   const discount = discountPercent(plan);
@@ -67,12 +94,16 @@ export function OrderPanel({ product }: { product: Product }) {
     [product.name, locale, dict],
   );
 
-  const href = useMemo(
-    () =>
-      whatsappUrl(
-        buildOrderMessage({ product, plan, paymentMethod: method, name, email, reference }, locale, dict),
-      ),
-    [product, plan, method, name, email, reference, locale, dict],
+  const draft = useMemo(
+    () => ({ product, plan, paymentMethod: method, name, email, reference }),
+    [product, plan, method, name, email, reference],
+  );
+
+  const href = useMemo(() => whatsappUrl(buildOrderMessage(draft, locale, dict)), [draft, locale, dict]);
+
+  const proofHref = useMemo(
+    () => whatsappUrl(buildProofMessage(draft, locale, dict)),
+    [draft, locale, dict],
   );
 
   return (
@@ -240,6 +271,7 @@ export function OrderPanel({ product }: { product: Product }) {
           // Fire-and-forget: the link opens whether or not the event lands.
           onClick={() => {
             if (outOfStock) return;
+            markSent();
             trackOrderClick({
               product: localized(product.name, 'fr'),
               plan: localized(plan.label, 'fr'),
@@ -261,6 +293,15 @@ export function OrderPanel({ product }: { product: Product }) {
           {t(outOfStock ? 'product.notifyMe' : 'common.orderOnWhatsApp')}
         </Button>
 
+        {outOfStock ? null : (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Iconify icon="clock" size={16} />
+            <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+              {t('checkout.delivery')}
+            </Typography>
+          </Stack>
+        )}
+
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {t('product.orderRef')}
@@ -274,6 +315,23 @@ export function OrderPanel({ product }: { product: Product }) {
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
           {t('product.howToOrderText')}
         </Typography>
+
+        {sent && !outOfStock ? (
+          <CheckoutSteps
+            proofHref={proofHref}
+            reference={reference}
+            amount={
+              plan.priceTND > 0 ? `${formatPrice(plan.priceTND, locale)} ${t('common.currency')}` : ''
+            }
+            onProofClick={() =>
+              trackProofClick({
+                product: localized(product.name, 'fr'),
+                plan: localized(plan.label, 'fr'),
+                priceTND: plan.priceTND,
+              })
+            }
+          />
+        ) : null}
       </Stack>
     </Card>
   );

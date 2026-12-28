@@ -195,6 +195,23 @@
     "activationCredentialsText": "You get your login details and the setup guide by message, to use on your TV, box, phone or PC.",
     "whatWeNeedCredentials": "The device you will watch on, and the plan you want. That is all."
   },
+  "checkout": {
+    "stepsTitle": "After you send your order",
+    "step1Title": "Pay",
+    "step1": "Pay the amount by {paiements}, putting your order reference in the comment field.",
+    "step2Title": "Send the proof",
+    "step2": "Send us the payment screenshot on WhatsApp, with the same reference.",
+    "step3Title": "Verification",
+    "step3": "We check that the payment has arrived on our side.",
+    "step4Title": "Delivery",
+    "step4": "You get your access and the activation guide.",
+    "delivery": "Delivered within 1 to 24 hours once the payment is confirmed.",
+    "proofButton": "I have paid — send my proof",
+    "proofHint": "Opens WhatsApp with your reference and the amount already written. All that is left is to attach the payment screenshot.",
+    "amount": "Amount to pay",
+    "noUpload": "Nothing is uploaded here: the screenshot goes through WhatsApp, it never passes through this site.",
+    "orderSent": "Order sent on WhatsApp."
+  },
   "whatsapp": {
     "messageGreeting": "👋 Hello elGuichet,",
     "floatingLabel": "Order on WhatsApp",
@@ -210,7 +227,10 @@
     "messageEmail": "Account email",
     "messageOutro": "Please confirm availability and the payment steps. 🙏",
     "messageQuestion": "👋 Hello elGuichet,\n\nI have a question:\n",
-    "messageNotify": "👋 Hello elGuichet,\n\nThe following product is out of stock. Could you let me know as soon as it is back?\n\n🛒 Product: "
+    "messageNotify": "👋 Hello elGuichet,\n\nThe following product is out of stock. Could you let me know as soon as it is back?\n\n🛒 Product: ",
+    "messageProofIntro": "I have paid for my order:",
+    "messageProofAmount": "Amount paid",
+    "messageProofOutro": "I am attaching the payment screenshot right after this message. 📎"
   },
   "howItWorks": {
     "title": "How it works",
