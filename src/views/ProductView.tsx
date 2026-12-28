@@ -127,6 +127,21 @@ export function ProductView({ product }: { product: Product }) {
               <Stack spacing={3}>
                 <Fact icon="clock" label={t('product.deliveryTime')}>
                   {localized(product.deliveryTime, locale)}
+                  {/* The product's own figure first, then what it is counted
+                      from. Without the second line a customer reads "1 to 6
+                      hours" as starting when they tap the button, and the wait
+                      for the payment to be checked feels like a delay. */}
+                  <Typography
+                    /* A span, not the default paragraph: Fact already wraps its
+                       children in one, and a <p> inside a <p> is invalid HTML.
+                       The browser moves it out, the markup stops matching what
+                       the server sent, and React fails to hydrate the page. */
+                    component="span"
+                    variant="body2"
+                    sx={{ display: 'block', mt: 0.5, color: 'text.secondary' }}
+                  >
+                    {t('checkout.delivery')}
+                  </Typography>
                 </Fact>
                 <Divider />
                 {/*
