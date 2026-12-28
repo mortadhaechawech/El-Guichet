@@ -1,14 +1,28 @@
 # Sources des logos
 
-Généré par `npm run art`. Ne pas modifier à la main.
+Généré par `npm run art`. Ne pas modifier à la main : la provenance des fichiers de `assets/brands/` se corrige dans `assets/brands/sources.json`.
 
-Les logos viennent tous du paquet [simple-icons](https://simpleicons.org) (v16.42.0), qui publie ses tracés sous CC0 et cite, pour chaque marque, la page de charte dont le tracé est repris. Cette page est reportée ci-dessous.
+Aucun logo n'est repris du site d'un revendeur, aucun n'est redessiné, recadré ni déformé, et aucune couleur de marque n'est modifiée.
 
-Aucun logo n'est repris du site d'un revendeur, et aucun n'est redessiné ni déformé : le tracé publié est affiché tel quel, sur un fond repris de la couleur officielle de la marque. simple-icons publie ces tracés en monochrome ; ils sont posés en blanc, ou en un ton sombre tiré de la marque elle-même quand sa couleur est trop claire pour que du blanc reste lisible. La couleur de la marque, elle, n'est jamais modifiée.
+Les marques et logos cités appartiennent à leurs propriétaires respectifs. elGuichet n’est affilié à aucune d’elles.
 
-Les marques citées appartiennent à leurs propriétaires respectifs. elGuichet n'est affilié à aucune d'elles.
+## Repris de la charte de la marque (2)
 
-## Produits avec logo (21)
+Fichier téléchargé sur la page de charte de la marque elle-même, conservé tel quel dans `assets/brands/`.
+
+### ChatGPT — `chatgpt-plus`
+
+- Charte : https://openai.com/brand/
+- Règles : La charte impose de poser le fichier complet, sans recadrer ni retirer la zone de respiration, sans couleur ni effet non approuvés, et de ne jamais associer le Blossom au mot-symbole OpenAI. Le fichier est intégré tel quel, en blanc, sur un fond noir uni.
+
+### ChatGPT — `chatgpt-go`
+
+- Charte : https://openai.com/brand/
+- Règles : La charte impose de poser le fichier complet, sans recadrer ni retirer la zone de respiration, sans couleur ni effet non approuvés, et de ne jamais associer le Blossom au mot-symbole OpenAI. Le fichier est intégré tel quel, en blanc, sur un fond noir uni.
+
+## Repris de simple-icons (21)
+
+Le paquet [simple-icons](https://simpleicons.org) (v16.42.0) publie ses tracés sous CC0 et cite, pour chaque marque, la page dont le tracé est repris. C'est cette page qui figure ci-dessous. Les tracés y sont monochromes : ils sont posés en blanc, ou en un ton sombre tiré de la marque quand sa couleur est trop claire pour que du blanc reste lisible.
 
 | Produit | Marque | Couleur | Source citée par simple-icons |
 | --- | --- | --- | --- |
@@ -34,44 +48,44 @@ Les marques citées appartiennent à leurs propriétaires respectifs. elGuichet 
 | `carte-apple` | Apple | `#000000` | https://www.apple.com |
 | `nordvpn` | NordVPN | `#4687FF` | https://nordvpn.com/press-area/ |
 
-## Produits sans logo (37)
+## Sans logo (35)
 
-simple-icons ne porte pas ces marques — plusieurs en ont été retirées à la demande de leur propriétaire — et aucun logo n'a été pris ailleurs. Leur vignette porte le nom du produit en grand, dans la couleur de la catégorie.
+Pour ces produits, aucune source utilisable n'a été trouvée : soit la marque ne publie pas de fichier qu'un tiers puisse reprendre, soit sa charte l'interdit, soit elle n'a pas de marque publiée — c'est le cas des 17 serveurs IPTV. Leur vignette porte le nom du produit en grand. Aucun logo n'est inventé.
 
-- `chatgpt-plus` — ChatGPT
-- `chatgpt-go` — ChatGPT
-- `manus-ai` — Manus AI
-- `factory-ai` — Factory AI
-- `canva-pro` — Canva
-- `microsoft-365` — Microsoft 365
-- `linkedin-premium` — LinkedIn
-- `adobe-creative-cloud-pro` — Adobe Creative Cloud
-- `capcut-pro` — CapCut
-- `runway-ml` — Runway
-- `gamma-app` — Gamma
-- `quillbot-premium` — QuillBot
-- `vecteezy-pro` — Vecteezy
-- `motion-array` — Motion Array
-- `epidemic-sound` — Epidemic Sound
-- `mobbin-pro` — Mobbin
-- `paiement-cloud-hebergement-domaine` — Paiement AWS / hébergement / domaine
-- `free-fire-diamants` — Free Fire
-- `xbox` — Xbox
-- `tod-bein` — TOD
-- `iptv-sonic` — Sonic
-- `ibo-pro-player` — IBO
-- `iptv-orca-pro` — Orca Pro
-- `iptv-esp` — ESP
-- `iptv-avatar` — Avatar
-- `iptv-nova` — Nova
-- `iptv-waka-tv` — WAKA TV
-- `iptv-24-tv` — 24 TV
-- `iptv-mm-tv` — MM TV
-- `iptv-prince` — Prince
-- `iptv-challenge-pro` — Challenge Pro
-- `iptv-wiplay` — WiPlay
-- `iptv-iplex` — IPLEX
-- `iptv-fox` — FOX
-- `iptv-smart-x2` — Smart X2
-- `iptv-bueno` — Bueno
-- `iptv-dmtn` — DMTN
+| Produit | Pourquoi |
+| --- | --- |
+| `manus-ai` | Pas de marque publiée. |
+| `factory-ai` | Pas de marque publiée. |
+| `canva-pro` | Le pôle de marque Canva n’expose aucun fichier téléchargeable. |
+| `microsoft-365` | Aucun kit public téléchargeable trouvé. |
+| `linkedin-premium` | LinkedIn publie un kit, mais sa charte réserve la marque à ses propres règles ou à une autorisation écrite. |
+| `adobe-creative-cloud-pro` | Aucun kit public téléchargeable trouvé. |
+| `capcut-pro` | Aucune page de charte accessible. |
+| `runway-ml` | Pas de marque publiée. |
+| `gamma-app` | Pas de marque publiée. |
+| `quillbot-premium` | Pas de marque publiée. |
+| `vecteezy-pro` | Pas de marque publiée. |
+| `motion-array` | Pas de marque publiée. |
+| `epidemic-sound` | Pas de marque publiée. |
+| `mobbin-pro` | Pas de marque publiée. |
+| `paiement-cloud-hebergement-domaine` | AWS ne concède que le logo « Powered by AWS », à ses propres clients. |
+| `free-fire-diamants` | Aucune page de charte accessible. |
+| `xbox` | Aucun kit public téléchargeable trouvé. |
+| `tod-bein` | Pas de marque publiée. |
+| `iptv-sonic` | Pas de marque publiée. |
+| `ibo-pro-player` | Pas de marque publiée. |
+| `iptv-orca-pro` | Pas de marque publiée. |
+| `iptv-esp` | Pas de marque publiée. |
+| `iptv-avatar` | Pas de marque publiée. |
+| `iptv-nova` | Pas de marque publiée. |
+| `iptv-waka-tv` | Pas de marque publiée. |
+| `iptv-24-tv` | Pas de marque publiée. |
+| `iptv-mm-tv` | Pas de marque publiée. |
+| `iptv-prince` | Pas de marque publiée. |
+| `iptv-challenge-pro` | Pas de marque publiée. |
+| `iptv-wiplay` | Pas de marque publiée. |
+| `iptv-iplex` | Pas de marque publiée. |
+| `iptv-fox` | Pas de marque publiée. |
+| `iptv-smart-x2` | Pas de marque publiée. |
+| `iptv-bueno` | Pas de marque publiée. |
+| `iptv-dmtn` | Pas de marque publiée. |
