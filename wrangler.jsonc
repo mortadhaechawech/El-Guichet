@@ -1,0 +1,56 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Named for the test deployment this branch exists to run. At cutover the
+  // name becomes "elguichet", "workers_dev" goes to false and a custom domain
+  // for elguichet.com is attached instead — see the PR description.
+  "name": "elguichet-test",
+  "main": ".open-next/worker.js",
+
+  // Required by the adapter: "You must enable the `nodejs_compat` compatibility
+  // flag and set your compatibility date to 2024-09-23 or later". This is the
+  // date the adapter's own documented example uses, so it is the configuration
+  // the adapter is actually tested against. node:crypto comes from this flag,
+  // and the admin session cookie (AES-256-GCM) is sealed with it.
+  "compatibility_date": "2024-12-30",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+
+  // The built Next output. Do not point these elsewhere: the adapter writes
+  // both paths and reads them back.
+  //
+  // The Worker does NOT run in front of these files — Cloudflare's asset layer
+  // answers them first and the Worker is never started, which is why they cost
+  // nothing against the free plan's daily request budget, and why their headers
+  // have to come from public/_headers rather than next.config.mjs.
+  //
+  // The prerendered HTML is NOT here at its public path: the adapter keeps it
+  // under `cdn-cgi/_next_cache/`, which only the Worker can read. So every page
+  // view does start the Worker.
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+
+    // Serve every file at its exact path and nowhere else — the way Next.js
+    // itself serves public/.
+    //
+    // Cloudflare's default is "auto-trailing-slash", which serves /foo.html at
+    // /foo and 307-redirects /foo.html to it. That broke the Google Search
+    // Console verification file: /google328d8f709c4ea42b.html answered 307
+    // instead of 200, and file verification wants the exact URL. Measured, not
+    // guessed — it is why this test deployment exists.
+    //
+    // Nothing is lost: the prerendered pages are not served from assets at all,
+    // and that file is the only .html in public/.
+    "html_handling": "none",
+    // No asset stands in for a missing file; a 404 is the Worker's to render.
+    "not_found_handling": "none"
+  },
+
+  // A *.workers.dev address, which is all this branch deploys to. The real
+  // domain stays on Vercel and no DNS record changes.
+  "workers_dev": true,
+
+  "observability": {
+    "enabled": true
+  }
+}

@@ -20,3 +20,10 @@ src/data/payment-methods.json
 src/data/contact.json
 src/data/reviews.json
 src/data/message-templates.json
+
+# Cloudflare Workers build output (@opennextjs/cloudflare)
+.open-next/
+.wrangler/
+
+# Local-only Worker variables for `npm run cf:preview`. Never committed.
+.dev.vars
