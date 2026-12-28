@@ -276,6 +276,18 @@ what still needs doing.
 
 ---
 
+
+### security.txt
+
+`public/.well-known/security.txt` est **généré** par `scripts/build-security-txt.mjs`,
+lancé dans `npm run catalog`. Ne le modifiez pas à la main : le domaine vient de
+`SITE_URL` et la date d'expiration est recalculée à chaque build, un an plus tard.
+RFC 9116 impose cette date, et un fichier périmé vaut moins que pas de fichier.
+
+Il sert deux choses : donner un point de contact à qui trouverait une faille, et
+peser, modestement, du bon côté quand un filtre juge la réputation d'un domaine
+jeune. Voir `docs/faux-positif-antivirus.md` si un antivirus bloque le site.
+
 ## Search
 
 Titles, descriptions and the keyword research behind them are in
