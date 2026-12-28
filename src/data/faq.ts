@@ -20,7 +20,15 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'Combien de temps faut-il pour recevoir ma commande ?',
-      a: "Les codes de cartes cadeaux partent généralement dans l’heure. Les abonnements activés sur votre compte demandent le plus souvent entre une et six heures, parfois jusqu’à 24 heures pour les services qui vérifient le paiement de leur côté. Le délai est indiqué sur chaque fiche produit.",
+      a: "Les codes de cartes cadeaux partent généralement dans l’heure. Les abonnements activés sur votre compte demandent le plus souvent entre une et six heures, parfois jusqu’à 24 heures pour les services qui vérifient le paiement de leur côté. Le compte à rebours part de la validation de votre paiement, pas de l’envoi du message : comptez 1 à 24 h après cette validation. Le délai propre à chaque produit est indiqué sur sa fiche.",
+    },
+    {
+      q: 'Quels moyens de paiement acceptez-vous ?',
+      a: "Nous acceptons {paiements_et}. La liste ci-dessus est celle des moyens réellement actifs : elle est tenue à jour depuis l’administration du site, donc elle ne promet jamais un moyen que nous ne pouvons pas encaisser. Les coordonnées exactes vous sont données sur WhatsApp au moment de la commande, jamais affichées publiquement.",
+    },
+    {
+      q: 'Pourquoi devez-vous me demander une preuve de paiement ?',
+      a: "Parce qu’aucun paiement n’est encaissé sur ce site : vous payez depuis votre propre application bancaire, et nous n’avons aucun moyen automatique de savoir que le virement est arrivé. La capture d’écran, avec votre référence de commande, nous permet de rapprocher votre paiement de votre commande et de lancer la livraison sans vous faire attendre. Elle part par WhatsApp et ne transite jamais par ce site : il n’y a aucun champ d’envoi de fichier ici.",
     },
     {
       q: 'Est-ce que ce sont des comptes partagés ?',
@@ -58,7 +66,15 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'كم من الوقت يلزم لاستلام طلبي؟',
-      a: 'رموز بطاقات الهدايا تُرسل عادةً في ظرف ساعة. الاشتراكات المفعَّلة على حسابك تستغرق غالبًا بين ساعة وستّ ساعات، وأحيانًا إلى 24 ساعة للخدمات التي تتحقّق من الدفع من جهتها. المدّة مذكورة في كل بطاقة منتج.',
+      a: 'رموز بطاقات الهدايا تُرسل عادةً في ظرف ساعة. الاشتراكات المفعَّلة على حسابك تستغرق غالبًا بين ساعة وستّ ساعات، وأحيانًا إلى 24 ساعة للخدمات التي تتحقّق من الدفع من جهتها. المدّة تُحتسب من لحظة التثبّت من دفعك لا من لحظة إرسال الرسالة: من ساعة إلى 24 ساعة بعد ذلك التثبّت. ومدّة كل منتج مذكورة في بطاقته.',
+    },
+    {
+      q: 'ما هي وسائل الدفع التي تقبلونها؟',
+      a: 'نقبل {paiements_et}. القائمة أعلاه هي الوسائل المفعّلة فعلًا: تُحدَّث من لوحة إدارة الموقع، فلا نَعِد أبدًا بوسيلة لا يمكننا قبض المبلغ عبرها. أما التفاصيل الدقيقة فتُعطى لك عبر واتساب عند الطلب، ولا تُعرض علنًا.',
+    },
+    {
+      q: 'لماذا تطلبون منّي إثبات الدفع؟',
+      a: 'لأنّ الموقع لا يقبض أيّ مبلغ: أنت تدفع من تطبيق بنكك، وليس لدينا أيّ وسيلة آلية لمعرفة وصول التحويل. لقطة الشاشة، ومعها مرجع طلبك، تمكّننا من ربط دفعك بطلبك وإطلاق التسليم دون انتظار. تُرسل عبر واتساب ولا تمرّ بهذا الموقع أبدًا: لا يوجد هنا أيّ حقل لإرسال ملف.',
     },
     {
       q: 'هل هي حسابات مشتركة؟',
@@ -96,7 +112,15 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'How long does an order take?',
-      a: 'Gift card codes usually go out within the hour. Subscriptions activated on your account most often take between one and six hours, and occasionally up to 24 hours for services that verify the payment on their side. The expected time is shown on every product page.',
+      a: 'Gift card codes usually go out within the hour. Subscriptions activated on your account most often take between one and six hours, and occasionally up to 24 hours for services that verify the payment on their side. The clock starts when your payment is confirmed, not when you send the message: 1 to 24 hours after that confirmation. Each product’s own time is shown on its page.',
+    },
+    {
+      q: 'Which payment methods do you accept?',
+      a: 'We accept {paiements_et}. That list is the methods actually in service: it is kept up to date from the site\u2019s admin area, so it never promises one we cannot be paid through. The exact details are given to you on WhatsApp when you order, never shown publicly.',
+    },
+    {
+      q: 'Why do you need proof of payment?',
+      a: 'Because no payment is taken on this site: you pay from your own banking app, and we have no automatic way of knowing the transfer has arrived. The screenshot, together with your order reference, lets us match your payment to your order and start the delivery without keeping you waiting. It goes through WhatsApp and never passes through this site \u2014 there is no file upload field here.',
     },
     {
       q: 'Are these shared accounts?',
