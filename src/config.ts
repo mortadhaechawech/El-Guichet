@@ -20,11 +20,12 @@
  * worse than none at all: it tells Google the real page is a duplicate of a
  * page it cannot fetch, so nothing gets indexed.
  *
- * To move to elguichet.tn later: point the domain at the Vercel project, wait
- * for the certificate, then change this one line. Everything follows, and the
- * old address keeps working because Vercel redirects it.
+ * Moved from elguichet.vercel.app to the owner's own domain in December 2026,
+ * by changing this one line: everything follows. The Vercel address still
+ * serves the site, and www redirects to the apex, but neither is ever written
+ * into a canonical, a sitemap entry or an Open Graph tag any more.
  */
-export const SITE_URL = 'https://elguichet.vercel.app';
+export const SITE_URL = 'https://elguichet.com';
 
 export const SITE = {
   name: 'elGuichet',

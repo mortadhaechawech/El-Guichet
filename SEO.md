@@ -11,7 +11,7 @@ faire à votre place.
 `src/config.ts` :
 
 ```ts
-export const SITE_URL = 'https://elguichet.vercel.app';
+export const SITE_URL = 'https://elguichet.com';
 ```
 
 Tout en découle : URL canoniques, `hreflang`, `sitemap.xml`, `robots.txt`,
@@ -89,10 +89,18 @@ voisines et vers les guides. Les anciens liens `?c=` continuent de fonctionner.
 
 ## 3. Ce que vous devez faire vous-même
 
-### Google Search Console — fait
+### Google Search Console
 
 La propriété **« Préfixe de l'URL »** `https://elguichet.vercel.app/` est
-créée, validée par la méthode **fichier HTML**.
+créée et validée par la méthode **fichier HTML**.
+
+> **Le site a changé d'adresse pour `https://elguichet.com`.** Une propriété
+> Search Console vaut pour une adresse exacte, donc l'ancienne ne couvre pas
+> la nouvelle. Il faut **créer une seconde propriété « Préfixe de l'URL »**
+> pour `https://elguichet.com/`, la valider par la même méthode fichier HTML —
+> `public/google328d8f709c4ea42b.html` est servi à l'identique sur les deux
+> adresses, donc la validation passe sans rien ajouter — puis y envoyer le
+> sitemap. **Gardez l'ancienne propriété**, le temps que Google bascule.
 
 > ## ⚠️ `public/google328d8f709c4ea42b.html` ne doit JAMAIS être supprimé
 >
@@ -117,14 +125,14 @@ il est absent du sitemap — c'est un justificatif, pas une page du site.
 
 1. Cliquez sur **Valider** si ce n'est pas déjà fait.
 2. Menu **Sitemaps** : saisissez `sitemap.xml`, **Envoyer**.
-3. Menu **Inspection de l'URL** : collez `https://elguichet.vercel.app/`, puis
+3. Menu **Inspection de l'URL** : collez `https://elguichet.com/`, puis
    **Demander une indexation**. Faites de même pour `/boutique/` et pour deux
    ou trois fiches produit. Inutile de le faire pour les 126 URL — le sitemap
    s'en charge, c'est juste plus lent.
 
-#### Si vous passez un jour à elguichet.tn
+#### Si vous changez encore d'adresse
 
-Le fichier de validation est lié au domaine. Sur le nouveau domaine il faudra
+Le fichier de validation est lié au domaine. Sur un nouveau domaine il faut
 créer une nouvelle propriété et une nouvelle validation. Gardez l'ancienne
 propriété et l'ancien fichier quelques mois, le temps que Google bascule.
 

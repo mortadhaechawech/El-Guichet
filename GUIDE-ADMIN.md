@@ -1,6 +1,6 @@
 # Guide d'administration — elGuichet
 
-Tout se passe sur **https://elguichet.vercel.app/admin/**, depuis un téléphone
+Tout se passe sur **https://elguichet.com/admin/**, depuis un téléphone
 ou un ordinateur. Il n'y a ni serveur, ni base de données, ni abonnement :
 l'administration écrit directement dans le dépôt GitHub, et Vercel remet le
 site en ligne tout seul.
@@ -68,8 +68,16 @@ New GitHub App* :
 | Champ | Valeur |
 | --- | --- |
 | GitHub App name | `elGuichet Admin` |
-| Homepage URL | `https://elguichet.vercel.app` |
-| Callback URL | `https://elguichet.vercel.app/api/auth/callback/` |
+| Homepage URL | `https://elguichet.com` |
+| Callback URL | `https://elguichet.com/api/auth/callback/` |
+
+> **Au changement d'adresse, cette ligne est à mettre à jour sur GitHub.** La
+> connexion construit son adresse de retour à partir du domaine par lequel
+> vous êtes entré : depuis `elguichet.com`, elle renvoie
+> `https://elguichet.com/api/auth/callback/`, et GitHub refuse toute adresse
+> qui n'est pas déclarée dans l'App. Une GitHub App accepte plusieurs adresses
+> de retour : ajoutez la nouvelle, et gardez l'ancienne en
+> `elguichet.vercel.app` tant que vous passez encore par là.
 | Webhook → Active | **décoché** |
 | Repository permissions | **Contents : Read and write** (Metadata passe en Read-only tout seul) |
 | Where can this App be installed | **Only on this account** |
