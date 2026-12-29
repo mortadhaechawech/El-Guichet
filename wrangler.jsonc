@@ -39,6 +39,40 @@
   // ne s'héritent pas, « assets » en tête, sont répétées ici — wrangler ne les
   // reprend pas d'un environnement à l'autre.
   "env": {
+    // Workers Builds appelle « wrangler deploy --env test » pour le Worker de
+    // test, et wrangler refuse un environnement qui n'est pas déclaré : sans ce
+    // bloc, ce build échouait à chaque commit, sur « main » comme sur les
+    // branches, alors que le build de production réussissait.
+    //
+    // Il répète les réglages du haut du fichier au lieu d'en hériter, et ce
+    // n'est pas une maladresse : wrangler n'hérite pas « assets » d'un
+    // environnement à l'autre, et il ajoute le nom de l'environnement au nom du
+    // Worker, ce qui donnerait « elguichet-test-test » si « name » n'était pas
+    // redonné ici. C'est pour les mêmes raisons que « production » plus bas les
+    // répète aussi.
+    //
+    // Le haut du fichier reste la configuration de test sans « --env », pour que
+    // « wrangler dev » et « npm run cf:preview » continuent de marcher tels quels.
+    //
+    // Rien ici ne décide du noindex. Le domaine de test sort de l'index par deux
+    // mécanismes, tous deux calculés au build à partir de la variable
+    // NEXT_PUBLIC_EG_SITE_URL, que Cloudflare passe à ce Worker :
+    // « Disallow: / » dans robots.txt, via IS_PRODUCTION_SITE dans src/config.ts,
+    // et « X-Robots-Tag: noindex, nofollow, noarchive » sur /*, écrit dans
+    // out/_headers par scripts/build-headers.mjs. La production ne définit pas
+    // cette variable et n'est donc touchée ni par l'un ni par l'autre.
+    "test": {
+      "name": "elguichet-test",
+      "workers_dev": true,
+      "observability": { "enabled": true },
+      "assets": {
+        "directory": "./out",
+        "binding": "ASSETS",
+        "html_handling": "force-trailing-slash",
+        "not_found_handling": "404-page",
+        "run_worker_first": ["/api/*", "/admin", "/admin/*", "/google328d8f709c4ea42b.html"]
+      }
+    },
     "production": {
       "name": "elguichet",
       "workers_dev": false,

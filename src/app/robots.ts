@@ -17,8 +17,11 @@ export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
   // A throwaway test host asks every crawler to stay out of all of it. The
-  // X-Robots-Tag: noindex header set in next.config.mjs is what actually keeps
-  // it out of an index; this line only saves the crawl. Both are deliberate:
+  // X-Robots-Tag: noindex header is what actually keeps it out of an index;
+  // this line only saves the crawl. Since the move to Cloudflare that header
+  // comes from out/_headers, written by scripts/build-headers.mjs off the same
+  // NEXT_PUBLIC_EG_SITE_URL that sets IS_PRODUCTION_SITE here, not from
+  // next.config.mjs, which the asset layer never reads. Both are deliberate:
   // robots.txt alone never prevents indexing, and a noindex header alone is
   // only seen once a page has been fetched.
   if (!IS_PRODUCTION_SITE) {
