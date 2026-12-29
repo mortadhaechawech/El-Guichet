@@ -3,6 +3,7 @@ import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 import { LocaleProvider } from '@/components/providers/LocaleProvider';
 import { ThemeRegistry } from '@/components/providers/ThemeRegistry';
 import { MainLayout } from '@/components/layout/MainLayout';
+import { CartProvider } from '@/components/providers/CartProvider';
 import { LOCALE_META, type Locale } from '@/i18n';
 import { OrganizationJsonLd } from '@/components/seo/JsonLd';
 import { Umami } from '@/components/analytics/Umami';
@@ -34,7 +35,14 @@ export function AppShell({
         <InitColorSchemeScript attribute="data-color-scheme" modeStorageKey="elguichet-mode" colorSchemeStorageKey="elguichet-scheme" defaultMode="system" />
         <LocaleProvider locale={locale}>
           <ThemeRegistry locale={locale}>
-            <MainLayout>{children}</MainLayout>
+            {/*
+              Inside the theme and above the layout: the header counter and the
+              cart page then read one state without either owning it. Mounted on
+              the public trees only — /admin has its own shell.
+            */}
+            <CartProvider>
+              <MainLayout>{children}</MainLayout>
+            </CartProvider>
           </ThemeRegistry>
         </LocaleProvider>
         <OrganizationJsonLd locale={locale} />

@@ -198,6 +198,28 @@
     "includedTitle": "Ce qui est inclus",
     "faqTitle": "Questions fréquentes"
   },
+  "cart": {
+    "title": "Votre panier",
+    "subtitle": "Vérifiez les formules, puis commandez le tout sur WhatsApp. Rien n’est enregistré : votre panier reste dans ce navigateur.",
+    "add": "Ajouter au panier",
+    "added": "Ajouté au panier",
+    "view": "Voir le panier",
+    "plan": "Formule",
+    "remove": "Retirer",
+    "clear": "Vider le panier",
+    "summary": "Récapitulatif",
+    "total": "Total",
+    "order": "Commander sur WhatsApp",
+    "emptyTitle": "Votre panier est vide",
+    "emptyText": "Ajoutez un abonnement ou une carte cadeau depuis la boutique, puis revenez ici pour tout commander en une fois.",
+    "browse": "Voir la boutique",
+    "note": "Le bouton ouvre WhatsApp avec la liste déjà écrite. Vous pouvez la modifier avant d’envoyer.",
+    "message": {
+      "greeting": "Bonjour, je voudrais commander :",
+      "total": "Total :",
+      "reference": "Référence :"
+    }
+  },
   "checkout": {
     "stepsTitle": "Après avoir envoyé votre commande",
     "step1Title": "Payez",

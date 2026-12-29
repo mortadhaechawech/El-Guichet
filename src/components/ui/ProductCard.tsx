@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import Link from 'next/link';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
-import { categoryArt, discountPercent, formatPrice, fromPrice, getCategory, localized, productArt, type Product } from '@/lib/catalog';
+import { badgeOf, categoryArt, discountPercent, formatPrice, fromPrice, getCategory, localized, productArt, type Product } from '@/lib/catalog';
 import { Iconify } from './Iconify';
 import { ProductArt } from './ProductArt';
 import { DiscountBadge, ProductBadge, StockBadge } from './Badges';
@@ -62,7 +62,9 @@ export function ProductCard({
         />
         <Stack direction="row" spacing={1} sx={{ position: 'absolute', top: 20, insetInlineStart: 20 }}>
           {bestDiscount ? <DiscountBadge percent={bestDiscount} /> : null}
-          {product.badge ? <ProductBadge badge={product.badge} label={t(`common.badges.${product.badge}`)} /> : null}
+          {badgeOf(product) ? (
+            <ProductBadge badge={badgeOf(product)} label={t(`common.badges.${badgeOf(product)}`)} />
+          ) : null}
         </Stack>
       </Box>
 

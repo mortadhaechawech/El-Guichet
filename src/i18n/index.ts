@@ -63,6 +63,8 @@ export const ROUTES = {
   terms: '/conditions',
   refund: '/remboursement',
   privacy: '/confidentialite',
+  /** The cart. Static like every other page — it reads localStorage, nothing else. */
+  cart: '/panier',
   design: '/design',
 } as const;
 

@@ -164,6 +164,21 @@ export const isListable = (p: Product) =>
 export const listedProducts = products.filter(isListable);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+/**
+ * The badge to show, or null.
+ *
+ * The admin editor writes the string `'none'` when the owner picks "no badge",
+ * so the stored value is a sentinel and not a label. Rendered as it stood it
+ * was looked up as a translation key, and sixteen cards printed the key itself
+ * — `common.badges.none` — where a badge would have been. Anything that is not
+ * one of the three real badges is treated as no badge.
+ */
+export function badgeOf(product: Product): Exclude<Badge, null> | null {
+  const badge = typeof product.badge === 'string' ? product.badge.trim() : product.badge;
+  return badge === 'bestseller' || badge === 'new' || badge === 'promo' ? badge : null;
+}
+
 export const getCategory = (id: string) => categories.find((c) => c.id === id);
 export const getCategoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
 export const productsInCategory = (id: string) => listedProducts.filter((p) => p.category === id);

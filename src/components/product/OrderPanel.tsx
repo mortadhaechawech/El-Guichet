@@ -18,6 +18,9 @@ import { CheckoutSteps } from './CheckoutSteps';
 import { Iconify } from '@/components/ui/Iconify';
 import { NoPasswordNote } from '@/components/ui/NoPasswordNote';
 import { trackOrderClick, trackProofClick } from '@/lib/analytics';
+import { useCart } from '@/components/providers/CartProvider';
+import { route } from '@/i18n';
+import NextLink from 'next/link';
 
 const ENABLED_METHODS = enabledMethods();
 const WHATSAPP_GREEN = '#25D366';
@@ -51,6 +54,13 @@ export function OrderPanel({ product }: { product: Product }) {
    * proof button have to still be there when they do.
    */
   const [sent, setSent] = useState(false);
+  /*
+   * Whether the cart button has just been pressed, so it can say so for a
+   * moment. It is the only feedback the customer gets that anything happened:
+   * the header counter is small and sits at the other end of the page.
+   */
+  const [added, setAdded] = useState(false);
+  const cart = useCart();
 
   // Read in the browser, after mount: a value baked into the static HTML would
   // be the same for every visitor and would break hydration.
@@ -292,6 +302,41 @@ export function OrderPanel({ product }: { product: Product }) {
         >
           {t(outOfStock ? 'product.notifyMe' : 'common.orderOnWhatsApp')}
         </Button>
+
+        {/*
+          The cart sits under the WhatsApp button, not in front of it. Someone
+          buying one subscription — which is most orders — still gets the direct
+          button first and never has to pass through a cart to use it. The cart
+          is for the second product, and it says so once something is in it.
+        */}
+        {outOfStock ? null : (
+          <Stack spacing={1}>
+            <Button
+              fullWidth
+              size="large"
+              variant="outlined"
+              startIcon={<Iconify icon={added ? 'check' : 'cart'} size={20} />}
+              onClick={() => {
+                cart.add(product.slug, planIndex);
+                setAdded(true);
+                window.setTimeout(() => setAdded(false), 2000);
+              }}
+            >
+              {t(added ? 'cart.added' : 'cart.add')}
+            </Button>
+            {cart.ready && cart.count > 0 ? (
+              <Button
+                component={NextLink}
+                href={route(locale, 'cart')}
+                size="small"
+                endIcon={<Iconify icon="arrowRight" size={16} />}
+                sx={{ alignSelf: 'center' }}
+              >
+                {t('cart.view')} ({cart.count})
+              </Button>
+            ) : null}
+          </Stack>
+        )}
 
         {outOfStock ? null : (
           <Stack direction="row" spacing={1} alignItems="center">
