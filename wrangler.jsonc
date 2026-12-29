@@ -2,15 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "elguichet-test",
   "main": "worker/index.ts",
-  "compatibility_date": "2024-12-30",
-  "compatibility_flags": [
-    "nodejs_compat",
-    // src/lib/adminSession.ts reads its configuration from process.env, the
-    // same code the Vercel route handlers run. Without this flag process.env
-    // is empty on a compatibility date before 2025-04-01, and every admin
-    // endpoint would answer "not configured".
-    "nodejs_compat_populate_process_env"
-  ],
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "observability": { "enabled": true },
   // Pas de bloc "vars" ici, volontairement. Les 4 variables de l'admin sont des
