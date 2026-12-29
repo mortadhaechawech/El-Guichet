@@ -27,12 +27,12 @@ const REASONS: Record<string, { severity: 'info' | 'warning' | 'error'; text: st
 /** Errors the OAuth callback can hand back. */
 const ERRORS: Record<string, string> = {
   configuration:
-    "La connexion GitHub n'est pas encore configurée sur ce déploiement : des variables manquent sur Vercel.",
+    "La connexion GitHub n'est pas encore configurée sur ce déploiement : des variables manquent chez l’hébergeur.",
   'refus-github': 'Vous avez refusé la demande sur GitHub, ou GitHub l’a refusée.',
   'reponse-incomplete': 'GitHub a renvoyé une réponse incomplète. Réessayez.',
   'state-invalide':
     'Contrôle de sécurité échoué : la demande ne correspond pas à celle partie de ce navigateur. Recommencez ici.',
-  'echange-refuse': 'GitHub a refusé de délivrer la connexion. Vérifiez le secret client sur Vercel.',
+  'echange-refuse': 'GitHub a refusé de délivrer la connexion. Vérifiez le secret client chez l’hébergeur.',
   'identite-illisible': 'GitHub n’a pas voulu dire qui vous êtes. Réessayez.',
   'github-injoignable': 'GitHub est injoignable pour le moment. Réessayez dans un instant.',
   'compte-non-autorise': "Accès refusé : ce compte GitHub n'administre pas elGuichet.",
