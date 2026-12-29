@@ -106,11 +106,24 @@ export const SOCIAL = {
   linkedin: null as string | null,
 } as const;
 
-/** Contact details shown on /contact. */
+/**
+ * Contact details.
+ *
+ * `email` is the shop's official address and the second support channel after
+ * WhatsApp. It is written here once and nowhere else: the footer, /contact, the
+ * legal pages, the privacy policy, security.txt and the Organization JSON-LD
+ * all read it from this line, so changing the address is a one-line edit and
+ * cannot leave a stale copy behind.
+ *
+ * It is deliberately NOT nullable any more. It used to be `string | null` so
+ * the site could run with WhatsApp alone, which also meant every place that
+ * mentioned it had to carry a fallback — unworkable inside the legal text,
+ * where a missing address would read as a gap in the terms.
+ */
 export const CONTACT = {
-  /** TODO: real support address, or leave as-is to show WhatsApp only. */
-  email: null as string | null, // TODO e.g. 'contact@elguichet.tn'
-  /** TODO: city shown in the Organization JSON-LD. */
+  /** Official support address. Answered within 24 h — see `contact.emailReply`. */
+  email: 'elguichet.tn@gmail.com',
+  /** Shown in the Organization JSON-LD. */
   city: 'Tunis',
   country: 'TN',
 } as const;

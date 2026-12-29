@@ -35,11 +35,21 @@ export function OrganizationJsonLd({ locale }: { locale: Locale }) {
         ...(SOCIAL_LINKS.length ? { sameAs: SOCIAL_LINKS } : {}),
         areaServed: { '@type': 'Country', name: 'Tunisia' },
         address: { '@type': 'PostalAddress', addressLocality: CONTACT.city, addressCountry: CONTACT.country },
+        email: CONTACT.email,
         contactPoint: [
           {
             '@type': 'ContactPoint',
             contactType: 'customer support',
             telephone: `+${WHATSAPP.number}`,
+            availableLanguage: ['fr', 'ar', 'en'],
+          },
+          // A second entry rather than an email on the first: a ContactPoint
+          // describes one way of reaching support, and Google reads the two
+          // channels separately.
+          {
+            '@type': 'ContactPoint',
+            contactType: 'customer support',
+            email: CONTACT.email,
             availableLanguage: ['fr', 'ar', 'en'],
           },
         ],

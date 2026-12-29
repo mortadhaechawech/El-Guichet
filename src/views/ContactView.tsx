@@ -91,6 +91,29 @@ export function ContactView() {
             </Card>
           </Reveal>
 
+          {/* Second channel, right after WhatsApp: the owner asked for it there
+              rather than below the opening hours, because it is a way to reach
+              him and the hours are only information about one. The card spans
+              the row when no opening hours are set, so it does not sit alone
+              at half width. */}
+          <Reveal sx={{ gridColumn: { md: hours ? 'auto' : 'span 2' } }}>
+            <Card sx={{ p: { xs: 2.5, md: 3.5 }, height: '100%' }}>
+              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
+                <Iconify icon="mail" size={20} sx={{ color: 'primary.main' }} />
+                <Typography variant="subtitle1" component="h2">
+                  {t('contact.emailTitle')}
+                </Typography>
+              </Stack>
+              {/* dir="ltr" so the address is not reordered in Arabic. */}
+              <Link href={`mailto:${CONTACT.email}`} variant="body2" dir="ltr" sx={{ display: 'inline-block' }}>
+                {CONTACT.email}
+              </Link>
+              <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
+                {t('contact.emailReply')}
+              </Typography>
+            </Card>
+          </Reveal>
+
           {hours ? (
             <Reveal>
               <Card sx={{ p: { xs: 2.5, md: 3.5 }, height: '100%' }}>
@@ -106,26 +129,6 @@ export function ContactView() {
               </Card>
             </Reveal>
           ) : null}
-
-          <Reveal>
-            <Card sx={{ p: { xs: 2.5, md: 3.5 }, height: '100%' }}>
-              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
-                <Iconify icon="mail" size={20} sx={{ color: 'primary.main' }} />
-                <Typography variant="subtitle1" component="h2">
-                  {t('contact.emailTitle')}
-                </Typography>
-              </Stack>
-              {CONTACT.email ? (
-                <Link href={`mailto:${CONTACT.email}`} variant="body2">
-                  {CONTACT.email}
-                </Link>
-              ) : (
-                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  {t('contact.noEmail')}
-                </Typography>
-              )}
-            </Card>
-          </Reveal>
 
           {socials.length ? (
             <Reveal sx={{ gridColumn: { md: 'span 2' } }}>
