@@ -24,8 +24,25 @@
  * by changing this one line: everything follows. The Vercel address still
  * serves the site, and www redirects to the apex, but neither is ever written
  * into a canonical, a sitemap entry or an Open Graph tag any more.
+ *
+ * A throwaway deployment (a Cloudflare `*.workers.dev` test, say) sets
+ * `NEXT_PUBLIC_EG_SITE_URL` at build time and everything follows it instead.
+ * That is deliberate and it is a safety measure, not a convenience: a test host
+ * that kept writing `elguichet.com` into its canonicals would be telling Google
+ * that the real pages are duplicates of a throwaway address. Setting this
+ * variable is also the single signal that marks a build as a test — it switches
+ * the whole site to noindex and silences IndexNow. Unset means production, so
+ * forgetting it can never publish a test build's address.
  */
-export const SITE_URL = 'https://elguichet.com';
+const SITE_URL_OVERRIDE = process.env.NEXT_PUBLIC_EG_SITE_URL?.trim().replace(/\/+$/, '');
+
+export const SITE_URL = SITE_URL_OVERRIDE || 'https://elguichet.com';
+
+/**
+ * False on a throwaway deployment. Read it to keep a test host out of Google
+ * rather than comparing domains by hand in three different places.
+ */
+export const IS_PRODUCTION_SITE = !SITE_URL_OVERRIDE;
 
 export const SITE = {
   name: 'elGuichet',

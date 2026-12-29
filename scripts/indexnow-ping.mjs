@@ -1,8 +1,10 @@
 // Tells IndexNow what to crawl, once a production build is done.
 //
-// Runs as npm's `postbuild`, so it fires on every Vercel production build and
-// nowhere else — previews and local builds exit straight away, because telling
-// Bing to crawl elguichet.com from a preview would be a lie.
+// Runs as npm's `postbuild`, so it fires on a production build of elguichet.com
+// and nowhere else — previews, test deployments and local builds exit straight
+// away, because telling Bing to crawl elguichet.com from somewhere that is not
+// elguichet.com would be a lie. See productionDeploy() for how that is decided
+// on Vercel and on Cloudflare alike.
 //
 // It NEVER fails the build. Every path ends at exit code 0: a network outage,
 // a rejected key or a missing sitemap are all logged and shrugged off. An
@@ -24,11 +26,48 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const HOST = 'elguichet.com';
+const PRODUCTION_BRANCH = 'main';
 const TIMEOUT_MS = 15_000;
 
+/**
+ * Whether this build is the real elguichet.com going live.
+ *
+ * Two independent conditions, and both must hold. The first is the one that
+ * matters, because it cannot be got wrong by a misconfigured CI:
+ *
+ *  1. The build must be FOR elguichet.com. `NEXT_PUBLIC_EG_SITE_URL` is set
+ *     only by a throwaway deployment, and it is what every canonical, sitemap
+ *     entry and Open Graph tag in that build follows. A build whose own pages
+ *     say they live on a *.workers.dev host has no business telling Bing to
+ *     crawl elguichet.com — and the key file on that host would not validate
+ *     anyway.
+ *  2. The build must be a production CI run. Vercel says so with
+ *     `VERCEL_ENV=production`; Cloudflare's Workers Builds has no production
+ *     flag at all, only `WORKERS_CI_BRANCH`, so the production branch is named
+ *     here. A local `npm run build` sets neither and submits nothing.
+ *
+ * `VERCEL_ENV` on its own used to be the whole test, which meant that off
+ * Vercel the guard was always false: the script would exit 0 and submit
+ * nothing, quietly, forever.
+ */
+function productionDeploy() {
+  if (process.env.NEXT_PUBLIC_EG_SITE_URL?.trim()) {
+    return { ok: false, why: `build de test (${process.env.NEXT_PUBLIC_EG_SITE_URL.trim()})` };
+  }
+  if (process.env.VERCEL_ENV === 'production') return { ok: true, why: 'Vercel production' };
+  if (process.env.WORKERS_CI === '1') {
+    const branch = process.env.WORKERS_CI_BRANCH ?? '';
+    return branch === PRODUCTION_BRANCH
+      ? { ok: true, why: `Workers Builds, branche ${branch}` }
+      : { ok: false, why: `Workers Builds, branche ${branch || 'inconnue'}` };
+  }
+  return { ok: false, why: `build local ou CI inconnue (VERCEL_ENV=${process.env.VERCEL_ENV ?? 'absent'})` };
+}
+
 function main() {
-  if (process.env.VERCEL_ENV !== 'production') {
-    console.log(`indexnow: build non-production (${process.env.VERCEL_ENV ?? 'local'}), aucune soumission`);
+  const deploy = productionDeploy();
+  if (!deploy.ok) {
+    console.log(`indexnow: ${deploy.why}, aucune soumission`);
     return;
   }
 

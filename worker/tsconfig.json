@@ -1,0 +1,22 @@
+{
+  // The Worker runs on workerd, not in Next: it needs the Workers globals
+  // (Fetcher, the runtime's Request/Response) rather than the DOM ones, which
+  // is why it cannot share the app's tsconfig. It still imports straight from
+  // ../src/lib, so the session logic has a single home.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["esnext"],
+    // node too: adminSession.ts uses node:crypto and Buffer, which the
+    // nodejs_compat flag provides at runtime.
+    "types": ["node", "@cloudflare/workers-types"],
+    "jsx": "preserve",
+    "noEmit": true,
+    "incremental": false,
+    "plugins": []
+  },
+  // Only the Worker's own files: TypeScript follows its imports from
+  // there, so src/lib/adminSession.ts is checked, while the browser-only
+  // helpers next to it are not dragged into a Workers-typed program.
+  "include": ["./**/*.ts"],
+  "exclude": []
+}

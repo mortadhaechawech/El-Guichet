@@ -22,10 +22,13 @@ import { join, dirname } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // src/config.ts is TypeScript, so read the one line rather than import it.
+// A test deployment overrides the site URL the same way the app does, so
+// security.txt names the host it is actually served from rather than pointing
+// a researcher at the production site.
 const config = readFileSync(join(root, 'src', 'config.ts'), 'utf8');
-const match = config.match(/export const SITE_URL = '([^']+)'/);
+const match = config.match(/export const SITE_URL = SITE_URL_OVERRIDE \|\| '([^']+)'/);
 if (!match) throw new Error('src/config.ts: could not find SITE_URL.');
-const site = match[1].replace(/\/$/, '');
+const site = (process.env.NEXT_PUBLIC_EG_SITE_URL?.trim() || match[1]).replace(/\/+$/, '');
 
 // The official address, read from the same file rather than written twice.
 // Anchored on the CONTACT block: a bare /email: '...'/ would take whichever
