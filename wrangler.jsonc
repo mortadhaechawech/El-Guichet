@@ -13,6 +13,12 @@
   ],
   "workers_dev": true,
   "observability": { "enabled": true },
+  // Pas de bloc "vars" ici, volontairement. Les 4 variables de l'admin sont des
+  // secrets saisis dans le tableau de bord, et la seule façon documentée de
+  // supprimer un secret par un déploiement est de déclarer une variable en clair
+  // du même nom : ce bloc absent rend cette collision impossible.
+  // Vérifié sur elguichet-test le 2026-12-29 : un « wrangler deploy » lancé par
+  // Workers Builds a conservé les secrets et le binding ASSETS.
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
