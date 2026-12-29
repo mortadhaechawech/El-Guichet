@@ -194,7 +194,9 @@
     "outOfStockNote": "This product is out of stock for the moment. Write to me and I will let you know as soon as it is back.",
     "activationCredentials": "Login details sent to you",
     "activationCredentialsText": "You get your login details and the setup guide by message, to use on your TV, box, phone or PC.",
-    "whatWeNeedCredentials": "The device you will watch on, and the plan you want. That is all."
+    "whatWeNeedCredentials": "The device you will watch on, and the plan you want. That is all.",
+    "includedTitle": "What you get",
+    "faqTitle": "Frequently asked questions"
   },
   "checkout": {
     "stepsTitle": "After you send your order",

@@ -194,7 +194,9 @@
     "outOfStockNote": "Ce produit est momentanément en rupture. Écrivez-moi et je vous préviens dès qu'il revient.",
     "activationCredentials": "Identifiants envoyés",
     "activationCredentialsText": "Vous recevez vos identifiants de connexion et le guide d’installation par message, à utiliser sur votre téléviseur, votre box, votre téléphone ou votre PC.",
-    "whatWeNeedCredentials": "L’appareil sur lequel vous allez regarder, et la formule souhaitée. C’est tout."
+    "whatWeNeedCredentials": "L’appareil sur lequel vous allez regarder, et la formule souhaitée. C’est tout.",
+    "includedTitle": "Ce qui est inclus",
+    "faqTitle": "Questions fréquentes"
   },
   "checkout": {
     "stepsTitle": "Après avoir envoyé votre commande",

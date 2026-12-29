@@ -359,19 +359,19 @@ export const CATEGORY_META: Record<string, MetaByLocale> = {
 export const PRODUCT_META: Record<string, MetaByLocale> = {
   'chatgpt-plus': {
     fr: {
-      title: 'Payer ChatGPT Plus en Tunisie, en dinars',
+      title: 'ChatGPT Plus en Tunisie, payé en dinars',
       description:
-        'Réglez ChatGPT Plus en dinars par {paiements}. Activation sur votre propre compte OpenAI, sans carte internationale.',
+        'Abonnement ChatGPT Plus à partir de {prix} DT, réglé en dinars par {paiements}. Activation sur votre propre compte OpenAI en {delai}, sans carte internationale.',
     },
     ar: {
-      title: 'خلّص ChatGPT Plus من تونس بالدينار',
+      title: 'ChatGPT Plus في تونس، مخلّص بالدينار',
       description:
-        'خلّص اشتراك ChatGPT Plus بالدينار التونسي عبر {paiements}. التفعيل على حسابك الشخصي في OpenAI، دون بطاقة دولية.',
+        'اشتراك ChatGPT Plus من {prix} دينار، يتخلّص بالدينار عبر {paiements}. التفعيل على حسابك الشخصي في OpenAI في {delai}، بلا بطاقة دولية.',
     },
     en: {
-      title: 'Pay for ChatGPT Plus in Tunisia, in dinars',
+      title: 'ChatGPT Plus in Tunisia, paid in dinars',
       description:
-        'Pay for ChatGPT Plus in Tunisian dinars with {paiements}. Activated on your own OpenAI account, no international card.',
+        'A ChatGPT Plus subscription from {prix} DT, paid in dinars with {paiements}. Activated on your own OpenAI account within {delai}, no international card.',
     },
   },
   'chatgpt-go': {
@@ -427,132 +427,155 @@ export const PRODUCT_META: Record<string, MetaByLocale> = {
   },
   'claude-pro': {
     fr: {
-      title: 'Payer Claude Pro en Tunisie, en dinars',
+      title: 'Claude Pro en Tunisie, payé en dinars',
       description:
-        'L’abonnement Claude Pro d’Anthropic réglé en dinars tunisiens par {paiements}, activé sur le compte que vous utilisez déjà.',
+        'Claude Pro avec Claude Code inclus, à partir de {prix} DT en dinars par {paiements}. Posé sur votre compte Claude en {delai} : nous ne demandons jamais votre mot de passe.',
     },
     ar: {
-      title: 'خلّص Claude Pro من تونس بالدينار',
+      title: 'Claude Pro في تونس، مخلّص بالدينار',
       description:
-        'اشتراك Claude Pro من Anthropic يتخلّص بالدينار التونسي عبر {paiements}، ويتفعّل على الحساب اللي تستعملو.',
+        'Claude Pro مع Claude Code مشمول، من {prix} دينار بالدينار عبر {paiements}. يتحطّ على حسابك في Claude في {delai}: ما نطلبوش كلمة سرّك أبدًا.',
     },
     en: {
-      title: 'Pay for Claude Pro in Tunisia, in dinars',
+      title: 'Claude Pro in Tunisia, paid in dinars',
       description:
-        'Anthropic’s Claude Pro subscription paid in Tunisian dinars with {paiements}, activated on the account you already use.',
+        'Claude Pro with Claude Code included, from {prix} DT in dinars with {paiements}. Put on your Claude account within {delai}: we never ask for your password.',
     },
   },
   'google-ai-pro': {
     fr: {
-      title: 'Google AI Pro (Gemini) en Tunisie, en dinars',
+      title: 'Google AI Pro en Tunisie, payé en dinars',
       description:
-        'Gemini Advanced et le stockage Google One réglés en dinars par {paiements}, activés sur votre propre compte Google.',
+        'Google AI Pro et ses 5 To de stockage à partir de {prix} DT, en dinars par {paiements}. Activé sur votre compte Google en {delai}, YouTube Premium Lite compris.',
     },
     ar: {
-      title: 'Google AI Pro (Gemini) في تونس بالدينار',
-      description: 'Gemini Advanced وتخزين Google One يتخلّصو بالدينار عبر {paiements}، ويتفعّلو على حسابك في Google.',
+      title: 'Google AI Pro في تونس، مخلّص بالدينار',
+      description:
+        'Google AI Pro و5 تيرابايت تخزين من {prix} دينار، بالدينار عبر {paiements}. يتفعّل على حساب Google متاعك في {delai}، وYouTube Premium Lite مشمول.',
     },
     en: {
-      title: 'Google AI Pro (Gemini) in Tunisia, in dinars',
+      title: 'Google AI Pro in Tunisia, paid in dinars',
       description:
-        'Gemini Advanced and Google One storage paid in dinars with {paiements}, activated on your own Google account.',
+        'Google AI Pro and its 5 TB of storage from {prix} DT, in dinars with {paiements}. Activated on your Google account within {delai}, YouTube Premium Lite included.',
     },
   },
   supergrok: {
     fr: {
-      title: 'Payer SuperGrok (xAI) en Tunisie, en dinars',
+      title: 'SuperGrok en Tunisie, payé en dinars',
       description:
-        'L’abonnement SuperGrok réglé en dinars tunisiens par {paiements}, activé sur votre propre compte xAI.',
+        'Abonnement SuperGrok à partir de {prix} DT, réglé en dinars par {paiements}. Activation sur votre propre compte en {delai}, sans carte en devise.',
     },
     ar: {
-      title: 'خلّص SuperGrok من تونس بالدينار',
-      description: 'اشتراك SuperGrok يتخلّص بالدينار التونسي عبر {paiements}، ويتفعّل على حسابك في xAI.',
+      title: 'SuperGrok في تونس، مخلّص بالدينار',
+      description:
+        'اشتراك SuperGrok من {prix} دينار، يتخلّص بالدينار عبر {paiements}. التفعيل على حسابك الشخصي في {delai}، بلا بطاقة بالعملة الأجنبية.',
     },
     en: {
-      title: 'Pay for SuperGrok (xAI) in Tunisia, in dinars',
+      title: 'SuperGrok in Tunisia, paid in dinars',
       description:
-        'The SuperGrok subscription paid in Tunisian dinars with {paiements}, activated on your own xAI account.',
+        'A SuperGrok subscription from {prix} DT, paid in dinars with {paiements}. Activated on your own account within {delai}, with no foreign-currency card.',
     },
   },
   'canva-pro': {
     fr: {
-      title: 'Payer Canva Pro en Tunisie, en dinars',
+      title: 'Canva Pro en Tunisie, payé en dinars',
       description:
-        'Canva Pro réglé en dinars tunisiens par {paiements}, activé sur votre propre compte. Sans carte bancaire internationale.',
+        'Canva Pro à partir de {prix} DT, réglé en dinars par {paiements}. Activé sur votre propre compte Canva en {delai} : vos designs et vos dossiers restent en place.',
     },
     ar: {
-      title: 'خلّص Canva Pro من تونس بالدينار',
-      description: 'Canva Pro يتخلّص بالدينار التونسي عبر {paiements}، ويتفعّل على حسابك الشخصي. دون بطاقة بنكية دولية.',
+      title: 'Canva Pro في تونس، مخلّص بالدينار',
+      description:
+        'Canva Pro من {prix} دينار، يتخلّص بالدينار عبر {paiements}. يتفعّل على حسابك الشخصي في Canva في {delai}: تصاميمك ومجلّداتك يبقاو كيما هوما.',
     },
     en: {
-      title: 'Pay for Canva Pro in Tunisia, in dinars',
+      title: 'Canva Pro in Tunisia, paid in dinars',
       description:
-        'Canva Pro paid in Tunisian dinars with {paiements}, activated on your own account. No international bank card.',
+        'Canva Pro from {prix} DT, paid in dinars with {paiements}. Activated on your own Canva account within {delai}: your designs and folders stay where they are.',
+    },
+  },
+  'capcut-pro': {
+    fr: {
+      title: 'CapCut Pro en Tunisie, payé en dinars',
+      description:
+        'CapCut Pro à partir de {prix} DT, en dinars par {paiements} : 1 To de stockage et 1 200 crédits IA par mois, activés sur votre compte CapCut en {delai}.',
+    },
+    ar: {
+      title: 'CapCut Pro في تونس، مخلّص بالدينار',
+      description:
+        'CapCut Pro من {prix} دينار، بالدينار عبر {paiements}: 1 تيرابايت تخزين و1200 رصيد ذكاء اصطناعي في الشهر، يتفعّلو على حسابك في CapCut في {delai}.',
+    },
+    en: {
+      title: 'CapCut Pro in Tunisia, paid in dinars',
+      description:
+        'CapCut Pro from {prix} DT, in dinars with {paiements}: 1 TB of storage and 1,200 AI credits a month, activated on your CapCut account within {delai}.',
     },
   },
   'linkedin-premium': {
     fr: {
       title: 'LinkedIn Premium en Tunisie, payé en dinars',
       description:
-        'Votre abonnement LinkedIn Premium réglé en dinars par {paiements}, sur votre propre profil LinkedIn.',
+        'LinkedIn Premium à partir de {prix} DT, en dinars par {paiements} : 5 InMail par mois, visiteurs sur 365 jours et LinkedIn Learning, sur votre profil en {delai}.',
     },
     ar: {
-      title: 'LinkedIn Premium في تونس بالدينار',
-      description: 'اشتراك LinkedIn Premium يتخلّص بالدينار عبر {paiements}، على حسابك الشخصي في LinkedIn.',
+      title: 'LinkedIn Premium في تونس، مخلّص بالدينار',
+      description:
+        'LinkedIn Premium من {prix} دينار، بالدينار عبر {paiements}: 5 InMail في الشهر، وزوّار على 365 يوم، وLinkedIn Learning، على بروفايلك في {delai}.',
     },
     en: {
       title: 'LinkedIn Premium in Tunisia, paid in dinars',
       description:
-        'Your LinkedIn Premium subscription paid in dinars with {paiements}, on your own LinkedIn profile.',
+        'LinkedIn Premium from {prix} DT, in dinars with {paiements}: 5 InMails a month, 365 days of viewers and LinkedIn Learning, on your profile within {delai}.',
     },
   },
   'spotify-premium': {
     fr: {
       title: 'Spotify Premium en Tunisie, payé en dinars',
       description:
-        'Spotify Premium Individual réglé en dinars par {paiements}, sur votre propre compte. Jamais un compte partagé.',
+        'Spotify Premium Individual à partir de {prix} DT, en dinars par {paiements}. Compte individuel sur votre profil, jamais une place en plan Famille. Actif en {delai}.',
     },
     ar: {
-      title: 'Spotify Premium في تونس بالدينار',
-      description: 'Spotify Premium Individual يتخلّص بالدينار عبر {paiements}، على حسابك الشخصي. موش حساب مشترك.',
+      title: 'Spotify Premium في تونس، مخلّص بالدينار',
+      description:
+        'Spotify Premium Individual من {prix} دينار، بالدينار عبر {paiements}. حساب فردي على بروفايلك، موش بلاصة في باقة عائلية. يولّي فعّال في {delai}.',
     },
     en: {
       title: 'Spotify Premium in Tunisia, paid in dinars',
       description:
-        'Spotify Premium Individual paid in dinars with {paiements}, on your own account. Never a shared account.',
+        'Spotify Premium Individual from {prix} DT, in dinars with {paiements}. An individual account on your own profile, never a Family-plan slot. Live within {delai}.',
     },
   },
   'youtube-premium': {
     fr: {
       title: 'YouTube Premium en Tunisie, payé en dinars',
       description:
-        'YouTube Premium et YouTube Music réglés en dinars tunisiens par {paiements}, activés sur votre propre compte Google.',
+        'YouTube Premium à partir de {prix} DT en dinars par {paiements} : vidéos sans publicité, lecture en arrière-plan et YouTube Music, sur votre compte Google en {delai}.',
     },
     ar: {
-      title: 'YouTube Premium في تونس بالدينار',
-      description: 'YouTube Premium وYouTube Music يتخلّصو بالدينار التونسي عبر {paiements}، ويتفعّلو على حسابك في Google.',
+      title: 'YouTube Premium في تونس، مخلّص بالدينار',
+      description:
+        'YouTube Premium من {prix} دينار بالدينار عبر {paiements}: فيديوهات بلا إشهار، وتشغيل في الخلفية، وYouTube Music، على حساب Google متاعك في {delai}.',
     },
     en: {
       title: 'YouTube Premium in Tunisia, paid in dinars',
       description:
-        'YouTube Premium and YouTube Music paid in Tunisian dinars with {paiements}, activated on your own Google account.',
+        'YouTube Premium from {prix} DT in dinars with {paiements}: ad-free videos, background play and YouTube Music, on your Google account within {delai}.',
     },
   },
   netflix: {
     fr: {
-      title: 'Netflix en Tunisie sur votre propre compte',
+      title: 'Netflix en Tunisie, payé en dinars',
       description:
-        'Nous réglons votre facture Netflix en dinars, avec le forfait que vous choisissez. Pas de compte partagé : le profil reste entièrement le vôtre.',
+        'Nous réglons votre facture Netflix en dinars à partir de {prix} DT, par {paiements}. Votre propre compte, le forfait que vous choisissez, réglé en {delai}.',
     },
     ar: {
-      title: 'Netflix في تونس على حسابك الشخصي',
+      title: 'Netflix في تونس، مخلّص بالدينار',
       description:
-        'نخلّصولك فاتورة Netflix بالدينار، بالصيغة اللي تختارها. موش حساب مشترك: الحساب يبقى متاعك وحدك.',
+        'إحنا نخلّصو فاتورة Netflix متاعك بالدينار من {prix} دينار، عبر {paiements}. حسابك إنت، والباقة اللي تختارها، يتخلّصو في {delai}.',
     },
     en: {
-      title: 'Netflix in Tunisia on your own account',
+      title: 'Netflix in Tunisia, paid in dinars',
       description:
-        'We settle your Netflix bill in dinars, on the plan you choose. Not a shared account: the profile stays entirely yours.',
+        'We pay your Netflix bill in dinars from {prix} DT, with {paiements}. Your own account, the plan you choose, settled within {delai}.',
     },
   },
   'coursera-plus': {
