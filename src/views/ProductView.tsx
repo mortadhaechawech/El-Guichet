@@ -114,13 +114,32 @@ export function ProductView({ product }: { product: Product }) {
         <Box
           sx={{
             display: 'grid',
-            gap: { xs: 4, lg: 6 },
+            /* Columns keep the wider gutter; rows take the 32px the left
+               column used between its own cards, so splitting it into grid
+               cells changes no spacing anywhere. */
+            columnGap: { xs: 4, lg: 6 },
+            rowGap: 4,
             gridTemplateColumns: { xs: '1fr', lg: orderable ? 'minmax(0, 1fr) 420px' : 'minmax(0, 1fr)' },
             alignItems: 'start',
           }}
         >
-          {/* Left column: what this is, and how it reaches the customer. */}
-          <Stack spacing={4}>
+          {/*
+            * Three cells, not two columns of content, so that a phone reads
+            * them in the order that matters: the picture, the price, then
+            * everything else. Stacked the old way the first price landed
+            * 1782px down — past two full screens on a 390px phone — behind the
+            * art, the delivery facts and the three ordering steps. Someone
+            * arriving from a search had to scroll twice before learning what
+            * the thing costs.
+            *
+            * The placement below is explicit rather than CSS `order`, so the
+            * source order is the reading order on every screen: nothing is
+            * shown in one sequence and announced in another.
+            *
+            * Desktop is untouched: the art sits above the facts in the left
+            * column, the panel holds the right one.
+            */}
+          <Box sx={{ gridColumn: { lg: 1 }, gridRow: { lg: 1 } }}>
             <Reveal>
               <ProductArt
                 {...categoryArt(product.category)}
@@ -135,7 +154,25 @@ export function ProductView({ product }: { product: Product }) {
                 sx={{ aspectRatio: '1 / 1', borderRadius: 3 }}
               />
             </Reveal>
+          </Box>
 
+          {/*
+            * The order panel: second on a phone, the right-hand column above lg.
+            *
+            * It spans both rows rather than sitting in the first. Held to row 1
+            * it is the taller of the two cells and stretches that row to its own
+            * height, which opened 164px of nothing under the square art on a
+            * wide screen. Spanning lets each row take the height of its
+            * left-hand cell again, and `alignItems: start` keeps the panel at
+            * the top of the span, exactly where it has always been.
+            */}
+          {orderable ? (
+            <Box sx={{ gridColumn: { lg: 2 }, gridRow: { lg: '1 / span 2' } }}>
+              <OrderPanel product={product} />
+            </Box>
+          ) : null}
+
+          <Stack spacing={4} sx={{ gridColumn: { lg: 1 }, gridRow: { lg: 2 } }}>
             {product.stock === 'out' || !orderable ? (
               <Alert severity="warning" variant="outlined" sx={{ borderRadius: 2 }}>
                 {t('product.stockOut')}
@@ -219,9 +256,6 @@ export function ProductView({ product }: { product: Product }) {
               </Button>
             ) : null}
           </Stack>
-
-          {/* Right column: the order panel, when there is something to order. */}
-          {orderable ? <OrderPanel product={product} /> : null}
         </Box>
       </Container>
 
@@ -253,8 +287,16 @@ export function ProductView({ product }: { product: Product }) {
               <Accordion key={item.q.fr} disableGutters elevation={0} sx={{ bgcolor: 'transparent' }}>
                 <AccordionSummary
                   expandIcon={<Iconify icon="arrowRight" size={18} sx={{ transform: 'rotate(90deg)' }} />}
+                  /* The question ran the full width of the card and left the
+                     arrow nothing, so a long one broke with its "?" alone on
+                     the second line. */
+                  sx={{ gap: 1.5 }}
                 >
-                  <Typography component="h3" sx={{ fontWeight: 600, fontSize: 16 }}>
+                  {/* The accordion wraps its summary in an <h3> of its own, so
+                      this stays a span: a heading inside a button inside a
+                      heading is invalid, and it listed every question twice in
+                      the page outline. Same reasoning as FaqView. */}
+                  <Typography component="span" sx={{ fontWeight: 600, fontSize: 16 }}>
                     {item.q[locale]}
                   </Typography>
                 </AccordionSummary>

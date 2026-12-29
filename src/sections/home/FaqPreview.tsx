@@ -26,7 +26,8 @@ export function FaqPreview({ count = 5 }: { count?: number }) {
         {items.map((item, i) => (
           <Accordion key={i} defaultExpanded={i === 0}>
             <AccordionSummary expandIcon={<Iconify icon="chevronDown" size={20} />}>
-              <Typography variant="subtitle1" component="h3">
+              {/* The accordion's own <h3> wraps this; see FaqView. */}
+              <Typography variant="subtitle1" component="span">
                 {item.q}
               </Typography>
             </AccordionSummary>
