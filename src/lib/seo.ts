@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { SITE, VERIFICATION } from '@/config';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizedPath, type Locale } from '@/i18n';
 import { CATEGORY_META, PAGE_META, PRODUCT_META, type MetaCopy, type PageId } from '@/data/seo';
+import { PRODUCT_CONTENT } from '@/data/productContent';
 import { fromPrice, localized, type ActivationMethod, type Category, type Product } from '@/lib/catalog';
 
 /** Absolute URL for a site-relative path. */
@@ -165,6 +166,10 @@ export function categoryMeta(locale: Locale, category: Category): MetaCopy {
  * findable, and the two do not have to be the same job.
  */
 export function productHeading(locale: Locale, product: Product): string {
+  // An explicit heading wins: the generated line below only agrees for a
+  // masculine singular name.
+  const override = PRODUCT_CONTENT[product.slug]?.heading;
+  if (override) return override[locale];
   // A trailing qualifier in brackets — "Netflix (votre compte)", "Canva Pro
   // (personnel)" — exists to tell two shop entries apart, not because anyone
   // searches for it. Kept in the card, the breadcrumb and the WhatsApp message;
@@ -178,6 +183,33 @@ export function productHeading(locale: Locale, product: Product): string {
 }
 
 /**
+ * A delivery time the owner typed in /admin opens with its own preposition in
+ * some of the catalogue ("Sous 24 heures", "في أقل من 24 ساعة") and not in the
+ * rest ("1 à 6 heures"). The written copy used to supply one itself, which gave
+ * "posé sur votre compte en Sous 24 heures" in French and the doubled "في في
+ * أقل من 24 ساعة" in Arabic. The copy now writes a bare `{delai}` and this adds
+ * the preposition only where the value lacks one, so either habit reads right
+ * and the owner can keep editing these strings freely.
+ */
+const DELIVERY_LEAD: Record<Locale, RegExp> = {
+  fr: /^(sous|en|dans|d’ici|moins de)\b/i,
+  ar: /^(في|خلال|من|تحت)\s/,
+  en: /^(within|in|under|less than)\b/i,
+};
+
+/** Prefixed when the value opens with none of the above. */
+const DELIVERY_PREPOSITION: Record<Locale, string> = { fr: 'en ', ar: 'في ', en: 'within ' };
+
+function deliveryPhrase(delay: string, locale: Locale): string {
+  const value = delay.trim();
+  if (!value) return '';
+  if (!DELIVERY_LEAD[locale].test(value)) return DELIVERY_PREPOSITION[locale] + value;
+  // Already a phrase. Arabic has no capitals; the other two land mid-sentence,
+  // so "Sous 24 heures" has to lose its capital.
+  return locale === 'ar' ? value : value.charAt(0).toLowerCase() + value.slice(1);
+}
+
+/**
  * Fills `{prix}` and `{delai}` in written copy from the catalogue.
  *
  * The brief asks every description to carry the real price and the real
@@ -188,7 +220,7 @@ export function productHeading(locale: Locale, product: Product): string {
  */
 function applyProduct(copy: MetaCopy, locale: Locale, product: Product): MetaCopy {
   const price = fromPrice(product);
-  const delay = localized(product.deliveryTime, locale);
+  const delay = deliveryPhrase(localized(product.deliveryTime, locale), locale);
   const fill = (text: string) =>
     text.replace(/\{prix\}/g, price === null ? '' : String(price)).replace(/\{delai\}/g, delay);
   return { title: fill(copy.title), description: fill(copy.description) };
