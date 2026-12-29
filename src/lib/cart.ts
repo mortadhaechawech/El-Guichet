@@ -1,7 +1,8 @@
 import type { Dictionary, Locale } from '@/i18n';
 import { translate } from '@/i18n';
 import { formatPrice, getProduct, isListable, localized, type Plan, type Product } from './catalog';
-import { makeOrderRef, whatsappUrl } from './order';
+import { EMOJI, makeOrderRef, messageField, whatsappUrl } from './order';
+import { enabledMethods } from './payments';
 
 /**
  * The cart, kept in the browser and nowhere else.
@@ -132,13 +133,23 @@ export function clearCartRef(): void {
 }
 
 /**
- * The WhatsApp message for a whole cart: one line per product with its plan
- * and price, then the total and the reference.
+ * The WhatsApp message for a whole cart.
  *
- * It says the same things the single-product message says, in the same order,
- * because it lands in the same thread and I read both the same way. It asks
- * for nothing the customer has not already typed, and it never carries a
- * password, a card number or an ID number — there is no field for any of them.
+ * Word for word the shape of the single-product message, down to the greeting,
+ * the emoji on each field and the closing line, because both land in the same
+ * thread and the owner reads them the same way. It used to be its own thing —
+ * a bare "Bonjour, je voudrais commander", bullets, no emoji, no closing
+ * question — so an order of two products arrived looking nothing like an order
+ * of one. The wording now comes from the same `whatsapp.*` keys the product
+ * page uses, so there is one place to change it.
+ *
+ * Products stay on one line each, name, plan and price, rather than three
+ * fields apiece: a cart of five would otherwise run to twenty lines in a
+ * phone's composer.
+ *
+ * It asks for nothing the customer has not already typed, and it never carries
+ * a password, a card number or an ID number — there is no field for any of
+ * them anywhere on the site.
  */
 export function buildCartMessage(
   lines: ResolvedLine[],
@@ -151,14 +162,32 @@ export function buildCartMessage(
   // a bare "249" in a WhatsApp thread is a number, not a price.
   const currency = t('common.currency');
   const money = (value: number) => `${formatPrice(value, locale)} ${currency}`;
-  const parts: string[] = [t('cart.message.greeting'), ''];
+
+  const parts: string[] = [t('whatsapp.messageGreeting'), t('whatsapp.messageIntro'), ''];
+
   for (const { product, plan } of lines) {
     parts.push(
-      `• ${localized(product.name, locale)} — ${localized(plan.label, locale)} — ${money(plan.priceTND)}`,
+      `${EMOJI.product} ${localized(product.name, locale)} — ${localized(plan.label, locale)} — ${money(plan.priceTND)}`,
     );
   }
-  parts.push('', `${t('cart.message.total')} ${money(cartTotal(lines))}`);
-  if (reference) parts.push(`${t('cart.message.reference')} ${reference}`);
+
+  parts.push('', messageField(EMOJI.price, t('cart.message.total'), money(cartTotal(lines)), locale));
+
+  /*
+   * The payment method, but only when there is exactly one to name. The cart
+   * has no payment chooser — the product page does — so with several methods
+   * active, writing one down would put a choice in the customer's mouth that
+   * they never made. With a single active method there is no choice to make,
+   * and the line saves the owner from having to ask.
+   */
+  const methods = enabledMethods();
+  if (methods.length === 1) {
+    parts.push(messageField(EMOJI.payment, t('whatsapp.messagePayment'), methods[0].label[locale], locale));
+  }
+
+  if (reference) parts.push(messageField(EMOJI.reference, t('whatsapp.messageRef'), reference, locale));
+  parts.push('', t('whatsapp.messageOutro'));
+
   return parts.join('\n');
 }
 
