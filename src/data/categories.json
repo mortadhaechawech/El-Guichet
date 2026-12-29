@@ -135,17 +135,23 @@
       "fr": [
         "Trois plateformes pour se former : Coursera, DataCamp et les cours Udemy. Leur point commun est qu'elles se paient en devises, et que leur valeur réelle tient à une chose que beaucoup oublient au moment d'acheter : le certificat porte le nom du titulaire du compte.",
         "C'est la raison pour laquelle l'abonnement est activé sur votre compte, jamais sur un compte prêté. Une attestation obtenue sous un autre nom ne vous sert à rien dans un dossier de candidature, et votre progression reste attachée là où vous l'avez faite.",
-        "Regardez aussi la durée avant de commander : certaines plateformes facturent un abonnement reconduit, d'autres un accès au cours acheté une fois pour toutes. Ce n'est pas le même engagement."
+        "Regardez aussi la durée avant de commander : certaines plateformes facturent un abonnement reconduit, d'autres un accès au cours acheté une fois pour toutes. Ce n'est pas le même engagement.",
+        "Les trois plateformes ne vendent d’ailleurs pas la même chose. Coursera annonce un accès illimité à plus de 10 000 cours, projets, spécialisations et certificats professionnels, en excluant explicitement les diplômes et les programmes MasterTrack. DataCamp annonce plus de 810 cours centrés sur les données, avec des parcours carrière et des certifications. Udemy, lui, se paie au cours : vous achetez un titre précis, pas un catalogue.",
+        "Un dernier point pratique, qui n’a rien d’anecdotique : DataCamp indique qu’un abonnement mensuel peut être mis en pause, mais pas un abonnement annuel, et Coursera écrit que son offre n’est pas disponible aux résidents de l’Inde. Lisez les conditions de la plateforme que vous visez, et si une règle vous paraît ambiguë, demandez-nous avant de payer plutôt qu’après."
       ],
       "ar": [
         "ثلاث منصّات للتكوين: Coursera وDataCamp ودروس Udemy. القاسم المشترك بيناتهم إلّي يتخلّصوا بالعملة الصعبة، وإلّي قيمتهم الحقيقية تتعلّق بحاجة برشا ناس تنساها وقت الشراء: الشهادة تحمل اسم صاحب الحساب.",
         "علاش هكّا الاشتراك يتفعّل على حسابك إنت، عمرها ما تكون على حساب مسلّف. شهادة بإسم آخر ما تنفعك في حتى ملفّ ترشّح، وتقدّمك يقعد مربوط بالبلاصة اللي عملته فيها.",
-        "شوف زادا المدّة قبل ما تطلب: فمّا منصّات تفوتر اشتراك يتجدّد، وفمّا أخرى تبيع دخول للدرس مرّة وحدة وخلاص. موش نفس الالتزام."
+        "شوف زادا المدّة قبل ما تطلب: فمّا منصّات تفوتر اشتراك يتجدّد، وفمّا أخرى تبيع دخول للدرس مرّة وحدة وخلاص. موش نفس الالتزام.",
+        "والثلاث منصّات ما يبيعوش نفس الحاجة أصلاً. Coursera تعلن وصول بلا حدود لأكثر من 10 آلاف دورة ومشروع وتخصّص وشهادة مهنية، وتستثني صراحةً الشهادات الجامعية وبرامج MasterTrack. وDataCamp تعلن أكثر من 810 دورة محورها البيانات، مع مسارات مهنية وشهادات. أمّا Udemy، فيتخلّص بالدورة: تشري عنوان معيّن، موش كاتالوڤ.",
+        "ونقطة عملية أخيرة، وما هي خاطر شيء: DataCamp تقول إلّي الاشتراك الشهري ينجّم يتحبس مؤقّتًا، أمّا السنوي لا، وCoursera تكتب إلّي عرضها موش متوفّر للمقيمين في الهند. اقرا شروط المنصّة اللي تستهدفها، وكان بانتلك قاعدة ملتبسة، اسألنا قبل ما تخلّص موش من بعد."
       ],
       "en": [
         "Three learning platforms: Coursera, DataCamp and Udemy courses. What they have in common is that they are billed in foreign currency, and that their real value rests on something many people overlook when buying: the certificate carries the account holder's name.",
         "That is why the subscription is activated on your own account, never on a borrowed one. A certificate issued under someone else's name is worthless in a job application, and your progress stays attached where you earned it.",
-        "Check the term before ordering too: some platforms bill a renewing subscription, others sell one-off access to a course you keep. That is not the same commitment."
+        "Check the term before ordering too: some platforms bill a renewing subscription, others sell one-off access to a course you keep. That is not the same commitment.",
+        "The three platforms do not sell the same thing, either. Coursera announces unlimited access to more than 10,000 courses, projects, specialisations and professional certificates, while explicitly excluding degrees and MasterTrack programmes. DataCamp announces over 810 data-focused courses, with career tracks and certifications. Udemy, for its part, is paid per course: you buy one specific title, not a catalogue.",
+        "One last practical point, and not a trivial one: DataCamp states that a monthly subscription can be paused but an annual one cannot, and Coursera writes that its offer is not available to residents of India. Read the terms of the platform you are aiming at, and if a rule looks ambiguous to you, ask us before paying rather than after."
       ]
     }
   },
@@ -168,17 +174,23 @@
       "fr": [
         "Publier une application ou mettre un projet en ligne suppose de payer un éditeur étranger : les frais du compte développeur Google Play, la cotisation annuelle du programme Apple, l'abonnement GitHub Copilot, ou une facture d'hébergement et de nom de domaine. Aucun ne se règle en dinars.",
         "C'est souvent le seul point de blocage d'un projet par ailleurs terminé. Le paiement est fait pour vous, et le compte développeur reste le vôtre : vos applications, vos clés de signature et vos revenus y sont rattachés, et c'est indispensable, car ces comptes ne se transfèrent pas simplement.",
-        "Pour l'hébergement, le cloud et les noms de domaine, le montant dépend de la facture : envoyez-la au moment de la commande et vous recevrez le prix en dinars avant de payer quoi que ce soit."
+        "Pour l'hébergement, le cloud et les noms de domaine, le montant dépend de la facture : envoyez-la au moment de la commande et vous recevrez le prix en dinars avant de payer quoi que ce soit.",
+        "Les montants sont publics et c’est sain : Apple annonce une cotisation annuelle de 99 dollars pour son programme développeur, Google des frais d’inscription uniques de 25 dollars pour un compte Play, et GitHub un abonnement Copilot Pro à 10 dollars par utilisateur et par mois. Ce qui bloque n’est donc pas le prix, mais la devise et la carte.",
+        "Deux conditions valent la peine d’être lues avant de commander. Google écrit que Play n’accepte pas les cartes prépayées et qu’il ne rembourse pas les frais d’inscription si les informations fournies sont invalides. Apple, de son côté, présente le programme comme ouvrant la distribution sur l’App Store, la gestion de bêtas via TestFlight et un support technique au niveau du code. Nous payons, vous gardez le compte."
       ],
       "ar": [
         "باش تنشر أبليكاسيون ولا تحطّ مشروع على الخطّ، لازمك تخلّص شركة برّانية: مصاريف حساب المطوّر متاع Google Play، الاشتراك السنوي متاع برنامج Apple، اشتراك GitHub Copilot، ولا فاتورة استضافة واسم نطاق. حتى وحدة ما تتخلّص بالدينار.",
         "هاذا في برشا مرّات نقطة البلوكاج الوحيدة في مشروع كمّلته. الخلاص يتعمل عليك، وحساب المطوّر يبقى متاعك: الأبليكاسيونات والمفاتيح متاع التوقيع والمداخيل مربوطين بيه، وهاذا ضروري خاطر هاذي الحسابات ما تتحوّلش بالساهل.",
-        "بالنسبة للاستضافة والكلود وأسماء النطاق، المبلغ يتبع الفاتورة: ابعثها وقت الطلب وتوصلك التسعيرة بالدينار قبل ما تخلّص حتى حاجة."
+        "بالنسبة للاستضافة والكلود وأسماء النطاق، المبلغ يتبع الفاتورة: ابعثها وقت الطلب وتوصلك التسعيرة بالدينار قبل ما تخلّص حتى حاجة.",
+        "والمبالغ عمومية وهذا شيء صحّي: Apple تعلن اشتراك سنوي بـ99 دولار لبرنامج المطوّرين متاعها، وGoogle رسوم تسجيل مرّة وحدة بـ25 دولار لحساب Play، وGitHub اشتراك Copilot Pro بـ10 دولار للمستعمل في الشهر. فاللي يحبس موش هو الثمن، أمّا العملة والبطاقة.",
+        "وفمّة شرطين يستاهلو القراية قبل الطلب. Google تكتب إلّي Play ما يقبلش البطاقات المدفوعة مسبقًا وإلّي ما يردّش رسوم التسجيل كان المعلومات المعطاة موش صحيحة. وApple، من جهتها، تقدّم البرنامج على أساسو يفتح التوزيع في App Store، وتسيير النسخ التجريبية عبر TestFlight، ودعم تقني على مستوى الكود. إحنا نخلّصو، وإنت تحافظ على الحساب."
       ],
       "en": [
         "Publishing an app or putting a project online means paying a foreign company: the Google Play developer account fee, the yearly Apple Developer Program membership, a GitHub Copilot subscription, or a hosting and domain-name invoice. None of them can be settled in dinars.",
         "That is often the only thing blocking an otherwise finished project. The payment is made for you, and the developer account stays yours: your apps, your signing keys and your revenue are attached to it, which matters because these accounts cannot simply be transferred.",
-        "For hosting, cloud and domain names the amount follows the invoice: send it when you order and you will get the price in dinars before paying anything."
+        "For hosting, cloud and domain names the amount follows the invoice: send it when you order and you will get the price in dinars before paying anything.",
+        "The amounts are public, and that is healthy: Apple announces a $99 annual membership for its developer program, Google a one-time $25 registration fee for a Play account, and GitHub a Copilot Pro subscription at $10 per user per month. What blocks you is therefore not the price, but the currency and the card.",
+        "Two conditions are worth reading before you order. Google writes that Play does not accept prepaid cards and that it does not refund the registration fee if the information provided is invalid. Apple, for its part, presents the program as opening App Store distribution, beta management through TestFlight and code-level technical support. We pay, you keep the account."
       ]
     }
   },
@@ -201,17 +213,23 @@
       "fr": [
         "Des recharges pour les boutiques où l'on achète des jeux, des applications et du contenu : Steam, PlayStation, Xbox, Google Play et Apple. C'est la seule catégorie du site qui fonctionne par code : vous recevez un code officiel, que vous saisissez vous-même dans la boutique.",
         "Un détail décide de tout, et c'est celui qu'on oublie le plus souvent : une carte cadeau est rattachée à une boutique et à un pays. Un code acheté pour une autre région sera simplement refusé au moment de l'ajouter. Précisez donc la région de votre compte au moment de la commande.",
-        "Un code ne s'utilise qu'une fois et ne s'annule pas une fois ajouté à un compte. Vérifiez donc le compte sur lequel vous le saisissez avant de valider."
+        "Un code ne s'utilise qu'une fois et ne s'annule pas une fois ajouté à un compte. Vérifiez donc le compte sur lequel vous le saisissez avant de valider.",
+        "Chaque éditeur écrit cette règle à sa façon, et il vaut mieux la connaître avant d’acheter. Google exige que le pays du compte Play corresponde à celui où le code est proposé, et précise qu’un solde déjà crédité ne suit pas un changement de pays. PlayStation demande un code de la même région que le compte. Apple limite l’usage de sa carte aux produits et services Apple, sans retrait en espèces ni validité chez les revendeurs.",
+        "Un mot sur ce que ces cartes ne font pas : elles n’ouvrent pas un abonnement sur un compte tiers, elles ne se transfèrent pas d’un compte à l’autre et, une fois créditées, elles ne se remboursent pas. Dites-nous la boutique et le pays de votre compte au moment de la commande, et vérifiez le compte avant de saisir le code."
       ],
       "ar": [
         "تعبئات للمتاجر اللي تشري منها ألعاب وأبليكاسيونات ومحتوى: Steam وPlayStation وXbox وGoogle Play وApple. هاذي الفئة الوحيدة في الموقع اللي تخدم بالكود: توصلك كود رسمي وتدخّله إنت بيدّك في المتجر.",
         "فمّا تفصيل يقرّر الكلّ، وهو اللي ينتسى أكثر: البطاقة مربوطة بمتجر وببلاد. كود مشري لجهة أخرى باش يتردّ برك وقت ما تحاول تزيده. خاطرك قلّنا شنوّة الجهة متاع حسابك وقت الطلب.",
-        "الكود يتستعمل مرّة وحدة برك وما يتلغاش كي يتزاد لحساب. خاطرك شوف مليح على أنهو حساب تدخّله قبل ما تأكّد."
+        "الكود يتستعمل مرّة وحدة برك وما يتلغاش كي يتزاد لحساب. خاطرك شوف مليح على أنهو حساب تدخّله قبل ما تأكّد.",
+        "وكلّ ناشر يكتب هاذي القاعدة بطريقتو، والأحسن تعرفها قبل ما تشري. Google تشترط إلّي بلاد حساب Play تتطابق مع البلاد اللي فيها الكود معروض، وتحدّد إلّي الرصيد اللي تعبّى ما يتبعش تبديل البلاد. وPlayStation تطلب كود من نفس منطقة الحساب. وApple تحدّ استعمال بطاقتها في منتجات وخدمات Apple برك، بلا سحب نقدي ولا صلوحية عند الموزّعين.",
+        "وكلمة على اللي هاذي البطاقات ما تعملوش: ما تفتحش اشتراك على حساب شخص آخر، وما تتنقّلش من حساب لآخر، وكي تتعبّى، ما تتردّش. قلّنا البوتيك وبلاد حسابك وقت الطلب، وتثبّت من الحساب قبل ما تدخّل الكود."
       ],
       "en": [
         "Top-ups for the stores where you buy games, apps and content: Steam, PlayStation, Xbox, Google Play and Apple. This is the only category on the site that works by code: you receive an official code and enter it yourself in the store.",
         "One detail decides everything, and it is the one most often forgotten: a gift card is tied to a store and to a country. A code bought for another region will simply be refused when you try to redeem it. So tell us which region your account uses when you order.",
-        "A code can only be used once, and cannot be reversed once added to an account. So check which account you are redeeming it on before you confirm."
+        "A code can only be used once, and cannot be reversed once added to an account. So check which account you are redeeming it on before you confirm.",
+        "Each publisher writes that rule in its own way, and it is better to know it before buying. Google requires the Play account’s country to match the one where the code is offered, and states that a balance already credited does not follow a change of country. PlayStation asks for a code from the same region as the account. Apple limits its card to Apple products and services, with no cash redemption and no validity at resellers.",
+        "A word on what these cards do not do: they do not open a subscription on someone else’s account, they do not transfer from one account to another and, once credited, they are not refundable. Tell us the store and your account’s country when you order, and check the account before entering the code."
       ]
     }
   },
@@ -234,17 +252,23 @@
       "fr": [
         "Cette catégorie ne compte pour l'instant qu'un seul abonnement, NordVPN. Elle est volontairement courte : un VPN se juge sur la confiance qu'on accorde à l'éditeur, et nous préférons une référence que nous savons activer proprement plutôt qu'une liste longue.",
         "Comme partout ailleurs sur le site, l'abonnement est souscrit sur votre propre compte. Nous ne vendons pas de clés de licence et nous ne revendons pas d'accès : vous installez l'application officielle, vous vous connectez avec vos identifiants, et la protection vous suit sur vos appareils.",
-        "Si vous cherchez un autre fournisseur, écrivez-nous : nous préférons vous dire franchement si nous pouvons l'obtenir plutôt que d'allonger la liste avec des produits que nous ne maîtrisons pas."
+        "Si vous cherchez un autre fournisseur, écrivez-nous : nous préférons vous dire franchement si nous pouvons l'obtenir plutôt que d'allonger la liste avec des produits que nous ne maîtrisons pas.",
+        "Nous ne décrirons pas ici le nombre d’appareils, de serveurs ou de pays : nordvpn.com refuse la lecture automatique de sa page tarifaire comme de sa page de fonctionnalités, et son centre d’aide répond en erreur. Ces chiffres figurent sur le site de l’éditeur ; nous préférons vous y renvoyer plutôt que de recopier un comparatif trouvé ailleurs.",
+        "Enfin, une précision que nous devons à l’honnêteté : nous ne donnons pas de conseil juridique sur l’usage d’un VPN, et nous ne trancherons pas une question de droit à votre place. Ce que nous vendons est un abonnement à un service commercial, réglé en dinars et activé sur votre compte ; l’usage que vous en faites reste soumis à la loi applicable."
       ],
       "ar": [
         "هاذي الفئة فيها توّا اشتراك واحد برك، NordVPN. قصيرة بقصد: الـVPN يتحكم عليه بالثقة في الشركة اللي ورّاه، ونفضّلو مرجع واحد نعرفو نفعّلوه كيما يلزم على قائمة طويلة.",
         "كيما كلّ بلاصة أخرى في الموقع، الاشتراك يتعمل على حسابك إنت. ما نبيعوش مفاتيح رخص وما نبيعوش دخول من جديد: تركّب الأبليكاسيون الرسمية، تدخل بالمعرّفات متاعك، والحماية تمشي معاك على الأجهزة متاعك.",
-        "كان تلوّج على مزوّد آخر، أكتبلنا: نحبّو نقولولك بصراحة كان نجّمو نجيبوه بدل ما نطوّلو القائمة بمنتجات ما نتحكّموش فيها."
+        "كان تلوّج على مزوّد آخر، أكتبلنا: نحبّو نقولولك بصراحة كان نجّمو نجيبوه بدل ما نطوّلو القائمة بمنتجات ما نتحكّموش فيها.",
+        "وما نوصفوش هنا عدد الأجهزة ولا السيرفرات ولا البلدان: nordvpn.com يرفض القراءة التلقائية لصفحة الأسعار متاعو وصفحة الوظائف، ومركز المساعدة متاعو يجاوب بخطأ. وهاذي الأرقام موجودة في موقع الناشر؛ ونفضّلو نوجّهوك لغادي عوض ما ننسخو مقارنة لقيناها في بلاصة أخرى.",
+        "وفي الأخير، توضيح نمدّوهولك بحكم الصراحة: ما نعطيوش استشارة قانونية على استعمال الـVPN، وما نحسموش مسألة قانون بلاصتك. اللي نبيعوه هو اشتراك في خدمة تجارية، مخلّص بالدينار ومفعّل على حسابك؛ والاستعمال اللي تعملو بيه يبقى خاضع للقانون المنطبق."
       ],
       "en": [
         "This category currently holds a single subscription, NordVPN. It is deliberately short: a VPN is judged on how far you trust the company behind it, and we would rather carry one we know how to activate properly than a long list.",
         "As everywhere else on the site, the subscription is taken out on your own account. We do not sell licence keys and we do not resell access: you install the official app, sign in with your own credentials, and the protection follows you across your devices.",
-        "If you are looking for another provider, write to us: we would rather tell you honestly whether we can get it than pad the list with products we do not know."
+        "If you are looking for another provider, write to us: we would rather tell you honestly whether we can get it than pad the list with products we do not know.",
+        "We will not describe the number of devices, servers or countries here: nordvpn.com refuses automated reading of both its pricing page and its features page, and its help centre answers with an error. Those figures are on the publisher’s site; we would rather send you there than copy a comparison found elsewhere.",
+        "Finally, a clarification we owe you in honesty: we do not give legal advice on using a VPN, and we will not settle a question of law on your behalf. What we sell is a subscription to a commercial service, paid in dinars and activated on your account; what you do with it remains subject to applicable law."
       ]
     }
   },
