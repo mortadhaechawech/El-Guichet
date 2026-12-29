@@ -57,7 +57,14 @@ export function CategoryView({ category }: { category: Category }) {
   // pages are to stay exactly as they are, and a block of links is a change
   // like any other. It keeps whatever the product rule gives it, as before.
   const general = category.slug === 'tv-iptv' ? [] : GUIDES.filter((g) => !g.relatedProduct);
-  const related = [...onThisPage, ...general].slice(0, 2);
+  // The cap was two. With a guide now written for every priced product of the
+  // AI, design and media categories, two meant most of them had no inbound
+  // link from the listing page their product sits on — the one page a reader
+  // who has not chosen yet actually lands on. Every product guide of the
+  // category is shown, plus the two general ones; the block is a plain stack
+  // of links, so six read no worse than two. Categories with no product guide
+  // are unaffected, TV & IPTV included: it still resolves to an empty list.
+  const related = [...onThisPage, ...general].slice(0, 6);
 
   return (
     <>
