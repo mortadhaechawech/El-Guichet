@@ -73,6 +73,15 @@ export function Header() {
     { key: 'faq', href: route(locale, 'faq') },
   ];
 
+  /*
+   * The desktop bar drops Guides and FAQ. Both sit in the footer, which is on
+   * every page, so the bar was spending two of its few slots on links the
+   * reader already has a second route to — and the French bar is the tightest
+   * of the three. The mobile drawer keeps them: it is the only menu there, and
+   * reaching the footer on a phone means scrolling a whole page first.
+   */
+  const barLinks = links.filter((l) => l.key !== 'guides' && l.key !== 'faq');
+
   const isActive = (href: string) => pathname === href || (href !== route(locale, 'home') && pathname.startsWith(href));
 
   return (
@@ -105,7 +114,7 @@ export function Header() {
             <Box sx={{ flexGrow: 1 }} />
 
             <Stack direction="row" spacing={0.5} sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }}>
-              {links.map((l) =>
+              {barLinks.map((l) =>
                 l.mega ? (
                   <Button
                     key={l.key}
@@ -148,13 +157,12 @@ export function Header() {
             </Stack>
 
             <Stack direction="row" spacing={0.5} alignItems="center">
-              <HeaderSearch />
-              <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-                <LanguageSwitcher />
-              </Box>
-              <ModeToggle />
-              <CartButton />
               {/*
+                * Ahead of the search field, not after the cart. It is the one
+                * call to action in the bar, and at the far right it sat among
+                * the icon buttons, reading as a fifth icon rather than as the
+                * way into the shop.
+                *
                 * The shop, not WhatsApp. This button used to open WhatsApp
                 * with an empty composer, leaving the customer to type the
                 * product, the plan and the price themselves. The only
@@ -167,10 +175,16 @@ export function Header() {
                 component={NextLink}
                 href={route(locale, 'shop')}
                 startIcon={<Iconify icon="grid" size={18} />}
-                sx={{ display: { xs: 'none', lg: 'inline-flex' }, ml: 1 }}
+                sx={{ display: { xs: 'none', lg: 'inline-flex' }, mr: 1 }}
               >
                 {t('nav.viewShop')}
               </Button>
+              <HeaderSearch />
+              <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+                <LanguageSwitcher />
+              </Box>
+              <ModeToggle />
+              <CartButton />
             </Stack>
           </Toolbar>
         </Container>
