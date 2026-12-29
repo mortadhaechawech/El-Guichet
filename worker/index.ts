@@ -335,12 +335,97 @@ function gateAdmin(request: Request, url: URL, env: Env): Response | Promise<Res
   return redirect(target.toString());
 }
 
+/* ----------------------------------------------------------------- headers */
+
+// The security headers for everything the Worker answers.
+//
+// public/_headers covers the pages the asset layer serves, but NOT these: a
+// response this Worker builds itself never passes through those rules, and for
+// /admin the rules would actively hurt. The admin CSP differs from the public
+// one — it allows blob: images and the Umami frame, and forbids the Umami
+// script — and a response carrying two Content-Security-Policy headers is
+// enforced as their intersection, which would block the admin's image previews.
+// So these are `set`, replacing anything the asset layer attached.
+//
+// Values are copied from vercel.json and must stay in step with it while Vercel
+// is kept as the fallback.
+
+const PERMISSIONS_POLICY = [
+  'accelerometer=()', 'ambient-light-sensor=()', 'autoplay=()', 'browsing-topics=()',
+  'camera=()', 'display-capture=()', 'encrypted-media=()', 'fullscreen=(self)',
+  'geolocation=()', 'gyroscope=()', 'interest-cohort=()', 'magnetometer=()',
+  'microphone=()', 'midi=()', 'payment=()', 'publickey-credentials-get=()',
+  'screen-wake-lock=()', 'serial=()', 'usb=()', 'xr-spatial-tracking=()',
+].join(', ');
+
+const ADMIN_CSP = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "manifest-src 'self'",
+  "media-src 'none'",
+  "worker-src 'self'",
+  'frame-src https://cloud.umami.is',
+  'upgrade-insecure-requests',
+].join('; ');
+
+const ADMIN_HEADERS: Record<string, string> = {
+  'X-Frame-Options': 'DENY',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': PERMISSIONS_POLICY,
+  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Content-Security-Policy': ADMIN_CSP,
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+  'Cache-Control': 'no-store, must-revalidate',
+};
+
+const API_HEADERS: Record<string, string> = {
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+  'Cache-Control': 'no-store, max-age=0',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+};
+
+/** Returns `response` with the right header set for `path`, as a new Response. */
+function applySecurity(response: Response, path: string): Response {
+  const set =
+    path === '/admin' || path.startsWith('/admin/')
+      ? ADMIN_HEADERS
+      : path.startsWith('/api/')
+        ? API_HEADERS
+        : null;
+  if (set === null) return response;
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(set)) headers.set(name, value);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 /* -------------------------------------------------------------------- entry */
 
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const path = url.pathname;
+    return applySecurity(await route(request, env, url, path), path);
+  },
+};
+
+async function route(request: Request, env: Env, url: URL, path: string): Promise<Response> {
 
     if (path === SEARCH_CONSOLE_FILE) {
       return env.ASSETS.fetch(new URL(path, url.origin));
@@ -373,7 +458,6 @@ const worker = {
     // Not reached in normal operation: run_worker_first lists only the paths
     // above. Serving the asset is the safe answer if that list ever widens.
     return env.ASSETS.fetch(request);
-  },
-};
+}
 
 export default worker;
