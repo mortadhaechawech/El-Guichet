@@ -273,7 +273,7 @@
     "whatsappTitle": "WhatsApp",
     "hoursTitle": "Horaires",
     "emailTitle": "E-mail",
-    "noEmail": "Pas d’adresse e-mail pour le moment : écrivez-nous sur WhatsApp.",
+    "emailReply": "Réponse sous 24 h",
     "formNote": "Ce site n’a pas de formulaire de contact qui enregistre vos données. Le bouton ouvre simplement WhatsApp."
   },
   "reviews": {
