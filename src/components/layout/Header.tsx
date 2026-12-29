@@ -111,6 +111,30 @@ export function Header() {
 
             <Logo locale={locale} />
 
+            {/*
+              * First thing after the logo, on the left. It is the one call to
+              * action in the bar: at the far right it sat among the language,
+              * theme and cart buttons and read as a fourth icon, and even
+              * before the search field it was still past the menu. Next to the
+              * wordmark it is the first thing after the brand itself.
+              *
+              * The shop, not WhatsApp. This button used to open WhatsApp with
+              * an empty composer, leaving the customer to type the product,
+              * the plan and the price themselves. The only WhatsApp order
+              * button left is the one on a product page, which carries the
+              * whole order.
+              */}
+            <Button
+              variant="contained"
+              color="inherit"
+              component={NextLink}
+              href={route(locale, 'shop')}
+              startIcon={<Iconify icon="grid" size={18} />}
+              sx={{ display: { xs: 'none', lg: 'inline-flex' }, ml: 2, flexShrink: 0 }}
+            >
+              {t('nav.viewShop')}
+            </Button>
+
             <Box sx={{ flexGrow: 1 }} />
 
             <Stack direction="row" spacing={0.5} sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }}>
@@ -157,28 +181,6 @@ export function Header() {
             </Stack>
 
             <Stack direction="row" spacing={0.5} alignItems="center">
-              {/*
-                * Ahead of the search field, not after the cart. It is the one
-                * call to action in the bar, and at the far right it sat among
-                * the icon buttons, reading as a fifth icon rather than as the
-                * way into the shop.
-                *
-                * The shop, not WhatsApp. This button used to open WhatsApp
-                * with an empty composer, leaving the customer to type the
-                * product, the plan and the price themselves. The only
-                * WhatsApp order button left is the one on a product page,
-                * which carries the whole order.
-                */}
-              <Button
-                variant="contained"
-                color="inherit"
-                component={NextLink}
-                href={route(locale, 'shop')}
-                startIcon={<Iconify icon="grid" size={18} />}
-                sx={{ display: { xs: 'none', lg: 'inline-flex' }, mr: 1 }}
-              >
-                {t('nav.viewShop')}
-              </Button>
               <HeaderSearch />
               <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
                 <LanguageSwitcher />
