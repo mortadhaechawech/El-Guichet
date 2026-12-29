@@ -1,6 +1,6 @@
 # elGuichet
 
-The storefront for **elguichet.tn** — a Tunisian service that pays for international
+The storefront for **elguichet.com** — a Tunisian service that pays for international
 subscriptions and gift cards on your behalf, in Tunisian dinars.
 
 No database, no user accounts, no online payment. Every order is placed through
@@ -9,21 +9,34 @@ the CDN.
 
 - **Stack** — Next.js 15 (App Router), TypeScript, MUI v7, framer-motion, MDX
 - **Languages** — French (default, no URL prefix), Arabic (full RTL), English
-- **Deploy target** — Vercel, live at **https://elguichet.com** (the
-  `elguichet.vercel.app` address still resolves; `www` redirects to the apex)
+- **Deploy target** — **Cloudflare Workers**, live at **https://elguichet.com**
+  (`www` redirects to the apex in one 301). Vercel is kept as the fallback.
 
-### Why this is not `output: 'export'` any more
+### Two build targets, one branch
 
-It was, up to and including the first version of the admin. The admin sign-in
-now needs **one secret held off the browser** — the GitHub App client secret —
-so there has to be somewhere to run code. `output: 'export'` does not just make
-Route Handlers unsupported, it **drops them silently**: the build exits 0, no
-function is emitted, and `/api/*` 404s in production. That was verified with a
-throwaway handler before the mode was changed.
+`npm run build` builds for **Vercel**: five `/api/*` route handlers and the
+middleware, the shape the site ran in until the Cloudflare cutover.
 
-Nothing else moved. The build output still marks every page `○` (static) or `●`
-(SSG); only the five `/api/*` routes are `ƒ`. The public site is as static and
-as fast as it was — see the Lighthouse numbers below.
+`npm run cf:build` builds for **Cloudflare**: a pure static export, plus a small
+Worker in `worker/`. Public pages are served by Cloudflare's static-asset layer,
+which **does not start the Worker at all** — measured: 200 requests to public
+pages, zero invocations. Only `/api/*`, `/admin*` and the Search Console file
+reach the Worker, where CPU runs at a P99 of about 1.8 ms against a 10 ms limit.
+
+The admin sign-in needs **one secret held off the browser** — the GitHub App
+client secret — so something must run code. On Vercel that is the five route
+handlers; on Cloudflare it is `worker/index.ts`, which **imports**
+`src/lib/adminSession.ts` rather than reimplementing it, so the two targets
+cannot drift on how a session cookie is sealed or read.
+
+`output: 'export'` is a hard error on a route handler declaring
+`dynamic = 'force-dynamic'`, and all five are. So `scripts/build-export.mjs`
+moves `src/app/api` aside for the duration of the export build and puts it back
+in a `finally`. An earlier attempt renamed them to `route.srv.ts` and switched
+`pageExtensions` instead; that kept them out of the export but stopped Next
+emitting `route_client-reference-manifest.js` beside each one. `next build` still
+exited 0, so a local build looked fine — and every Vercel deployment failed in
+its own *Traced Next.js server files* step. Hence the move.
 
 ---
 
@@ -235,12 +248,60 @@ including on product pages.
 
 ## Deploying
 
-The project is on **Vercel**, connected to this repository; a push to `main`
-redeploys. `vercel.json` holds the response headers and is authoritative.
+Production is **Cloudflare Workers**. The Worker `elguichet` is connected to
+this repository through Workers Builds; a push to `main` redeploys it.
 
-Four environment variables must be set in **Project → Settings → Environment
-Variables** (Production, Preview and Development), or the admin sign-in falls
-back to the hidden token form:
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npm run cf:build` |
+| Deploy command | `npx wrangler deploy --env production` |
+| Build variables | **none** |
+
+The absence of `NEXT_PUBLIC_EG_SITE_URL` is what makes a build the production
+one: that variable carries the test deployment's `noindex`, its canonical host
+and IndexNow's silence. `scripts/check-deploy-target.mjs` fails any build of a
+branch other than `main` that lacks it, so a test build cannot pass itself off
+as production.
+
+A second Worker, `elguichet-test`, builds any branch with that variable set and
+serves it at `elguichet-test.elguichet-store.workers.dev`, noindex throughout.
+Both come from one `wrangler.jsonc`; only the name differs, under
+`env.production`.
+
+**Vercel is kept as the fallback** for the first 7 days after the cutover
+(2026-12-29). `elguichet.com` must stay declared in the Vercel project for that
+whole period: while it is, rolling back is a DNS record change inside Cloudflare
+— apex `A 216.198.79.1`, `www CNAME cname.vercel-dns.com`, both **DNS only (grey
+cloud)** — and takes minutes. Do not remove the domain or delete the project.
+
+### Where the response headers live
+
+| File | Read by | Covers |
+| --- | --- | --- |
+| `public/_headers` | Cloudflare's asset layer | every public page |
+| `applySecurity()` in `worker/index.ts` | the Worker | `/admin*` and `/api/*` |
+| `vercel.json` | Vercel only | everything, while the fallback lasts |
+
+All three must stay in step while Vercel is the fallback. **Cloudflare reads
+neither `vercel.json` nor `next.config.mjs`**, and the asset layer never runs
+Next at all — which is how the cutover briefly served elguichet.com with no
+Content-Security-Policy, no HSTS and no Permissions-Policy. `/admin` and `/api`
+are deliberately absent from `_headers`: the admin CSP differs from the public
+one, and two `Content-Security-Policy` headers on one response are enforced as
+their intersection, which would block the admin's `blob:` image previews.
+
+`_redirects` writes each rule **twice**, bare and with a trailing slash. The site
+sets `trailingSlash: true`, so the slashed form is the canonical one; Cloudflare
+matches `_redirects` on the exact path, so a bare-only rule leaves the slashed
+path falling through to the 404 page.
+
+Four secrets must be set on **each** Worker (*Settings → Variables and
+Secrets*, type **Secret**) and, while the fallback lasts, in the Vercel project
+too. Without them the admin sign-in reports what is missing rather than failing
+at GitHub. The two Workers must **not** share `ADMIN_SESSION_SECRET`: it is the
+key that seals the admin cookie, so a cookie forged on the test domain would
+otherwise open production.
 
 | Name | Value |
 | --- | --- |
@@ -252,9 +313,9 @@ back to the hidden token form:
 `GITHUB_OAUTH_HOST` and `GITHUB_API_HOST` also exist. They are for pointing the
 flow at a stand-in GitHub in tests. Do not set them in production.
 
-`netlify.toml` and `public/_headers` are still committed but are **no longer the
-deploy path**: a Netlify static publish cannot serve `/api/*`, so the admin
-sign-in would not work there. They are kept as a record of the header set.
+`netlify.toml` is a leftover and is not a deploy path. `public/_headers`,
+however, **is** now authoritative for every public page — see the table above.
+It is generated by `scripts/build-headers.mjs`; do not edit it by hand.
 
 **For a custom domain**, change one line in `src/config.ts`:
 
@@ -311,7 +372,9 @@ contenu est exactement leur propre nom — c'est toute la convention IndexNow, e
 c'est assez précis pour ne jamais toucher à
 `public/google328d8f709c4ea42b.html`, qui ne doit jamais disparaître.
 
-`scripts/indexnow-ping.mjs` tourne en `postbuild`, donc à chaque build Vercel.
+`scripts/indexnow-ping.mjs` tourne en `postbuild` chez Vercel, et il est appelé
+explicitement à la fin de `cf:build` chez Cloudflare — `build-export.mjs`
+invoquant `next build` directement, `postbuild` ne se déclencherait pas.
 Il sort immédiatement si `VERCEL_ENV` n'est pas `production` : annoncer
 elguichet.com depuis une préversion serait faux.
 
