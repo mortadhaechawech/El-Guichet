@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE } from '@/config';
+import { IS_PRODUCTION_SITE, SITE } from '@/config';
 import { absolute } from '@/lib/seo';
 
 /**
@@ -16,6 +16,18 @@ import { absolute } from '@/lib/seo';
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
+  // A throwaway test host asks every crawler to stay out of all of it. The
+  // X-Robots-Tag: noindex header set in next.config.mjs is what actually keeps
+  // it out of an index; this line only saves the crawl. Both are deliberate:
+  // robots.txt alone never prevents indexing, and a noindex header alone is
+  // only seen once a page has been fetched.
+  if (!IS_PRODUCTION_SITE) {
+    return {
+      rules: [{ userAgent: '*', disallow: '/' }],
+      host: SITE.domain,
+    };
+  }
+
   return {
     rules: [
       {

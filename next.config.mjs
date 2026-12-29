@@ -1,8 +1,23 @@
 import createMDX from '@next/mdx';
 import remarkPayments from './scripts/remark-payments.mjs';
+import { REDIRECTS } from './config/redirects.mjs';
+
+/**
+ * Set EG_STATIC_EXPORT=1 to build the Cloudflare target: a pure static export,
+ * with no route handler and no middleware, served by Cloudflare's asset layer
+ * without starting a Worker. Unset, the build is the Vercel one and nothing
+ * changes. One branch, two targets.
+ *
+ * The API routes are named `route.srv.ts`, so they are only routes when
+ * 'srv.ts' is in pageExtensions. A static export errors on a route handler
+ * that declares `dynamic = "force-dynamic"`, and all five do; this makes them
+ * invisible to that build instead of deleting them.
+ */
+const STATIC_EXPORT = process.env.EG_STATIC_EXPORT === '1';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(STATIC_EXPORT ? { output: 'export' } : {}),
   // NOT `output: 'export'`. The admin sign-in needs a server endpoint to hold
   // the GitHub App client secret, and a static export silently DROPS route
   // handlers: the build succeeds, no function is emitted, and /api 404s in
@@ -10,7 +25,7 @@ const nextConfig = {
   // and served from Vercel's CDN, so the public site is as static and as fast
   // as it was; only /api/* runs on demand.
   trailingSlash: true,
-  pageExtensions: ['ts', 'tsx', 'mdx'],
+  pageExtensions: STATIC_EXPORT ? ['ts', 'tsx', 'mdx'] : ['srv.ts', 'ts', 'tsx', 'mdx'],
   images: {
     // Images are already sized and served from /public; optimising them on
     // demand would spend Vercel quota for no gain.
@@ -23,35 +38,11 @@ const nextConfig = {
     '*': ['./design-reference/**'],
   },
   async redirects() {
-    // The payment guide used to be /guides/payer-en-dinars-d17-flouci, which
-    // named two methods in the URL itself. Renaming it was the only way to keep
-    // a hidden method out of a public address — and a 301 is the only way to
-    // keep the link Google has already indexed.
-    const from = 'payer-en-dinars-d17-flouci';
-    const to = 'payer-en-dinars-en-tunisie';
-    const guides = ['/guides', '/ar/guides', '/en/guides'].map((prefix) => ({
-      source: `${prefix}/${from}`,
-      destination: `${prefix}/${to}/`,
-      permanent: true,
-    }));
-
-    /*
-     * TV & IPTV is gone from the shop. These four pages were indexed, so they
-     * get a 301 to the shop rather than a 404: a dead link loses whatever
-     * ranking they had and tells a visitor nothing. The shop is the nearest
-     * useful page, since no single product replaces them.
-     */
-    // The grouped "Abonnement IPTV 12 mois" page is gone: its 16 servers each
-    // have their own page now. Its URL was indexed, so it points at the
-    // category, where all 16 are listed.
-    const tv = ['', '/ar', '/en'].map((prefix) => ({
-      source: `${prefix}/boutique/iptv-12-mois`,
-      destination: `${prefix}/boutique/categorie/tv-iptv/`,
-      // 301 rather than `permanent: true`, which Next serves as 308.
-      statusCode: 301,
-    }));
-
-    return [...guides, ...tv];
+    // The list lives in config/redirects.mjs, which scripts/build-redirects.mjs
+    // also reads to write public/_redirects for Cloudflare. A static export
+    // drops this function entirely, which is why the file has to exist.
+    // 301 rather than `permanent: true`, which Next serves as 308.
+    return REDIRECTS.map(({ from, to }) => ({ source: from, destination: to, statusCode: 301 }));
   },
   eslint: { ignoreDuringBuilds: false },
   productionBrowserSourceMaps: false,

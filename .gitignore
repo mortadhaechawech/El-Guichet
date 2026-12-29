@@ -20,3 +20,8 @@ src/data/payment-methods.json
 src/data/contact.json
 src/data/reviews.json
 src/data/message-templates.json
+
+# Cloudflare
+/out/
+.wrangler/
+.dev.vars

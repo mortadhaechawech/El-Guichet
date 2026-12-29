@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elguichet-test",
+  "main": "worker/index.ts",
+  "compatibility_date": "2024-12-30",
+  "compatibility_flags": [
+    "nodejs_compat",
+    // src/lib/adminSession.ts reads its configuration from process.env, the
+    // same code the Vercel route handlers run. Without this flag process.env
+    // is empty on a compatibility date before 2025-04-01, and every admin
+    // endpoint would answer "not configured".
+    "nodejs_compat_populate_process_env"
+  ],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+
+    // The site is exported with trailingSlash, so every page is
+    // <path>/index.html. This is the handling that resolves it.
+    "html_handling": "force-trailing-slash",
+
+    // out/404.html is Next's own not-found page, already translated.
+    "not_found_handling": "404-page",
+
+    // THE WHOLE POINT. Only these paths start the Worker; every other request
+    // is answered by Cloudflare's asset layer without running a line of our
+    // code, so a visitor reading a product page costs no CPU at all.
+    //
+    // The Search Console file is here because the asset layer would otherwise
+    // strip its .html and answer 307, which breaks Google's file verification.
+    // The Worker re-fetches it with a freshly built URL, which does not
+    // trigger that rule. Measured, not assumed.
+    "run_worker_first": ["/api/*", "/admin", "/admin/*", "/google328d8f709c4ea42b.html"]
+  }
+}
