@@ -13,6 +13,7 @@ import Divider from '@mui/material/Divider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
 import { categoryArt, getCategory, isListable, localized, productArt, productsInCategory, type Product, warrantyDuration } from '@/lib/catalog';
+import { productHeading } from '@/lib/seo';
 import { PageHero } from '@/components/ui/PageHero';
 import { ProductArt } from '@/components/ui/ProductArt';
 import { ProductCard } from '@/components/ui/ProductCard';
@@ -21,7 +22,11 @@ import { Iconify } from '@/components/ui/Iconify';
 import { Reveal } from '@/components/ui/Motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { OrderPanel } from '@/components/product/OrderPanel';
+import Accordion from '@mui/material/Accordion';
+import AccordionSummary from '@mui/material/AccordionSummary';
+import AccordionDetails from '@mui/material/AccordionDetails';
 import { GUIDES } from '@/data/guides';
+import { PRODUCT_CONTENT } from '@/data/productContent';
 
 /** One labelled fact in the "delivery & activation" card. */
 function Fact({ icon, label, children }: { icon: string; label: string; children: React.ReactNode }) {
@@ -75,15 +80,22 @@ export function ProductView({ product }: { product: Product }) {
   // question. Two at most, so the page does not turn into a link farm.
   const guides = GUIDES.filter((g) => g.relatedProduct === product.slug).slice(0, 2);
 
+  const content = PRODUCT_CONTENT[product.slug];
   const related = productsInCategory(product.category)
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
   return (
     <>
+      {/*
+        The <h1> is productHeading, not the bare product name: the heading
+        carries the phrase the searches take ("<produit> tunisie", "abonnement
+        <produit> tunisie"), while the breadcrumb below keeps the short name so
+        the trail stays readable.
+      */}
       <PageHero
         eyebrow={category ? localized(category.name, locale) : undefined}
-        title={localized(product.name, locale)}
+        title={productHeading(locale, product)}
         subtitle={localized(product.description, locale)}
         crumbs={[{ label: t('nav.shop'), href: route(locale, 'shop') }, { label: localized(product.name, locale) }]}
       >
@@ -210,6 +222,48 @@ export function ProductView({ product }: { product: Product }) {
           {orderable ? <OrderPanel product={product} /> : null}
         </Box>
       </Container>
+
+      {/*
+        The SEO body of the page: what the subscription includes, then the FAQ.
+        `included` is absent for a product whose publisher refuses automated
+        reading of its own pages — see the note in src/data/productContent.ts.
+        The FAQPage markup is emitted by the route, not here: a 'use client'
+        view is not read by the metadata pass.
+      */}
+      {content?.included ? (
+        <Container sx={{ pb: { xs: 2, md: 4 } }}>
+          <Typography variant="subtitle1" component="h2" sx={{ mb: 1.5 }}>
+            {t('product.includedTitle')}
+          </Typography>
+          <Typography color="text.secondary" sx={{ maxWidth: 760 }}>
+            {content.included[locale]}
+          </Typography>
+        </Container>
+      ) : null}
+
+      {content?.faq.length ? (
+        <Container sx={{ pb: { xs: 2, md: 4 } }}>
+          <Typography variant="subtitle1" component="h2" sx={{ mb: 1.5 }}>
+            {t('product.faqTitle')}
+          </Typography>
+          <Box sx={{ maxWidth: 760 }}>
+            {content.faq.map((item) => (
+              <Accordion key={item.q.fr} disableGutters elevation={0} sx={{ bgcolor: 'transparent' }}>
+                <AccordionSummary
+                  expandIcon={<Iconify icon="arrowRight" size={18} sx={{ transform: 'rotate(90deg)' }} />}
+                >
+                  <Typography component="h3" sx={{ fontWeight: 600, fontSize: 16 }}>
+                    {item.q[locale]}
+                  </Typography>
+                </AccordionSummary>
+                <AccordionDetails>
+                  <Typography color="text.secondary">{item.a[locale]}</Typography>
+                </AccordionDetails>
+              </Accordion>
+            ))}
+          </Box>
+        </Container>
+      ) : null}
 
       {guides.length ? (
         <Container sx={{ pb: { xs: 2, md: 4 } }}>

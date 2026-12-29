@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { SITE, VERIFICATION } from '@/config';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizedPath, type Locale } from '@/i18n';
 import { CATEGORY_META, PAGE_META, PRODUCT_META, type MetaCopy, type PageId } from '@/data/seo';
-import { localized, type ActivationMethod, type Category, type Product } from '@/lib/catalog';
+import { fromPrice, localized, type ActivationMethod, type Category, type Product } from '@/lib/catalog';
 
 /** Absolute URL for a site-relative path. */
 export const absolute = (path: string) => new URL(path, SITE.url).toString();
@@ -154,9 +154,49 @@ export function categoryMeta(locale: Locale, category: Category): MetaCopy {
  * uses — the country and the currency — so a new product is findable the day
  * it goes live, and can be given its own copy afterwards.
  */
+
+/**
+ * The product page's <h1>, and the <title> it shares.
+ *
+ * One shape for every product — "<Name> en Tunisie, payé en dinars" — because
+ * that is the phrase the searches actually take: "<produit> tunisie",
+ * "abonnement <produit> tunisie", "<produit> prix tunisie". The page's own
+ * copy carries what makes it different; the heading carries what makes it
+ * findable, and the two do not have to be the same job.
+ */
+export function productHeading(locale: Locale, product: Product): string {
+  // A trailing qualifier in brackets — "Netflix (votre compte)", "Canva Pro
+  // (personnel)" — exists to tell two shop entries apart, not because anyone
+  // searches for it. Kept in the card, the breadcrumb and the WhatsApp message;
+  // dropped here, where it would read as "Netflix (votre compte) en Tunisie".
+  const name = localized(product.name, locale).replace(/\s*\([^)]*\)\s*$/, '');
+  return {
+    fr: `${name} en Tunisie, payé en dinars`,
+    ar: `${name} في تونس، مخلّص بالدينار`,
+    en: `${name} in Tunisia, paid in dinars`,
+  }[locale];
+}
+
+/**
+ * Fills `{prix}` and `{delai}` in written copy from the catalogue.
+ *
+ * The brief asks every description to carry the real price and the real
+ * delivery time. Writing either into the string would freeze it: the owner sets
+ * prices in /admin, and a description still boasting last month's figure is
+ * worse than none. `{prix}` is the cheapest plan's price, the same "from"
+ * figure the card and the Offer already advertise.
+ */
+function applyProduct(copy: MetaCopy, locale: Locale, product: Product): MetaCopy {
+  const price = fromPrice(product);
+  const delay = localized(product.deliveryTime, locale);
+  const fill = (text: string) =>
+    text.replace(/\{prix\}/g, price === null ? '' : String(price)).replace(/\{delai\}/g, delay);
+  return { title: fill(copy.title), description: fill(copy.description) };
+}
+
 export function productMeta(locale: Locale, product: Product): MetaCopy {
   const written = PRODUCT_META[product.slug]?.[locale];
-  if (written) return applyMethods(written, locale);
+  if (written) return applyMethods(applyProduct(written, locale, product), locale);
   const name = localized(product.name, locale);
   // Three activation methods, so a gift/not-gift branch would describe an IPTV
   // page as "activated on your own account", which is false.

@@ -4,7 +4,8 @@ import { ProductView } from '@/views/ProductView';
 import { PREFIXED_LOCALES, ROUTES, isLocale, localizedPath } from '@/i18n';
 import { fromPrice, getCategory, getProduct, isListable, localized, products } from '@/lib/catalog';
 import { absolute, buildMetadata, samePath, productMeta } from '@/lib/seo';
-import { ProductJsonLd } from '@/components/seo/JsonLd';
+import { FaqJsonLd, ProductJsonLd } from '@/components/seo/JsonLd';
+import { PRODUCT_CONTENT } from '@/data/productContent';
 
 export function generateStaticParams() {
   return PREFIXED_LOCALES.flatMap((locale) => products.map((p) => ({ locale, slug: p.slug })));
@@ -55,6 +56,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         warranty={product.warranty}
         category={category ? localized(category.name, locale) : ''}
       />
+      {/*
+        FAQPage, emitted from the route rather than the view: ProductView is a
+        client component, and structured data belongs with the page’s other
+        head-level output. Absent when the product carries no FAQ.
+      */}
+      {PRODUCT_CONTENT[product.slug]?.faq.length ? (
+        <FaqJsonLd
+          items={PRODUCT_CONTENT[product.slug]!.faq.map((item) => ({ q: item.q[locale], a: item.a[locale] }))}
+        />
+      ) : null}
     </>
   );
 }
