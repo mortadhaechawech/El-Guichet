@@ -32,5 +32,24 @@
     // The Worker re-fetches it with a freshly built URL, which does not
     // trigger that rule. Measured, not assumed.
     "run_worker_first": ["/api/*", "/admin", "/admin/*", "/google328d8f709c4ea42b.html"]
+  },
+
+  // Le Worker de production est un service distinct, construit depuis « main ».
+  // Son nom seul change : tout le reste vient des clés ci-dessus. Les clés qui
+  // ne s'héritent pas, « assets » en tête, sont répétées ici — wrangler ne les
+  // reprend pas d'un environnement à l'autre.
+  "env": {
+    "production": {
+      "name": "elguichet",
+      "workers_dev": false,
+      "observability": { "enabled": true },
+      "assets": {
+        "directory": "./out",
+        "binding": "ASSETS",
+        "html_handling": "force-trailing-slash",
+        "not_found_handling": "404-page",
+        "run_worker_first": ["/api/*", "/admin", "/admin/*", "/google328d8f709c4ea42b.html"]
+      }
+    }
   }
 }
