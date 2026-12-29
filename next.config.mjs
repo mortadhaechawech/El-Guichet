@@ -25,7 +25,7 @@ const nextConfig = {
   // and served from Vercel's CDN, so the public site is as static and as fast
   // as it was; only /api/* runs on demand.
   trailingSlash: true,
-  pageExtensions: STATIC_EXPORT ? ['ts', 'tsx', 'mdx'] : ['srv.ts', 'ts', 'tsx', 'mdx'],
+  pageExtensions: ['ts', 'tsx', 'mdx'],
 
   // Cloudflare's static-asset layer answers requests for files whose path holds
   // a parenthesis with a 307 whose Location is the requested URL, byte for byte.

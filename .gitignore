@@ -25,3 +25,6 @@ src/data/message-templates.json
 /out/
 .wrangler/
 .dev.vars
+
+# Déplacement temporaire des routes API pendant le build d’export
+/.eg-api-stash/
