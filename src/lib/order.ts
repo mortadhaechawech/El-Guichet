@@ -76,7 +76,7 @@ export type OrderDraft = {
  * One emoji per field, the same set in all three languages, so the message
  * reads the same whatever the page's language.
  */
-const EMOJI = {
+export const EMOJI = {
   product: '🛒',
   plan: '📦',
   price: '💰',
@@ -92,7 +92,12 @@ const EMOJI = {
  * render U+202F, and a box in place of a space would look worse than the
  * typographic slip it fixes.
  */
-const COLON: Record<Locale, string> = { fr: ' : ', ar: ': ', en: ': ' };
+export const COLON: Record<Locale, string> = { fr: ' : ', ar: ': ', en: ': ' };
+
+/** `🔖 Référence : EG-...` — one field, spaced the way the language wants. */
+export function messageField(emoji: string, label: string, value: string, locale: Locale): string {
+  return `${emoji} ${label}${COLON[locale]}${value}`;
+}
 
 /**
  * The prefilled WhatsApp message, in the visitor's language.

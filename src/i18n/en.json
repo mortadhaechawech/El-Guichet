@@ -214,9 +214,7 @@
     "browse": "Browse the shop",
     "note": "The button opens WhatsApp with the list already written. You can edit it before sending.",
     "message": {
-      "greeting": "Hello, I would like to order:",
-      "total": "Total:",
-      "reference": "Reference:"
+      "total": "Total"
     }
   },
   "checkout": {
