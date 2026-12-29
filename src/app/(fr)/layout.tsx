@@ -13,7 +13,15 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} — ${dict.brand.tagline}`, template: `%s · ${SITE.name}` },
   description: dict.footer.about,
   applicationName: SITE.name,
-  icons: { icon: [{ url: '/favicon-e.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: '48x48' }], apple: '/apple-touch-icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon-e.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   manifest: '/site.webmanifest',
   alternates: { canonical: absolute('/') },
   verification: verificationMeta(),

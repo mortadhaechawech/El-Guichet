@@ -11,7 +11,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: `${dict.notFound.title} · ${SITE.name}`,
   description: dict.notFound.subtitle,
-  icons: { icon: [{ url: '/favicon-e.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: '48x48' }], apple: '/apple-touch-icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon-96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon-e.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   robots: { index: false, follow: false },
 };
 
