@@ -1,3 +1,4 @@
+import { CONTACT, WHATSAPP } from '@/config';
 import { withMethods } from '@/lib/payments';
 import type { Locale } from '@/i18n';
 
@@ -6,7 +7,7 @@ export type LegalDocId = 'terms' | 'refund' | 'privacy';
 export type LegalDoc = { updated: string; sections: LegalSection[] };
 
 /** Bump this when the wording changes; it is shown as "last updated". */
-export const LEGAL_UPDATED = '2026-12-24';
+export const LEGAL_UPDATED = '2026-12-29';
 
 const FR: Record<LegalDocId, LegalSection[]> = {
   terms: [
@@ -14,7 +15,7 @@ const FR: Record<LegalDocId, LegalSection[]> = {
       heading: 'Qui vend',
       paragraphs: [
         'Le vendeur est elGuichet, un service indépendant exploité par une personne, et non une société enregistrée. Nous ne publions donc ni matricule fiscal, ni registre du commerce, ni adresse de local : il n’y en a pas, et nous préférons le dire plutôt que d’afficher des mentions empruntées.',
-        'Le seul contact est le WhatsApp +216 22 205 781. C’est par là que passent les commandes, les questions et les réclamations, et c’est la trace écrite de vos échanges avec nous.',
+        `Deux canaux permettent de nous joindre : le WhatsApp ${WHATSAPP.display}, par lequel passent les commandes, et l’adresse ${CONTACT.email}, à laquelle nous répondons sous 24 heures. Les questions et les réclamations peuvent emprunter l’un ou l’autre, et chacun garde une trace écrite de vos échanges avec nous.`,
       ],
     },
     {
@@ -183,7 +184,7 @@ const FR: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'Vos droits',
       paragraphs: [
-        'Puisque nous ne détenons que la conversation WhatsApp, vous pouvez à tout moment nous demander de supprimer un échange nous concernant. Écrivez-nous sur WhatsApp : la demande est traitée sous 30 jours.',
+        `Puisque nous ne détenons que la conversation WhatsApp, vous pouvez à tout moment nous demander de supprimer un échange nous concernant. Écrivez-nous sur WhatsApp ou à ${CONTACT.email} : la demande est traitée sous 30 jours.`,
       ],
     },
   ],
@@ -195,7 +196,7 @@ const AR: Record<LegalDocId, LegalSection[]> = {
       heading: 'من يبيع',
       paragraphs: [
         'البائع هو elGuichet، خدمة مستقلّة يديرها شخص واحد، وليست شركة مسجّلة. لذلك لا ننشر معرّفًا جبائيًا ولا سجلًّا تجاريًا ولا عنوان محلّ: لا وجود لها، ونفضّل قول ذلك على عرض بيانات مستعارة.',
-        'وسيلة الاتصال الوحيدة هي واتساب +216 22 205 781. منها تمرّ الطلبات والأسئلة والشكاوى، وهي الأثر المكتوب لمراسلاتك معنا.',
+        `توجد وسيلتان للاتصال بنا: واتساب ${WHATSAPP.display}، ومنه تمرّ الطلبات، والبريد الإلكتروني ${CONTACT.email}، ونردّ عليه في ظرف 24 ساعة. الأسئلة والشكاوى يمكن أن تمرّ من إحداهما أو الأخرى، وكلتاهما تحفظ أثرًا مكتوبًا لمراسلاتك معنا.`,
       ],
     },
     {
@@ -364,7 +365,7 @@ const AR: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'حقوقك',
       paragraphs: [
-        'بما أننا لا نحتفظ إلّا بمحادثة واتساب، يمكنك في أي وقت أن تطلب منّا حذف مراسلة تخصّك. راسلنا عبر واتساب: يُعالَج المطلب في ظرف 30 يومًا.',
+        `بما أننا لا نحتفظ إلّا بمحادثة واتساب، يمكنك في أي وقت أن تطلب منّا حذف مراسلة تخصّك. راسلنا عبر واتساب أو على ${CONTACT.email}: يُعالَج المطلب في ظرف 30 يومًا.`,
       ],
     },
   ],
@@ -376,7 +377,7 @@ const EN: Record<LegalDocId, LegalSection[]> = {
       heading: 'Who sells',
       paragraphs: [
         'The seller is elGuichet, an independent service run by one person, not a registered company. We therefore publish no tax number, no trade register entry and no business address: there are none, and we would rather say so than display borrowed credentials.',
-        'The only contact is WhatsApp +216 22 205 781. Orders, questions and complaints all go through it, and it is the written record of your dealings with us.',
+        `There are two ways to reach us: WhatsApp ${WHATSAPP.display}, which is how orders are placed, and ${CONTACT.email}, which we answer within 24 hours. Questions and complaints may go through either, and both keep a written record of your dealings with us.`,
       ],
     },
     {
@@ -545,7 +546,7 @@ const EN: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'Your rights',
       paragraphs: [
-        'Since the only thing we hold is the WhatsApp conversation, you can ask us at any time to delete an exchange concerning you. Message us on WhatsApp: the request is handled within 30 days.',
+        `Since the only thing we hold is the WhatsApp conversation, you can ask us at any time to delete an exchange concerning you. Message us on WhatsApp or at ${CONTACT.email}: the request is handled within 30 days.`,
       ],
     },
   ],

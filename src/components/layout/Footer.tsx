@@ -12,7 +12,7 @@ import IconButton from '@mui/material/IconButton';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route, LOCALES, LOCALE_META } from '@/i18n';
 import { categories, localized } from '@/lib/catalog';
-import { SITE, SOCIAL, WHATSAPP } from '@/config';
+import { CONTACT, SITE, SOCIAL, WHATSAPP } from '@/config';
 import { Logo } from '@/components/ui/Logo';
 import { Iconify } from '@/components/ui/Iconify';
 import { questionUrl } from '@/lib/order';
@@ -73,9 +73,24 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="subtitle2"
+                dir="ltr"
                 sx={{ color: 'text.primary' }}
               >
                 {WHATSAPP.display}
+              </Link>
+            </Stack>
+            {/* The second support channel, next to the first. `dir="ltr"` keeps
+                the address readable in Arabic, where the surrounding column is
+                right-to-left and would otherwise reorder it around the @. */}
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Iconify icon="mail" size={18} sx={{ color: 'text.secondary' }} />
+              <Link
+                href={`mailto:${CONTACT.email}`}
+                variant="subtitle2"
+                dir="ltr"
+                sx={{ color: 'text.primary' }}
+              >
+                {CONTACT.email}
               </Link>
             </Stack>
             {socials.length ? (
