@@ -31,6 +31,24 @@ export function Logo({
         {
           display: 'inline-flex',
           alignItems: 'baseline',
+          /*
+           * The wordmark is 22px tall, under the 24px minimum for a touch
+           * target, and it is the link back to the home page on every page.
+           * This band gives it 44px to be tapped in without moving anything:
+           * it is centred on the wordmark, no taller than the header around
+           * it, and exactly as wide, so it takes no tap from the burger or
+           * the icons beside it.
+           */
+          position: 'relative',
+          '&::after': {
+            content: '""',
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: '50%',
+            transform: 'translateY(-50%)',
+            height: 44,
+          },
           textDecoration: 'none',
           color: 'text.primary',
           fontFamily: 'var(--font-display)',

@@ -112,29 +112,13 @@ export function Header() {
             <Logo locale={locale} />
 
             {/*
-              * First thing after the logo, on the left. It is the one call to
-              * action in the bar: at the far right it sat among the language,
-              * theme and cart buttons and read as a fourth icon, and even
-              * before the search field it was still past the menu. Next to the
-              * wordmark it is the first thing after the brand itself.
-              *
-              * The shop, not WhatsApp. This button used to open WhatsApp with
-              * an empty composer, leaving the customer to type the product,
-              * the plan and the price themselves. The only WhatsApp order
-              * button left is the one on a product page, which carries the
-              * whole order.
+              * No shop button in the bar. It was here, then moved beside the
+              * logo, and the owner's call is that the bar does not need it:
+              * « Catégories » opens the whole shop a hover away, the hero on
+              * the home page carries the same call to action at full width,
+              * and the mobile drawer has its own. One fewer thing competing
+              * with the search field.
               */}
-            <Button
-              variant="contained"
-              color="inherit"
-              component={NextLink}
-              href={route(locale, 'shop')}
-              startIcon={<Iconify icon="grid" size={18} />}
-              sx={{ display: { xs: 'none', lg: 'inline-flex' }, ml: 2, flexShrink: 0 }}
-            >
-              {t('nav.viewShop')}
-            </Button>
-
             <Box sx={{ flexGrow: 1 }} />
 
             <Stack direction="row" spacing={0.5} sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }}>

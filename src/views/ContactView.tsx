@@ -105,7 +105,12 @@ export function ContactView() {
                 </Typography>
               </Stack>
               {/* dir="ltr" so the address is not reordered in Arabic. */}
-              <Link href={`mailto:${CONTACT.email}`} variant="body2" dir="ltr" sx={{ display: 'inline-block' }}>
+              <Link
+                href={`mailto:${CONTACT.email}`}
+                variant="body2"
+                dir="ltr"
+                sx={{ display: { xs: 'inline-block', md: 'inline' }, py: { xs: 0.75, md: 0 } }}
+              >
                 {CONTACT.email}
               </Link>
               <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>

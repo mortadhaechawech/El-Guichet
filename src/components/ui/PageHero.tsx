@@ -80,9 +80,18 @@ export function PageHero({
       <Container sx={{ position: 'relative' }}>
         <Reveal>
           <Stack spacing={2} sx={{ textAlign: centered ? 'center' : 'start', alignItems: centered ? 'center' : 'flex-start' }}>
+            {/*
+              * The crumb links are 18px of text, under the 24px minimum for a
+              * touch target, and on a phone they sit right under the header.
+              * The padding takes them to 34px there and is dropped from md up,
+              * where a mouse makes it unnecessary and the hero is tighter.
+              */}
             <MuiBreadcrumbs
               separator={<Iconify icon="chevronDown" size={14} sx={{ transform: 'rotate(-90deg)', opacity: 0.5 }} />}
-              sx={{ '& .MuiBreadcrumbs-ol': { justifyContent: centered ? 'center' : 'flex-start' } }}
+              sx={{
+                '& .MuiBreadcrumbs-ol': { justifyContent: centered ? 'center' : 'flex-start' },
+                '& a': { display: { xs: 'inline-block', md: 'inline' }, py: { xs: 1, md: 0 } },
+              }}
             >
               <Link component={NextLink} href={route(locale, 'home')} underline="hover" color="text.secondary" variant="body2">
                 {t('nav.home')}

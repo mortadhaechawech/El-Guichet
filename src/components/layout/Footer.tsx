@@ -74,7 +74,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 variant="subtitle2"
                 dir="ltr"
-                sx={{ color: 'text.primary' }}
+                sx={{ display: { xs: 'inline-block', md: 'inline' }, py: { xs: 0.75, md: 0 }, color: 'text.primary' }}
               >
                 {WHATSAPP.display}
               </Link>
@@ -88,7 +88,7 @@ export function Footer() {
                 href={`mailto:${CONTACT.email}`}
                 variant="subtitle2"
                 dir="ltr"
-                sx={{ color: 'text.primary' }}
+                sx={{ display: { xs: 'inline-block', md: 'inline' }, py: { xs: 0.75, md: 0 }, color: 'text.primary' }}
               >
                 {CONTACT.email}
               </Link>
@@ -116,14 +116,31 @@ export function Footer() {
           {columns.map((col) => (
             <Stack key={col.title} spacing={1.5}>
               <Typography variant="subtitle2">{col.title}</Typography>
-              <Stack component="ul" spacing={1} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+              {/*
+                * Phones get taller links and no gap between them: the text is
+                * 18px, which left a 30px target with the gap counted, enough
+                * to pass but tight under a thumb. The padding takes each one
+                * to 34px and they now touch, so there is no dead strip to
+                * miss into. Desktop keeps the compact spacing it had — a
+                * mouse does not need the room, and the footer is long.
+                */}
+              <Stack
+                component="ul"
+                spacing={{ xs: 0, md: 1 }}
+                sx={{ listStyle: 'none', m: 0, p: 0 }}
+              >
                 {col.links.map((l) => (
                   <Box component="li" key={l.href + l.label}>
                     <Link
                       component={NextLink}
                       href={l.href}
                       variant="body2"
-                      sx={{ color: 'text.secondary', '&:hover': { color: 'text.primary' } }}
+                      sx={{
+                        display: { xs: 'inline-block', md: 'inline' },
+                        py: { xs: 1, md: 0 },
+                        color: 'text.secondary',
+                        '&:hover': { color: 'text.primary' },
+                      }}
                     >
                       {l.label}
                     </Link>
@@ -185,7 +202,7 @@ export function Footer() {
               lang={LOCALE_META[l].htmlLang}
               variant="caption"
               underline="hover"
-              sx={{ color: 'text.secondary' }}
+              sx={{ display: { xs: 'inline-block', md: 'inline' }, py: { xs: 1, md: 0 }, color: 'text.secondary' }}
             >
               {LOCALE_META[l].nativeLabel}
             </Link>
