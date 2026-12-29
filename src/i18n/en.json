@@ -198,6 +198,28 @@
     "includedTitle": "What you get",
     "faqTitle": "Frequently asked questions"
   },
+  "cart": {
+    "title": "Your cart",
+    "subtitle": "Check the plans, then order the lot on WhatsApp. Nothing is recorded: your cart stays in this browser.",
+    "add": "Add to cart",
+    "added": "Added to cart",
+    "view": "View cart",
+    "plan": "Plan",
+    "remove": "Remove",
+    "clear": "Empty the cart",
+    "summary": "Summary",
+    "total": "Total",
+    "order": "Order on WhatsApp",
+    "emptyTitle": "Your cart is empty",
+    "emptyText": "Add a subscription or a gift card from the shop, then come back here to order everything at once.",
+    "browse": "Browse the shop",
+    "note": "The button opens WhatsApp with the list already written. You can edit it before sending.",
+    "message": {
+      "greeting": "Hello, I would like to order:",
+      "total": "Total:",
+      "reference": "Reference:"
+    }
+  },
   "checkout": {
     "stepsTitle": "After you send your order",
     "step1Title": "Pay",

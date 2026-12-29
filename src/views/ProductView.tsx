@@ -12,7 +12,7 @@ import Alert from '@mui/material/Alert';
 import Divider from '@mui/material/Divider';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
-import { categoryArt, getCategory, isListable, localized, productArt, productsInCategory, type Product, warrantyDuration } from '@/lib/catalog';
+import { badgeOf, categoryArt, getCategory, isListable, localized, productArt, productsInCategory, warrantyDuration, type Product } from '@/lib/catalog';
 import { productHeading } from '@/lib/seo';
 import { PageHero } from '@/components/ui/PageHero';
 import { ProductArt } from '@/components/ui/ProductArt';
@@ -104,7 +104,9 @@ export function ProductView({ product }: { product: Product }) {
             stock={product.stock}
             labels={{ in: t('common.inStock'), out: t('common.outOfStock'), onRequest: t('common.onRequest') }}
           />
-          {product.badge ? <ProductBadge badge={product.badge} label={t(`common.badges.${product.badge}`)} /> : null}
+          {badgeOf(product) ? (
+            <ProductBadge badge={badgeOf(product)} label={t(`common.badges.${badgeOf(product)}`)} />
+          ) : null}
         </Stack>
       </PageHero>
 

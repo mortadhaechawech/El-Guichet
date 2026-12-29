@@ -53,6 +53,7 @@ export type PageId =
   | 'terms'
   | 'refund'
   | 'privacy'
+  | 'cart'
   | 'notFound';
 
 export const PAGE_META: Record<PageId, MetaByLocale> = {
@@ -105,6 +106,24 @@ export const PAGE_META: Record<PageId, MetaByLocale> = {
       title: 'How to order and pay in dinars',
       description:
         'From the WhatsApp order to paying in dinars and activation: every step explained, with real delivery times and what we never do.',
+    },
+  },
+  /*
+   * The cart is noindex, so this is the browser tab and nothing else: there is
+   * no query to rank for, and the page is empty for a crawler by definition.
+   */
+  cart: {
+    fr: {
+      title: 'Votre panier',
+      description: 'Les abonnements et cartes cadeaux que vous avez retenus, avec le total en dinars, à commander sur WhatsApp.',
+    },
+    ar: {
+      title: 'سلّتك',
+      description: 'الاشتراكات وبطاقات الهدايا اللي اخترتهم، مع المجموع بالدينار، للطلب على WhatsApp.',
+    },
+    en: {
+      title: 'Your cart',
+      description: 'The subscriptions and gift cards you picked, with the total in dinars, to order on WhatsApp.',
     },
   },
   payment: {

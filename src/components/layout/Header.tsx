@@ -24,6 +24,7 @@ import { Logo } from '@/components/ui/Logo';
 import { Iconify } from '@/components/ui/Iconify';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ModeToggle } from './ModeToggle';
+import { CartButton } from './CartButton';
 import { HeaderSearch } from './HeaderSearch';
 
 const HEADER = { xs: 64, md: 72 };
@@ -152,6 +153,7 @@ export function Header() {
                 <LanguageSwitcher />
               </Box>
               <ModeToggle />
+              <CartButton />
               {/*
                 * The shop, not WhatsApp. This button used to open WhatsApp
                 * with an empty composer, leaving the customer to type the
