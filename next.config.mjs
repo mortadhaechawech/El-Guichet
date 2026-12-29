@@ -26,6 +26,25 @@ const nextConfig = {
   // as it was; only /api/* runs on demand.
   trailingSlash: true,
   pageExtensions: STATIC_EXPORT ? ['ts', 'tsx', 'mdx'] : ['srv.ts', 'ts', 'tsx', 'mdx'],
+
+  // Cloudflare's static-asset layer answers requests for files whose path holds
+  // a parenthesis with a 307 whose Location is the requested URL, byte for byte.
+  // A browser follows that forever and the page never hydrates. Route groups put
+  // those parentheses in chunk paths: app/(fr)/layout-<hash>.js. Naming the
+  // chunks after their own hash removes the characters rather than hoping the
+  // asset layer learns to serve them. Only for the Cloudflare target, so the
+  // Vercel bundle keeps its readable names.
+  ...(STATIC_EXPORT
+    ? {
+        webpack: (config, { isServer, dev }) => {
+          if (!isServer && !dev) {
+            config.output.filename = 'static/chunks/[chunkhash].js';
+            config.output.chunkFilename = 'static/chunks/[chunkhash].js';
+          }
+          return config;
+        },
+      }
+    : {}),
   images: {
     // Images are already sized and served from /public; optimising them on
     // demand would spend Vercel quota for no gain.
