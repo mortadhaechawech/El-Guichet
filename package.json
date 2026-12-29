@@ -21,9 +21,9 @@
     "contact": "node scripts/build-contact.mjs",
     "reviews": "node scripts/build-reviews.mjs",
     "art": "node scripts/generate-product-art.js",
-    "cf:build": "node scripts/check-deploy-target.mjs && EG_STATIC_EXPORT=1 npm run build",
+    "cf:build": "node scripts/check-deploy-target.mjs && npm run catalog && node scripts/build-export.mjs && node scripts/indexnow-ping.mjs",
     "cf:preview": "wrangler dev",
-    "cf:deploy": "wrangler deploy"
+    "cf:deploy": "wrangler deploy --env production"
   },
   "engines": {
     "node": ">=20.9.0"

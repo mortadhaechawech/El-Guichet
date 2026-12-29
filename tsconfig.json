@@ -39,6 +39,6 @@
     "node_modules",
     "design-reference",
     "out",
-    "worker"
+    "worker", ".eg-api-stash"
   ]
 }
