@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import '@/styles/ds.css';
 import InitColorSchemeScript from '@mui/material/InitColorSchemeScript';
 import { LocaleProvider } from '@/components/providers/LocaleProvider';
 import { ThemeRegistry } from '@/components/providers/ThemeRegistry';

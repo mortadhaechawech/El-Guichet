@@ -1,0 +1,92 @@
+/*
+ * The hero's own rules. Scoped by CSS modules rather than added to ds.css,
+ * which carries only what more than one section uses.
+ *
+ * The two washes behind the hero are the same gradients the Emotion version
+ * drew, read from the same palette variables, so light and dark are unchanged.
+ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block-start: calc(6 * var(--mui-spacing));
+  padding-block-end: calc(8 * var(--mui-spacing));
+  background-image:
+    radial-gradient(70% 90% at 85% 10%, var(--mui-palette-primary-lighter) 0%, transparent 60%),
+    radial-gradient(60% 80% at 0% 0%, rgba(var(--mui-palette-secondary-lighterChannel) / 0.7) 0%, transparent 55%);
+}
+@media (min-width: 900px) {
+  .hero {
+    padding-block-start: calc(10 * var(--mui-spacing));
+    padding-block-end: calc(14 * var(--mui-spacing));
+  }
+}
+
+.grid {
+  display: grid;
+  align-items: center;
+  gap: calc(6 * var(--mui-spacing));
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 1.05fr 1fr; }
+}
+
+.col { min-width: 0; }
+
+/* The art is hidden on a phone, where there is no room beside the words. */
+.art { display: none; }
+@media (min-width: 600px) { .art { display: block; } }
+
+/*
+ * A real underline, not a positioned pseudo-element: it stays inside the line
+ * box, so it cannot collide with the next line in Arabic, where the script is
+ * taller.
+ */
+.highlight {
+  color: var(--mui-palette-primary-main);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+  text-decoration-skip-ink: none;
+}
+
+.ctas {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.5 * var(--mui-spacing));
+  padding-block-start: var(--mui-spacing);
+}
+@media (min-width: 600px) { .ctas { flex-direction: row; } }
+
+/* MuiButton sizeLarge, as the theme sets it up. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mui-spacing);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.714;
+  text-transform: none;
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: background-color 200ms, border-color 200ms, box-shadow 200ms;
+}
+.btnFilled {
+  background-color: var(--mui-palette-text-primary);
+  color: var(--mui-palette-background-paper);
+  border: 1px solid transparent;
+}
+.btnFilled:hover { background-color: var(--mui-palette-grey-700); }
+.btnOutlined {
+  color: var(--mui-palette-text-primary);
+  border: 1px solid rgba(var(--mui-palette-grey-500Channel) / 0.32);
+  background-color: transparent;
+}
+.btnOutlined:hover {
+  border-color: currentColor;
+  background-color: rgba(var(--mui-palette-grey-500Channel) / 0.08);
+}
