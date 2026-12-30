@@ -1,11 +1,12 @@
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { Reveal } from './Motion';
+import type { ReactNode } from 'react';
 
 /**
  * The reference's section header: an uppercase eyebrow in the primary colour,
  * a display title and an optional lead paragraph.
+ *
+ * Plain HTML: it printed three lines of text and was hydrated for it. The
+ * reveal is the `.eg-reveal` animation, which runs off the scroll timeline
+ * rather than an observer, so it needs no JavaScript either.
  */
 export function SectionHeading({
   eyebrow,
@@ -20,36 +21,29 @@ export function SectionHeading({
   subtitle?: string;
   align?: 'center' | 'start';
   maxWidth?: number;
-  action?: React.ReactNode;
+  action?: ReactNode;
 }) {
   const centered = align === 'center';
+  const classes = [
+    'eg-heading eg-reveal',
+    centered ? 'eg-heading--center' : 'eg-heading--start',
+    action && !centered ? 'eg-heading--row' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <Reveal
-      sx={{
-        display: 'flex',
-        flexDirection: { xs: 'column', md: action ? 'row' : 'column' },
-        alignItems: centered ? 'center' : { xs: 'flex-start', md: action ? 'flex-end' : 'flex-start' },
-        justifyContent: 'space-between',
-        gap: 3,
-        mb: { xs: 5, md: 8 },
-      }}
-    >
-      <Stack spacing={2} sx={{ textAlign: centered ? 'center' : 'start', maxWidth, mx: centered ? 'auto' : 0 }}>
+    <div className={classes}>
+      <div className="eg-heading-text" style={{ maxWidth }}>
         {eyebrow ? (
-          <Typography variant="overline" sx={{ color: 'var(--eg-accent)' }}>
+          <span className="eg-overline" style={{ color: 'var(--eg-accent)' }}>
             {eyebrow}
-          </Typography>
+          </span>
         ) : null}
-        <Typography variant="h2" component="h2">
-          {title}
-        </Typography>
-        {subtitle ? (
-          <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-            {subtitle}
-          </Typography>
-        ) : null}
-      </Stack>
-      {action ? <Box sx={{ flexShrink: 0 }}>{action}</Box> : null}
-    </Reveal>
+        <h2 className="eg-h2">{title}</h2>
+        {subtitle ? <p className="eg-body1 eg-dim">{subtitle}</p> : null}
+      </div>
+      {action ? <div style={{ flexShrink: 0 }}>{action}</div> : null}
+    </div>
   );
 }

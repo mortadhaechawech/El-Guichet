@@ -246,10 +246,10 @@ export function DesignView() {
 
       <Block title="Carte produit" note="Illustration générée à partir de l’accentColor du produit : ni photo ni logo de marque.">
         <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' } }}>
-          <ProductCard product={sample} />
-          <ProductCard product={promoSample} />
-          <ProductCard product={{ ...products[16], stock: 'out' as const }} />
-          <ProductCard product={products[4]} />
+          <ProductCard locale="fr" product={sample} />
+          <ProductCard locale="fr" product={promoSample} />
+          <ProductCard locale="fr" product={{ ...products[16], stock: 'out' as const }} />
+          <ProductCard locale="fr" product={products[4]} />
         </Box>
       </Block>
 
@@ -287,9 +287,9 @@ export function DesignView() {
           ))}
         </Box>
         <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, mt: 3 }}>
-          <ProductArt icon="sparkles" accentColor="#8E33FF" sx={{ aspectRatio: '16 / 9' }} />
-          <ProductArt icon="gamepad" accentColor="#FFAB00" sx={{ aspectRatio: '16 / 9' }} />
-          <ProductArt icon="music" accentColor="#1DB954" sx={{ aspectRatio: '16 / 9' }} />
+          <ProductArt icon="sparkles" accentColor="#8E33FF" style={{ aspectRatio: '16 / 9' }} />
+          <ProductArt icon="gamepad" accentColor="#FFAB00" style={{ aspectRatio: '16 / 9' }} />
+          <ProductArt icon="music" accentColor="#1DB954" style={{ aspectRatio: '16 / 9' }} />
         </Box>
       </Block>
 

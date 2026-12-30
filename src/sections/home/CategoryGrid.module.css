@@ -1,0 +1,39 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.5 * var(--mui-spacing));
+  height: 100%;
+  box-sizing: border-box;
+  padding: calc(3 * var(--mui-spacing));
+  border-radius: 24px;
+  text-decoration: none;
+  color: var(--mui-palette-text-primary);
+  background-color: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  transition: box-shadow 250ms, border-color 250ms;
+}
+.card:hover {
+  border-color: transparent;
+  box-shadow: 0 16px 32px -4px rgba(var(--eg-shadow-ch) / 0.16);
+}
+
+.badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Pushes the count to the bottom, so cards of unequal text still line up. */
+.text { flex-grow: 1; }
+
+.more {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(0.75 * var(--mui-spacing));
+  color: var(--mui-palette-primary-main);
+  padding-block-start: calc(0.5 * var(--mui-spacing));
+}

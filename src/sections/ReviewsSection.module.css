@@ -1,0 +1,51 @@
+.card {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--mui-spacing));
+  padding: calc(2.5 * var(--mui-spacing));
+}
+@media (min-width: 600px) { .card { padding: calc(3 * var(--mui-spacing)); } }
+
+/* MuiAvatar's default box, with the theme's tint. */
+.avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--mui-palette-action-hover);
+  color: var(--eg-accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.quote { flex-grow: 1; margin: 0; }
+
+.product { font-weight: 600; }
+
+.shot {
+  color: var(--mui-palette-text-disabled);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.5 * var(--mui-spacing));
+  text-decoration: none;
+}
+.shot:hover { text-decoration: underline; }
+
+/* One review is centred and narrow; two sit side by side; three or more wrap. */
+.one { max-width: 560px; margin-inline: auto; }
+@media (min-width: 600px) {
+  .two, .many { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .many { grid-template-columns: repeat(3, 1fr); }
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: calc(4 * var(--mui-spacing));
+}

@@ -95,7 +95,7 @@ export function CartView() {
                         image={product.image || productArt(product.slug)}
                         name={localized(product.name, locale)}
                         alt={localized(product.name, locale)}
-                        sx={{ aspectRatio: '1 / 1' }}
+                        style={{ aspectRatio: '1 / 1' }}
                       />
                     </Box>
                     <Stack spacing={1.25} sx={{ flex: 1, minWidth: 0 }}>

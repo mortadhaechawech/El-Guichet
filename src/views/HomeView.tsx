@@ -25,15 +25,15 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <>
       <Hero locale={locale} />
-      <HowItWorksSteps />
-      <CategoryGrid />
-      <ProductGridSection products={featured} titleKey="featured" neutral />
-      <ProductGridSection products={promos} titleKey="promo" />
-      <PaymentMethodsSection />
-      <TrustSection />
-      <GuidesPreview />
-      <ReviewsSection />
-      <FaqPreview />
+      <HowItWorksSteps locale={locale} />
+      <CategoryGrid locale={locale} />
+      <ProductGridSection locale={locale} products={featured} titleKey="featured" neutral />
+      <ProductGridSection locale={locale} products={promos} titleKey="promo" />
+      <PaymentMethodsSection locale={locale} />
+      <TrustSection locale={locale} />
+      <GuidesPreview locale={locale} />
+      <ReviewsSection locale={locale} />
+      <FaqPreview locale={locale} />
     </>
   );
 }

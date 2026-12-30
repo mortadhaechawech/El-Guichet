@@ -109,7 +109,7 @@ export function CategoryView({ category }: { category: Category }) {
           }}
         >
           {items.map((product, i) => (
-            <ProductCard key={product.id} product={product} priority={i < 4} />
+            <ProductCard locale={locale} key={product.id} product={product} priority={i < 4} />
           ))}
         </RevealGroup>
 

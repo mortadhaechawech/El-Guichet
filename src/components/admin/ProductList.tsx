@@ -76,7 +76,7 @@ function Row({
           image={product.image || productArt(product.slug)}
           alt=""
           size="sm"
-          sx={{ width: 56, height: 56, flexShrink: 0, borderRadius: 1.5 }}
+          style={{ width: 56, height: 56, flexShrink: 0, borderRadius: 12 }}
         />
 
         <Box sx={{ minWidth: 0, flexGrow: 1 }}>

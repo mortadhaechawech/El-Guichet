@@ -1,0 +1,64 @@
+/*
+ * MuiAccordion as this theme sets it up, in CSS: not a card but a flat list
+ * with a hairline between rows — transparent ground, no shadow, no radius, no
+ * gap, and no border under the last row. The numbers are the overrides in
+ * `src/theme/components.ts`.
+ */
+.list { max-width: 820px; margin-inline: auto; }
+
+.item {
+  background-color: transparent;
+  border-bottom: 1px solid var(--mui-palette-divider);
+}
+/*
+ * The theme removes the border under the last panel, but it never applied
+ * here: MUI draws each panel as a `<div>`, and the "see all" block that
+ * follows is a `<div>` too, so the last panel was not `:last-of-type` and
+ * kept its hairline. The rows are `<details>` now, where the selector would
+ * match, so the rule is left out to keep the same hairline on screen.
+ */
+
+/*
+ * `minHeight: 64` with a 16px margin above and below the text, so one line
+ * measures 64 and two measure 80.
+ */
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  padding-inline: 0;
+  min-height: 64px;
+  box-sizing: border-box;
+  font-weight: 600;
+}
+/*
+ * `flex: 1`, like MuiAccordionSummary's content, so the question uses every
+ * pixel up to the chevron. A gap here instead cost it 16px and wrapped the
+ * longer questions a word early.
+ */
+.summary > span:first-child { flex: 1 1 auto; margin-block: calc(2 * var(--mui-spacing)); }
+/* Safari draws its own triangle without this. */
+.summary::-webkit-details-marker { display: none; }
+.summary:focus-visible { outline: 2px solid var(--mui-palette-primary-main); outline-offset: 2px; }
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--mui-palette-text-secondary);
+  transition: transform 0.2s;
+}
+.item[open] .chevron { transform: rotate(180deg); }
+
+.answer {
+  padding-inline: 0;
+  padding-block-start: var(--mui-spacing);
+  padding-block-end: calc(3 * var(--mui-spacing));
+  color: var(--mui-palette-text-secondary);
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: calc(5 * var(--mui-spacing));
+}

@@ -1,0 +1,31 @@
+.card { overflow: hidden; }
+
+.media { padding: calc(1.5 * var(--mui-spacing)); padding-block-end: 0; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.25 * var(--mui-spacing));
+  padding: calc(2.5 * var(--mui-spacing));
+  flex-grow: 1;
+}
+
+.meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(0.75 * var(--mui-spacing));
+  color: var(--mui-palette-text-secondary);
+}
+
+.name { line-height: 1.4; }
+.excerpt { flex-grow: 1; }
+
+.more {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(0.75 * var(--mui-spacing));
+  color: var(--eg-accent);
+  padding-block-start: calc(0.5 * var(--mui-spacing));
+}

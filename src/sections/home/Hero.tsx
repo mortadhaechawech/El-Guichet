@@ -23,7 +23,7 @@ export function Hero({ locale }: { locale: Locale }) {
       <div className="eg-container">
         <div className={styles.grid}>
           <div className={`eg-stack eg-gap-3 eg-reveal-group ${styles.col}`}>
-            <span className="eg-overline" style={{ color: 'var(--eg-accent)' }}>
+            <span className={`eg-overline ${styles.eyebrow}`} style={{ color: 'var(--eg-accent)' }}>
               {t('home.hero.eyebrow')}
             </span>
 
@@ -38,21 +38,21 @@ export function Hero({ locale }: { locale: Locale }) {
             </p>
 
             <div className={styles.ctas}>
-              <NextLink href={route(locale, 'shop')} className={`${styles.btn} ${styles.btnFilled}`}>
+              <NextLink href={route(locale, 'shop')} className="eg-btn eg-btn--large eg-btn--filled">
                 {t('home.hero.ctaPrimary')}
                 <Icon icon="arrowRight" size={18} />
               </NextLink>
-              <NextLink href={route(locale, 'howItWorks')} className={`${styles.btn} ${styles.btnOutlined}`}>
+              <NextLink href={route(locale, 'howItWorks')} className="eg-btn eg-btn--large eg-btn--outlined">
                 {t('home.hero.ctaSecondary')}
               </NextLink>
             </div>
 
-            <div className="eg-row eg-gap-1 eg-dim">
+            <div className="eg-row eg-gap-1 eg-dim" style={{ paddingBlockStart: 'var(--mui-spacing)' }}>
               <Icon icon="lock" size={18} />
               <span className="eg-caption">{t('home.hero.noPassword')}</span>
             </div>
 
-            <div className="eg-row eg-wrap eg-gap-1">
+            <div className="eg-row eg-wrap eg-gap-1" style={{ paddingBlockStart: 'var(--mui-spacing)' }}>
               {methods.map((m) => (
                 <span key={m.id} className="eg-chip">
                   <span style={{ color: m.accent, display: 'flex' }}>

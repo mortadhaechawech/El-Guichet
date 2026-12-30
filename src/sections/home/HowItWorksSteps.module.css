@@ -1,0 +1,44 @@
+.grid {
+  display: grid;
+  position: relative;
+  gap: calc(3 * var(--mui-spacing));
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap: calc(4 * var(--mui-spacing)); }
+}
+
+/* borderRadius 3 on a shape.borderRadius of 8 = 24px. */
+.card {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: calc(3 * var(--mui-spacing));
+  border-radius: 24px;
+  background-color: var(--mui-palette-background-paper);
+}
+@media (min-width: 900px) { .card { padding: calc(4 * var(--mui-spacing)); } }
+
+.badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--mui-palette-primary-main);
+  background-color: var(--mui-palette-primary-lighter);
+}
+
+/* The h2 scale, drawn as decoration through `content`. */
+.ordinal {
+  font-family: var(--font-display), var(--eg-system);
+  font-weight: 800;
+  letter-spacing: -0.25px;
+  color: var(--mui-palette-text-disabled);
+  opacity: 0.25;
+  line-height: 1;
+  font-size: 40px;
+}
+.ordinal::before { content: attr(data-n); }
+@media (min-width: 900px) { .ordinal { font-size: 48px; } }

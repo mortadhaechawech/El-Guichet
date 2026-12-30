@@ -84,7 +84,7 @@ export function GuideView({ guide, children }: { guide: Guide; children: ReactNo
                   {...categoryArt(related.category)}
                   image={related.image || productArt(related.slug)}
                   name={localized(related.name, locale)}
-                  sx={{ aspectRatio: '16 / 9' }}
+                  style={{ aspectRatio: '16 / 9' }}
                 />
               </Box>
               <Typography variant="h6" component="p" sx={{ mb: 0.5 }}>

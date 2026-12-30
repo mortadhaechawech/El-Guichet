@@ -30,17 +30,53 @@
   .eg-container { padding-inline: calc(3 * var(--mui-spacing)); }
 }
 
-/* The vertical rhythm every section on the home page shares. */
-.eg-section { padding-block: calc(7 * var(--mui-spacing)); }
+/*
+ * The vertical rhythm every section shares: the same 80/120px the MUI
+ * `Section` set with `py: { xs: 10, md: 15 }`, and 48/64px for a compact one.
+ */
+.eg-section { padding-block: calc(10 * var(--mui-spacing)); }
+.eg-section--compact { padding-block: calc(6 * var(--mui-spacing)); }
 @media (min-width: 900px) {
-  .eg-section { padding-block: calc(10 * var(--mui-spacing)); }
+  .eg-section { padding-block: calc(15 * var(--mui-spacing)); }
+  .eg-section--compact { padding-block: calc(8 * var(--mui-spacing)); }
 }
 .eg-section--neutral { background-color: var(--mui-palette-background-neutral); }
+
+/* The section header: `SectionHeading`'s own rhythm. */
+.eg-heading {
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: calc(3 * var(--mui-spacing));
+  margin-block-end: calc(5 * var(--mui-spacing));
+}
+.eg-heading > .eg-heading-text { display: flex; flex-direction: column; gap: calc(2 * var(--mui-spacing)); }
+.eg-heading--center { align-items: center; }
+.eg-heading--center > .eg-heading-text { text-align: center; margin-inline: auto; }
+.eg-heading--start { align-items: flex-start; }
+@media (min-width: 900px) {
+  .eg-heading { margin-block-end: calc(8 * var(--mui-spacing)); }
+  .eg-heading--row { flex-direction: row; align-items: flex-end; }
+}
 
 .eg-stack { display: flex; flex-direction: column; }
 .eg-row { display: flex; flex-direction: row; align-items: center; }
 .eg-wrap { flex-wrap: wrap; }
 .eg-grid { display: grid; }
+
+/*
+ * The card grids the sections share. 20px between cards (the `gap: 2.5` the
+ * MUI versions used); the suffix says how many columns at each breakpoint.
+ */
+.eg-cards { display: grid; gap: calc(2.5 * var(--mui-spacing)); grid-template-columns: 1fr; }
+@media (min-width: 600px) {
+  .eg-cards--1-2-3, .eg-cards--1-2-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .eg-cards--1-2-3, .eg-cards--1-3 { grid-template-columns: repeat(3, 1fr); }
+  .eg-cards--1-2-4 { grid-template-columns: repeat(4, 1fr); }
+}
+/* The product grid keeps two columns even on the narrowest phone. */
+.eg-cards--2-2-4 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 1200px) { .eg-cards--2-2-4 { grid-template-columns: repeat(4, 1fr); } }
 
 /* One step of the 8px scale, as a gap. */
 .eg-gap-05 { gap: calc(0.5 * var(--mui-spacing)); }
@@ -58,15 +94,18 @@
  * 600, 900 and 1200px. A heading rendered by these classes and one rendered
  * by `<Typography variant="h1">` measure the same at every width.
  */
-.eg-h1, .eg-h2, .eg-h3 { font-family: var(--font-display), var(--eg-system); }
+.eg-h1, .eg-h2, .eg-h3 { font-family: var(--eg-display); }
 .eg-h1 { font-weight: 800; line-height: 1.25; font-size: 2.5rem; letter-spacing: -0.5px; margin: 0; }
 .eg-h2 { font-weight: 800; line-height: 1.333; font-size: 2rem; letter-spacing: -0.25px; margin: 0; }
 .eg-h3 { font-weight: 700; line-height: 1.5; font-size: 1.5rem; margin: 0; }
 .eg-h4 { font-weight: 700; line-height: 1.5; font-size: 1.25rem; margin: 0; }
 .eg-h5 { font-weight: 700; line-height: 1.5; font-size: 1.125rem; margin: 0; }
+/* h6 is set in the body face, not the display one. */
+.eg-h6 { font-weight: 600; line-height: 1.556; font-size: 1.0625rem; margin: 0; }
 @media (min-width: 600px) {
   .eg-h1 { font-size: 3.25rem; } .eg-h2 { font-size: 2.5rem; }
   .eg-h3 { font-size: 1.625rem; } .eg-h5 { font-size: 1.1875rem; }
+  .eg-h6 { font-size: 1.125rem; }
 }
 @media (min-width: 900px) {
   .eg-h1 { font-size: 3.625rem; } .eg-h2 { font-size: 2.75rem; }
@@ -84,6 +123,12 @@
 .eg-overline {
   font-weight: 700; line-height: 1.5; font-size: 0.75rem;
   text-transform: uppercase; letter-spacing: 0.5px; margin: 0; display: block;
+}
+
+/* MUI's `visuallyHidden`, as a class. */
+.eg-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
 .eg-dim { color: var(--mui-palette-text-secondary); }
@@ -106,6 +151,164 @@
   border: 1px solid var(--mui-palette-divider);
 }
 
+
+
+/* ---------------------------------------------------------------- buttons */
+
+/*
+ * `MuiButton` with `color="inherit"`, as CSS. The numbers are the theme's:
+ * typography.button (700 / 1.714 / 14px / no uppercase), borderRadius 8, and
+ * the size and colour overrides in `src/theme/components.ts`.
+ */
+.eg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mui-spacing);
+  box-sizing: border-box;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.714;
+  font-size: 0.875rem;
+  text-transform: none;
+  text-decoration: none;
+  border-radius: 8px;
+  height: 36px;
+  padding-inline: 16px;
+  transition: background-color 250ms, box-shadow 250ms, border-color 250ms, color 250ms;
+}
+.eg-btn--large { height: 48px; padding-inline: 20px; font-size: 0.9375rem; }
+
+/* containedInherit: the demo's signature near-black CTA, inverted in dark. */
+.eg-btn--filled {
+  border: 1px solid transparent;
+  color: var(--mui-palette-common-white);
+  background-color: var(--mui-palette-grey-800);
+}
+.eg-btn--filled:hover { background-color: var(--mui-palette-grey-700); }
+[data-color-scheme='dark'] .eg-btn--filled {
+  color: var(--mui-palette-grey-800);
+  background-color: var(--mui-palette-common-white);
+}
+[data-color-scheme='dark'] .eg-btn--filled:hover { background-color: var(--mui-palette-grey-300); }
+
+/* outlinedInherit. */
+.eg-btn--outlined {
+  color: inherit;
+  background-color: transparent;
+  border: 1px solid rgba(var(--eg-grey-500-ch) / 0.32);
+}
+.eg-btn--outlined:hover {
+  border-color: currentColor;
+  background-color: var(--mui-palette-action-hover);
+}
+
+/* ---------------------------------------------------------------- shadows */
+
+/*
+ * The theme's custom shadows, as CSS. `theme.customShadows` is a JavaScript
+ * object: reading it from a component is what forced several sections to be
+ * client components. The values are the ones in `src/theme/shadows.ts`,
+ * tinted with the grey-500 channel in light mode and with black in dark, the
+ * same switch the theme makes.
+ */
+:root {
+  /*
+   * The system fallback, exactly as `SYSTEM` in `src/theme/fonts.ts`. It was
+   * used before it was defined, which made the whole `font-family` of every
+   * `.eg-h1`, `.eg-h2` and `.eg-h3` invalid: the display face was dropped and
+   * the headings quietly fell back to the body font.
+   */
+  --eg-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /*
+   * The display face for headings. Arabic swaps it for the Arabic face, the
+   * same substitution `createAppTheme` makes: Barlow carries no Arabic glyph,
+   * so leaving it first made every Arabic heading fall back to whatever the
+   * system had, at different metrics.
+   */
+  --eg-display: var(--font-display), var(--eg-system);
+
+  /*
+   * grey-500's channel, written out. MUI only emits a `...Channel` variable
+   * for the palette's colour objects, not for the grey scale, so
+   * `--mui-palette-grey-500Channel` does not exist and every shadow built on
+   * it resolved to nothing. This is `channel(grey[500])` from
+   * `src/theme/palette.ts`, the same value `GREY_CH` carries there.
+   */
+  --eg-grey-500-ch: 145 158 171;
+  --eg-shadow-ch: var(--eg-grey-500-ch);
+}
+[data-color-scheme='dark'] { --eg-shadow-ch: 0 0 0; }
+[lang='ar'] { --eg-display: var(--font-arabic), var(--font-body), var(--eg-system); }
+
+.eg-shadow-card {
+  box-shadow:
+    0 0 2px 0 rgba(var(--eg-shadow-ch) / 0.2),
+    0 12px 24px -4px rgba(var(--eg-shadow-ch) / 0.12);
+}
+.eg-shadow-z16 { box-shadow: 0 16px 32px -4px rgba(var(--eg-shadow-ch) / 0.16); }
+
+
+/* ------------------------------------------------------------------ chips */
+
+/*
+ * MuiChip size="small", the soft (tinted) variant the badges use: a 16% wash
+ * of the colour, with the `darker` step for the text because the labels are
+ * 12px and the `dark` step only reaches 3.6:1 on that wash.
+ */
+.eg-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.eg-badge--success { background-color: rgba(var(--mui-palette-success-mainChannel) / 0.16); color: var(--mui-palette-success-darker); }
+.eg-badge--error { background-color: rgba(var(--mui-palette-error-mainChannel) / 0.16); color: var(--mui-palette-error-darker); }
+.eg-badge--warning { background-color: rgba(var(--mui-palette-warning-mainChannel) / 0.16); color: var(--mui-palette-warning-darker); }
+.eg-badge--primary { background-color: rgba(var(--mui-palette-primary-mainChannel) / 0.16); color: var(--mui-palette-primary-darker); }
+.eg-badge--secondary { background-color: rgba(var(--mui-palette-secondary-mainChannel) / 0.16); color: var(--mui-palette-secondary-darker); }
+[data-color-scheme='dark'] .eg-badge--success { color: var(--mui-palette-success-light); }
+[data-color-scheme='dark'] .eg-badge--error { color: var(--mui-palette-error-light); }
+[data-color-scheme='dark'] .eg-badge--warning { color: var(--mui-palette-warning-light); }
+[data-color-scheme='dark'] .eg-badge--primary { color: var(--mui-palette-primary-light); }
+[data-color-scheme='dark'] .eg-badge--secondary { color: var(--mui-palette-secondary-light); }
+
+/* ------------------------------------------------------------------ cards */
+
+/* MuiCard: radius 16, the card shadow, no background image. */
+.eg-surface {
+  position: relative;
+  z-index: 0;
+  border-radius: 16px;
+  background-color: var(--mui-palette-background-paper);
+  background-image: none;
+  box-shadow:
+    0 0 2px 0 rgba(var(--eg-shadow-ch) / 0.2),
+    0 12px 24px -4px rgba(var(--eg-shadow-ch) / 0.12);
+}
+
+/* The lift both catalogue cards share on hover. */
+.eg-lift {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 250ms, transform 250ms;
+}
+.eg-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -4px rgba(var(--eg-shadow-ch) / 0.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eg-lift:hover { transform: none; }
+}
+
 /* ---------------------------------------------------------------- reveal */
 
 /*
@@ -113,12 +316,19 @@
  *
  * `animation-timeline: view()` drives the animation from the element's own
  * position in the scrollport, which is what the IntersectionObserver used to
- * do by hand. Browsers without it — Safari and Firefox today — simply never
+ * do by hand. Browsers without it - Safari and Firefox today - simply never
  * match the `@supports` block, so the content is plainly visible from the
  * first paint. That is the right failure: visible beats animated.
  *
- * `animation-fill-mode: both` holds the end state once the range is passed,
- * so an element that has been seen stays put instead of fading back out.
+ * One real difference from the observer it replaces: a scroll-driven
+ * animation is SCRUBBED, not played. Progress follows the scrollbar in both
+ * directions, so an element does fade back out when you scroll up past it,
+ * where the observer revealed once and stopped. The ranges below are what
+ * makes that safe: every one of them ENDS BY `entry 100%`, the moment the
+ * element has finished entering the scrollport. So nothing that is fully in
+ * view is ever partly transparent, whichever way the page was scrolled, and
+ * no text is left sitting at an opacity that would fail contrast. The
+ * stagger is in the start offsets instead of the ends.
  */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -133,29 +343,32 @@
     .eg-reveal {
       animation: eg-fade-up 500ms ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% cover 22%;
+      animation-range: entry 0% entry 80%;
     }
     .eg-reveal--scale {
       animation-name: eg-scale-in;
     }
     /*
-     * The stagger. The group's children each start a little later than the
-     * one before, which is what `RevealGroup` did with transition delays.
-     * Twelve slots, then the ramp flattens, exactly as before.
+     * The stagger. Each child starts a little later than the one before,
+     * which is what `RevealGroup` did with transition delays, and they all
+     * finish by `entry 100%`.
      */
-    .eg-reveal-group > * { animation: eg-fade-up 500ms ease-out both; animation-timeline: view(); }
-    .eg-reveal-group > :nth-child(1) { animation-range: entry 0% cover 16%; }
-    .eg-reveal-group > :nth-child(2) { animation-range: entry 0% cover 19%; }
-    .eg-reveal-group > :nth-child(3) { animation-range: entry 0% cover 22%; }
-    .eg-reveal-group > :nth-child(4) { animation-range: entry 0% cover 25%; }
-    .eg-reveal-group > :nth-child(5) { animation-range: entry 0% cover 28%; }
-    .eg-reveal-group > :nth-child(6) { animation-range: entry 0% cover 31%; }
-    .eg-reveal-group > :nth-child(7) { animation-range: entry 0% cover 34%; }
-    .eg-reveal-group > :nth-child(8) { animation-range: entry 0% cover 37%; }
-    .eg-reveal-group > :nth-child(9) { animation-range: entry 0% cover 40%; }
-    .eg-reveal-group > :nth-child(10) { animation-range: entry 0% cover 43%; }
-    .eg-reveal-group > :nth-child(11) { animation-range: entry 0% cover 46%; }
-    .eg-reveal-group > :nth-child(n + 12) { animation-range: entry 0% cover 49%; }
+    .eg-reveal-group > * {
+      animation: eg-fade-up 500ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .eg-reveal-group > :nth-child(2) { animation-range: entry 4% entry 100%; }
+    .eg-reveal-group > :nth-child(3) { animation-range: entry 8% entry 100%; }
+    .eg-reveal-group > :nth-child(4) { animation-range: entry 12% entry 100%; }
+    .eg-reveal-group > :nth-child(5) { animation-range: entry 16% entry 100%; }
+    .eg-reveal-group > :nth-child(6) { animation-range: entry 20% entry 100%; }
+    .eg-reveal-group > :nth-child(7) { animation-range: entry 24% entry 100%; }
+    .eg-reveal-group > :nth-child(8) { animation-range: entry 28% entry 100%; }
+    .eg-reveal-group > :nth-child(9) { animation-range: entry 32% entry 100%; }
+    .eg-reveal-group > :nth-child(10) { animation-range: entry 36% entry 100%; }
+    .eg-reveal-group > :nth-child(11) { animation-range: entry 36% entry 100%; }
+    .eg-reveal-group > :nth-child(n + 12) { animation-range: entry 40% entry 100%; }
   }
 }
 

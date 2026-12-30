@@ -59,34 +59,10 @@
 }
 @media (min-width: 600px) { .ctas { flex-direction: row; } }
 
-/* MuiButton sizeLarge, as the theme sets it up. */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mui-spacing);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  line-height: 1.714;
-  text-transform: none;
-  text-decoration: none;
-  padding: 11px 22px;
-  border-radius: 8px;
-  box-sizing: border-box;
-  transition: background-color 200ms, border-color 200ms, box-shadow 200ms;
-}
-.btnFilled {
-  background-color: var(--mui-palette-text-primary);
-  color: var(--mui-palette-background-paper);
-  border: 1px solid transparent;
-}
-.btnFilled:hover { background-color: var(--mui-palette-grey-700); }
-.btnOutlined {
-  color: var(--mui-palette-text-primary);
-  border: 1px solid rgba(var(--mui-palette-grey-500Channel) / 0.32);
-  background-color: transparent;
-}
-.btnOutlined:hover {
-  border-color: currentColor;
-  background-color: rgba(var(--mui-palette-grey-500Channel) / 0.08);
-}
+/*
+ * The eyebrow sat inside a reveal wrapper in the MUI version, so its line box
+ * took the parent's 24px strut rather than the overline's own 18px. Pinned
+ * here, because the heading's eyebrow elsewhere is a flex item and really is
+ * 18px tall.
+ */
+.eyebrow { line-height: 24px; }

@@ -1,13 +1,9 @@
-'use client';
-
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { useLocale } from '@/components/providers/LocaleProvider';
+import { getT } from '@/i18n/t';
+import type { Locale } from '@/i18n';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { RevealGroup, RevealItem } from '@/components/ui/Motion';
-import { Iconify } from '@/components/ui/Iconify';
+import { Icon } from '@/components/ui/Icon';
+import styles from './TrustSection.module.css';
 
 const ITEMS = [
   { key: 'item1', icon: 'shield' },
@@ -20,51 +16,28 @@ const ITEMS = [
  * Deliberately a list of commitments, not a wall of statistics: the site has no
  * customer count, no "years of experience" and no star rating, because none of
  * those can be verified yet.
+ *
+ * A server component: it prints four fixed lines of text.
  */
-export function TrustSection() {
-  const { t } = useLocale();
+export function TrustSection({ locale }: { locale: Locale }) {
+  const t = getT(locale);
 
   return (
     <Section>
       <SectionHeading title={t('home.trust.title')} subtitle={t('home.trust.subtitle')} />
-      <RevealGroup
-        sx={{
-          display: 'grid',
-          gap: { xs: 3, md: 4 },
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
-          maxWidth: 900,
-          mx: 'auto',
-        }}
-      >
+      <div className={`eg-reveal-group ${styles.grid}`}>
         {ITEMS.map((item) => (
-          <RevealItem key={item.key}>
-            <Stack direction="row" spacing={2} alignItems="flex-start">
-              <Box
-                sx={{
-                  flexShrink: 0,
-                  width: 44,
-                  height: 44,
-                  borderRadius: 1.75,
-                  display: 'grid',
-                  placeItems: 'center',
-                  color: 'success.dark',
-                  bgcolor: 'success.lighter',
-                }}
-              >
-                <Iconify icon={item.icon} size={22} />
-              </Box>
-              <Stack spacing={0.75}>
-                <Typography variant="h6" component="h3">
-                  {t(`home.trust.${item.key}.title`)}
-                </Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                  {t(`home.trust.${item.key}.text`)}
-                </Typography>
-              </Stack>
-            </Stack>
-          </RevealItem>
+          <div key={item.key} className={styles.item}>
+            <span className={styles.badge}>
+              <Icon icon={item.icon} size={22} />
+            </span>
+            <div className="eg-stack eg-gap-075">
+              <h3 className="eg-h6">{t(`home.trust.${item.key}.title`)}</h3>
+              <p className="eg-body2 eg-dim">{t(`home.trust.${item.key}.text`)}</p>
+            </div>
+          </div>
         ))}
-      </RevealGroup>
+      </div>
     </Section>
   );
 }
