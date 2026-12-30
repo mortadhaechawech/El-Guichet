@@ -271,21 +271,5 @@
         "Finally, a clarification we owe you in honesty: we do not give legal advice on using a VPN, and we will not settle a question of law on your behalf. What we sell is a subscription to a commercial service, paid in dinars and activated on your account; what you do with it remains subject to applicable law."
       ]
     }
-  },
-  {
-    "id": "tv",
-    "slug": "tv-iptv",
-    "icon": "play",
-    "accentColor": "#5A2D82",
-    "name": {
-      "fr": "TV & IPTV",
-      "ar": "التلفزة وIPTV",
-      "en": "TV & IPTV"
-    },
-    "description": {
-      "fr": "Un serveur IPTV par fiche, 12 mois, et IBO Pro Player : vos chaînes et films payés en dinars.",
-      "ar": "سيرفر IPTV واحد في كل صفحة لمدة 12 شهرًا، وIBO Pro Player: قنواتك وأفلامك مدفوعة بالدينار.",
-      "en": "One IPTV server per page, 12 months, and IBO Pro Player: your channels and films paid in dinars."
-    }
   }
 ]

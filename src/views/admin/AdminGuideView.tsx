@@ -186,7 +186,7 @@ export function AdminGuideView() {
           </Stack>
           <Alert severity="warning" icon={<Iconify icon="warning" size={20} />} sx={{ mt: 2.5 }}>
             Rappel des règles de la boutique : uniquement des abonnements personnels activés sur le compte du client, et
-            des cartes cadeaux officielles. Jamais de comptes partagés, d&apos;IPTV ni de clés de licence. N&apos;utilisez
+            des cartes cadeaux officielles. Jamais de comptes partagés, de flux de chaînes de télévision ni de clés de licence. N&apos;utilisez
             que des images dont vous avez le droit.
           </Alert>
         </Chapter>

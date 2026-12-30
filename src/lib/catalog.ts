@@ -145,7 +145,7 @@ export type Category = {
    * a product grid and two link blocks — 240 words at the median, thin for
    * a page meant to rank on a query as broad as "cartes cadeaux Tunisie".
    *
-   * Optional on purpose: TV & IPTV has none, and a category added later
+   * Optional on purpose: a category can have none, and one added later
    * renders exactly as before until someone writes its copy.
    */
   intro?: { fr: string[]; ar: string[]; en: string[] };

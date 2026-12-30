@@ -72,7 +72,7 @@ const CONTENT: Record<Locale, HowBlock[]> = {
         'Il est aussi utile de dire ce que nous ne proposons pas. Ces règles ne changent pas, quelle que soit la demande.',
       points: [
         'Pas de comptes partagés, ni de « places » dans un abonnement familial revendu.',
-        'Pas d’IPTV, pas de flux de chaînes, pas de contenu piraté.',
+        'Pas de flux de chaînes de télévision, pas de contenu piraté.',
         'Pas de clés de licence revendues ni de logiciels crackés.',
         'Jamais de mot de passe : ni sur ce site, ni sur WhatsApp. Nous ne vous en demanderons pas.',
         'Aucun numéro de carte bancaire ni pièce d’identité ne nous est nécessaire.',
@@ -134,7 +134,7 @@ const CONTENT: Record<Locale, HowBlock[]> = {
       intro: 'من المفيد أيضًا أن نقول ما لا نقدّمه. هذه القواعد لا تتغيّر مهما كان الطلب.',
       points: [
         'لا حسابات مشتركة، ولا «مقاعد» في اشتراك عائلي معاد بيعه.',
-        'لا IPTV، ولا بثّ قنوات، ولا محتوى مقرصن.',
+        'لا بثّ قنوات تلفزية، ولا محتوى مقرصن.',
         'لا مفاتيح تراخيص معاد بيعها ولا برامج مكسورة.',
         'لا كلمة سرّ أبدًا: لا على هذا الموقع ولا عبر واتساب. لن نطلبها منك.',
         'لا نحتاج أي رقم بطاقة بنكية ولا بطاقة هويّة.',
@@ -196,7 +196,7 @@ const CONTENT: Record<Locale, HowBlock[]> = {
       intro: 'It is worth saying what we do not offer. These rules do not change, whatever the request.',
       points: [
         'No shared accounts, and no resold “seats” in a family subscription.',
-        'No IPTV, no channel streams, no pirated content.',
+        'No television channel streams, no pirated content.',
         'No resold licence keys and no cracked software.',
         'Never a password: not on this site, not on WhatsApp. We will not ask for one.',
         'We need no card number and no ID document.',

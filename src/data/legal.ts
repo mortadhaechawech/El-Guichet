@@ -32,7 +32,7 @@ const FR: Record<LegalDocId, LegalSection[]> = {
         'Abonnements personnels activés sur votre propre compte, que vous conservez.',
         'Cartes cadeaux officielles, livrées sous forme de code à saisir vous-même.',
         'Règlement de factures nominatives : frais de compte développeur, hébergement, nom de domaine, services cloud.',
-        'Nous ne vendons pas de comptes partagés, pas de places dans un abonnement familial, pas d’IPTV, pas de clés de licence revendues et pas de logiciels modifiés.',
+        'Nous ne vendons pas de comptes partagés, pas de places dans un abonnement familial, pas d’abonnement à des flux de chaînes de télévision, pas de clés de licence revendues et pas de logiciels modifiés.',
       ],
     },
     {
@@ -214,7 +214,7 @@ const AR: Record<LegalDocId, LegalSection[]> = {
         'اشتراكات شخصية تُفعَّل على حسابك أنت، وتبقى لك.',
         'بطاقات هدايا رسمية، تُسلَّم في شكل رمز تُدخله بنفسك.',
         'خلاص فواتير اسمية: معاليم حساب مطوّر، استضافة، اسم نطاق، خدمات سحابية.',
-        'لا نبيع حسابات مشتركة، ولا مقاعد في اشتراك عائلي، ولا IPTV، ولا مفاتيح تراخيص معاد بيعها، ولا برامج معدَّلة.',
+        'لا نبيع حسابات مشتركة، ولا مقاعد في اشتراك عائلي، ولا بثّ قنوات تلفزية، ولا مفاتيح تراخيص معاد بيعها، ولا برامج معدَّلة.',
       ],
     },
     {
@@ -396,7 +396,7 @@ const EN: Record<LegalDocId, LegalSection[]> = {
         'Personal subscriptions activated on your own account, which stays yours.',
         'Official gift cards, delivered as a code you enter yourself.',
         'Settlement of named invoices: developer account fees, hosting, domain names, cloud services.',
-        'We do not sell shared accounts, seats in a family subscription, IPTV, resold licence keys or modified software.',
+        'We do not sell shared accounts, seats in a family subscription, television channel streams, resold licence keys or modified software.',
       ],
     },
     {

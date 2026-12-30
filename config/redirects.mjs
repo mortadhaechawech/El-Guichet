@@ -25,14 +25,13 @@ const guides = ['/guides', '/ar/guides', '/en/guides'].map((prefix) => ({
   to: `${prefix}/${GUIDE_TO}/`,
 }));
 
-/**
- * The grouped "Abonnement IPTV 12 mois" page is gone: its 16 servers each have
- * their own page now. Its URL was indexed, so it points at the category, where
- * all 16 are listed.
+/*
+ * The grouped "Abonnement IPTV 12 mois" page used to redirect to the TV & IPTV
+ * category. The whole category has been withdrawn from sale, so that target is
+ * itself gone: the redirect is removed, and the old URL is answered 410 by the
+ * worker like the rest of them. Sending a visitor looking for a TV server to a
+ * shop that no longer sells one would be a bait and switch, and a crawler
+ * reads a mass redirect of removed pages as a soft 404 anyway.
  */
-const iptv = ['', '/ar', '/en'].map((prefix) => ({
-  from: `${prefix}/boutique/iptv-12-mois`,
-  to: `${prefix}/boutique/categorie/tv-iptv/`,
-}));
 
-export const REDIRECTS = [...guides, ...iptv];
+export const REDIRECTS = [...guides];
