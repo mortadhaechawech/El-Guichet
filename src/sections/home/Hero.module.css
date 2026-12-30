@@ -1,0 +1,68 @@
+/*
+ * The hero's own rules. Scoped by CSS modules rather than added to ds.css,
+ * which carries only what more than one section uses.
+ *
+ * The two washes behind the hero are the same gradients the Emotion version
+ * drew, read from the same palette variables, so light and dark are unchanged.
+ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block-start: calc(6 * var(--mui-spacing));
+  padding-block-end: calc(8 * var(--mui-spacing));
+  background-image:
+    radial-gradient(70% 90% at 85% 10%, var(--mui-palette-primary-lighter) 0%, transparent 60%),
+    radial-gradient(60% 80% at 0% 0%, rgba(var(--mui-palette-secondary-lighterChannel) / 0.7) 0%, transparent 55%);
+}
+@media (min-width: 900px) {
+  .hero {
+    padding-block-start: calc(10 * var(--mui-spacing));
+    padding-block-end: calc(14 * var(--mui-spacing));
+  }
+}
+
+.grid {
+  display: grid;
+  align-items: center;
+  gap: calc(6 * var(--mui-spacing));
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 1.05fr 1fr; }
+}
+
+.col { min-width: 0; }
+
+/* The art is hidden on a phone, where there is no room beside the words. */
+.art { display: none; }
+@media (min-width: 600px) { .art { display: block; } }
+
+/*
+ * A real underline, not a positioned pseudo-element: it stays inside the line
+ * box, so it cannot collide with the next line in Arabic, where the script is
+ * taller.
+ */
+.highlight {
+  color: var(--mui-palette-primary-main);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+  text-decoration-skip-ink: none;
+}
+
+.ctas {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.5 * var(--mui-spacing));
+  padding-block-start: var(--mui-spacing);
+}
+@media (min-width: 600px) { .ctas { flex-direction: row; } }
+
+/*
+ * The eyebrow sat inside a reveal wrapper in the MUI version, so its line box
+ * took the parent's 24px strut rather than the overline's own 18px. Pinned
+ * here, because the heading's eyebrow elsewhere is a flex item and really is
+ * 18px tall.
+ */
+.eyebrow { line-height: 24px; }

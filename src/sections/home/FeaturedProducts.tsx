@@ -1,28 +1,26 @@
-'use client';
-
 import NextLink from 'next/link';
-import Button from '@mui/material/Button';
-import { useLocale } from '@/components/providers/LocaleProvider';
-import { route } from '@/i18n';
+import { getT } from '@/i18n/t';
+import { route, type Locale } from '@/i18n';
 import type { Product } from '@/lib/catalog';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { RevealGroup, RevealItem } from '@/components/ui/Motion';
 import { ProductCard } from '@/components/ui/ProductCard';
-import { Iconify } from '@/components/ui/Iconify';
+import { Icon } from '@/components/ui/Icon';
 
 export function ProductGridSection({
+  locale,
   products,
   titleKey,
   neutral = false,
   showAll = true,
 }: {
+  locale: Locale;
   products: Product[];
   titleKey: 'featured' | 'promo';
   neutral?: boolean;
   showAll?: boolean;
 }) {
-  const { locale, t } = useLocale();
+  const t = getT(locale);
   if (!products.length) return null;
 
   return (
@@ -33,31 +31,18 @@ export function ProductGridSection({
         subtitle={t(`home.${titleKey}.subtitle`)}
         action={
           showAll ? (
-            <Button
-              variant="outlined"
-              color="inherit"
-              component={NextLink}
-              href={route(locale, 'shop')}
-              endIcon={<Iconify icon="arrowRight" size={16} />}
-            >
+            <NextLink href={route(locale, 'shop')} className="eg-btn eg-btn--outlined">
               {t('common.seeAll')}
-            </Button>
+              <Icon icon="arrowRight" size={16} />
+            </NextLink>
           ) : undefined
         }
       />
-      <RevealGroup
-        sx={{
-          display: 'grid',
-          gap: 2.5,
-          gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(2, 1fr)', lg: 'repeat(4, 1fr)' },
-        }}
-      >
+      <div className="eg-cards eg-cards--2-2-4 eg-reveal-group">
         {products.map((p) => (
-          <RevealItem key={p.id} variant="scaleIn" sx={{ height: '100%' }}>
-            <ProductCard product={p} />
-          </RevealItem>
+          <ProductCard key={p.id} product={p} locale={locale} />
         ))}
-      </RevealGroup>
+      </div>
     </Section>
   );
 }

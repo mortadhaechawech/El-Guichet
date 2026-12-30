@@ -163,7 +163,7 @@ export function ProductView({ product }: { product: Product }) {
                 size="lg"
                 fit="contain"
                 priority
-                sx={{ aspectRatio: '1 / 1', borderRadius: 3 }}
+                style={{ aspectRatio: '1 / 1', borderRadius: 24 }}
               />
             </Reveal>
           </Box>
@@ -378,7 +378,7 @@ export function ProductView({ product }: { product: Product }) {
               }}
             >
               {related.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard locale={locale} key={p.id} product={p} />
               ))}
             </Box>
           </Container>

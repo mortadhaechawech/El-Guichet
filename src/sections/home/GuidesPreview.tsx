@@ -1,18 +1,14 @@
-'use client';
-
 import NextLink from 'next/link';
-import Button from '@mui/material/Button';
-import { useLocale } from '@/components/providers/LocaleProvider';
-import { route } from '@/i18n';
+import { getT } from '@/i18n/t';
+import { route, type Locale } from '@/i18n';
 import { sortedGuides } from '@/data/guides';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { RevealGroup, RevealItem } from '@/components/ui/Motion';
-import { Iconify } from '@/components/ui/Iconify';
+import { Icon } from '@/components/ui/Icon';
 import { GuideCard } from '@/components/ui/GuideCard';
 
-export function GuidesPreview() {
-  const { locale, t } = useLocale();
+export function GuidesPreview({ locale }: { locale: Locale }) {
+  const t = getT(locale);
   const guides = sortedGuides().slice(0, 3);
   if (!guides.length) return null;
 
@@ -23,26 +19,17 @@ export function GuidesPreview() {
         title={t('home.guides.title')}
         subtitle={t('home.guides.subtitle')}
         action={
-          <Button
-            variant="outlined"
-            color="inherit"
-            component={NextLink}
-            href={route(locale, 'guides')}
-            endIcon={<Iconify icon="arrowRight" size={16} />}
-          >
+          <NextLink href={route(locale, 'guides')} className="eg-btn eg-btn--outlined">
             {t('common.seeAll')}
-          </Button>
+            <Icon icon="arrowRight" size={16} />
+          </NextLink>
         }
       />
-      <RevealGroup
-        sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}
-      >
+      <div className="eg-cards eg-cards--1-3 eg-reveal-group">
         {guides.map((g) => (
-          <RevealItem key={g.slug} variant="scaleIn" sx={{ height: '100%' }}>
-            <GuideCard guide={g} />
-          </RevealItem>
+          <GuideCard key={g.slug} guide={g} locale={locale} />
         ))}
-      </RevealGroup>
+      </div>
     </Section>
   );
 }

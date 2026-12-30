@@ -741,7 +741,7 @@ export function ProductEditor({
               {/* The storefront's own card, so what is shown here is what ships.
                   Clicks are off: it links to a page that may not exist yet. */}
               <Box sx={{ pointerEvents: 'none', maxWidth: 320, mx: { xs: 'auto', lg: 0 } }}>
-                <ProductCard product={preview} />
+                <ProductCard locale={locale} product={preview} />
               </Box>
             </Box>
 

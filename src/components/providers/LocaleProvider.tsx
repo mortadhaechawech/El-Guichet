@@ -1,8 +1,8 @@
 'use client';
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { getDictionary, translate, type Dictionary, type Locale } from '@/i18n';
-import { withMethods } from '@/lib/payments';
+import { getDictionary, type Dictionary, type Locale } from '@/i18n';
+import { getT } from '@/i18n/t';
 
 type Ctx = {
   locale: Locale;
@@ -15,31 +15,16 @@ type Ctx = {
 const LocaleContext = createContext<Ctx | null>(null);
 
 export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const value = useMemo<Ctx>(() => {
-    const dict = getDictionary(locale);
-    return {
+  const value = useMemo<Ctx>(
+    () => ({
       locale,
-      dict,
+      dict: getDictionary(locale),
       dir: locale === 'ar' ? 'rtl' : 'ltr',
-      t: (key, vars) => {
-        // `key_one` / `key_other` when a count is passed, so plurals read right.
-        let lookup = key;
-        if (vars && typeof vars.count === 'number') {
-          const suffix = vars.count === 1 ? '_one' : '_other';
-          const plural = translate(dict, key + suffix);
-          if (plural !== key + suffix) lookup = key + suffix;
-        }
-        let s = translate(dict, lookup);
-        if (vars) {
-          for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{{${k}}}`, String(v));
-        }
-        // `{paiements}` becomes the list of methods that are actually switched
-        // on, so copy never names one the owner has hidden. Done here rather
-        // than per string, because every piece of copy goes through `t`.
-        return withMethods(s, locale);
-      },
-    };
-  }, [locale]);
+      // One implementation, shared with the server components. See `getT`.
+      t: getT(locale),
+    }),
+    [locale],
+  );
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }

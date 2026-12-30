@@ -1,153 +1,76 @@
-'use client';
-
 import NextLink from 'next/link';
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import { useLocale } from '@/components/providers/LocaleProvider';
-import { route } from '@/i18n';
-import { Iconify } from '@/components/ui/Iconify';
-import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Motion';
+import { getT } from '@/i18n/t';
+import { route, type Locale } from '@/i18n';
+import { Icon } from '@/components/ui/Icon';
 import { enabledMethods } from '@/lib/payments';
 import { HeroArt } from './HeroArt';
+import styles from './Hero.module.css';
 
 /**
- * The hero. The reference puts a cut-out photograph on the right; here that
- * slot is a generated composition (see `HeroArt`), so no demo artwork or stock
- * photography is reused.
+ * The hero. A server component: it prints text and links and nothing else,
+ * so there is no reason for it to reach the browser as JavaScript.
+ *
+ * It holds the `<h1>`, which Lighthouse reports as the page's LCP element.
+ * While this section hydrated, that heading could not finish painting until
+ * the main thread was free, which is where most of the 3.8s LCP came from.
  */
-export function Hero() {
-  const { locale, t } = useLocale();
+export function Hero({ locale }: { locale: Locale }) {
+  const t = getT(locale);
   const methods = enabledMethods();
 
   return (
-    <Box
-      component="section"
-      sx={{
-        position: 'relative',
-        overflow: 'hidden',
-        pt: { xs: 6, md: 10 },
-        pb: { xs: 8, md: 14 },
-        // The reference's pale wash behind the hero.
-        backgroundImage: (th) =>
-          `radial-gradient(70% 90% at 85% 10%, ${th.palette.primary.lighter} 0%, transparent 60%),
-           radial-gradient(60% 80% at 0% 0%, rgba(var(--mui-palette-secondary-lighterChannel) / 0.7) 0%, transparent 55%)`,
-        ...{ '@media (prefers-color-scheme: dark)': {} },
-      }}
-    >
-      <Container>
-        <Box
-          sx={{
-            display: 'grid',
-            alignItems: 'center',
-            gap: { xs: 6, md: 6 },
-            gridTemplateColumns: { xs: '1fr', md: '1.05fr 1fr' },
-          }}
-        >
-          <RevealGroup>
-            <Stack spacing={3}>
-              <RevealItem>
-                <Typography variant="overline" sx={{ color: 'var(--eg-accent)' }}>
-                  {t('home.hero.eyebrow')}
-                </Typography>
-              </RevealItem>
+    <section className={styles.hero}>
+      <div className="eg-container">
+        <div className={styles.grid}>
+          <div className={`eg-stack eg-gap-3 eg-reveal-group ${styles.col}`}>
+            <span className={`eg-overline ${styles.eyebrow}`} style={{ color: 'var(--eg-accent)' }}>
+              {t('home.hero.eyebrow')}
+            </span>
 
-              <RevealItem>
-                <Typography variant="h1" component="h1" sx={{ maxWidth: 620 }}>
-                  {t('home.hero.titleLine1')}{' '}
-                  <Box
-                    component="span"
-                    sx={{
-                      color: 'primary.main',
-                      whiteSpace: 'nowrap',
-                      // A real underline rather than a positioned pseudo-element:
-                      // it stays inside the line box, so it cannot collide with
-                      // the next line in Arabic, where the script is taller.
-                      textDecoration: 'underline',
-                      textDecorationThickness: '0.07em',
-                      textUnderlineOffset: '0.14em',
-                      textDecorationSkipInk: 'none',
-                    }}
-                  >
-                    {t('home.hero.titleHighlight')}
-                  </Box>{' '}
-                  {t('home.hero.titleLine2')}
-                </Typography>
-              </RevealItem>
+            <h1 className="eg-h1" style={{ maxWidth: 620 }}>
+              {t('home.hero.titleLine1')}{' '}
+              <span className={styles.highlight}>{t('home.hero.titleHighlight')}</span>{' '}
+              {t('home.hero.titleLine2')}
+            </h1>
 
-              <RevealItem>
-                <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 520 }}>
-                  {t('home.hero.subtitle')}
-                </Typography>
-              </RevealItem>
+            <p className="eg-body1 eg-dim" style={{ maxWidth: 520 }}>
+              {t('home.hero.subtitle')}
+            </p>
 
-              <RevealItem>
-                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ pt: 1 }}>
-                  <Button
-                    size="large"
-                    variant="contained"
-                    color="inherit"
-                    component={NextLink}
-                    href={route(locale, 'shop')}
-                    endIcon={<Iconify icon="arrowRight" size={18} />}
-                  >
-                    {t('home.hero.ctaPrimary')}
-                  </Button>
-                  <Button
-                    size="large"
-                    variant="outlined"
-                    color="inherit"
-                    component={NextLink}
-                    href={route(locale, 'howItWorks')}
-                  >
-                    {t('home.hero.ctaSecondary')}
-                  </Button>
-                </Stack>
-              </RevealItem>
+            <div className={styles.ctas}>
+              <NextLink href={route(locale, 'shop')} className="eg-btn eg-btn--large eg-btn--filled">
+                {t('home.hero.ctaPrimary')}
+                <Icon icon="arrowRight" size={18} />
+              </NextLink>
+              <NextLink href={route(locale, 'howItWorks')} className="eg-btn eg-btn--large eg-btn--outlined">
+                {t('home.hero.ctaSecondary')}
+              </NextLink>
+            </div>
 
-              <RevealItem>
-                <Stack direction="row" spacing={1} alignItems="center" sx={{ color: 'text.secondary', pt: 1 }}>
-                  <Iconify icon="lock" size={18} />
-                  <Typography variant="caption">{t('home.hero.noPassword')}</Typography>
-                </Stack>
-              </RevealItem>
+            <div className="eg-row eg-gap-1 eg-dim" style={{ paddingBlockStart: 'var(--mui-spacing)' }}>
+              <Icon icon="lock" size={18} />
+              <span className="eg-caption">{t('home.hero.noPassword')}</span>
+            </div>
 
-              <RevealItem>
-                <Stack direction="row" spacing={1} sx={{ pt: 1, flexWrap: 'wrap', gap: 1 }}>
-                  {methods.map((m) => (
-                    <Stack
-                      key={m.id}
-                      direction="row"
-                      spacing={0.75}
-                      alignItems="center"
-                      sx={{
-                        px: 1.25,
-                        py: 0.75,
-                        borderRadius: 1.5,
-                        bgcolor: 'background.paper',
-                        border: (th) => `1px solid ${th.palette.divider}`,
-                      }}
-                    >
-                      <Box sx={{ color: m.accent, display: 'flex' }}>
-                        <Iconify icon={m.icon} size={16} />
-                      </Box>
-                      <Typography variant="caption" sx={{ fontWeight: 600 }}>
-                        {m.label[locale]}
-                      </Typography>
-                    </Stack>
-                  ))}
-                </Stack>
-              </RevealItem>
-            </Stack>
-          </RevealGroup>
+            <div className="eg-row eg-wrap eg-gap-1" style={{ paddingBlockStart: 'var(--mui-spacing)' }}>
+              {methods.map((m) => (
+                <span key={m.id} className="eg-chip">
+                  <span style={{ color: m.accent, display: 'flex' }}>
+                    <Icon icon={m.icon} size={16} />
+                  </span>
+                  <span className="eg-caption" style={{ fontWeight: 600 }}>
+                    {m.label[locale]}
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
 
-          <Reveal variant="scaleIn" sx={{ display: { xs: 'none', sm: 'block' } }}>
+          <div className={`eg-reveal eg-reveal--scale ${styles.art}`}>
             <HeroArt />
-          </Reveal>
-        </Box>
-      </Container>
-    </Box>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

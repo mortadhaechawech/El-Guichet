@@ -8,23 +8,32 @@ import { FaqPreview } from '@/sections/home/FaqPreview';
 import { GuidesPreview } from '@/sections/home/GuidesPreview';
 import { ReviewsSection } from '@/sections/ReviewsSection';
 import { featuredProducts, promoProducts } from '@/lib/catalog';
+import type { Locale } from '@/i18n';
 
-export function HomeView() {
+/**
+ * The home page.
+ *
+ * It takes the locale as a prop rather than reading context, because that is
+ * what lets the sections below be server components: context is a client
+ * feature, and one `useLocale()` in a section was enough to send the whole
+ * section to the browser as JavaScript.
+ */
+export function HomeView({ locale }: { locale: Locale }) {
   const featured = featuredProducts().slice(0, 8);
   const promos = promoProducts().slice(0, 4);
 
   return (
     <>
-      <Hero />
-      <HowItWorksSteps />
-      <CategoryGrid />
-      <ProductGridSection products={featured} titleKey="featured" neutral />
-      <ProductGridSection products={promos} titleKey="promo" />
-      <PaymentMethodsSection />
-      <TrustSection />
-      <GuidesPreview />
-      <ReviewsSection />
-      <FaqPreview />
+      <Hero locale={locale} />
+      <HowItWorksSteps locale={locale} />
+      <CategoryGrid locale={locale} />
+      <ProductGridSection locale={locale} products={featured} titleKey="featured" neutral />
+      <ProductGridSection locale={locale} products={promos} titleKey="promo" />
+      <PaymentMethodsSection locale={locale} />
+      <TrustSection locale={locale} />
+      <GuidesPreview locale={locale} />
+      <ReviewsSection locale={locale} />
+      <FaqPreview locale={locale} />
     </>
   );
 }

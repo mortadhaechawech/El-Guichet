@@ -50,7 +50,7 @@ export function PromosView() {
               }}
             >
               {promos.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard locale={locale} key={p.id} product={p} />
               ))}
             </RevealGroup>
           </>

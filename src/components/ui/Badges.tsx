@@ -1,5 +1,10 @@
-import Chip from '@mui/material/Chip';
 import type { Badge, StockStatus } from '@/lib/catalog';
+
+/**
+ * The catalogue's pills. Plain `<span>`s on the `.eg-badge` classes rather
+ * than MUI's `Chip`: a chip that only prints a word was dragging every card
+ * that shows one into the client bundle.
+ */
 
 /**
  * Stock pill: green available, red out, amber on request.
@@ -16,16 +21,16 @@ export function StockBadge({
   labels: { in: string; out: string; onRequest: string };
 }) {
   const style = {
-    in: { color: 'success' as const, label: labels.in },
-    out: { color: 'error' as const, label: labels.out },
-    'on-request': { color: 'warning' as const, label: labels.onRequest },
+    in: { color: 'success', label: labels.in },
+    out: { color: 'error', label: labels.out },
+    'on-request': { color: 'warning', label: labels.onRequest },
   }[stock];
-  return <Chip size="small" color={style.color} label={style.label} sx={{ fontWeight: 700 }} />;
+  return <span className={`eg-badge eg-badge--${style.color}`}>{style.label}</span>;
 }
 
 /** `-30%` discount tag. */
 export function DiscountBadge({ percent }: { percent: number }) {
-  return <Chip size="small" color="error" label={`-${percent}%`} sx={{ fontWeight: 700 }} />;
+  return <span className="eg-badge eg-badge--error">-{percent}%</span>;
 }
 
 const BADGE_COLOR: Record<string, 'primary' | 'secondary' | 'warning'> = {
@@ -36,5 +41,5 @@ const BADGE_COLOR: Record<string, 'primary' | 'secondary' | 'warning'> = {
 
 export function ProductBadge({ badge, label }: { badge: Badge; label: string }) {
   if (!badge) return null;
-  return <Chip size="small" color={BADGE_COLOR[badge] ?? 'primary'} label={label} sx={{ fontWeight: 700 }} />;
+  return <span className={`eg-badge eg-badge--${BADGE_COLOR[badge] ?? 'primary'}`}>{label}</span>;
 }

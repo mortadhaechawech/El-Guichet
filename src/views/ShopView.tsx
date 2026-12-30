@@ -179,7 +179,7 @@ export function ShopView() {
             }}
           >
             {visible.map((p, i) => (
-              <ProductCard key={p.id} product={p} priority={i < 4} />
+              <ProductCard locale={locale} key={p.id} product={p} priority={i < 4} />
             ))}
           </Box>
         ) : (

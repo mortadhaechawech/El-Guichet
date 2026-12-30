@@ -11,7 +11,7 @@ import { GuideCard } from '@/components/ui/GuideCard';
 import { RevealGroup, RevealItem } from '@/components/ui/Motion';
 
 export function GuidesView() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const guides = sortedGuides();
 
   return (
@@ -32,7 +32,7 @@ export function GuidesView() {
         >
           {guides.map((g) => (
             <RevealItem key={g.slug} variant="scaleIn" sx={{ height: '100%' }}>
-              <GuideCard guide={g} />
+              <GuideCard locale={locale} guide={g} />
             </RevealItem>
           ))}
         </RevealGroup>

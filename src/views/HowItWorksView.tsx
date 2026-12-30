@@ -28,7 +28,7 @@ export function HowItWorksView() {
         crumbs={[{ label: t('nav.howItWorks') }]}
       />
 
-      <HowItWorksSteps showHeading={false} />
+      <HowItWorksSteps locale={locale} showHeading={false} />
 
       <Container sx={{ pb: { xs: 8, md: 12 } }}>
         <Stack spacing={3} sx={{ maxWidth: 820, mx: 'auto' }}>
