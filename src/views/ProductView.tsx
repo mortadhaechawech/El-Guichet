@@ -181,6 +181,19 @@ export function ProductView({ product }: { product: Product }) {
           {orderable ? (
             <Box sx={{ gridColumn: { lg: 2 }, gridRow: { lg: '1 / span 2' } }}>
               <OrderPanel product={product} />
+
+              {/*
+                * Who is selling, said on the page itself.
+                *
+                * Google Safe Browsing flagged the site as a deceptive page.
+                * A page that names a brand and asks for the account's e-mail
+                * has to say, where the asking happens, that it is not that
+                * brand. The same sentence is in the footer, from the same
+                * key, so the two cannot drift apart.
+                */}
+              <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', mt: 2 }}>
+                {t('product.independence')}
+              </Typography>
             </Box>
           ) : null}
 

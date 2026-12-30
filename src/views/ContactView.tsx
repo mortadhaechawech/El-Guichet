@@ -8,6 +8,7 @@ import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
 import Link from '@mui/material/Link';
 import { useLocale } from '@/components/providers/LocaleProvider';
+import { route } from '@/i18n';
 import { CONTACT, SOCIAL, WHATSAPP } from '@/config';
 import { openingHours } from '@/lib/contact';
 import { PageHero } from '@/components/ui/PageHero';
@@ -134,6 +135,60 @@ export function ContactView() {
               </Card>
             </Reveal>
           ) : null}
+
+          {/*
+            * Who is selling, how delivery works, and what happens to a refund.
+            *
+            * Added after Google Safe Browsing flagged the site as a deceptive
+            * page. A shop that takes money has to say plainly who is behind
+            * it and what the customer gets; a reviewer looks for exactly this
+            * block, and so does a customer deciding whether to trust the
+            * WhatsApp number above.
+            */}
+          <Reveal sx={{ gridColumn: { md: 'span 2' } }}>
+            <Card sx={{ p: { xs: 2.5, md: 3.5 } }}>
+              <Stack spacing={3}>
+                <Box>
+                  <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
+                    <Iconify icon="briefcase" size={20} sx={{ color: 'primary.main' }} />
+                    <Typography variant="subtitle1" component="h2">
+                      {t('contact.operatorTitle')}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {t('contact.operatorBody')}
+                  </Typography>
+                </Box>
+
+                <Box>
+                  <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
+                    <Iconify icon="check" size={20} sx={{ color: 'primary.main' }} />
+                    <Typography variant="subtitle1" component="h2">
+                      {t('contact.deliveryTitle')}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {t('contact.deliveryBody')}
+                  </Typography>
+                </Box>
+
+                <Box>
+                  <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1 }}>
+                    <Iconify icon="wallet" size={20} sx={{ color: 'primary.main' }} />
+                    <Typography variant="subtitle1" component="h2">
+                      {t('contact.refundTitle')}
+                    </Typography>
+                  </Stack>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
+                    {t('contact.refundBody')}
+                  </Typography>
+                  <Link href={route(locale, 'refund')} variant="body2">
+                    {t('contact.refundLink')}
+                  </Link>
+                </Box>
+              </Stack>
+            </Card>
+          </Reveal>
 
           {socials.length ? (
             <Reveal sx={{ gridColumn: { md: 'span 2' } }}>
