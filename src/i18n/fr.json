@@ -178,7 +178,7 @@
     "yourDetails": "Vos informations",
     "name": "Prénom ou nom",
     "email": "E-mail du compte",
-    "emailHelp": "Uniquement pour identifier votre compte. Jamais de mot de passe.",
+    "emailHelp": "Uniquement pour identifier votre compte. Nous ne vous demanderons jamais votre mot de passe.",
     "paymentMethod": "Moyen de paiement souhaité",
     "orderRef": "Référence de commande",
     "orderSummary": "Récapitulatif",
@@ -198,7 +198,8 @@
     "faqTitle": "Questions fréquentes",
     "activationPanel": "Panneau de téléchargement",
     "activationPanelText": "Vous ne recevez pas de compte sur le site de la marque. Nous ouvrons à votre nom un panneau de téléchargement, lié à votre adresse e-mail : vous y collez le lien du fichier voulu et vous le récupérez, dans la limite du quota quotidien indiqué sur cette page.",
-    "whatWeNeedPanel": "Votre adresse e-mail, à laquelle le panneau sera rattaché, et la formule souhaitée. C’est tout. Jamais votre mot de passe."
+    "whatWeNeedPanel": "Votre adresse e-mail, à laquelle le panneau sera rattaché, et la formule souhaitée. C’est tout. Jamais votre mot de passe.",
+    "independence": "elGuichet est un service indépendant de paiement en dinars. Nous ne sommes ni affiliés ni partenaires des marques citées ; les noms et logos appartiennent à leurs propriétaires."
   },
   "cart": {
     "title": "Votre panier",
@@ -298,7 +299,14 @@
     "hoursTitle": "Horaires",
     "emailTitle": "E-mail",
     "emailReply": "Réponse sous 24 h",
-    "formNote": "Ce site n’a pas de formulaire de contact qui enregistre vos données. Le bouton ouvre simplement WhatsApp."
+    "formNote": "Ce site n’a pas de formulaire de contact qui enregistre vos données. Le bouton ouvre simplement WhatsApp.",
+    "operatorTitle": "Qui opère ce site",
+    "operatorBody": "elGuichet, Tunis, Tunisie. Service indépendant de paiement en dinars pour des abonnements et cartes cadeaux internationaux. Nous ne sommes ni affiliés ni partenaires des marques citées.",
+    "deliveryTitle": "Comment se passe la livraison",
+    "deliveryBody": "La commande se passe sur WhatsApp. Après validation de votre paiement, la livraison se fait sous 1 à 24 h, par le moyen indiqué sur la fiche du produit : activation sur votre propre compte, code d’activation, ou accès à un panneau de téléchargement.",
+    "refundTitle": "Remboursement",
+    "refundBody": "Si la commande ne peut pas être livrée, elle est remboursée. Le détail des cas est sur la page Politique de remboursement.",
+    "refundLink": "Voir la politique de remboursement"
   },
   "reviews": {
     "title": "Avis clients",
@@ -328,7 +336,7 @@
     "legal": "Informations légales",
     "followUs": "Nous suivre",
     "rights": "Tous droits réservés.",
-    "trademarks": "Les marques et logos cités appartiennent à leurs propriétaires respectifs. elGuichet est un service indépendant, non affilié à ces marques."
+    "trademarks": "elGuichet est un service indépendant de paiement en dinars. Nous ne sommes ni affiliés ni partenaires des marques citées ; les noms et logos appartiennent à leurs propriétaires."
   },
   "notFound": {
     "title": "Page introuvable",

@@ -13,11 +13,9 @@
  * account, not as a code, so a card reading "CODE NUMERIQUE" would say
  * something untrue about them.
  *
- * Logos come from the `simple-icons` package and nowhere else. Each entry
- * there carries the brand's own guidelines URL, which is what docs/
- * logo-sources.md is built from. A brand simple-icons does not carry gets
- * its name set large instead: no mark is drawn by hand or taken from a
- * reseller.
+ * No brand logo and no brand colour is used: every picture is drawn in
+ * elGuichet's own palette, carries the category's generic icon, the product's
+ * name in text, and the elGuichet wordmark. See the note above `ICONS`.
  *
  * Run with `npm run art`. Not chained into the build: it needs a browser and
  * the fonts, and the output is committed.
@@ -26,7 +24,6 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
-const si = require('simple-icons');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public/art');
@@ -34,78 +31,48 @@ const products = require('../src/data/products.json');
 const categories = require('../src/data/categories.json');
 
 /*
- * Product slug -> simple-icons slug. Every one of these was checked against
- * the installed package; a name that stops resolving fails the run rather
- * than quietly dropping to text.
+ * The icon drawn on the art.
  *
- * Missing on purpose, because simple-icons does not carry them (several were
- * withdrawn at the brand's request): ChatGPT, Canva, Microsoft, LinkedIn,
- * Adobe, CapCut, Xbox, AWS, Free Fire, Runway, Gamma, QuillBot, Vecteezy,
- * Motion Array, Epidemic Sound, Mobbin, Manus, Factory, TOD. Those use the
- * lettered tile.
- */
-const LOGOS = {
-  'claude-pro': 'claude',
-  'google-ai-pro': 'googlegemini',
-  supergrok: 'x',
-  'figma-professional': 'figma',
-  'notion-business': 'notion',
-  'freepik-premium': 'freepik',
-  envato: 'envato',
-  'spotify-premium': 'spotify',
-  'youtube-premium': 'youtube',
-  netflix: 'netflix',
-  'coursera-plus': 'coursera',
-  'datacamp-premium': 'datacamp',
-  'udemy-cours': 'udemy',
-  'github-copilot': 'githubcopilot',
-  'compte-developpeur-google-play': 'googleplay',
-  'apple-developer-program': 'apple',
-  'steam-wallet': 'steam',
-  psn: 'playstation',
-  'carte-google-play': 'googleplay',
-  'carte-apple': 'apple',
-  nordvpn: 'nordvpn',
-};
-
-/*
- * Logos taken straight from the brand's own guidelines page, kept in
- * assets/brands/ with their provenance in sources.json. Used only where the
- * brand publishes a kit AND its rules allow a third party to display it.
+ * No brand logo is used any more, anywhere. Google Safe Browsing flagged the
+ * site as a deceptive page: a full-bleed panel in a brand's own colour with
+ * that brand's own mark on it, served from a domain that is not theirs and
+ * beside a field asking for the account's e-mail, is the shape of a phishing
+ * page, whatever the page's words say. Nominative use in text is lawful and
+ * stays; the imagery is what reads as impersonation, so it goes.
  *
- * LinkedIn publishes one too, and is deliberately absent: its guidelines say
- * the brand "may only be used as outlined in these guidelines or with express
- * written permission". Adobe, Microsoft, Xbox, Canva and AWS publish no kit a
- * reseller may take; AWS licenses only the "Powered by AWS" logo, to its own
- * customers. Those products keep the lettered tile.
+ * What replaces it: the category's generic icon, in elGuichet's own palette,
+ * with the product's name in text and the elGuichet wordmark on the picture
+ * itself, so no image of ours can be mistaken for a brand's own.
+ *
+ * The icon paths are read from the site's own icon set rather than copied, so
+ * the art and the pages cannot drift apart.
  */
-const BRANDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/brands/sources.json'), 'utf8'));
-const VENDORED = {
-  'chatgpt-plus': 'chatgpt-lockup-white.svg',
-  'chatgpt-go': 'chatgpt-lockup-white.svg',
+const ICON_FILE = ['src/components/ui/Icon.tsx', 'src/components/ui/Iconify.tsx']
+  .map((f) => path.join(ROOT, f))
+  .find((f) => fs.existsSync(f) && /^ {2}[a-zA-Z0-9_]+:\s*\n?\s*'/m.test(fs.readFileSync(f, 'utf8')));
+if (!ICON_FILE) {
+  console.error("aucun fichier d'icônes trouvé dans src/components/ui/");
+  process.exit(1);
+}
+const ICON_SRC = fs.readFileSync(ICON_FILE, 'utf8');
+const ICONS = Object.fromEntries(
+  [...ICON_SRC.matchAll(/^ {2}([a-zA-Z0-9_]+):\s*\n?\s*'([^']+)',$/gm)].map((m) => [m[1], m[2]]),
+);
+
+/** The category icon, drawn on the same 24x24 grid as everywhere else. */
+const iconSvg = (name, colour) => {
+  const d = ICONS[name] || ICONS.tag;
+  if (!d) return '';
+  return (
+    `<svg class="logo" viewBox="0 0 24 24" width="230" height="230" fill-rule="evenodd">` +
+    `<path d="${d}" fill="${colour}"/></svg>`
+  );
 };
 
-/*
- * Why a product has no logo. Written from what was actually checked on each
- * brand's own pages on 28 December 2026, not guessed.
- */
-const NO_LOGO = {
-  'linkedin-premium':
-    'LinkedIn publie un kit, mais sa charte réserve la marque à ses propres règles ou à une autorisation écrite.',
-  'microsoft-365': 'Aucun kit public téléchargeable trouvé.',
-  'adobe-creative-cloud-pro': 'Aucun kit public téléchargeable trouvé.',
-  'canva-pro': 'Le pôle de marque Canva n’expose aucun fichier téléchargeable.',
-  xbox: 'Aucun kit public téléchargeable trouvé.',
-  'paiement-cloud-hebergement-domaine':
-    'AWS ne concède que le logo « Powered by AWS », à ses propres clients.',
-  'capcut-pro': 'Aucune page de charte accessible.',
-  'free-fire-diamants': 'Aucune page de charte accessible.',
-};
+/** elGuichet's own name, set on every picture. */
+const WORDMARK = (colour) =>
+  `<div class="wordmark" style="color:${colour}">elGuichet</div>`;
 
-const ICONS = {};
-for (const icon of Object.values(si)) if (icon && icon.slug) ICONS[icon.slug] = icon;
-
-/* Words that name an edition rather than the product. */
 const EDITIONS = [
   'Plus', 'Pro', 'Premium', 'Business', 'Professional', 'Go', 'Max',
   'Individual', 'Advanced', 'Personnel', 'Copilot',
@@ -135,11 +102,9 @@ const lum = (c) =>
 
 /*
  * The brand's colour is the ground, untouched: darkening Envato's green or
- * Xbox's yellow until white held would have stopped being their colour. What
- * adapts is the ink. On a light ground the glyph is drawn in a near-black
- * mixed from the brand itself rather than in white, which keeps the mark
- * readable without recolouring it into something it is not. Monochrome is
- * how simple-icons publishes these tracings in the first place.
+ * The ink adapts to the ground: on a light panel the icon is drawn in a
+ * near-black mixed from the ground itself rather than in white, which keeps
+ * it readable without turning it into a different colour.
  */
 function palette(brand) {
   const light = lum(brand) > 0.45;
@@ -204,9 +169,9 @@ const FONTS =
 
 const SHELL = (body, css) => `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>
   *{margin:0;padding:0;box-sizing:border-box}
-  /* The picture fills its frame edge to edge, the way a shop like Digidar
-     does it: no floating tile on a pale wash, no tilt, no cast shadow. The
-     brand's colour is the panel. */
+  /* The picture fills its frame edge to edge: no floating tile on a pale
+     wash, no tilt, no cast shadow. The panel is the category's colour in
+     elGuichet's palette, never the brand's. */
   body{width:800px;height:800px;overflow:hidden;position:relative;
        font-family:'DM Sans','Inter',sans-serif;-webkit-font-smoothing:antialiased}
   .logo{display:block}
@@ -221,7 +186,7 @@ function card({ title, label, g, logo, region }) {
      ${region ? `<div class="region">${esc(region)}</div>` : ''}
      <div class="mark">${logo}</div>
      <h1>${esc(title)}${label ? ` <span>${esc(label)}</span>` : ''}</h1>
-     <div class="strip"></div>`,
+     <div class="strip">${WORDMARK(g.soft)}</div>`,
     `.logo{fill:${g.ink}}
     body{background:linear-gradient(152deg,${g.light} 0%,${g.base} 46%,${g.dark} 100%)}
     body::after{content:'';position:absolute;inset:0;
@@ -240,7 +205,11 @@ function card({ title, label, g, logo, region }) {
       font-size:${fit(title, 86)}px}
     h1 span{color:${g.accent}}
     .strip{position:absolute;left:46px;right:46px;bottom:56px;height:60px;border-radius:14px;
-      background:${g.veil};z-index:2}`,
+      background:${g.veil};z-index:2;display:grid;place-items:center}
+    /* The shop's own name, on the picture. An image that says who made it
+       cannot be mistaken for a brand's own artwork. */
+    .wordmark{font-family:'Barlow','Inter',sans-serif;font-weight:800;font-size:30px;
+      letter-spacing:.5px}`,
   );
 }
 
@@ -249,23 +218,23 @@ function tile({ title, label, g, logo }) {
   const named = Boolean(logo);
   return SHELL(
     `${logo ? `<div class="mark">${logo}</div>` : ''}
-     <h1 class="${named ? 'under' : 'solo'}">${esc(title)}${label ? ` <span>${esc(label)}</span>` : ''}</h1>`,
+     <h1 class="${named ? 'under' : 'solo'}">${esc(title)}${label ? ` <span>${esc(label)}</span>` : ''}</h1>
+     ${WORDMARK(g.soft)}`,
     `.logo{fill:${g.ink}}
     body{background:linear-gradient(145deg,${g.light} 0%,${g.base} 50%,${g.dark} 100%)}
     body::after{content:'';position:absolute;inset:0;
       background:radial-gradient(74% 50% at 16% 4%,rgba(255,255,255,.18),transparent 62%)}
     .mark{position:absolute;left:0;right:0;top:186px;z-index:2;display:grid;place-items:center}
-    /* An official file is scaled, never redrawn: the svg keeps its own fills
-       and its own clear space, and only the box around it is sized. */
-    .vendor{width:588px}
-    .vendor svg{width:100%;height:auto;display:block}
     h1{position:absolute;left:56px;right:56px;z-index:2;text-align:center;color:${g.ink};
       font-family:'Barlow','Inter',sans-serif;font-weight:800;line-height:1.02;letter-spacing:-1.5px;
       text-wrap:balance}
     h1 span{color:${g.accent}}
     /* With a mark above it the name sits under; alone, it owns the middle. */
     .under{top:534px;font-size:${fit(title, 92)}px}
-    .solo{top:50%;transform:translateY(-50%);font-size:${fit(title, 132)}px}`,
+    .solo{top:50%;transform:translateY(-50%);font-size:${fit(title, 132)}px}
+    /* The shop's own name, on the picture. */
+    .wordmark{position:absolute;left:0;right:0;bottom:56px;z-index:2;text-align:center;
+      font-family:'Barlow','Inter',sans-serif;font-weight:800;font-size:32px;letter-spacing:.5px}`,
   );
 }
 
@@ -275,9 +244,8 @@ function tile({ title, label, g, logo }) {
   const byId = Object.fromEntries(categories.map((c) => [c.id, c]));
   const credits = [];
 
-  const missing = Object.entries(LOGOS).filter(([, s]) => !ICONS[s]);
-  if (missing.length) {
-    console.error('simple-icons ne contient plus : ' + missing.map(([p, s]) => `${p} -> ${s}`).join(', '));
+  if (!Object.keys(ICONS).length) {
+    console.error("aucune icône lue dans src/components/ui/Icon.tsx");
     process.exit(1);
   }
 
@@ -287,23 +255,13 @@ function tile({ title, label, g, logo }) {
 
   for (const product of products) {
     const cat = byId[product.category];
-    const vendorFile = VENDORED[product.slug];
-    const vendor = vendorFile ? BRANDS[vendorFile] : null;
-    const icon = vendor ? null : ICONS[LOGOS[product.slug]];
-    const brand = vendor
-      ? vendor.ground
-      : icon
-        ? `#${icon.hex}`
-        : product.accentColor || (cat && cat.accentColor) || '#FA541C';
+    /* elGuichet's own colour for the category, never the brand's. A neutral
+       card still reads as Netflix if it is Netflix red. */
+    const brand = (cat && cat.accentColor) || product.accentColor || '#FA541C';
     const g = palette(brand);
     const { title, label } = wording(product);
     const asCard = product.activationMethod === 'gift-card-code';
-    const size = asCard ? 250 : 288;
-    const logo = vendor
-      ? `<div class="vendor">${fs.readFileSync(path.join(ROOT, 'assets/brands', vendorFile), 'utf8')}</div>`
-      : icon
-        ? `<svg class="logo" role="img" viewBox="0 0 24 24" width="${size}" height="${size}"><path d="${icon.path}"/></svg>`
-        : '';
+    const logo = iconSvg((cat && cat.icon) || 'tag', g.ink);
 
     await page.setContent((asCard ? card : tile)({ title, label, g, logo, region: product.region }), {
       waitUntil: 'load',
@@ -327,66 +285,43 @@ function tile({ title, label, g, logo }) {
       slug: product.slug,
       name: title,
       template: asCard ? 'carte' : 'tuile',
-      logo: vendor ? vendor.brand : icon ? icon.title : null,
-      source: vendor ? vendor.guidelines : icon ? icon.source : null,
-      origin: vendor ? 'charte' : icon ? 'simple-icons' : null,
-      rules: vendor ? vendor.rules : null,
+      icon: (cat && cat.icon) || 'tag',
+      categorie: (cat && (cat.name.fr || cat.name)) || '',
       hex: brand,
     });
   }
 
   await browser.close();
 
-  const withLogo = credits.filter((c) => c.logo);
-  const fromBrand = withLogo.filter((c) => c.origin === 'charte');
-  const fromSimple = withLogo.filter((c) => c.origin === 'simple-icons');
-  const siVersion = JSON.parse(
-    fs.readFileSync(path.join(ROOT, 'node_modules/simple-icons/package.json'), 'utf8'),
-  ).version;
-
+  /*
+   * The document used to list, for each product, which brand's logo was drawn
+   * and under which guidelines. There are no logos left to account for, so it
+   * now records the opposite: that none is used.
+   */
   const lines = [
-    '# Sources des logos',
+    '# Images des produits',
     '',
-    "Généré par `npm run art`. Ne pas modifier à la main : la provenance des fichiers de `assets/brands/` se corrige dans `assets/brands/sources.json`.",
+    "Généré par `npm run art`. Ne pas modifier à la main.",
     '',
-    "Aucun logo n'est repris du site d'un revendeur, aucun n'est redessiné, recadré ni déformé, et aucune couleur de marque n'est modifiée.",
+    "**Aucun logo de marque n'est utilisé sur ce site**, ni sur les cartes, ni sur les fiches produit, ni dans les images de partage. Chaque image est dessinée dans la palette d'elGuichet, porte l'icône générique de sa catégorie, le nom du produit en toutes lettres et le mot « elGuichet ».",
     '',
-    'Les marques et logos cités appartiennent à leurs propriétaires respectifs. elGuichet n’est affilié à aucune d’elles.',
+    "Les noms de marques ne sont employés que dans le texte, pour dire quel service est vendu. elGuichet est un service indépendant de paiement en dinars, ni affilié ni partenaire des marques citées ; les noms et logos appartiennent à leurs propriétaires.",
     '',
-    `## Repris de la charte de la marque (${fromBrand.length})`,
+    `## Les ${credits.length} images`,
     '',
-    "Fichier téléchargé sur la page de charte de la marque elle-même, conservé tel quel dans `assets/brands/`.",
-    '',
-    ...fromBrand.flatMap((c) => [
-      `### ${c.logo} — \`${c.slug}\``,
-      '',
-      `- Charte : ${c.source}`,
-      `- Règles : ${c.rules}`,
-      '',
-    ]),
-    `## Repris de simple-icons (${fromSimple.length})`,
-    '',
-    `Le paquet [simple-icons](https://simpleicons.org) (v${siVersion}) publie ses tracés sous CC0 et cite, pour chaque marque, la page dont le tracé est repris. C'est cette page qui figure ci-dessous. Les tracés y sont monochromes : ils sont posés en blanc, ou en un ton sombre tiré de la marque quand sa couleur est trop claire pour que du blanc reste lisible.`,
-    '',
-    '| Produit | Marque | Couleur | Source citée par simple-icons |',
-    '| --- | --- | --- | --- |',
-    ...fromSimple.map((c) => `| \`${c.slug}\` | ${c.logo} | \`${c.hex}\` | ${c.source} |`),
-    '',
-    `## Sans logo (${credits.length - withLogo.length})`,
-    '',
-    "Pour ces produits, aucune source utilisable n'a été trouvée : soit la marque ne publie pas de fichier qu'un tiers puisse reprendre, soit sa charte l'interdit, soit elle n'a pas de marque publiée — c'est le cas des 17 serveurs IPTV. Leur vignette porte le nom du produit en grand. Aucun logo n'est inventé.",
-    '',
-    '| Produit | Pourquoi |',
-    '| --- | --- |',
-    ...credits.filter((c) => !c.logo).map((c) => `| \`${c.slug}\` | ${NO_LOGO[c.slug] || 'Pas de marque publiée.'} |`),
+    '| Produit | Catégorie | Icône | Couleur elGuichet | Gabarit |',
+    '| --- | --- | --- | --- | --- |',
+    ...credits.map(
+      (c) => `| \`${c.slug}\` | ${c.categorie} | \`${c.icon}\` | \`${c.hex}\` | ${c.template} |`,
+    ),
     '',
   ];
   fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'docs/logo-sources.md'), lines.join('\n'));
 
   console.log(
-    `art: ${credits.length} images (+ autant en 400 px) -> public/art  (${withLogo.length} avec logo, ` +
-      `${credits.length - withLogo.length} en toutes lettres` +
+    `art: ${credits.length} images (+ autant en 400 px) -> public/art  ` +
+      `(0 logo de marque, 100 % palette elGuichet` +
       (big ? `, ${big} au-dessus de 60 Ko` : '') +
       ')',
   );
