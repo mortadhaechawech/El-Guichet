@@ -195,7 +195,10 @@
     "activationCredentialsText": "Vous recevez vos identifiants de connexion et le guide d’installation par message, à utiliser sur votre téléviseur, votre box, votre téléphone ou votre PC.",
     "whatWeNeedCredentials": "L’appareil sur lequel vous allez regarder, et la formule souhaitée. C’est tout.",
     "includedTitle": "Ce qui est inclus",
-    "faqTitle": "Questions fréquentes"
+    "faqTitle": "Questions fréquentes",
+    "activationPanel": "Panneau de téléchargement",
+    "activationPanelText": "Vous ne recevez pas de compte sur le site de la marque. Nous ouvrons à votre nom un panneau de téléchargement, lié à votre adresse e-mail : vous y collez le lien du fichier voulu et vous le récupérez, dans la limite du quota quotidien indiqué sur cette page.",
+    "whatWeNeedPanel": "Votre adresse e-mail, à laquelle le panneau sera rattaché, et la formule souhaitée. C’est tout. Jamais votre mot de passe."
   },
   "cart": {
     "title": "Votre panier",

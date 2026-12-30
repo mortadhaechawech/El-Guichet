@@ -84,7 +84,10 @@ export function OrderPanel({ product }: { product: Product }) {
 
   const plan = product.plans[planIndex] ?? product.plans[0];
   const discount = discountPercent(plan);
-  const needsEmail = product.activationMethod === 'own-account';
+  // The panel is keyed to the buyer's e-mail just as an account activation is,
+  // so the field is asked for in both cases. Still never a password.
+  const needsEmail =
+    product.activationMethod === 'own-account' || product.activationMethod === 'download-panel';
 
   /*
    * Before hydration there is no reference yet, so the message is built

@@ -243,16 +243,19 @@ export function productMeta(locale: Locale, product: Product): MetaCopy {
       'gift-card-code': `Code ${name} officiel livré contre un paiement ${pay.fr}.`,
       'own-account': `${name} réglé ${pay.fr}, activé sur votre propre compte.`,
       credentials: `${name} réglé ${pay.fr} : vos identifiants de connexion vous sont envoyés.`,
+      'download-panel': `${name} réglé ${pay.fr} : accès à un panneau de téléchargement à votre nom, avec un quota quotidien.`,
     },
     ar: {
       'gift-card-code': `كود ${name} رسمي يتسلّم مقابل خلاص ${pay.ar}.`,
       'own-account': `${name} يتخلّص ${pay.ar}، ويتفعّل على حسابك الشخصي.`,
       credentials: `${name} يتخلّص ${pay.ar}: بيانات الدخول تُرسل إليك.`,
+      'download-panel': `${name} يتخلّص ${pay.ar}: لوحة تحميل باسمك، بسقف يومي.`,
     },
     en: {
       'gift-card-code': `An official ${name} code delivered against a payment ${pay.en}.`,
       'own-account': `${name} paid ${pay.en}, activated on your own account.`,
       credentials: `${name} paid ${pay.en}: your login details are sent to you.`,
+      'download-panel': `${name} paid ${pay.en}: a download panel in your name, with a daily quota.`,
     },
   };
   const fallback: Record<Locale, MetaCopy> = {

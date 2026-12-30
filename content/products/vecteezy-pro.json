@@ -14,16 +14,16 @@
   "icon": "image",
   "accentColor": "#FF7C00",
   "image": "",
-  "activationMethod": "own-account",
+  "activationMethod": "download-panel",
   "deliveryTime": {
     "fr": "Sous 24 heures",
     "ar": "في أقل من 24 ساعة",
     "en": "Within 24 hours"
   },
   "description": {
-    "fr": "Vecteezy Pro sur votre compte : vecteurs, photos et vidéos premium avec licence commerciale.",
-    "ar": "Vecteezy Pro على حسابك: رسوم متّجهة وصور وفيديوهات مميّزة برخصة تجارية.",
-    "en": "Vecteezy Pro on your own account: premium vectors, photos and videos with a commercial licence."
+    "fr": "Un tableau de bord de téléchargement pour les ressources Vecteezy : vecteurs, photos et vidéos. Ce n’est ni un compte Vecteezy ni des identifiants Vecteezy. Vous collez le lien de la ressource et vous la récupérez, jusqu’à 20 téléchargements par jour.",
+    "ar": "لوحة تحميل لموارد Vecteezy: ملفّات فيكتور وصور وفيديوهات. ليست حساب Vecteezy ولا بيانات دخول إليه. تلصق رابط المورد وتحمّله، إلى حدود 20 تحميلًا في اليوم.",
+    "en": "A download dashboard for Vecteezy assets: vectors, photos and videos. It is neither a Vecteezy account nor Vecteezy login details. Paste in the asset link and download it, up to 20 downloads a day."
   },
   "plans": [
     {

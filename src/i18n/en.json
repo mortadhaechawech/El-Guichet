@@ -195,7 +195,10 @@
     "activationCredentialsText": "You get your login details and the setup guide by message, to use on your TV, box, phone or PC.",
     "whatWeNeedCredentials": "The device you will watch on, and the plan you want. That is all.",
     "includedTitle": "What you get",
-    "faqTitle": "Frequently asked questions"
+    "faqTitle": "Frequently asked questions",
+    "activationPanel": "Download panel",
+    "activationPanelText": "You do not get an account on the brand's own site. We open a download panel in your name, keyed to your e-mail address: you paste in the link of the file you want and download it, within the daily quota stated on this page.",
+    "whatWeNeedPanel": "Your e-mail address, which the panel is tied to, and the plan you want. That is all. Never your password."
   },
   "cart": {
     "title": "Your cart",

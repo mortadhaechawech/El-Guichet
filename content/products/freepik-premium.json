@@ -14,16 +14,16 @@
   "icon": "image",
   "accentColor": "#1273EB",
   "image": "",
-  "activationMethod": "own-account",
+  "activationMethod": "download-panel",
   "deliveryTime": {
     "fr": "1 à 6 heures",
     "ar": "من ساعة إلى 6 ساعات",
     "en": "1 to 6 hours"
   },
   "description": {
-    "fr": "Freepik Premium sur votre compte : tout le contenu premium, licence commerciale et crédits IA chaque mois.",
-    "ar": "Freepik Premium على حسابك: كل المحتوى المميّز، رخصة تجارية ورصيد ذكاء اصطناعي كل شهر.",
-    "en": "Freepik Premium on your own account: all premium content, a commercial licence and AI credits every month."
+    "fr": "Freepik Premium par panneau de téléchargement : un panneau privé rattaché à votre e-mail, pas un compte Freepik. Vous y collez le lien d’une image, d’un vecteur ou d’un fichier Illustrator et vous le récupérez, jusqu’à 20 téléchargements par jour. La formule est garantie pendant toute sa durée.",
+    "ar": "Freepik Premium عبر لوحة تحميل: لوحة خاصة مرتبطة ببريدك الإلكتروني، لا حساب Freepik. تلصق فيها رابط صورة أو ملفّ فيكتور أو ملفّ Illustrator وتحمّله، إلى حدود 20 تحميلًا في اليوم. والصيغة مضمونة طيلة مدّتها.",
+    "en": "Freepik Premium through a download panel: a private panel tied to your e-mail, not a Freepik account. Paste in the link of an image, a vector or an Illustrator file and download it, up to 20 downloads a day. The plan is guaranteed for its whole duration."
   },
   "plans": [
     {
