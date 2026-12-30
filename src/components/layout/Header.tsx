@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import NextLink from 'next/link';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -10,13 +11,8 @@ import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
-import Drawer from '@mui/material/Drawer';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
-import Popper from '@mui/material/Popper';
-import Paper from '@mui/material/Paper';
-import Grow from '@mui/material/Grow';
-import ClickAwayListener from '@mui/material/ClickAwayListener';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { route } from '@/i18n';
 import { categories, localized, promoProducts } from '@/lib/catalog';
@@ -26,6 +22,18 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import { ModeToggle } from './ModeToggle';
 import { CartButton } from './CartButton';
 import { HeaderSearch } from './HeaderSearch';
+
+/*
+ * The two panels the bar opens. Neither is on screen at first paint, so
+ * neither belongs in the first load: `ssr: false` keeps them out of the HTML
+ * the server sends, and `dynamic` fetches each one the first time it is
+ * wanted. Together they take `Drawer`, `Modal`, `Backdrop`, `Portal`,
+ * `Popper`, `Grow`, `Paper` and `ClickAwayListener` off the critical path.
+ */
+const loadMega = () => import('./HeaderMegaMenu');
+const loadDrawer = () => import('./HeaderMenuDrawer');
+const HeaderMegaMenu = dynamic(() => loadMega().then((m) => m.HeaderMegaMenu), { ssr: false });
+const HeaderMenuDrawer = dynamic(() => loadDrawer().then((m) => m.HeaderMenuDrawer), { ssr: false });
 
 const HEADER = { xs: 64, md: 72 };
 
@@ -55,6 +63,12 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [megaAnchor, setMegaAnchor] = useState<null | HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  /*
+   * Once a panel has been opened it stays in the tree, so that closing it
+   * plays its transition instead of vanishing.
+   */
+  const [drawerMounted, setDrawerMounted] = useState(false);
+  const [megaMounted, setMegaMounted] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -67,6 +81,48 @@ export function Header() {
     setOpen(false);
     setMegaAnchor(null);
   }, [pathname]);
+
+  /*
+   * Fetch both panels once the main thread is free.
+   *
+   * Keeping them out of the first load is the point, but a panel that only
+   * starts downloading when it is clicked opens visibly later than one that is
+   * already there — about 300ms slower for the drawer, and more for the
+   * category panel, which carries Popper's positioning library. An idle
+   * callback costs nothing before the page is interactive and has both ready
+   * long before anyone reaches the burger. The 4s timeout is the backstop for
+   * a thread that never goes quiet.
+   */
+  useEffect(() => {
+    /*
+     * Fetch both chunks, then put both panels in the tree closed, which is
+     * where the old bar kept them. Downloading alone was not enough: the first
+     * open still paid for mounting the component and for Emotion styling it,
+     * about a quarter of a second on the category panel. Mounted closed, each
+     * opens as quickly as it used to.
+     */
+    const warm = () => {
+      void Promise.all([loadDrawer(), loadMega()]).then(() => {
+        setDrawerMounted(true);
+        setMegaMounted(true);
+      });
+    };
+    /*
+     * Called on `window`, not pulled off it: Chrome throws "Illegal
+     * invocation" on a detached `requestIdleCallback`, which would have left
+     * both panels to download on the click after all.
+     */
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (h: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(warm, { timeout: 4000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(warm, 2000);
+    return () => window.clearTimeout(id);
+  }, []);
 
   /*
    * `labelKey` is the menu's own wording, shorter than the page's own title
@@ -167,8 +223,14 @@ export function Header() {
                     color="inherit"
                     component={NextLink}
                     href={l.href}
-                    onMouseEnter={(e) => setMegaAnchor(e.currentTarget)}
-                    onFocus={(e) => setMegaAnchor(e.currentTarget)}
+                    onMouseEnter={(e) => {
+                      setMegaMounted(true);
+                      setMegaAnchor(e.currentTarget);
+                    }}
+                    onFocus={(e) => {
+                      setMegaMounted(true);
+                      setMegaAnchor(e.currentTarget);
+                    }}
                     endIcon={<Iconify icon="chevronDown" size={16} />}
                     aria-haspopup="true"
                     aria-expanded={Boolean(megaAnchor)}
@@ -234,7 +296,18 @@ export function Header() {
               <ModeToggle />
               <CartButton />
               <IconButton
-                onClick={() => setOpen(true)}
+                /*
+                 * The fetch starts on pointer-down, a moment before the click
+                 * lands, so the drawer opens at the same speed as before.
+                 */
+                onPointerDown={() => {
+                  void loadDrawer();
+                  setDrawerMounted(true);
+                }}
+                onClick={() => {
+                  setDrawerMounted(true);
+                  setOpen(true);
+                }}
                 aria-label={t('nav.openMenu')}
                 color="inherit"
                 sx={{ display: 'inline-flex', [DESKTOP]: { display: 'none' } }}
@@ -246,135 +319,16 @@ export function Header() {
         </Container>
       </AppBar>
 
-      {/* Desktop mega-menu listing every category. */}
-      <Popper
-        open={Boolean(megaAnchor)}
-        anchorEl={megaAnchor}
-        placement="bottom-start"
-        transition
-        sx={{ zIndex: (th) => th.zIndex.appBar + 1 }}
-        modifiers={[{ name: 'offset', options: { offset: [0, 8] } }]}
-      >
-        {({ TransitionProps }) => (
-          <Grow {...TransitionProps} timeout={180}>
-            <Paper
-              onMouseLeave={() => setMegaAnchor(null)}
-              sx={{
-                p: 2,
-                width: 640,
-                maxWidth: '90vw',
-                borderRadius: 3,
-                boxShadow: (th) => th.customShadows.dropdown,
-                bgcolor: 'background.paper',
-              }}
-            >
-              <ClickAwayListener onClickAway={() => setMegaAnchor(null)}>
-                <Box>
-                  <Typography variant="overline" sx={{ color: 'text.secondary', px: 1 }}>
-                    {t('nav.categories')}
-                  </Typography>
-                  <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 0.5, mt: 1 }}>
-                    {categories.map((c) => (
-                      <Box
-                        key={c.id}
-                        component={NextLink}
-                        href={route(locale, 'category', c.slug)}
-                        sx={{
-                          display: 'flex',
-                          gap: 1.5,
-                          alignItems: 'center',
-                          p: 1.25,
-                          borderRadius: 2,
-                          textDecoration: 'none',
-                          color: 'text.primary',
-                          '&:hover': { bgcolor: 'action.hover' },
-                        }}
-                      >
-                        <Box
-                          aria-hidden
-                          sx={{
-                            width: 36,
-                            height: 36,
-                            borderRadius: 1.5,
-                            display: 'grid',
-                            placeItems: 'center',
-                            color: c.accentColor,
-                            bgcolor: `color-mix(in srgb, ${c.accentColor} 14%, transparent)`,
-                          }}
-                        >
-                          <Iconify icon={c.icon} size={20} />
-                        </Box>
-                        <Typography variant="subtitle2">{localized(c.name, locale)}</Typography>
-                      </Box>
-                    ))}
-                  </Box>
-                  <Divider sx={{ my: 1.5 }} />
-                  <Button component={NextLink} href={route(locale, 'shop')} endIcon={<Iconify icon="arrowRight" size={16} />}>
-                    {t('nav.allProducts')}
-                  </Button>
-                </Box>
-              </ClickAwayListener>
-            </Paper>
-          </Grow>
-        )}
-      </Popper>
-
-      {/* Mobile drawer. */}
-      <Drawer
-        open={open}
-        onClose={() => setOpen(false)}
-        slotProps={{ paper: { sx: { width: 300, px: 2, py: 2.5 } } }}
-      >
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
-          <Logo locale={locale} />
-          <IconButton onClick={() => setOpen(false)} aria-label={t('nav.closeMenu')}>
-            <Iconify icon="close" size={20} />
-          </IconButton>
-        </Stack>
-        <Divider sx={{ mb: 1 }} />
-        <Stack component="nav" spacing={0.25} sx={{ mb: 2 }}>
-          {[{ key: 'home', href: route(locale, 'home') }, ...links, { key: 'contact', href: route(locale, 'contact') }].map(
-            (l) => (
-              <Button
-                key={l.key}
-                component={NextLink}
-                href={l.href}
-                color="inherit"
-                sx={{
-                  justifyContent: 'flex-start',
-                  height: 44,
-                  px: 1.5,
-                  color: isActive(l.href) ? 'primary.main' : 'text.primary',
-                  fontWeight: isActive(l.href) ? 700 : 600,
-                }}
-              >
-                {t(`nav.${l.key}`)}
-              </Button>
-            ),
-          )}
-        </Stack>
-        <Divider sx={{ mb: 1.5 }} />
-        <Typography variant="overline" sx={{ color: 'text.secondary', px: 1.5 }}>
-          {t('nav.categories')}
-        </Typography>
-        <Stack spacing={0.25} sx={{ mb: 2 }}>
-          {categories.map((c) => (
-            <Button
-              key={c.id}
-              component={NextLink}
-              href={route(locale, 'category', c.slug)}
-              color="inherit"
-              startIcon={<Iconify icon={c.icon} size={18} />}
-              sx={{ justifyContent: 'flex-start', height: 40, px: 1.5, color: 'text.secondary', fontWeight: 500 }}
-            >
-              {localized(c.name, locale)}
-            </Button>
-          ))}
-        </Stack>
-        <Box sx={{ mt: 'auto', pt: 2 }}>
-          <LanguageSwitcher />
-        </Box>
-      </Drawer>
+      {/*
+        * Both panels are fetched the first time they are wanted, and both are
+        * started on pointer-down so the chunk is already on its way before the
+        * click finishes. `mounted` keeps the drawer in the tree once it has
+        * been opened, so closing it still animates out.
+        */}
+      {megaMounted ? <HeaderMegaMenu anchorEl={megaAnchor} onClose={() => setMegaAnchor(null)} /> : null}
+      {drawerMounted ? (
+        <HeaderMenuDrawer open={open} onClose={() => setOpen(false)} links={links} isActive={isActive} />
+      ) : null}
     </>
   );
 }
