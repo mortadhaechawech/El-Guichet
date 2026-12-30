@@ -33,7 +33,8 @@
         "en": "1 month"
       },
       "durationMonths": 1,
-      "priceTND": 165
+      "priceTND": 25,
+      "purchaseCost": 20.0
     },
     {
       "label": {
@@ -42,7 +43,8 @@
         "en": "12 months"
       },
       "durationMonths": 12,
-      "priceTND": 819
+      "priceTND": 80,
+      "purchaseCost": 70.0
     }
   ]
 }

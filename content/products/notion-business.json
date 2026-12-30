@@ -42,7 +42,8 @@
         "en": "3 months"
       },
       "durationMonths": 3,
-      "priceTND": 249
+      "priceTND": 45,
+      "purchaseCost": 40.0
     }
   ]
 }

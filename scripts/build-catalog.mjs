@@ -84,6 +84,12 @@ for (const file of files) {
     category: raw.category,
     description: raw.description,
     plans: raw.plans.map((p) => {
+      // Rebuilt field by field, never spread from the source file. That is what
+      // keeps `purchaseCost` — what each formula costs us at the supplier —
+      // out of the public bundle: it is simply not on this list, so no page, no
+      // chunk and no search engine can carry it. Leave it that way. The admin
+      // reads it from content/products/*.json through the authenticated GitHub
+      // API, and `npm run test:prix` fails if it ever reaches the export.
       const plan = {
         label: p.label,
         durationMonths: Number(p.durationMonths ?? 0),

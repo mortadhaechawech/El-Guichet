@@ -42,7 +42,8 @@
         "en": "Pro · 12 months"
       },
       "durationMonths": 12,
-      "priceTND": 890
+      "priceTND": 145,
+      "purchaseCost": 130.0
     }
   ]
 }

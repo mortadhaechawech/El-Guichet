@@ -14,6 +14,8 @@ export type PlanDraft = {
   durationMonths: string;
   priceTND: string;
   oldPriceTND: string;
+  /** Supplier cost, private: never published, only ever shown here. */
+  purchaseCost: string;
 };
 
 export type ProductDraft = {
@@ -44,7 +46,7 @@ const nextKey = () => `plan-${(keySeed += 1)}`;
 const emptyLocalized = (): Localized => ({ fr: '', ar: '', en: '' });
 
 export function emptyPlan(): PlanDraft {
-  return { key: nextKey(), label: emptyLocalized(), durationMonths: '1', priceTND: '0', oldPriceTND: '' };
+  return { key: nextKey(), label: emptyLocalized(), durationMonths: '1', priceTND: '0', oldPriceTND: '', purchaseCost: '' };
 }
 
 /** A blank product, pre-filled with the values that are right most of the time. */
@@ -96,6 +98,7 @@ export function toDraft(product: Product): ProductDraft {
       durationMonths: String(plan.durationMonths),
       priceTND: String(plan.priceTND),
       oldPriceTND: plan.oldPriceTND ? String(plan.oldPriceTND) : '',
+      purchaseCost: plan.purchaseCost ? String(plan.purchaseCost) : '',
     })),
   };
 }
@@ -117,6 +120,9 @@ export function toProduct(draft: ProductDraft): Product {
       // Kept only when it is genuinely a higher former price, which is the same
       // rule the catalogue build applies.
       ...(oldPriceTND !== undefined && oldPriceTND > priceTND ? { oldPriceTND } : {}),
+      ...(plan.purchaseCost.trim() && num(plan.purchaseCost) > 0
+        ? { purchaseCost: num(plan.purchaseCost) }
+        : {}),
     };
   });
 
@@ -205,6 +211,9 @@ export function validate(draft: ProductDraft, takenSlugs: string[]): Errors {
       const old = num(plan.oldPriceTND, -1);
       if (old < 0) errors[`plans.${i}.oldPriceTND`] = 'Ancien prix invalide.';
       else if (old <= price) errors[`plans.${i}.oldPriceTND`] = "L'ancien prix doit être supérieur au prix actuel.";
+    }
+    if (plan.purchaseCost.trim() && num(plan.purchaseCost, -1) < 0) {
+      errors[`plans.${i}.purchaseCost`] = 'Coût invalide.';
     }
     const duration = num(plan.durationMonths, -1);
     if (duration < 0) errors[`plans.${i}.durationMonths`] = 'Durée invalide.';

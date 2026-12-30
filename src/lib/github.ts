@@ -211,6 +211,12 @@ function serialize(product: Product): string {
     if (typeof plan.oldPriceTND === 'number' && plan.oldPriceTND > plan.priceTND) {
       out.oldPriceTND = plan.oldPriceTND;
     }
+    // The supplier cost. It has to be written back, or the first save from the
+    // admin would quietly drop it — exactly the trap the note above this list
+    // warns about.
+    if (typeof plan.purchaseCost === 'number' && plan.purchaseCost > 0) {
+      out.purchaseCost = plan.purchaseCost;
+    }
     return out;
   });
 

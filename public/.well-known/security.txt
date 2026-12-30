@@ -3,7 +3,7 @@
 
 Contact: mailto:elguichet.tn@gmail.com
 Contact: https://elguichet.com/contact/
-Expires: 2027-12-29T23:59:59Z
+Expires: 2027-12-30T23:59:59Z
 Preferred-Languages: fr, ar, en
 Canonical: https://elguichet.com/.well-known/security.txt
 Policy: https://elguichet.com/conditions/
