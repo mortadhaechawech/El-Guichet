@@ -4,13 +4,40 @@ import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+import Link from '@mui/material/Link';
 import { useLocale } from '@/components/providers/LocaleProvider';
+import { CONTACT } from '@/config';
 import { getLegal, type LegalDocId } from '@/data/legal';
 import { PageHero } from '@/components/ui/PageHero';
 import { Iconify } from '@/components/ui/Iconify';
 import { Reveal } from '@/components/ui/Motion';
 
 const DATE_LOCALE: Record<string, string> = { fr: 'fr-TN', ar: 'ar-TN-u-nu-latn', en: 'en-GB' };
+
+/**
+ * Turns the support address into a mail link wherever it appears in a legal
+ * paragraph.
+ *
+ * These texts name the address in prose — « écrivez-nous à … » — and it was
+ * flat text, so on a phone there was nothing to tap. Splitting on the address
+ * itself rather than matching anything shaped like an email keeps this honest:
+ * it can only ever link the one address the site owns, never something a
+ * translation happens to mention.
+ */
+function withMailLink(text: string) {
+  const parts = text.split(CONTACT.email);
+  if (parts.length === 1) return text;
+  return parts.flatMap((part, i) =>
+    i === 0
+      ? [part]
+      : [
+          <Link key={i} href={`mailto:${CONTACT.email}`} sx={{ fontWeight: 600 }}>
+            {CONTACT.email}
+          </Link>,
+          part,
+        ],
+  );
+}
 
 export function LegalView({ id }: { id: LegalDocId }) {
   const { locale, t } = useLocale();
@@ -43,7 +70,7 @@ export function LegalView({ id }: { id: LegalDocId }) {
 
               {s.paragraphs?.map((p) => (
                 <Typography key={p} variant="body1" sx={{ color: 'text.secondary', mb: 2 }}>
-                  {p}
+                  {withMailLink(p)}
                 </Typography>
               ))}
 
@@ -55,7 +82,7 @@ export function LegalView({ id }: { id: LegalDocId }) {
                         <Iconify icon="check" size={16} />
                       </Box>
                       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                        {b}
+                        {withMailLink(b)}
                       </Typography>
                     </Stack>
                   ))}

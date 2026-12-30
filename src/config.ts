@@ -121,8 +121,15 @@ export const SOCIAL = {
  * where a missing address would read as a gap in the terms.
  */
 export const CONTACT = {
-  /** Official support address. Answered within 24 h — see `contact.emailReply`. */
-  email: 'elguichet.tn@gmail.com',
+  /**
+   * Official support address. Answered within 24 h — see `contact.emailReply`.
+   *
+   * Every page reads it from here: the footer, the contact page, the legal
+   * documents in all three languages and the Organization JSON-LD. Changing
+   * this line changes the address everywhere, which is why it was worth
+   * centralising in the first place.
+   */
+  email: 'contact@elguichet.com',
   /** Shown in the Organization JSON-LD. */
   city: 'Tunis',
   country: 'TN',
