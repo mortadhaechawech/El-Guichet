@@ -96,6 +96,7 @@ const FR: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'Pas de remboursement',
       paragraphs: [
+        'Nos produits sont numériques : une fois le code envoyé ou l’abonnement activé, aucun retour n’est possible. Les remboursements décrits plus haut concernent les commandes que nous n’avons pas encore exécutées.',
         'Un code de carte cadeau déjà envoyé ne peut pas être remboursé : il est utilisable immédiatement et nous n’avons aucun moyen de vérifier qu’il ne l’a pas été. Vérifiez la région et la valeur avant de commander.',
       ],
       bullets: [
@@ -277,6 +278,7 @@ const AR: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'لا استرجاع',
       paragraphs: [
+        'منتجاتنا رقميّة: بمجرّد إرسال الرمز أو تفعيل الاشتراك، لا يمكن إرجاعه. والاستردادات المذكورة أعلاه تخصّ الطلبات التي لم ننفّذها بعد.',
         'رمز بطاقة هدية تمّ إرساله لا يمكن استرجاعه: فهو قابل للاستعمال فورًا ولا وسيلة لدينا للتحقّق من أنه لم يُستعمل. تحقّق من المنطقة والقيمة قبل الطلب.',
       ],
       bullets: [
@@ -458,6 +460,7 @@ const EN: Record<LegalDocId, LegalSection[]> = {
     {
       heading: 'No refund',
       paragraphs: [
+        'Our products are digital: once the code has been sent or the subscription activated, there is no return. The refunds described above apply to orders we have not yet carried out.',
         'A gift card code that has already been sent cannot be refunded: it is usable immediately and we have no way to verify that it has not been used. Check the region and the value before ordering.',
       ],
       bullets: [
