@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   return (
     <>
-      <HomeView />
+      <HomeView locale={locale} />
       <WebSiteJsonLd locale={locale} />
     </>
   );

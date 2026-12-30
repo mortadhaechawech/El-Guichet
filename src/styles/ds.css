@@ -1,0 +1,165 @@
+/*
+ * The static half of the design system, as plain CSS.
+ *
+ * Everything here mirrors what the MUI theme already produces — the same type
+ * scale from `theme/typography.ts`, the same 8px spacing step, the same
+ * palette. It reads the palette through MUI's own CSS variables rather than
+ * hard-coding colours, so light, dark and any later change to `palette.ts`
+ * follow automatically and cannot drift from the components that still use
+ * Emotion.
+ *
+ * It exists so that a section which only prints text and boxes can be a
+ * server component: no Emotion, no hydration, no JavaScript. A section that
+ * does something — a dropdown, a form, a cart — keeps its MUI components.
+ *
+ * Logical properties throughout (`margin-inline`, `padding-inline-start`,
+ * `inset-inline`), so Arabic mirrors with `dir="rtl"` and needs no rules of
+ * its own, exactly as the MUI side does.
+ */
+
+/* ---------------------------------------------------------------- layout */
+
+.eg-container {
+  width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding-inline: calc(2 * var(--mui-spacing));
+  max-width: 1200px;
+}
+@media (min-width: 600px) {
+  .eg-container { padding-inline: calc(3 * var(--mui-spacing)); }
+}
+
+/* The vertical rhythm every section on the home page shares. */
+.eg-section { padding-block: calc(7 * var(--mui-spacing)); }
+@media (min-width: 900px) {
+  .eg-section { padding-block: calc(10 * var(--mui-spacing)); }
+}
+.eg-section--neutral { background-color: var(--mui-palette-background-neutral); }
+
+.eg-stack { display: flex; flex-direction: column; }
+.eg-row { display: flex; flex-direction: row; align-items: center; }
+.eg-wrap { flex-wrap: wrap; }
+.eg-grid { display: grid; }
+
+/* One step of the 8px scale, as a gap. */
+.eg-gap-05 { gap: calc(0.5 * var(--mui-spacing)); }
+.eg-gap-075 { gap: calc(0.75 * var(--mui-spacing)); }
+.eg-gap-1 { gap: var(--mui-spacing); }
+.eg-gap-15 { gap: calc(1.5 * var(--mui-spacing)); }
+.eg-gap-2 { gap: calc(2 * var(--mui-spacing)); }
+.eg-gap-3 { gap: calc(3 * var(--mui-spacing)); }
+.eg-gap-4 { gap: calc(4 * var(--mui-spacing)); }
+
+/* ------------------------------------------------------------ typography */
+
+/*
+ * The same numbers as `buildTypography`, including the three fluid steps at
+ * 600, 900 and 1200px. A heading rendered by these classes and one rendered
+ * by `<Typography variant="h1">` measure the same at every width.
+ */
+.eg-h1, .eg-h2, .eg-h3 { font-family: var(--font-display), var(--eg-system); }
+.eg-h1 { font-weight: 800; line-height: 1.25; font-size: 2.5rem; letter-spacing: -0.5px; margin: 0; }
+.eg-h2 { font-weight: 800; line-height: 1.333; font-size: 2rem; letter-spacing: -0.25px; margin: 0; }
+.eg-h3 { font-weight: 700; line-height: 1.5; font-size: 1.5rem; margin: 0; }
+.eg-h4 { font-weight: 700; line-height: 1.5; font-size: 1.25rem; margin: 0; }
+.eg-h5 { font-weight: 700; line-height: 1.5; font-size: 1.125rem; margin: 0; }
+@media (min-width: 600px) {
+  .eg-h1 { font-size: 3.25rem; } .eg-h2 { font-size: 2.5rem; }
+  .eg-h3 { font-size: 1.625rem; } .eg-h5 { font-size: 1.1875rem; }
+}
+@media (min-width: 900px) {
+  .eg-h1 { font-size: 3.625rem; } .eg-h2 { font-size: 2.75rem; }
+  .eg-h3 { font-size: 1.875rem; } .eg-h4 { font-size: 1.5rem; } .eg-h5 { font-size: 1.25rem; }
+}
+@media (min-width: 1200px) {
+  .eg-h1 { font-size: 4rem; } .eg-h2 { font-size: 3rem; } .eg-h3 { font-size: 2rem; }
+}
+
+.eg-subtitle1 { font-weight: 600; line-height: 1.5; font-size: 1rem; margin: 0; }
+.eg-subtitle2 { font-weight: 600; line-height: 1.571; font-size: 0.875rem; margin: 0; }
+.eg-body1 { line-height: 1.5; font-size: 1rem; margin: 0; }
+.eg-body2 { line-height: 1.571; font-size: 0.875rem; margin: 0; }
+.eg-caption { line-height: 1.5; font-size: 0.75rem; margin: 0; }
+.eg-overline {
+  font-weight: 700; line-height: 1.5; font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.5px; margin: 0; display: block;
+}
+
+.eg-dim { color: var(--mui-palette-text-secondary); }
+.eg-accent { color: var(--mui-palette-primary-main); }
+
+/* --------------------------------------------------------------- surface */
+
+.eg-card {
+  background-color: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+.eg-chip {
+  display: inline-flex; align-items: center; gap: calc(0.75 * var(--mui-spacing));
+  padding-inline: calc(1.25 * var(--mui-spacing));
+  padding-block: calc(0.75 * var(--mui-spacing));
+  border-radius: 12px;
+  background-color: var(--mui-palette-background-paper);
+  border: 1px solid var(--mui-palette-divider);
+}
+
+/* ---------------------------------------------------------------- reveal */
+
+/*
+ * The scroll reveal, with no JavaScript at all.
+ *
+ * `animation-timeline: view()` drives the animation from the element's own
+ * position in the scrollport, which is what the IntersectionObserver used to
+ * do by hand. Browsers without it — Safari and Firefox today — simply never
+ * match the `@supports` block, so the content is plainly visible from the
+ * first paint. That is the right failure: visible beats animated.
+ *
+ * `animation-fill-mode: both` holds the end state once the range is passed,
+ * so an element that has been seen stays put instead of fading back out.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes eg-fade-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes eg-scale-in {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+    .eg-reveal {
+      animation: eg-fade-up 500ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    .eg-reveal--scale {
+      animation-name: eg-scale-in;
+    }
+    /*
+     * The stagger. The group's children each start a little later than the
+     * one before, which is what `RevealGroup` did with transition delays.
+     * Twelve slots, then the ramp flattens, exactly as before.
+     */
+    .eg-reveal-group > * { animation: eg-fade-up 500ms ease-out both; animation-timeline: view(); }
+    .eg-reveal-group > :nth-child(1) { animation-range: entry 0% cover 16%; }
+    .eg-reveal-group > :nth-child(2) { animation-range: entry 0% cover 19%; }
+    .eg-reveal-group > :nth-child(3) { animation-range: entry 0% cover 22%; }
+    .eg-reveal-group > :nth-child(4) { animation-range: entry 0% cover 25%; }
+    .eg-reveal-group > :nth-child(5) { animation-range: entry 0% cover 28%; }
+    .eg-reveal-group > :nth-child(6) { animation-range: entry 0% cover 31%; }
+    .eg-reveal-group > :nth-child(7) { animation-range: entry 0% cover 34%; }
+    .eg-reveal-group > :nth-child(8) { animation-range: entry 0% cover 37%; }
+    .eg-reveal-group > :nth-child(9) { animation-range: entry 0% cover 40%; }
+    .eg-reveal-group > :nth-child(10) { animation-range: entry 0% cover 43%; }
+    .eg-reveal-group > :nth-child(11) { animation-range: entry 0% cover 46%; }
+    .eg-reveal-group > :nth-child(n + 12) { animation-range: entry 0% cover 49%; }
+  }
+}
+
+/* ----------------------------------------------------------------- links */
+
+.eg-link { color: inherit; text-decoration: none; }
+.eg-link:hover { text-decoration: underline; }
