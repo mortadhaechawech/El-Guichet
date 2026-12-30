@@ -29,6 +29,26 @@ import { HeaderSearch } from './HeaderSearch';
 
 const HEADER = { xs: 64, md: 72 };
 
+/**
+ * Where the bar becomes a three-part layout.
+ *
+ * 1024px, written as a media query rather than a theme breakpoint: MUI's own
+ * steps are 900 and 1200, and the design is specified at 1024. HeaderSearch
+ * carries the same constant, and the two have to agree or the field and the
+ * links would swap over at different widths.
+ */
+const DESKTOP = '@media (min-width:1024px)';
+
+/**
+ * Where the three links join the logo.
+ *
+ * 768px, a step below the search field's 1024: a tablet has room for the menu
+ * but not for the menu and a field at once, which is exactly the split the
+ * design asks for. The burger stays below 1024 whatever happens, because
+ * Guides and FAQ live only in the drawer.
+ */
+const TABLET = '@media (min-width:768px)';
+
 export function Header() {
   const { locale, t } = useLocale();
   const pathname = usePathname() || '/';
@@ -99,29 +119,47 @@ export function Header() {
         }}
       >
         <Container>
-          <Toolbar disableGutters sx={{ minHeight: '0 !important', height: HEADER, gap: 1 }}>
-            <IconButton
-              onClick={() => setOpen(true)}
-              aria-label={t('nav.openMenu')}
-              color="inherit"
-              sx={{ display: { md: 'none' }, mr: 0.5 }}
-            >
-              <Iconify icon="menu" size={22} />
-            </IconButton>
+          {/*
+            * Three groups, left to right: the brand and its menu, the search,
+            * then the controls. Before this, the logo sat alone on the left
+            * and everything else was pushed against the right edge by a
+            * flexGrow spacer, which left 352px of nothing between the logo and
+            * « Catégories » on a 1440px screen while the search made do with
+            * 150px. The spacer is gone; the search is what grows now.
+            *
+            * `space-between` with three children, and the middle one flexible,
+            * is also what makes this work in Arabic without a single rule of
+            * its own: the row reverses with `dir`, so the brand keeps the
+            * outer edge and the controls the other, whichever side that is.
+            */}
+          <Toolbar
+            disableGutters
+            sx={{
+              minHeight: '0 !important',
+              height: HEADER,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            {/* The brand, and the menu that belongs with it. */}
+            <Stack direction="row" alignItems="center" sx={{ minWidth: 0 }}>
+              <Logo locale={locale} />
 
-            <Logo locale={locale} />
-
-            {/*
-              * No shop button in the bar. It was here, then moved beside the
-              * logo, and the owner's call is that the bar does not need it:
-              * « Catégories » opens the whole shop a hover away, the hero on
-              * the home page carries the same call to action at full width,
-              * and the mobile drawer has its own. One fewer thing competing
-              * with the search field.
-              */}
-            <Box sx={{ flexGrow: 1 }} />
-
-            <Stack direction="row" spacing={0.5} sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }}>
+              {/*
+                * 28px here, not 40: the buttons carry 12px of padding of their
+                * own, so the gap the eye reads between the wordmark and
+                * « Catégories » is 40px. Same arithmetic for the 8px between
+                * buttons, which reads as the 32px asked for.
+                */}
+              <Stack
+                direction="row"
+                sx={{
+                  display: 'none',
+                  [TABLET]: { display: 'flex', ml: '12px', gap: 0 },
+                  [DESKTOP]: { ml: '28px', gap: '8px' },
+                }}
+              >
               {barLinks.map((l) =>
                 l.mega ? (
                   <Button
@@ -135,7 +173,8 @@ export function Header() {
                     aria-haspopup="true"
                     aria-expanded={Boolean(megaAnchor)}
                     sx={{
-                      px: 1.5,
+                      px: 0.75,
+                      [DESKTOP]: { px: 1.5 },
                       whiteSpace: 'nowrap',
                       flexShrink: 0,
                       color: isActive(l.href) ? 'text.primary' : 'text.secondary',
@@ -151,7 +190,8 @@ export function Header() {
                     component={NextLink}
                     href={l.href}
                     sx={{
-                      px: 1.5,
+                      px: 0.75,
+                      [DESKTOP]: { px: 1.5 },
                       whiteSpace: 'nowrap',
                       flexShrink: 0,
                       color: isActive(l.href) ? 'text.primary' : 'text.secondary',
@@ -162,15 +202,45 @@ export function Header() {
                   </Button>
                 ),
               )}
+              </Stack>
             </Stack>
 
-            <Stack direction="row" spacing={0.5} alignItems="center">
+            {/*
+              * The search. It takes what is left between the two groups, up to
+              * 480px, with 32px clear on either side.
+              *
+              * Below 1024px it is the magnifier instead, and the box still
+              * grows — but pushes to the end, so the icon lands against the
+              * controls rather than floating in the middle of an empty bar.
+              */}
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                flex: 1,
+                minWidth: 0,
+                justifyContent: 'flex-end',
+                [DESKTOP]: { justifyContent: 'center', mx: '32px' },
+              }}
+            >
               <HeaderSearch />
+            </Box>
+
+            {/* Language, theme, cart — and the burger, last, below 1024px. */}
+            <Stack direction="row" alignItems="center" sx={{ flexShrink: 0, gap: '16px' }}>
               <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
                 <LanguageSwitcher />
               </Box>
               <ModeToggle />
               <CartButton />
+              <IconButton
+                onClick={() => setOpen(true)}
+                aria-label={t('nav.openMenu')}
+                color="inherit"
+                sx={{ display: 'inline-flex', [DESKTOP]: { display: 'none' } }}
+              >
+                <Iconify icon="menu" size={22} />
+              </IconButton>
             </Stack>
           </Toolbar>
         </Container>
