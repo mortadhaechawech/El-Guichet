@@ -1,0 +1,1183 @@
+{
+  "$comment": "Prix concurrents tunisiens. « formule » et « dureeMois » à null = le site n'affiche ni formule ni durée : ces lignes sont enregistrées pour mémoire mais ne servent À AUCUNE comparaison, la règle exigeant une équivalence stricte. barchadeals.com est volontairement absent : son robots.txt interdit nommément ClaudeBot, anthropic-ai et Claude-Web, et conditionne l'accès au respect de ses content signals ; ses prix sont à relever à la main.",
+  "dateReleve": "2026-12-30",
+  "devise": "TND",
+  "sitesReleves": [
+    "abonili.com",
+    "digidar.tn",
+    "premiumlab.me",
+    "subscribetn.tech",
+    "subscribini.tn"
+  ],
+  "siteExclu": {
+    "site": "barchadeals.com",
+    "raison": "robots.txt interdit nommément les agents Claude/Anthropic"
+  },
+  "siteInjoignable": {
+    "site": "upgrade.tn",
+    "raison": "HTTP 402, déploiement désactivé le jour du relevé"
+  },
+  "nombreReleves": 145,
+  "releves": [
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Adobe Creative Cloud",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 93.0,
+      "url": "https://abonili.com/browse?service=adobe"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Apple Gift Card (iTunes)",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 88.0,
+      "url": "https://abonili.com/browse?service=apple-gift-card"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Canva Pro",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 43.0,
+      "url": "https://abonili.com/browse?service=canva"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement CapCut",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 85.0,
+      "url": "https://abonili.com/browse?service=capcut"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement ChatGPT",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 29.0,
+      "url": "https://abonili.com/browse?service=chatgpt"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Claude Pro",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 77.0,
+      "url": "https://abonili.com/browse?service=claude"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Cursor",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 32.0,
+      "url": "https://abonili.com/browse?service=cursor"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement DaVinci AI",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 99.0,
+      "url": "https://abonili.com/browse?service=davinci-ai"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Deezer Premium",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 43.0,
+      "url": "https://abonili.com/browse?service=deezer"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Disney+",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 25.0,
+      "url": "https://abonili.com/browse?service=disney-plus"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement ElevenLabs",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 20.0,
+      "url": "https://abonili.com/browse?service=elevenlabs"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement ExpressVPN",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 41.0,
+      "url": "https://abonili.com/browse?service=expressvpn"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Gemini Advanced",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 18.0,
+      "url": "https://abonili.com/browse?service=gemini"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Google Play",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 18.0,
+      "url": "https://abonili.com/browse?service=google-play"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement HiggsField",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 74.0,
+      "url": "https://abonili.com/browse?service=higgsfield"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Lovable",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 98.0,
+      "url": "https://abonili.com/browse?service=lovable"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Microsoft 365",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 36.0,
+      "url": "https://abonili.com/browse?service=office-365"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Midjourney",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 39.0,
+      "url": "https://abonili.com/browse?service=midjourney"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Netflix",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 29.0,
+      "url": "https://abonili.com/browse?service=netflix"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement NordVPN",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 46.0,
+      "url": "https://abonili.com/browse?service=nordvpn"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement OSN+",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 43.0,
+      "url": "https://abonili.com/browse?service=osn"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Perplexity Pro",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 78.0,
+      "url": "https://abonili.com/browse?service=perplexity"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Prime Video",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 25.0,
+      "url": "https://abonili.com/browse?service=prime-video"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Shahid VIP",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 46.0,
+      "url": "https://abonili.com/browse?service=shahid"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Shopify",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 127.0,
+      "url": "https://abonili.com/browse?service=shopify"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Spotify Premium",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 43.0,
+      "url": "https://abonili.com/browse?service=spotify"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement Surfshark",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 55.0,
+      "url": "https://abonili.com/browse?service=surfshark"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Abonnement YouTube Premium",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 29.0,
+      "url": "https://abonili.com/browse?service=youtube"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "CapCut",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 85.0,
+      "url": "https://abonili.com/offers/6wfARqUj8iG6UhiKKm5z"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Microsoft 365 — abonnement officiel",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 36.0,
+      "url": "https://abonili.com/offers/1232eb4b8a19b7c47b4b"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "OSN+ — abonnement officiel",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 43.0,
+      "url": "https://abonili.com/offers/64e4d93ddf1afdd1a7a1"
+    },
+    {
+      "site": "abonili.com",
+      "produit": "Spotify Premium — abonnement officiel",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 43.0,
+      "url": "https://abonili.com/offers/5fe91849f8d07a57d233"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Carte PSN France – Crédit PlayStation EUR",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 90.0,
+      "url": "https://www.digidar.tn/boutique/carte-psn-france-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Carte PSN USA – Crédit PlayStation USD",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 80.0,
+      "url": "https://www.digidar.tn/boutique/carte-psn-usa-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Carte Steam EUR – Recharge Steam Wallet",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 90.0,
+      "url": "https://www.digidar.tn/boutique/carte-steam-euro-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Carte Steam USD – Recharge Steam Wallet",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 80.0,
+      "url": "https://www.digidar.tn/boutique/carte-steam-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Carte Xbox Euro – Recharge EUR",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 90.0,
+      "url": "https://www.digidar.tn/boutique/carte-xbox-france-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Carte Xbox USA – Recharge USD",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 80.0,
+      "url": "https://www.digidar.tn/boutique/carte-xbox-usa-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "ChatGPT Go — Abonnement personnel",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 32.0,
+      "url": "https://www.digidar.tn/boutique/chatgpt-go-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "ChatGPT Plus — Abonnement personnel",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 82.0,
+      "url": "https://www.digidar.tn/boutique/chatgpt-plus-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "ChatGPT Pro 5x — Abonnement personnel",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 340.0,
+      "url": "https://www.digidar.tn/boutique/chatgpt-pro-5x-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Claude AI Pro — Abonnement personnel",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 85.0,
+      "url": "https://www.digidar.tn/boutique/claude-ai-pro-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Grok SuperGrok — Abonnement personnel",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 105.0,
+      "url": "https://www.digidar.tn/boutique/grok-supergrok-tunisie"
+    },
+    {
+      "site": "digidar.tn",
+      "produit": "Recharge Free Fire – Diamants et abonnements MENA",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 8.6,
+      "url": "https://www.digidar.tn/boutique/recharge-free-fire-tunisie"
+    },
+    {
+      "site": "premiumlab.me",
+      "produit": "Canva Pro Équipe",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 5.0,
+      "url": "https://premiumlab.me/"
+    },
+    {
+      "site": "premiumlab.me",
+      "produit": "Google AI Pro (Gemini Advanced + 2TB Google One)",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 20.0,
+      "url": "https://premiumlab.me/"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Adobe Acrobat Pro",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/adobe-acrobat-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Amazon Prime",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 15.0,
+      "url": "https://subscribetn.tech/fr/amazon-prime-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Amazon Prime",
+      "formule": "3 mois",
+      "dureeMois": 3,
+      "prixTND": 45.0,
+      "url": "https://subscribetn.tech/fr/amazon-prime-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Amazon Prime",
+      "formule": "6 mois",
+      "dureeMois": 6,
+      "prixTND": 60.0,
+      "url": "https://subscribetn.tech/fr/amazon-prime-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "AutoDesk All Apps",
+      "formule": "1 an",
+      "dureeMois": 12,
+      "prixTND": 35.0,
+      "url": "https://subscribetn.tech/fr/autodesk-all-apps-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Bolt.new Pro 12 mois (code coupon)",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 95.0,
+      "url": "https://subscribetn.tech/fr/bolt-new-pro-12m-code-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Canva Admin Panel — 500 invitations",
+      "formule": "3 ans — garantie 7 jours",
+      "dureeMois": 36,
+      "prixTND": 50.0,
+      "url": "https://subscribetn.tech/fr/canva-education-panel-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Canva Admin — 100 invitations",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 20.0,
+      "url": "https://subscribetn.tech/fr/canva-admin-100-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Canva Pro Education",
+      "formule": "6 mois",
+      "dureeMois": 6,
+      "prixTND": 15.0,
+      "url": "https://subscribetn.tech/fr/canva-pro-12m-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Canva Pro Education",
+      "formule": "1 an",
+      "dureeMois": 12,
+      "prixTND": 20.0,
+      "url": "https://subscribetn.tech/fr/canva-pro-12m-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Canva Pro+",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 10.0,
+      "url": "https://subscribetn.tech/fr/canva-pro-plus-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "CapCut Pro",
+      "formule": "1 mois — Pro",
+      "dureeMois": 1,
+      "prixTND": 20.0,
+      "url": "https://subscribetn.tech/fr/capcut-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "CapCut Pro",
+      "formule": "6 mois",
+      "dureeMois": 6,
+      "prixTND": 75.0,
+      "url": "https://subscribetn.tech/fr/capcut-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "CapCut Pro",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 120.0,
+      "url": "https://subscribetn.tech/fr/capcut-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "ChatGPT Business",
+      "formule": "1 mois — garantie 25 jours",
+      "dureeMois": 1,
+      "prixTND": 48.0,
+      "url": "https://subscribetn.tech/fr/chatgpt-business-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "ChatGPT Go",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/chatgpt-go-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "ChatGPT Plus",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 75.0,
+      "url": "https://subscribetn.tech/fr/chatgpt-plus-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "ChatGPT Plus",
+      "formule": "Compte prêt — garantie 20 jours",
+      "dureeMois": null,
+      "prixTND": 50.0,
+      "url": "https://subscribetn.tech/fr/chatgpt-plus-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "ChatPRD",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 75.0,
+      "url": "https://subscribetn.tech/fr/chatprd-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Coursera Org — Compte",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/coursera-org-1m-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Crunchyroll — 1 mois par lien",
+      "formule": "1 mois — lien",
+      "dureeMois": 1,
+      "prixTND": 15.0,
+      "url": "https://subscribetn.tech/fr/crunchyroll-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Cursor Plus",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 45.0,
+      "url": "https://subscribetn.tech/fr/cursor-plus-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Cursor Premium",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 70.0,
+      "url": "https://subscribetn.tech/fr/cursor-premium-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Duolingo Super",
+      "formule": "2 mois",
+      "dureeMois": 2,
+      "prixTND": 20.0,
+      "url": "https://subscribetn.tech/fr/duolingo-super-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "ElevenLabs Creator",
+      "formule": "3 mois",
+      "dureeMois": 3,
+      "prixTND": 65.0,
+      "url": "https://subscribetn.tech/fr/elevenlabs-creator-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Facebook — abonnés",
+      "formule": "1 000 abonnés",
+      "dureeMois": null,
+      "prixTND": 15.0,
+      "url": "https://subscribetn.tech/fr/facebook-followers-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Facebook — abonnés",
+      "formule": "5 000 abonnés",
+      "dureeMois": null,
+      "prixTND": 55.0,
+      "url": "https://subscribetn.tech/fr/facebook-followers-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Facebook — abonnés",
+      "formule": "10 000 abonnés",
+      "dureeMois": null,
+      "prixTND": 85.0,
+      "url": "https://subscribetn.tech/fr/facebook-followers-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Facebook — likes",
+      "formule": "1 000 likes",
+      "dureeMois": null,
+      "prixTND": 5.0,
+      "url": "https://subscribetn.tech/fr/facebook-likes-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Facebook — likes",
+      "formule": "5 000 likes",
+      "dureeMois": null,
+      "prixTND": 15.0,
+      "url": "https://subscribetn.tech/fr/facebook-likes-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Facebook — vues Reels",
+      "formule": "1 million de vues",
+      "dureeMois": null,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/facebook-reels-views-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Figma Pro Edu 2 ans",
+      "formule": "2 ans",
+      "dureeMois": 24,
+      "prixTND": 35.0,
+      "url": "https://subscribetn.tech/fr/figma-pro-edu-2y-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Flow Ultra — 45 000 crédits",
+      "formule": "1 mois — via extension",
+      "dureeMois": 1,
+      "prixTND": 38.0,
+      "url": "https://subscribetn.tech/fr/flow-ultra-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Framer Pro",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 95.0,
+      "url": "https://subscribetn.tech/fr/framer-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Gamma Pro",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 155.0,
+      "url": "https://subscribetn.tech/fr/gamma-pro-12m-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Genspark Pro",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 90.0,
+      "url": "https://subscribetn.tech/fr/genspark-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Google AI Plus (Gemini Plus)",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 20.0,
+      "url": "https://subscribetn.tech/fr/google-ai-pro-18m-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Granola Business",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 75.0,
+      "url": "https://subscribetn.tech/fr/granola-business-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Grok Plus",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 45.0,
+      "url": "https://subscribetn.tech/fr/grok-plus-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Grok Plus + X + Cursor Plus",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 45.0,
+      "url": "https://subscribetn.tech/fr/cursor-plus-grok-plus-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Grok Premium",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 70.0,
+      "url": "https://subscribetn.tech/fr/grok-premium-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Grok Premium + X + Cursor Premium",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 70.0,
+      "url": "https://subscribetn.tech/fr/cursor-premium-grok-premium-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Gumloop Pro",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 85.0,
+      "url": "https://subscribetn.tech/fr/gumloop-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Instagram — abonnés",
+      "formule": "1 000 abonnés",
+      "dureeMois": null,
+      "prixTND": 15.0,
+      "url": "https://subscribetn.tech/fr/instagram-followers-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Instagram — abonnés",
+      "formule": "5 000 abonnés",
+      "dureeMois": null,
+      "prixTND": 55.0,
+      "url": "https://subscribetn.tech/fr/instagram-followers-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Instagram — abonnés",
+      "formule": "10 000 abonnés",
+      "dureeMois": null,
+      "prixTND": 85.0,
+      "url": "https://subscribetn.tech/fr/instagram-followers-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Instagram — likes",
+      "formule": "5 000 likes",
+      "dureeMois": null,
+      "prixTND": 10.0,
+      "url": "https://subscribetn.tech/fr/instagram-likes-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Instagram — likes",
+      "formule": "10 000 likes",
+      "dureeMois": null,
+      "prixTND": 15.0,
+      "url": "https://subscribetn.tech/fr/instagram-likes-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Instagram — vues Reels",
+      "formule": "1 million de vues",
+      "dureeMois": null,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/instagram-reels-views-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Linear Business",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 95.0,
+      "url": "https://subscribetn.tech/fr/linear-business-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "LinkedIn Premium Career 3 mois",
+      "formule": "3 mois",
+      "dureeMois": 3,
+      "prixTND": 35.0,
+      "url": "https://subscribetn.tech/fr/linkedin-premium-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "LinkedIn Sales Navigator — nouveaux utilisateurs",
+      "formule": "2 mois — nouveaux utilisateurs",
+      "dureeMois": 2,
+      "prixTND": 55.0,
+      "url": "https://subscribetn.tech/fr/linkedin-sales-navigator-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Manus Pro",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 280.0,
+      "url": "https://subscribetn.tech/fr/manus-ai-12m-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Meshy AI Pro",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 35.0,
+      "url": "https://subscribetn.tech/fr/meshy-ai-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Microsoft 365",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 35.0,
+      "url": "https://subscribetn.tech/fr/office-365-12m-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Netflix — Accès par lien",
+      "formule": "1 mois — garantie 25 jours",
+      "dureeMois": 1,
+      "prixTND": 15.0,
+      "url": "https://subscribetn.tech/fr/netflix-link-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "NordVPN",
+      "formule": "3 mois",
+      "dureeMois": 3,
+      "prixTND": 45.0,
+      "url": "https://subscribetn.tech/fr/nordvpn-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Notion Business",
+      "formule": "3 mois",
+      "dureeMois": 3,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/notion-business-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Notion Business",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 95.0,
+      "url": "https://subscribetn.tech/fr/notion-business-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Perplexity Pro",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 60.0,
+      "url": "https://subscribetn.tech/fr/perplexity-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Picsart",
+      "formule": "6 mois",
+      "dureeMois": 6,
+      "prixTND": 45.0,
+      "url": "https://subscribetn.tech/fr/picsart-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "QuillBot Premium",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/quillbot-premium-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Railway Hobby",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 85.0,
+      "url": "https://subscribetn.tech/fr/railway-hobby-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Replit Core",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 175.0,
+      "url": "https://subscribetn.tech/fr/replit-core-12m-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Resend Pro",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 125.0,
+      "url": "https://subscribetn.tech/fr/resend-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Runway Pro",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 185.0,
+      "url": "https://subscribetn.tech/fr/runway-pro-1y-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Shahid VIP",
+      "formule": "3 mois",
+      "dureeMois": 3,
+      "prixTND": 30.0,
+      "url": "https://subscribetn.tech/fr/shahid-vip-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Snapchat Plus",
+      "formule": "6 mois",
+      "dureeMois": 6,
+      "prixTND": 85.0,
+      "url": "https://subscribetn.tech/fr/snapchat-plus-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Snapchat Plus",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 125.0,
+      "url": "https://subscribetn.tech/fr/snapchat-plus-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Spotify Premium",
+      "formule": "3 mois",
+      "dureeMois": 3,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/spotify-premium-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Supercut Pro (10 sièges)",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 85.0,
+      "url": "https://subscribetn.tech/fr/supercut-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Udemy Personal Plan",
+      "formule": "1 mois",
+      "dureeMois": 1,
+      "prixTND": 20.0,
+      "url": "https://subscribetn.tech/fr/udemy-personal-plan-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Warp Build",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 85.0,
+      "url": "https://subscribetn.tech/fr/warp-build-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Windows 11 Pro",
+      "formule": "À vie",
+      "dureeMois": null,
+      "prixTND": 35.0,
+      "url": "https://subscribetn.tech/fr/windows-11-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "Wispr Flow Pro",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 125.0,
+      "url": "https://subscribetn.tech/fr/wispr-flow-pro-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "YouTube Premium Lite",
+      "formule": "3 mois",
+      "dureeMois": 3,
+      "prixTND": 28.0,
+      "url": "https://subscribetn.tech/fr/youtube-premium-lite-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "edX Premium",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 45.0,
+      "url": "https://subscribetn.tech/fr/edx-premium-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "iLovePDF Premium",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 25.0,
+      "url": "https://subscribetn.tech/fr/ilovepdf-premium-tunisie"
+    },
+    {
+      "site": "subscribetn.tech",
+      "produit": "n8n Starter",
+      "formule": "12 mois",
+      "dureeMois": 12,
+      "prixTND": 95.0,
+      "url": "https://subscribetn.tech/fr/n8n-starter-12m-tunisie"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "API Keys",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 80.0,
+      "url": "https://www.subscribini.tn/fr/products/api-keys"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Apex Legends Coins",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 120.0,
+      "url": "https://www.subscribini.tn/fr/products/apex"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Canva",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 25.0,
+      "url": "https://www.subscribini.tn/fr/products/canva"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "CapCut Pro",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 35.0,
+      "url": "https://www.subscribini.tn/fr/products/capcut"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "ChatGPT",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 40.0,
+      "url": "https://www.subscribini.tn/fr/products/chatgpt"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Claude",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 90.0,
+      "url": "https://www.subscribini.tn/fr/products/claude"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Crunchyroll",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 25.0,
+      "url": "https://www.subscribini.tn/fr/products/crunchyroll"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Fortnite V-Bucks",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 30.0,
+      "url": "https://www.subscribini.tn/fr/products/fortnite"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Free Fire Diamonds",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 85.0,
+      "url": "https://www.subscribini.tn/fr/products/free-fire"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Google Gemini",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 50.0,
+      "url": "https://www.subscribini.tn/fr/products/gemini"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "IPTV",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 60.0,
+      "url": "https://www.subscribini.tn/fr/products/iptv"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Lovable",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 70.0,
+      "url": "https://www.subscribini.tn/fr/products/lovable"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Netflix",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 50.0,
+      "url": "https://www.subscribini.tn/fr/products/netflix"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Perplexity",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 200.0,
+      "url": "https://www.subscribini.tn/fr/products/perplexity"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "PlayStation Plus",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 55.0,
+      "url": "https://www.subscribini.tn/fr/products/playstation-plus"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Prime Video",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 30.0,
+      "url": "https://www.subscribini.tn/fr/products/prime-video"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Spotify",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 25.0,
+      "url": "https://www.subscribini.tn/fr/products/spotify"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Valorant Points (VP)",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 150.0,
+      "url": "https://www.subscribini.tn/fr/products/valorant"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "Xbox Game Pass",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 65.0,
+      "url": "https://www.subscribini.tn/fr/products/xbox"
+    },
+    {
+      "site": "subscribini.tn",
+      "produit": "YouTube Premium",
+      "formule": null,
+      "dureeMois": null,
+      "prixTND": 50.0,
+      "url": "https://www.subscribini.tn/fr/products/youtube"
+    }
+  ]
+}

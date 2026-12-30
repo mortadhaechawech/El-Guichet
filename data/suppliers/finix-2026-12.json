@@ -1,0 +1,714 @@
+{
+  "$comment": "Prix fournisseur relevés sur finix.tn (PrestaShop), pages produit uniquement. robots.txt respecté : aucune page de recherche consultée. La durée est déduite du nom du produit ; null = non précisée par Finix, donc non comparable sans vérification.",
+  "fournisseur": "Finix",
+  "source": "https://finix.tn",
+  "dateReleve": "2026-12-30",
+  "devise": "TND",
+  "nombreProduits": 78,
+  "idsTestes": "1-200",
+  "idsSansProduit": 122,
+  "produits": [
+    {
+      "idFinix": 31,
+      "nom": "FreePick (1 mois)",
+      "categorieFinix": "Divertissement & Création",
+      "dureeMois": 1,
+      "prixTND": 15.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=31"
+    },
+    {
+      "idFinix": 37,
+      "nom": "Windows 11",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": null,
+      "prixTND": 30.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=37"
+    },
+    {
+      "idFinix": 38,
+      "nom": "Windows 10 (RETAIL)",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": null,
+      "prixTND": 30.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=38"
+    },
+    {
+      "idFinix": 39,
+      "nom": "Coursera",
+      "categorieFinix": "IA & Formation",
+      "dureeMois": null,
+      "prixTND": 50.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=39"
+    },
+    {
+      "idFinix": 41,
+      "nom": "Envato (1 Mois)",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": 1,
+      "prixTND": 20.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=41"
+    },
+    {
+      "idFinix": 42,
+      "nom": "Figma Pro",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": null,
+      "prixTND": 70.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=42"
+    },
+    {
+      "idFinix": 48,
+      "nom": "CapCut Pro",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": null,
+      "prixTND": 20.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=48"
+    },
+    {
+      "idFinix": 49,
+      "nom": "Autodesk All Apps Personal – 12 Months Account (Global)",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": 12,
+      "prixTND": 60.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=49"
+    },
+    {
+      "idFinix": 50,
+      "nom": "CANVA PRO (3 ans)",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": 36,
+      "prixTND": 10.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=50"
+    },
+    {
+      "idFinix": 53,
+      "nom": "Microsoft Office 365",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": null,
+      "prixTND": 30.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=53"
+    },
+    {
+      "idFinix": 55,
+      "nom": "Office 2024 PLUS",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": null,
+      "prixTND": 30.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=55"
+    },
+    {
+      "idFinix": 57,
+      "nom": "NordVPN Premium 3 mois",
+      "categorieFinix": "Sécurité & Confidentialité",
+      "dureeMois": 3,
+      "prixTND": 30.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=57"
+    },
+    {
+      "idFinix": 59,
+      "nom": "Windows 10 (ORM)",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": null,
+      "prixTND": 30.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=59"
+    },
+    {
+      "idFinix": 63,
+      "nom": "Freepik Premium  (12 Mois)",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": 12,
+      "prixTND": 70.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=63"
+    },
+    {
+      "idFinix": 65,
+      "nom": "Envato (12 Mois)",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": 12,
+      "prixTND": 70.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=65"
+    },
+    {
+      "idFinix": 66,
+      "nom": "Adobe Creative Cloud Premium 1 Mois en Tunisie",
+      "categorieFinix": "Logiciels & Productivité",
+      "dureeMois": 1,
+      "prixTND": 100.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=66"
+    },
+    {
+      "idFinix": 70,
+      "nom": "DataCamp Premium 3 Mois – Accès Illimité & Certificats",
+      "categorieFinix": "IA & Formation",
+      "dureeMois": 3,
+      "prixTND": 70.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=70"
+    },
+    {
+      "idFinix": 71,
+      "nom": "DataCamp Premium 6 Mois – Accès Illimité & Certificats",
+      "categorieFinix": "Formation",
+      "dureeMois": 6,
+      "prixTND": 100.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=71"
+    },
+    {
+      "idFinix": 72,
+      "nom": "DataCamp Premium 1 an – Accès Illimité & Certificats",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 150.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=72"
+    },
+    {
+      "idFinix": 73,
+      "nom": "LinkedIn Premium Career – 3 Mois (Activation par lien)",
+      "categorieFinix": "Accueil",
+      "dureeMois": 3,
+      "prixTND": 30.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=73"
+    },
+    {
+      "idFinix": 74,
+      "nom": "LinkedIn Business Premium – 2 Mois (Activation par Link)",
+      "categorieFinix": "Accueil",
+      "dureeMois": 2,
+      "prixTND": 60.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=74"
+    },
+    {
+      "idFinix": 75,
+      "nom": "WAKA TV 12M",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 44.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=75"
+    },
+    {
+      "idFinix": 76,
+      "nom": "Sonic IPTV 12M 4K + Diwan Sport",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 69.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=76"
+    },
+    {
+      "idFinix": 77,
+      "nom": "ESP IPTV 12M 4K + Diwan Sport",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 69.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=77"
+    },
+    {
+      "idFinix": 78,
+      "nom": "Orca Pro Max 12M 4K + Diwan Sport",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 74.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=78"
+    },
+    {
+      "idFinix": 79,
+      "nom": "Sonic IPTV 12M 4K",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 50.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=79"
+    },
+    {
+      "idFinix": 80,
+      "nom": "AVATAR IPTV 12M 4K + Diwan Sport",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 69.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=80"
+    },
+    {
+      "idFinix": 81,
+      "nom": "NOVA IPTV 12M 4K + Diwan Sport",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 69.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=81"
+    },
+    {
+      "idFinix": 82,
+      "nom": "24 TV 12 Mois",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 31.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=82"
+    },
+    {
+      "idFinix": 83,
+      "nom": "ESP Lite IPTV 12M 4K",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 54.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=83"
+    },
+    {
+      "idFinix": 84,
+      "nom": "MM TV – Abonnement IPTV 12 Mois",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 50.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=84"
+    },
+    {
+      "idFinix": 86,
+      "nom": "Orca PRO Lite",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": null,
+      "prixTND": 59.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=86"
+    },
+    {
+      "idFinix": 87,
+      "nom": "IBO PRO Player",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": null,
+      "prixTND": 29.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=87"
+    },
+    {
+      "idFinix": 88,
+      "nom": "Claude Pro (1 mois)",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 79.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=88"
+    },
+    {
+      "idFinix": 93,
+      "nom": "Netflix Premium – 1 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 50.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=93"
+    },
+    {
+      "idFinix": 95,
+      "nom": "QuillBot Premium - 1 Mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 35.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=95"
+    },
+    {
+      "idFinix": 97,
+      "nom": "Chatgpt Plus (1 Mois)",
+      "categorieFinix": "IA & Formation",
+      "dureeMois": 1,
+      "prixTND": 79.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=97"
+    },
+    {
+      "idFinix": 98,
+      "nom": "LinkedIn Premium Career – 12 Mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 120.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=98"
+    },
+    {
+      "idFinix": 99,
+      "nom": "Sonic IPTV 12M + 24TV – Double abonnement IPTV",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 63.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=99"
+    },
+    {
+      "idFinix": 100,
+      "nom": "Motion Array Premium",
+      "categorieFinix": "Accueil",
+      "dureeMois": null,
+      "prixTND": 20.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=100"
+    },
+    {
+      "idFinix": 101,
+      "nom": "Vecteezy Premium 1 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 15.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=101"
+    },
+    {
+      "idFinix": 102,
+      "nom": "Epidemic Sound Premium – 1 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 20.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=102"
+    },
+    {
+      "idFinix": 106,
+      "nom": "Udemy – Accès 1 Mois via FinixTools",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 12.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=106"
+    },
+    {
+      "idFinix": 107,
+      "nom": "Manus AI PRO (12 mois)",
+      "categorieFinix": "IA & Formation",
+      "dureeMois": 12,
+      "prixTND": 150.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=107"
+    },
+    {
+      "idFinix": 110,
+      "nom": "Notion Business (3 Mois)",
+      "categorieFinix": "Accueil",
+      "dureeMois": 3,
+      "prixTND": 40.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=110"
+    },
+    {
+      "idFinix": 111,
+      "nom": "ChatGPT Go (1 Mois)",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 25.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=111"
+    },
+    {
+      "idFinix": 112,
+      "nom": "RUNWAY ML Pro (12 Mois)",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 240.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=112"
+    },
+    {
+      "idFinix": 116,
+      "nom": "Gamma Pro 12 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 130.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=116"
+    },
+    {
+      "idFinix": 118,
+      "nom": "Factory AI Pro (12 mois)",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 130.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=118"
+    },
+    {
+      "idFinix": 119,
+      "nom": "DMTN IPTV (12 mois)",
+      "categorieFinix": "Produits",
+      "dureeMois": 12,
+      "prixTND": 74.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=119"
+    },
+    {
+      "idFinix": 120,
+      "nom": "PRINCE IPTV (12 Mois)",
+      "categorieFinix": "Produits",
+      "dureeMois": 12,
+      "prixTND": 34.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=120"
+    },
+    {
+      "idFinix": 121,
+      "nom": "CHALLENGE PRO IPTV (12 Mois)",
+      "categorieFinix": "Produits",
+      "dureeMois": 12,
+      "prixTND": 34.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=121"
+    },
+    {
+      "idFinix": 122,
+      "nom": "WiPlay IPTV (12 Mois)",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 60.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=122"
+    },
+    {
+      "idFinix": 124,
+      "nom": "IPLEX IPTV (12 Mois)",
+      "categorieFinix": "Produits",
+      "dureeMois": 12,
+      "prixTND": 40.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=124"
+    },
+    {
+      "idFinix": 125,
+      "nom": "FOX IPTV (12 Mois)",
+      "categorieFinix": "Produits",
+      "dureeMois": 12,
+      "prixTND": 59.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=125"
+    },
+    {
+      "idFinix": 127,
+      "nom": "Smart X2 IPTV (12 Mois)",
+      "categorieFinix": "Produits",
+      "dureeMois": 12,
+      "prixTND": 47.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=127"
+    },
+    {
+      "idFinix": 129,
+      "nom": "BUENO IPTV (12 Mois)",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 40.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=129"
+    },
+    {
+      "idFinix": 131,
+      "nom": "WiPlay IPTV (12 Mois) + Diwan Sport",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 12,
+      "prixTND": 84.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=131"
+    },
+    {
+      "idFinix": 132,
+      "nom": "24-TV  IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=132"
+    },
+    {
+      "idFinix": 133,
+      "nom": "Avatar IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=133"
+    },
+    {
+      "idFinix": 134,
+      "nom": "Bueno IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.3,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=134"
+    },
+    {
+      "idFinix": 135,
+      "nom": "Challenge Pro IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.4,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=135"
+    },
+    {
+      "idFinix": 136,
+      "nom": "MMTV IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=136"
+    },
+    {
+      "idFinix": 137,
+      "nom": "Orca Pro Lite IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.5,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=137"
+    },
+    {
+      "idFinix": 138,
+      "nom": "Orca Pro Max IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.5,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=138"
+    },
+    {
+      "idFinix": 139,
+      "nom": "Sonic IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=139"
+    },
+    {
+      "idFinix": 140,
+      "nom": "WAKA IPTV (TEST)",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 1.5,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=140"
+    },
+    {
+      "idFinix": 141,
+      "nom": "WiPlay IPTV – Test de 24 heures",
+      "categorieFinix": "Test IPTV 24H",
+      "dureeMois": null,
+      "prixTND": 2.6,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=141"
+    },
+    {
+      "idFinix": 146,
+      "nom": "FinixTools – Student Plan – Accès partagé 1 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 35.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=146"
+    },
+    {
+      "idFinix": 147,
+      "nom": "FinixTools – Agency Plan – Accès partagé 1 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 50.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=147"
+    },
+    {
+      "idFinix": 148,
+      "nom": "FinixTools – All-in-One Plan – 1 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 60.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=148"
+    },
+    {
+      "idFinix": 149,
+      "nom": "FinixTools – Writer / Blogging Plan – Accès partagé 1 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 1,
+      "prixTND": 50.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=149"
+    },
+    {
+      "idFinix": 152,
+      "nom": "Google Gemini AI Plus – 12 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 50.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=152"
+    },
+    {
+      "idFinix": 169,
+      "nom": "TOD Mobile (1 mois)",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 1,
+      "prixTND": 30.0,
+      "disponibilite": "BackOrder",
+      "url": "https://finix.tn/index.php?controller=product&id_product=169"
+    },
+    {
+      "idFinix": 170,
+      "nom": "TOD Full HD (1 mois)",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 1,
+      "prixTND": 40.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=170"
+    },
+    {
+      "idFinix": 171,
+      "nom": "TOD 4K (1 mois)",
+      "categorieFinix": "IPTV & Streaming TV",
+      "dureeMois": 1,
+      "prixTND": 50.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=171"
+    },
+    {
+      "idFinix": 172,
+      "nom": "Luffy Drama",
+      "categorieFinix": "Accueil",
+      "dureeMois": null,
+      "prixTND": 50.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=172"
+    },
+    {
+      "idFinix": 173,
+      "nom": "Mobbin Team – Abonnement 12 mois",
+      "categorieFinix": "Accueil",
+      "dureeMois": 12,
+      "prixTND": 80.0,
+      "disponibilite": "InStock",
+      "url": "https://finix.tn/index.php?controller=product&id_product=173"
+    }
+  ]
+}

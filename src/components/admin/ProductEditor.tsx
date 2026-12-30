@@ -604,6 +604,25 @@ export function ProductEditor({
                       helperText={errors[`plans.${i}.oldPriceTND`] || 'Barré sur la fiche. Laissez vide si inutile.'}
                       slotProps={{ input: { endAdornment: <InputAdornment position="end">DT</InputAdornment> } }}
                     />
+                    {/*
+                      * The supplier cost. Visible here and nowhere else: it is
+                      * not copied into the public catalogue, so no visitor and
+                      * no search engine ever sees what we pay.
+                      */}
+                    <TextField
+                      label="Coût d’achat"
+                      value={plan.purchaseCost}
+                      onChange={(e) => setPlan(i, { purchaseCost: e.target.value })}
+                      type="number"
+                      size="small"
+                      fullWidth
+                      error={Boolean(errors[`plans.${i}.purchaseCost`])}
+                      helperText={
+                        errors[`plans.${i}.purchaseCost`] ||
+                        'Privé : ce que la formule nous coûte. Jamais publié.'
+                      }
+                      slotProps={{ input: { endAdornment: <InputAdornment position="end">DT</InputAdornment> } }}
+                    />
                   </Stack>
                 </Stack>
               </Box>

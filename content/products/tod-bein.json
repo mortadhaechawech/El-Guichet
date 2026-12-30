@@ -33,7 +33,8 @@
         "en": "Mobile · 1 month"
       },
       "durationMonths": 1,
-      "priceTND": 0
+      "priceTND": 40,
+      "purchaseCost": 30.0
     },
     {
       "label": {
@@ -42,7 +43,8 @@
         "en": "Full HD · 1 month"
       },
       "durationMonths": 1,
-      "priceTND": 0
+      "priceTND": 50,
+      "purchaseCost": 40.0
     },
     {
       "label": {
@@ -51,7 +53,8 @@
         "en": "4K · 1 month"
       },
       "durationMonths": 1,
-      "priceTND": 0
+      "priceTND": 60,
+      "purchaseCost": 50.0
     }
   ]
 }

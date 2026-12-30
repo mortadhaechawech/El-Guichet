@@ -55,6 +55,21 @@ export type Plan = {
   /** 0 means "not published yet" — the UI shows "price on request". */
   priceTND: number;
   oldPriceTND?: number;
+  /**
+   * What this formula costs us at the supplier, in dinars. Private.
+   *
+   * It lives on the plan and not on the product because the cost follows the
+   * duration: Freepik is 15 DT a month and 70 DT a year, and a single figure
+   * per product could express neither.
+   *
+   * It never reaches a visitor. `scripts/build-catalog.mjs` copies an explicit
+   * list of fields into `src/data/products.json`, and this one is not on it, so
+   * the public bundle cannot carry it even by accident — the omission is the
+   * safeguard, and `npm run test:prix` fails if it ever appears. The admin
+   * reads it straight from `content/products/*.json` through the authenticated
+   * GitHub API, which is the only place it exists.
+   */
+  purchaseCost?: number;
 };
 
 export type Product = {

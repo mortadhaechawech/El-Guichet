@@ -33,7 +33,8 @@
         "en": "1 month"
       },
       "durationMonths": 1,
-      "priceTND": 79
+      "priceTND": 84,
+      "purchaseCost": 79.0
     },
     {
       "label": {
