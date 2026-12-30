@@ -16,7 +16,7 @@
     "pretypecheck": "npm run catalog",
     "catalog": "node scripts/build-payments.mjs && node scripts/build-contact.mjs && node scripts/build-reviews.mjs && node scripts/build-templates.mjs && node scripts/build-security-txt.mjs && node scripts/build-headers.mjs && node scripts/build-redirects.mjs && node scripts/build-indexnow.mjs && node scripts/build-catalog.mjs && node scripts/build-lastmod.mjs",
     "og": "node scripts/generate-og.js",
-    "check": "npm run typecheck && npm run lint && npm run test:prix && npm run build",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
     "payments": "node scripts/build-payments.mjs",
     "contact": "node scripts/build-contact.mjs",
     "reviews": "node scripts/build-reviews.mjs",
@@ -24,8 +24,9 @@
     "cf:build": "node scripts/check-deploy-target.mjs && npm run catalog && node scripts/build-export.mjs && node scripts/indexnow-ping.mjs",
     "cf:preview": "wrangler dev",
     "cf:deploy": "wrangler deploy --env production",
-    "test:prix": "npm run catalog && node scripts/test-prix.mjs",
-    "test": "npm run test:prix"
+    "test:prix": "node scripts/test-prix.mjs",
+    "test:masque": "node scripts/test-masque.mjs",
+    "test": "npm run catalog && npm run test:prix && npm run test:masque"
   },
   "engines": {
     "node": ">=20.9.0"

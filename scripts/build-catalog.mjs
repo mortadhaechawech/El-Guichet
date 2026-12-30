@@ -122,10 +122,28 @@ for (const file of files) {
   });
 }
 
-products.sort((a, b) => a.order - b.order || a.name.fr.localeCompare(b.name.fr, 'fr'));
+/*
+ * Hidden products are dropped here, not filtered later.
+ *
+ * This file is imported into the browser bundle, so anything left in it is
+ * readable by anyone who opens the page source — name, description, every
+ * formula and every price. Filtering at render time hides a product from the
+ * screen while still shipping it, which is not the same thing as hiding it.
+ *
+ * The admin is unaffected: signed in, it reads the live files straight from
+ * GitHub through listProducts(), which sees hidden products and everything
+ * else. `npm run test:masque` fails if one ever reaches the export.
+ */
+const visible = products.filter((p) => !p.hidden);
+
+visible.sort((a, b) => a.order - b.order || a.name.fr.localeCompare(b.name.fr, 'fr'));
 
 mkdirSync(dirname(outFile), { recursive: true });
-writeFileSync(outFile, JSON.stringify(products, null, 2) + '\n', 'utf8');
+writeFileSync(outFile, JSON.stringify(visible, null, 2) + '\n', 'utf8');
 
-const visible = products.filter((p) => !p.hidden).length;
-console.log(`catalogue: ${products.length} products (${visible} visible) -> src/data/products.json`);
+const masques = products.length - visible.length;
+console.log(
+  `catalogue: ${visible.length} produits publiés` +
+    `${masques ? `, ${masques} masqué${masques > 1 ? 's' : ''} laissé${masques > 1 ? 's' : ''} hors du bundle` : ''}` +
+    ' -> src/data/products.json',
+);

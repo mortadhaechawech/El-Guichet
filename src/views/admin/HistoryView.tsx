@@ -50,7 +50,8 @@ const FOLD_ABOVE = 3;
  * belongs in the history when its diff could not be read — signed out, where
  * the per-commit requests are skipped, or when one of them failed.
  */
-const PRODUCT_COMMIT = /^(Produit (ajouté|modifié|supprimé)|Image ajoutée|Paiement|Contact|Avis|Modèles)\s*:/;
+const PRODUCT_COMMIT =
+  /^(Produit (ajouté|modifié|supprimé|masqué|rendu visible)|Image ajoutée|Paiement|Contact|Avis|Modèles)\s*:/;
 
 /**
  * The paths whose changes belong in the history.

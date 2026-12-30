@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import Switch from '@mui/material/Switch';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import MenuItem from '@mui/material/MenuItem';
@@ -51,11 +53,15 @@ function Row({
   item,
   onEdit,
   onDelete,
+  onToggleHidden,
+  busy,
   canWrite,
 }: {
   item: StoredProduct;
   onEdit: () => void;
   onDelete: () => void;
+  onToggleHidden: () => void;
+  busy: boolean;
   canWrite: boolean;
 }) {
   const { product } = item;
@@ -94,8 +100,49 @@ function Row({
           </Box>
         </Box>
 
+        {/*
+          * Visibility, one click, without opening the product.
+          *
+          * The label says the state rather than the action, because the switch
+          * already shows which way it goes, and "Masqué" next to a switch that
+          * is off reads as a fact where "Masquer" would read as a question.
+          * The width is fixed so the column does not jump by a few pixels
+          * every time a word changes length.
+          */}
+        <Tooltip
+          title={
+            canWrite
+              ? product.hidden
+                ? 'Masqué : absent du site. Cliquez pour le publier.'
+                : 'Visible sur le site. Cliquez pour le masquer.'
+              : 'Connectez-vous pour changer la visibilité'
+          }
+        >
+          <FormControlLabel
+            sx={{ flexShrink: 0, mr: 0, ml: 0, display: { xs: 'none', md: 'flex' }, width: 124 }}
+            control={
+              <Switch
+                size="small"
+                checked={!product.hidden}
+                disabled={!canWrite || busy}
+                onChange={onToggleHidden}
+                inputProps={{
+                  'aria-label': product.hidden
+                    ? `Publier ${product.name.fr}`
+                    : `Masquer ${product.name.fr}`,
+                }}
+              />
+            }
+            label={
+              <Typography variant="caption" sx={{ color: product.hidden ? 'text.disabled' : 'text.secondary' }}>
+                {product.hidden ? 'Masqué' : 'Visible'}
+              </Typography>
+            }
+          />
+        </Tooltip>
+
         {/* Icon buttons on phones, labelled buttons from sm up. */}
-        <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0, display: { xs: 'none', sm: 'flex' } }}>
+        <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0, display: { xs: 'none', md: 'flex' } }}>
           <Button onClick={onEdit} color="inherit" variant="outlined" startIcon={<Iconify icon="pencil" size={16} />}>
             Modifier
           </Button>
@@ -107,7 +154,16 @@ function Row({
             </span>
           </Tooltip>
         </Stack>
-        <Stack direction="row" spacing={0.25} sx={{ flexShrink: 0, display: { xs: 'flex', sm: 'none' } }}>
+        <Stack direction="row" spacing={0.25} alignItems="center" sx={{ flexShrink: 0, display: { xs: 'flex', md: 'none' } }}>
+          <Switch
+            size="small"
+            checked={!product.hidden}
+            disabled={!canWrite || busy}
+            onChange={onToggleHidden}
+            inputProps={{
+              'aria-label': product.hidden ? `Publier ${product.name.fr}` : `Masquer ${product.name.fr}`,
+            }}
+          />
           <IconButton onClick={onEdit} aria-label={`Modifier ${product.name.fr}`} color="inherit">
             <Iconify icon="pencil" size={18} />
           </IconButton>
@@ -125,6 +181,8 @@ export function ProductList({
   loading,
   canWrite,
   visibility,
+  onToggleHidden,
+  togglingSlug,
   onVisibilityChange,
   onEdit,
   onDelete,
@@ -134,6 +192,10 @@ export function ProductList({
   loading: boolean;
   canWrite: boolean;
   visibility: VisibilityFilter;
+  /** Flips one product's visibility from the list, without opening it. */
+  onToggleHidden: (item: StoredProduct) => void;
+  /** Slug currently being saved, so its switch waits instead of flickering. */
+  togglingSlug: string | null;
   onVisibilityChange: (v: VisibilityFilter) => void;
   onEdit: (item: StoredProduct) => void;
   onDelete: (item: StoredProduct) => void;
@@ -257,6 +319,8 @@ export function ProductList({
               canWrite={canWrite}
               onEdit={() => onEdit(item)}
               onDelete={() => onDelete(item)}
+              onToggleHidden={() => onToggleHidden(item)}
+              busy={togglingSlug === item.product.slug}
             />
           ))}
         </Stack>
