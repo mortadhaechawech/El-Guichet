@@ -308,6 +308,114 @@ async function proxyGitHub(request: Request, url: URL): Promise<Response> {
   });
 }
 
+/* ------------------------------------------------------------------- 410 */
+
+/*
+ * The TV & IPTV catalogue, withdrawn from sale.
+ *
+ * These pages were indexed, so they need an answer that says "removed on
+ * purpose, stop asking" rather than "not found": a 404 leaves a URL in
+ * Search Console for months, a 410 drops it at the next crawl. No redirect
+ * either — sending someone looking for an IPTV server to the shop would be
+ * a bait and switch, and Google reads a mass redirect of removed pages as
+ * soft-404 anyway.
+ *
+ * The products are also `hidden` in the catalogue, so nothing links here and
+ * no page is exported: this only answers the old URLs and the crawlers that
+ * still hold them.
+ */
+const GONE_SLUGS = [
+  // The grouped page that preceded the 17 individual ones. Its URL was
+  // indexed and used to redirect to the category; both are gone now.
+  'iptv-12-mois',
+  'ibo-pro-player',
+  'iptv-24-tv',
+  'iptv-avatar',
+  'iptv-bueno',
+  'iptv-challenge-pro',
+  'iptv-dmtn',
+  'iptv-esp',
+  'iptv-fox',
+  'iptv-iplex',
+  'iptv-mm-tv',
+  'iptv-nova',
+  'iptv-orca-pro',
+  'iptv-prince',
+  'iptv-smart-x2',
+  'iptv-sonic',
+  'iptv-waka-tv',
+  'iptv-wiplay',
+];
+
+/** The three locales share one path shape; `fr` is served at the root. */
+function goneLocale(path: string): 'fr' | 'en' | 'ar' {
+  if (path.startsWith('/en/')) return 'en';
+  if (path.startsWith('/ar/')) return 'ar';
+  return 'fr';
+}
+
+/** True for a withdrawn product page or the withdrawn category, any locale. */
+function isGone(path: string): boolean {
+  const rest = path.replace(/^\/(en|ar)(?=\/)/, '').replace(/\/+$/, '');
+  if (rest === '/boutique/categorie/tv-iptv') return true;
+  const m = /^\/boutique\/([^/]+)$/.exec(rest);
+  return m !== null && GONE_SLUGS.includes(m[1]);
+}
+
+const GONE_PAGE: Record<'fr' | 'en' | 'ar', { lang: string; dir: string; title: string; body: string; link: string }> = {
+  fr: {
+    lang: 'fr', dir: 'ltr',
+    title: 'Page supprimée',
+    body: 'Cette page a été supprimée définitivement. Nous ne vendons plus d’abonnement TV.',
+    link: 'Voir la boutique',
+  },
+  en: {
+    lang: 'en', dir: 'ltr',
+    title: 'Page removed',
+    body: 'This page has been permanently removed. We no longer sell TV subscriptions.',
+    link: 'Go to the shop',
+  },
+  ar: {
+    lang: 'ar', dir: 'rtl',
+    title: 'صفحة محذوفة',
+    body: 'حُذفت هذه الصفحة نهائيًا. لم نعد نبيع اشتراكات التلفزة.',
+    link: 'إلى المتجر',
+  },
+};
+
+/*
+ * A page, not a bare status line: a visitor arriving from an old link or a
+ * search result should read a sentence and find the way back, in their own
+ * language. Self-contained on purpose — it must not depend on a build.
+ */
+function gone(path: string): Response {
+  const locale = goneLocale(path);
+  const t = GONE_PAGE[locale];
+  const home = locale === 'fr' ? '/boutique/' : `/${locale}/boutique/`;
+  const html = `<!doctype html><html lang="${t.lang}" dir="${t.dir}"><head><meta charset="utf-8">`
+    + `<meta name="viewport" content="width=device-width, initial-scale=1">`
+    + `<meta name="robots" content="noindex">`
+    + `<title>${t.title} · elGuichet</title>`
+    + `<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;`
+    + `font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;`
+    + `background:#fff;color:#1c252e;text-align:center;padding:24px}`
+    + `main{max-width:32rem}h1{font-size:1.5rem;margin:0 0 .75rem}`
+    + `p{margin:0 0 1.5rem;color:#637381;line-height:1.6}`
+    + `a{display:inline-block;padding:.75rem 1.5rem;border-radius:8px;background:#1c252e;`
+    + `color:#fff;text-decoration:none;font-weight:600}</style></head>`
+    + `<body><main><h1>${t.title}</h1><p>${t.body}</p><a href="${home}">${t.link}</a></main></body></html>`;
+  return new Response(html, {
+    status: 410,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Robots-Tag': 'noindex',
+      // Long enough that a crawler does not come back every day, short
+      // enough that the page can be given a different answer later.
+      'Cache-Control': 'public, max-age=3600',
+    },
+  });
+}
+
 /* ------------------------------------------------------------- /admin gate */
 
 /**
@@ -449,6 +557,10 @@ async function route(request: Request, env: Env, url: URL, path: string): Promis
     }
     if (path.startsWith('/api/')) {
       return json({ message: 'Route inconnue.' }, 404);
+    }
+
+    if (isGone(path)) {
+      return gone(path);
     }
 
     if (path === '/admin' || path.startsWith('/admin/')) {

@@ -230,8 +230,9 @@ export function productMeta(locale: Locale, product: Product): MetaCopy {
   const written = PRODUCT_META[product.slug]?.[locale];
   if (written) return applyMethods(applyProduct(written, locale, product), locale);
   const name = localized(product.name, locale);
-  // Three activation methods, so a gift/not-gift branch would describe an IPTV
-  // page as "activated on your own account", which is false.
+  // Three activation methods are published, so a gift/not-gift branch would
+  // describe a download-panel page as "activated on your own account", which
+  // is false.
   const method = product.activationMethod;
   const pay = {
     fr: 'en dinars tunisiens par D17, Flouci, virement ou Wafacash',

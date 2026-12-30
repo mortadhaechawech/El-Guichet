@@ -36,9 +36,9 @@ export function CategoryView({ category }: { category: Category }) {
   const siblings = categories.filter((c) => c.id !== category.id);
   // What makes this family awkward to pay for from Tunisia, and what that
   // means for the buyer. Written per category rather than shared, because a
-  // paragraph that would fit all seven says nothing: region locking only
+  // paragraph that would fit all of them says nothing: region locking only
   // concerns gift cards, a certificate only carries a name in Formation.
-  // Categories without copy — TV & IPTV — simply render nothing here.
+  // A category with no copy simply renders nothing here.
   const intro = category.intro?.[locale] ?? [];
 
   // Guides whose related product sits in this category: the reader is on a
@@ -53,17 +53,14 @@ export function CategoryView({ category }: { category: Category }) {
   // reach them: one of the two ended up with a single inbound link in the
   // whole site, the weakest page of the lot, while targeting one of the
   // broadest queries. A category with no matching guide used to show none.
-  // TV & IPTV is left out of the top-up on the owner's instruction: those
-  // pages are to stay exactly as they are, and a block of links is a change
-  // like any other. It keeps whatever the product rule gives it, as before.
-  const general = category.slug === 'tv-iptv' ? [] : GUIDES.filter((g) => !g.relatedProduct);
+  const general = GUIDES.filter((g) => !g.relatedProduct);
   // The cap was two. With a guide now written for every priced product of the
   // AI, design and media categories, two meant most of them had no inbound
   // link from the listing page their product sits on — the one page a reader
   // who has not chosen yet actually lands on. Every product guide of the
   // category is shown, plus the two general ones; the block is a plain stack
   // of links, so six read no worse than two. Categories with no product guide
-  // are unaffected, TV & IPTV included: it still resolves to an empty list.
+  // are unaffected: the first list simply resolves to an empty one.
   const related = [...onThisPage, ...general].slice(0, 6);
 
   return (

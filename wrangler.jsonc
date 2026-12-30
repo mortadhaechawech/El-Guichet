@@ -31,7 +31,25 @@
     // strip its .html and answer 307, which breaks Google's file verification.
     // The Worker re-fetches it with a freshly built URL, which does not
     // trigger that rule. Measured, not assumed.
-    "run_worker_first": ["/api/*", "/admin", "/admin/*", "/google328d8f709c4ea42b.html"]
+    "run_worker_first": [
+      "/api/*",
+      "/admin",
+      "/admin/*",
+      "/google328d8f709c4ea42b.html",
+
+      // Les 17 fiches TV & IPTV et leur catégorie, retirées de la vente.
+      // Le Worker doit s'exécuter sur ces chemins pour répondre 410 :
+      // sans eux, la couche « assets » répondrait 404 toute seule.
+      "/boutique/iptv-*",
+      "/en/boutique/iptv-*",
+      "/ar/boutique/iptv-*",
+      "/boutique/ibo-pro-player*",
+      "/en/boutique/ibo-pro-player*",
+      "/ar/boutique/ibo-pro-player*",
+      "/boutique/categorie/tv-iptv*",
+      "/en/boutique/categorie/tv-iptv*",
+      "/ar/boutique/categorie/tv-iptv*"
+    ]
   },
 
   // Le Worker de production est un service distinct, construit depuis « main ».
@@ -48,7 +66,25 @@
         "binding": "ASSETS",
         "html_handling": "force-trailing-slash",
         "not_found_handling": "404-page",
-        "run_worker_first": ["/api/*", "/admin", "/admin/*", "/google328d8f709c4ea42b.html"]
+        "run_worker_first": [
+      "/api/*",
+      "/admin",
+      "/admin/*",
+      "/google328d8f709c4ea42b.html",
+
+      // Les 17 fiches TV & IPTV et leur catégorie, retirées de la vente.
+      // Le Worker doit s'exécuter sur ces chemins pour répondre 410 :
+      // sans eux, la couche « assets » répondrait 404 toute seule.
+      "/boutique/iptv-*",
+      "/en/boutique/iptv-*",
+      "/ar/boutique/iptv-*",
+      "/boutique/ibo-pro-player*",
+      "/en/boutique/ibo-pro-player*",
+      "/ar/boutique/ibo-pro-player*",
+      "/boutique/categorie/tv-iptv*",
+      "/en/boutique/categorie/tv-iptv*",
+      "/ar/boutique/categorie/tv-iptv*"
+    ]
       }
     }
   }

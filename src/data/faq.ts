@@ -32,7 +32,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'Est-ce que ce sont des comptes partagés ?',
-      a: "Non. Nous ne vendons que des abonnements personnels activés sur votre propre compte, et des cartes cadeaux officielles. Nous ne proposons ni comptes partagés, ni IPTV, ni clés de licence revendues.",
+      a: "Non. Nous ne vendons que des abonnements personnels activés sur votre propre compte, et des cartes cadeaux officielles. Nous ne proposons ni comptes partagés, ni abonnements à des flux de chaînes de télévision, ni clés de licence revendues.",
     },
     {
       q: 'Puis-je garder mon compte après l’abonnement ?',
@@ -78,7 +78,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'هل هي حسابات مشتركة؟',
-      a: 'لا. نبيع فقط اشتراكات شخصية تُفعَّل على حسابك أنت، وبطاقات هدايا رسمية. لا نقدّم حسابات مشتركة ولا IPTV ولا مفاتيح تراخيص معاد بيعها.',
+      a: 'لا. نبيع فقط اشتراكات شخصية تُفعَّل على حسابك أنت، وبطاقات هدايا رسمية. لا نقدّم حسابات مشتركة ولا بثّ قنوات تلفزية ولا مفاتيح تراخيص معاد بيعها.',
     },
     {
       q: 'هل يمكنني الاحتفاظ بحسابي بعد الاشتراك؟',
@@ -124,7 +124,7 @@ const FAQ: Record<Locale, FaqItem[]> = {
     },
     {
       q: 'Are these shared accounts?',
-      a: 'No. We sell only personal subscriptions activated on your own account, and official gift cards. We do not offer shared accounts, IPTV or resold licence keys.',
+      a: 'No. We sell only personal subscriptions activated on your own account, and official gift cards. We do not offer shared accounts, television channel streams or resold licence keys.',
     },
     {
       q: 'Do I keep my account after the subscription?',

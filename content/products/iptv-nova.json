@@ -7,7 +7,7 @@
   },
   "category": "tv",
   "order": 450,
-  "hidden": false,
+  "hidden": true,
   "stock": "on-request",
   "featured": false,
   "badge": "none",
