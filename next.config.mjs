@@ -50,6 +50,17 @@ const nextConfig = {
     // demand would spend Vercel quota for no gain.
     unoptimized: true,
   },
+
+  /*
+   * Tree-shake the component libraries at the import graph rather than
+   * relying on each file's deep import. The source already imports deeply
+   * (`@mui/material/Stack`, never the barrel), so this is belt and braces:
+   * it still helps for those packages' own internal barrels, which the app
+   * does not control.
+   */
+  experimental: {
+    optimizePackageImports: ['@mui/material', '@mui/system', '@mui/icons-material'],
+  },
   // The ZoneUI reference mirror lives in ./design-reference and must never be
   // compiled or published. It is outside ./src and not imported anywhere; this
   // keeps it out of the file-system watcher too.

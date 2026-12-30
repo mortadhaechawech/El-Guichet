@@ -76,7 +76,18 @@ const blocks = [
   block('/_next/static/*', { 'Cache-Control': 'public, max-age=31536000, immutable', ...NOSNIFF }),
   block('/og/*', { 'Cache-Control': 'public, max-age=86400', ...NOSNIFF }),
   block('/uploads/*', { 'Cache-Control': 'public, max-age=86400, must-revalidate', ...NOSNIFF }),
-  block('/*', PUBLIC_SECURITY),
+  /*
+   * Pages. The asset layer's own default is `max-age=0, must-revalidate`, so
+   * every visit paid for a round trip before anything could be shown, even
+   * when nothing had changed.
+   *
+   * A minute of browser cache, then up to five more minutes where a stale
+   * page is served at once and refreshed behind the reader's back. The
+   * numbers are small on purpose: this is a shop whose prices are edited from
+   * /admin, and a change has to reach a customer in minutes, not in a day.
+   * Six minutes is the worst case, and only for someone who was already here.
+   */
+  block('/*', { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300', ...PUBLIC_SECURITY }),
 ];
 
 if (testSite) {
