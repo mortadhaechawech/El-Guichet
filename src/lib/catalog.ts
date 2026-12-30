@@ -44,7 +44,17 @@ export function isOrderable(stock: StockStatus): boolean {
 
 export type Localized = { fr: string; ar: string; en: string };
 
-export type ActivationMethod = 'own-account' | 'gift-card-code' | 'credentials';
+/**
+ * How the thing we sell actually reaches the buyer.
+ *
+ * `download-panel` is the fourth, and it exists because four products were
+ * described as a subscription "on your own account" when the supplier
+ * delivers no account at all: a private download panel keyed to the buyer's
+ * e-mail, with a daily quota. Folding that into `own-account` told people
+ * they would own something they do not, and folding it into `credentials`
+ * promised login details for the brand's own service. It needed its own name.
+ */
+export type ActivationMethod = 'own-account' | 'gift-card-code' | 'credentials' | 'download-panel';
 
 export type Badge = 'bestseller' | 'new' | 'promo' | null;
 

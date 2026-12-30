@@ -21,9 +21,9 @@
     "en": "Within 24 hours"
   },
   "description": {
-    "fr": "Nous réglons votre facture Netflix sur votre propre compte, avec le forfait que vous avez choisi. Nous ne vendons ni profil ni accès partagé : le compte reste entièrement le vôtre.",
-    "ar": "نخلّص فاتورة Netflix على حسابك الشخصي بالصيغة التي اخترتها. لا نبيع ملفّات شخصية ولا نفاذًا مشتركًا: الحساب يبقى ملكك بالكامل.",
-    "en": "We settle your Netflix bill on your own account, on the plan you chose. We sell no profiles and no shared access: the account stays entirely yours."
+    "fr": "Netflix Premium activé sur votre propre compte, nouveau ou existant : cinq profils, Ultra HD 4K et HDR, téléchargements sur vos appareils et aucune publicité. Le compte reste le vôtre ; nous ne vendons ni profil isolé ni accès partagé.",
+    "ar": "Netflix Premium يُفعَّل على حسابك الشخصي، جديدًا كان أو قائمًا: خمسة ملفّات تعريف، جودة Ultra HD 4K وHDR، تحميل على أجهزتك، وبدون إعلانات. الحساب يبقى ملكك؛ ولا نبيع ملفًّا منفردًا ولا وصولًا مشتركًا.",
+    "en": "Netflix Premium activated on your own account, new or existing: five profiles, Ultra HD 4K and HDR, downloads on your devices and no adverts. The account stays yours; we sell neither a single profile nor shared access."
   },
   "plans": [
     {

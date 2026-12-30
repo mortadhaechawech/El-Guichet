@@ -39,7 +39,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'content', 'products');
 const outFile = join(root, 'src', 'data', 'products.json');
 
-const ACTIVATIONS = ['own-account', 'gift-card-code', 'credentials'];
+const ACTIVATIONS = ['own-account', 'gift-card-code', 'credentials', 'download-panel'];
 function assertActivation(value, where) {
   // Unchecked before, which let an IPTV page say "gift card code" while its
   // own description promised login details.

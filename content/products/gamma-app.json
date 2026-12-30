@@ -45,5 +45,9 @@
       "priceTND": 145,
       "purchaseCost": 130.0
     }
-  ]
+  ],
+  "warranty": {
+    "value": 2,
+    "unit": "month"
+  }
 }

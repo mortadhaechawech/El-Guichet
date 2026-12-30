@@ -14,16 +14,16 @@
   "icon": "image",
   "accentColor": "#82B541",
   "image": "",
-  "activationMethod": "own-account",
+  "activationMethod": "download-panel",
   "deliveryTime": {
     "fr": "1 à 6 heures",
     "ar": "من ساعة إلى 6 ساعات",
     "en": "1 to 6 hours"
   },
   "description": {
-    "fr": "L’abonnement Envato sur votre compte : téléchargements illimités de modèles, vidéos, musiques, polices et graphismes, licence commerciale.",
-    "ar": "اشتراك Envato على حسابك: تحميل غير محدود للقوالب والفيديوهات والموسيقى والخطوط والتصاميم، برخصة تجارية.",
-    "en": "An Envato subscription on your own account: unlimited downloads of templates, footage, music, fonts and graphics, with a commercial licence."
+    "fr": "Envato Elements par panneau de téléchargement : un panneau privé ouvert à votre nom et rattaché à votre e-mail, pas un compte Envato. Vous y collez le lien d’un modèle, d’une vidéo, d’une musique, d’une police ou d’un graphisme et vous le récupérez, jusqu’à 50 téléchargements par jour et 1 000 au total. La formule est garantie pendant toute sa durée.",
+    "ar": "Envato Elements عبر لوحة تحميل: لوحة خاصة تُفتح باسمك وترتبط ببريدك الإلكتروني، لا حساب Envato. تلصق فيها رابط قالب أو فيديو أو موسيقى أو خطّ أو تصميم وتحمّله، إلى حدود 50 تحميلًا في اليوم و1000 في المجمل. والصيغة مضمونة طيلة مدّتها.",
+    "en": "Envato Elements through a download panel: a private panel opened in your name and tied to your e-mail, not an Envato account. Paste in the link of a template, video, track, font or graphic and download it, up to 50 downloads a day and 1,000 in all. The plan is guaranteed for its whole duration."
   },
   "plans": [
     {

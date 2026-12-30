@@ -14,16 +14,16 @@
   "icon": "music",
   "accentColor": "#000000",
   "image": "",
-  "activationMethod": "own-account",
+  "activationMethod": "download-panel",
   "deliveryTime": {
     "fr": "Sous 24 heures",
     "ar": "في أقل من 24 ساعة",
     "en": "Within 24 hours"
   },
   "description": {
-    "fr": "Epidemic Sound sur votre compte : musique et effets sonores libres de droits pour vos vidéos YouTube, TikTok et Instagram.",
-    "ar": "Epidemic Sound على حسابك: موسيقى ومؤثرات صوتية خالية من الحقوق لفيديوهات YouTube وTikTok وInstagram.",
-    "en": "Epidemic Sound on your own account: royalty-free music and sound effects for your YouTube, TikTok and Instagram videos."
+    "fr": "Un tableau de bord de téléchargement pour les musiques et effets sonores compatibles avec Epidemic Sound, pas un compte Epidemic Sound. Vous collez le lien du morceau voulu et vous le récupérez, jusqu’à 20 téléchargements par jour.",
+    "ar": "لوحة تحميل للموسيقى والمؤثّرات الصوتية المتوافقة مع Epidemic Sound، لا حساب Epidemic Sound. تلصق رابط المقطع الذي تريده وتحمّله، إلى حدود 20 تحميلًا في اليوم.",
+    "en": "A download dashboard for music and sound effects compatible with Epidemic Sound, not an Epidemic Sound account. Paste in the link of the track you want and download it, up to 20 downloads a day."
   },
   "plans": [
     {

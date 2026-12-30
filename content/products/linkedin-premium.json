@@ -21,9 +21,9 @@
     "en": "Within 24 hours"
   },
   "description": {
-    "fr": "LinkedIn Premium Career ou Business sur votre profil : qui a vu votre profil, InMail et les cours LinkedIn Learning.",
-    "ar": "LinkedIn Premium Career أو Business على ملفّك: من زار ملفّك وInMail ودورات LinkedIn Learning.",
-    "en": "LinkedIn Premium Career or Business on your profile: who viewed your profile, InMail and LinkedIn Learning courses."
+    "fr": "LinkedIn Premium Career activé sur votre propre compte LinkedIn, nouveau ou existant : qui a consulté votre profil, les InMail et les cours LinkedIn Learning. Aucun partage de mot de passe.",
+    "ar": "LinkedIn Premium Career يُفعَّل على حسابك الشخصي في LinkedIn، جديدًا كان أو قائمًا: من زار ملفّك، ورسائل InMail، ودروس LinkedIn Learning. ولا مشاركة لكلمة السرّ.",
+    "en": "LinkedIn Premium Career activated on your own LinkedIn account, new or existing: who viewed your profile, InMail and LinkedIn Learning courses. No password sharing."
   },
   "plans": [
     {

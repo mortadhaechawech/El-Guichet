@@ -71,9 +71,21 @@ export function ProductView({ product }: { product: Product }) {
   // matching three strings at once, which keeps them from drifting apart.
   const method = product.activationMethod;
   const suffix =
-    method === 'own-account' ? 'Own' : method === 'credentials' ? 'Credentials' : 'Gift';
+    method === 'own-account'
+      ? 'Own'
+      : method === 'credentials'
+        ? 'Credentials'
+        : method === 'download-panel'
+          ? 'Panel'
+          : 'Gift';
   const methodIcon =
-    method === 'own-account' ? 'shield' : method === 'credentials' ? 'play' : 'gift';
+    method === 'own-account'
+      ? 'shield'
+      : method === 'credentials'
+        ? 'play'
+        : method === 'download-panel'
+          ? 'grid'
+          : 'gift';
   // Guides that answer the hesitation this page creates: "can I even pay for
   // this from here?". The link ran only guide -> product before, which is the
   // less useful direction — someone on a product page is the one with the
