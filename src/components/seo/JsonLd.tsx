@@ -114,6 +114,51 @@ export function ProductJsonLd({
                 // name: a seller with no url is an incomplete entity, and
                 // Google reads the @id back to the one emitted site-wide.
                 seller: { '@id': `${absolute('/')}#organization` },
+                /*
+                 * Delivery, as Google reads it for a merchant listing. The
+                 * goods are digital, so nothing is shipped and nothing is
+                 * charged for it: a rate of 0 in the offer's own currency,
+                 * which is what the documentation asks for free delivery.
+                 *
+                 * Tunisia only, because that is who the shop prices for and
+                 * takes payment from. The times are the ones the site already
+                 * promises: an order is handled the same day or the next
+                 * (`handlingTime` 0 to 1 day), and once it leaves there is no
+                 * transit at all, the code or the activation arrives at once
+                 * (`transitTime` 0). `DAY` is the unit code the documentation
+                 * uses in its own example.
+                 */
+                shippingDetails: {
+                  '@type': 'OfferShippingDetails',
+                  shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: SITE.currency },
+                  shippingDestination: { '@type': 'DefinedRegion', addressCountry: CONTACT.country },
+                  deliveryTime: {
+                    '@type': 'ShippingDeliveryTime',
+                    handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
+                    transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+                  },
+                },
+                /*
+                 * Returns, exactly as the refund page states them: a digital
+                 * product that has been delivered — a gift-card code sent, a
+                 * subscription activated — cannot be given back, so returns
+                 * are not permitted. What the page grants before that point is
+                 * cancellation of an order we have not carried out yet, which
+                 * is not a return and has no place here.
+                 *
+                 * `merchantReturnDays`, `returnMethod` and `returnFees` are
+                 * left out on purpose: the documentation asks for them only
+                 * where a return window exists.
+                 *
+                 * This is not the warranty. A code that does not work, or a
+                 * subscription that stops, is repaired or replaced under the
+                 * guarantee the fiche states, which `warranty` below carries.
+                 */
+                hasMerchantReturnPolicy: {
+                  '@type': 'MerchantReturnPolicy',
+                  applicableCountry: CONTACT.country,
+                  returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+                },
                 // UN/CEFACT codes, which is what schema.org expects here:
                 // DAY for a day, MON for a month.
                 ...(warranty
