@@ -24,6 +24,16 @@ import { route } from '@/i18n';
  * with CSS would put two fields with the same accessible name on the page, and
  * a screen reader would announce two search forms on every page of the site.
  */
+/**
+ * Where the bar becomes wide enough for a real search field.
+ *
+ * Written as a media query and not a theme breakpoint because the design is
+ * specified at 1024px, and MUI's own steps are 900 and 1200: `md` let the
+ * field open on a tablet it did not fit, `lg` would have kept the magnifier
+ * on a 1100px laptop that has ample room.
+ */
+const DESKTOP = '@media (min-width:1024px)';
+
 export function HeaderSearch() {
   const { t, locale } = useLocale();
   const router = useRouter();
@@ -45,7 +55,7 @@ export function HeaderSearch() {
 
   return (
     <ClickAwayListener onClickAway={() => setOpen(false)}>
-      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', justifyContent: 'inherit' }}>
         {/* A name of its own: the button and the field must not answer to the
             same one, or a screen reader lists two "search for a product". */}
         <Tooltip title={t('search.open')}>
@@ -53,7 +63,7 @@ export function HeaderSearch() {
             onClick={() => setOpen(true)}
             aria-label={t('search.open')}
             aria-expanded={open}
-            sx={{ display: { xs: open ? 'none' : 'inline-flex', md: 'none' } }}
+            sx={{ display: open ? 'none' : 'inline-flex', [DESKTOP]: { display: 'none' } }}
           >
             <Iconify icon="search" size={20} />
           </IconButton>
@@ -67,25 +77,40 @@ export function HeaderSearch() {
             submit();
           }}
           sx={{
-            display: { xs: open ? 'flex' : 'none', md: 'flex' },
+            display: open ? 'flex' : 'none',
             alignItems: 'center',
             gap: 0.5,
             pl: 1.5,
             pr: 0.5,
             height: 40,
             borderRadius: 999,
-            bgcolor: { xs: 'background.paper', md: 'action.hover' },
             border: (th) => `1px solid ${th.palette.divider}`,
-            // On a phone it floats over the toolbar, which has no room for a
-            // field beside the logo, the burger and the language switcher.
-            position: { xs: 'absolute', md: 'static' },
-            insetInline: { xs: 16, md: 'auto' },
-            top: { xs: 12, md: 'auto' },
             zIndex: 2,
-            // Narrower than it was: the bar has to fit five links, the
-            // language switcher, the theme toggle and the order button, and
-            // the French labels are longer than the English ones.
-            width: { md: 150, lg: 190 },
+            /*
+             * Below 1024px there is no room for a field beside the logo and
+             * the icons, so the magnifier opens one that floats over the bar.
+             * That now covers tablets too, not just phones: at 900px the
+             * field used to appear and leave the three links nowhere to go.
+             */
+            bgcolor: 'background.paper',
+            position: 'absolute',
+            insetInline: 16,
+            top: 12,
+            width: 'auto',
+            /*
+             * From 1024px it is the middle of the bar and simply fills what
+             * the toolbar hands it, instead of the fixed 150px that pinned it
+             * to the right-hand edge and left a hole beside the logo.
+             */
+            [DESKTOP]: {
+              display: 'flex',
+              position: 'static',
+              insetInline: 'auto',
+              top: 'auto',
+              width: '100%',
+              maxWidth: 480,
+              bgcolor: 'action.hover',
+            },
           }}
         >
           <Iconify icon="search" size={18} sx={{ color: 'text.disabled', flexShrink: 0 }} />
