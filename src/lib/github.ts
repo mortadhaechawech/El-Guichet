@@ -257,10 +257,19 @@ async function putFile(path: string, contentBase64: string, message: string, sha
  * Writes one product file. The commit messages match what the previous CMS
  * wrote, so the Historique view keeps reading both old and new commits.
  */
-export async function saveProduct(product: Product, sha?: string): Promise<string> {
-  const message = sha ? `Produit modifié : ${product.slug}` : `Produit ajouté : ${product.slug}`;
-  const res = await putFile(`${PRODUCTS_PATH}/${product.slug}.json`, toBase64(serialize(product)), message, sha);
+export async function saveProduct(product: Product, sha?: string, message?: string): Promise<string> {
+  const fallback = sha ? `Produit modifié : ${product.slug}` : `Produit ajouté : ${product.slug}`;
+  const res = await putFile(`${PRODUCTS_PATH}/${product.slug}.json`, toBase64(serialize(product)), message ?? fallback, sha);
   return res.content.sha;
+}
+
+/**
+ * The wording the Historique view reads back. Spelled out rather than left to
+ * "Produit modifié" so the audit trail says which way the switch went, and the
+ * commit author on GitHub says who flicked it and when.
+ */
+export function visibilityMessage(slug: string, hidden: boolean): string {
+  return hidden ? `Produit masqué : ${slug}` : `Produit rendu visible : ${slug}`;
 }
 
 export async function deleteProduct(slug: string, sha: string): Promise<void> {

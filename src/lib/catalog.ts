@@ -149,10 +149,21 @@ export type Category = {
  * check and lint. Edit the files in content/products (or use /admin), never
  * the generated file.
  *
- * Hidden products are dropped here, which is what keeps them out of the shop,
- * the sitemap and generateStaticParams in one place.
+ * Hidden products are not in this file at all. `scripts/build-catalog.mjs`
+ * leaves them out, so they are absent from the bundle the browser downloads,
+ * not merely filtered out of the screen — a filter would still ship every
+ * name, description and price to anyone who reads the page source.
+ *
+ * `allProducts` is therefore "every product that is published", not "every
+ * product that exists". The admin gets the real, whole list from GitHub via
+ * listProducts(); this one is only its offline snapshot, and it says so.
  */
 export const allProducts = productsJson as Product[];
+/**
+ * Kept as a distinct export, and still filtering, although the build already
+ * removed the hidden ones. It costs nothing and means a product can never
+ * reach the shop just because someone changed the build script.
+ */
 export const products = allProducts.filter((p) => !p.hidden);
 export const categories = categoriesJson as Category[];
 

@@ -17,7 +17,7 @@ import { useAdminAuth } from '@/components/admin/AdminAuth';
 import { useCatalogue } from '@/components/admin/useCatalogue';
 import { emptyDraft, toDraft, toProduct, validate, type ProductDraft } from '@/components/admin/productForm';
 import { Iconify } from '@/components/ui/Iconify';
-import { deleteProduct, saveProduct, type StoredProduct } from '@/lib/github';
+import { deleteProduct, saveProduct, visibilityMessage, type StoredProduct } from '@/lib/github';
 
 type Mode =
   | { kind: 'list' }
@@ -45,6 +45,53 @@ export function ProductsView() {
   const [toast, setToast] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<StoredProduct | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [togglingSlug, setTogglingSlug] = useState<string | null>(null);
+
+  /**
+   * Publishes or hides one product straight from the list.
+   *
+   * It writes the whole file through the same saveProduct as the editor, so a
+   * product cannot end up half-saved, and it carries its own commit message —
+   * "Produit masqué : slug" — which is what makes the change legible in
+   * Historique instead of melting into the "Produit modifié" pile. Who and
+   * when come from the commit itself, signed by the admin's GitHub account.
+   *
+   * Nothing is written optimistically: the list is reloaded from GitHub after
+   * the commit, so the switch shows what the repository actually says rather
+   * than what we hoped it would say.
+   */
+  const toggleHidden = useCallback(
+    async (item: StoredProduct) => {
+      if (!canWrite || togglingSlug) return;
+      if (source !== 'github') {
+        setSaveError(
+          "La liste affichée vient de la dernière version publiée, pas de GitHub. Rechargez-la avant de changer la visibilité.",
+        );
+        return;
+      }
+      const next = !item.product.hidden;
+      setTogglingSlug(item.product.slug);
+      setSaveError(null);
+      try {
+        await saveProduct(
+          { ...item.product, hidden: next },
+          item.sha,
+          visibilityMessage(item.product.slug, next),
+        );
+        setToast(
+          next
+            ? `« ${item.product.name.fr} » masqué. Il disparaîtra du site dans une minute ou deux.`
+            : `« ${item.product.name.fr} » publié. Il paraîtra sur le site dans une minute ou deux.`,
+        );
+        reload();
+      } catch (err) {
+        setSaveError(err instanceof Error ? err.message : 'Le changement de visibilité a échoué.');
+      } finally {
+        setTogglingSlug(null);
+      }
+    },
+    [canWrite, togglingSlug, source, reload],
+  );
 
   const nextOrder = useMemo(
     () => (items.length ? Math.max(...items.map((i) => i.product.order || 0)) + 10 : 10),
@@ -243,6 +290,8 @@ export function ProductsView() {
           canWrite={canWrite}
           visibility={visibility}
           onVisibilityChange={setVisibility}
+          onToggleHidden={toggleHidden}
+          togglingSlug={togglingSlug}
           onEdit={openEdit}
           onDelete={setConfirmDelete}
           onCreate={openNew}
