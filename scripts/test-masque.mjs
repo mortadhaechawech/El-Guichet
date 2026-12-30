@@ -12,7 +12,7 @@
  * checks the generated catalogue.
  */
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,6 +59,27 @@ if (existsSync(out)) {
     for (const locale of ['en', 'ar']) {
       if (existsSync(join(out, locale, 'boutique', slug, 'index.html'))) {
         fail.push(`out/${locale}/boutique/${slug}/ existe : l'URL directe répond en ${locale}.`);
+      }
+    }
+  }
+
+  /*
+   * Its pictures.
+   *
+   * The walk below only opens html, json, js, xml and txt, so an image is
+   * never looked at. That is how `art/chatgpt-go.webp` stayed online for two
+   * days after the brand lockups were taken off the site: the product was
+   * hidden, so nothing regenerated its artwork, and nothing noticed that the
+   * old file was still being served at its own URL.
+   */
+  for (const slug of hidden) {
+    for (const rel of [
+      join('art', `${slug}.webp`),
+      join('art', `${slug}-400.webp`),
+      join('og', `produit-${slug}.png`),
+    ]) {
+      if (existsSync(join(out, rel))) {
+        fail.push(`out/${rel.split(sep).join('/')} existe : l'image d'un produit masqué est servie.`);
       }
     }
   }
