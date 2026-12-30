@@ -7,7 +7,7 @@
   },
   "category": "ai",
   "order": 10,
-  "hidden": false,
+  "hidden": true,
   "stock": "in",
   "featured": true,
   "badge": "bestseller",
@@ -34,7 +34,7 @@
       },
       "durationMonths": 1,
       "priceTND": 84,
-      "purchaseCost": 79.0
+      "purchaseCost": 79
     },
     {
       "label": {
