@@ -15,10 +15,12 @@
 // so the two can never drift apart, and /admin is absent from it by
 // construction.
 //
-// Every page of the sitemap is submitted, TV & IPTV included, on the owner's
-// instruction. The rule that keeps those pages out of SEO work is about not
-// writing or interlinking them; handing their existing URLs to Bing is a
-// different act, and he asked for it.
+// Every page of the sitemap is submitted. What is NOT here is the other half
+// of the job: a URL that has been withdrawn leaves the sitemap, so this script
+// stops mentioning it and the engines are never told it is gone. The 57 TV &
+// IPTV URLs that now answer 410 were submitted by hand, once, on 30 December
+// 2026 — IndexNow accepts a removed URL, recrawls it, reads the 410 and drops
+// it. Any future withdrawal needs the same one-off submission.
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
